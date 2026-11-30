@@ -267,7 +267,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
   - Source (MIT) (GitHub, Free): https://github.com/tidybytetools/anti-slop-rules
   - Free rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
   - Full Anti-Slop Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/anti-slop-kit
-- [All Tidy Byte Agent Packs](https://tidybytetools.github.io/tools/all-agent-packs/): 6 packs for Claude Code, Cursor, and Codex in one bundle: skills, hooks, AGENTS.md, and the Anti-Slop Kit.
+- [All Tidy Byte Agent Packs](https://tidybytetools.github.io/tools/all-agent-packs/): 12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.
   - The bundle (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
   - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
   - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
@@ -296,6 +296,18 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Claude Code Commands Cookbook](https://tidybytetools.github.io/tools/claude-code-commands-cookbook/): Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.
   - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/claude-code-commands-cookbook
   - Free: Claude Code Commands (Gumroad, Free): https://tidybyte.gumroad.com/l/claude-code-commands-free
+- [Agent Safety Lite (free)](https://tidybytetools.github.io/tools/agent-safety-lite-free/): A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.
+  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
+  - Full Agent Safety Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
+- [Agent Safety Kit](https://tidybytetools.github.io/tools/agent-safety-kit/): A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.
+  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
+  - Free: Agent Safety Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
+- [n8n Harden (free)](https://tidybytetools.github.io/tools/n8n-harden-free/): A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.
+  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
+  - Full Hardening Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
+- [n8n Production Hardening Pack](https://tidybytetools.github.io/tools/n8n-harden-pack/): Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.
+  - For n8n (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
+  - Free: n8n Harden (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
 - [Base64 Encode & Decode](https://tidybytetools.github.io/tools/base64-lite/): Encode or decode Base64 for text and local files, on your computer.
   - Free lite GitHub: https://github.com/tidybytetools/base64-lite
   - Pay per use (Apify, $0.001 per unique item): https://apify.com/tidybytetools/base64-encode-decode

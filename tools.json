@@ -1875,8 +1875,8 @@
       "name": "All Tidy Byte Agent Packs",
       "slug": "all-agent-packs",
       "url": "https://tidybytetools.github.io/tools/all-agent-packs/",
-      "what_it_does": "6 packs for Claude Code, Cursor, and Codex in one bundle: skills, hooks, AGENTS.md, and the Anti-Slop Kit.",
-      "summary": "Every Tidy Byte pack for AI coding agents, in one purchase. Each pack has its own README and tests. The bundle is $19. Bought alone at each pack's minimum price, they come to $24, which is the struck-through price Gumroad shows.",
+      "what_it_does": "12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.",
+      "summary": "Every Tidy Byte pack for AI coding agents, in one purchase. Each pack has its own README and tests. The bundle is $19. Bought alone at each pack's minimum price, they come to $81, which is the struck-through price Gumroad shows.",
       "category": "ai",
       "price": [
         {
@@ -2142,6 +2142,122 @@
       "github": null,
       "input": "A repo and Claude Code (or Cursor).",
       "output": "Slash commands, templates, guides, and an installer.",
+      "translations": {}
+    },
+    {
+      "name": "Agent Safety Lite (free)",
+      "slug": "agent-safety-lite-free",
+      "url": "https://tidybytetools.github.io/tools/agent-safety-lite-free/",
+      "what_it_does": "A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.",
+      "summary": "Scans CLAUDE.md, AGENTS.md, .claude, .cursor, skills, hooks and MCP config for hard-coded keys, injection phrasing, broad permissions, and curl-to-shell hooks. A free sample of the 29-check kit.",
+      "category": "safety",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Free sample",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/agent-safety-lite-free"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Full Agent Safety Kit",
+          "price": "$12",
+          "url": "https://tidybyte.gumroad.com/l/agent-safety-kit"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "A repo with Claude Code or Cursor files.",
+      "output": "A GO, GO WITH RISKS, or NO-GO verdict and a list of findings.",
+      "translations": {}
+    },
+    {
+      "name": "Agent Safety Kit",
+      "slug": "agent-safety-kit",
+      "url": "https://tidybytetools.github.io/tools/agent-safety-kit/",
+      "what_it_does": "A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.",
+      "summary": "Scan a repo's agent setup before you add another skill, hook, or MCP server. Reports, templates, a slash command, a plugin folder, and tests are included.",
+      "category": "safety",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "For your computer",
+          "price": "$12",
+          "url": "https://tidybyte.gumroad.com/l/agent-safety-kit"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Free: Agent Safety Lite",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/agent-safety-lite-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "A repo with Claude Code or Cursor files.",
+      "output": "A verdict, a JSON or Markdown report, and 10 follow-up questions.",
+      "translations": {}
+    },
+    {
+      "name": "n8n Harden (free)",
+      "slug": "n8n-harden-free",
+      "url": "https://tidybytetools.github.io/tools/n8n-harden-free/",
+      "what_it_does": "A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.",
+      "summary": "One n8n webhook workflow that checks X-Webhook-Token or a Bearer token, plus a small linter for missing auth, http:// URLs, env leakage, and eval. A free sample of the 5-workflow pack.",
+      "category": "n8n",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Free sample",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/n8n-harden-free"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Full Hardening Pack",
+          "price": "$9",
+          "url": "https://tidybyte.gumroad.com/l/n8n-harden-pack"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "An n8n instance and a JSON file to import.",
+      "output": "An importable workflow file, a linter, and tests.",
+      "translations": {}
+    },
+    {
+      "name": "n8n Production Hardening Pack",
+      "slug": "n8n-harden-pack",
+      "url": "https://tidybytetools.github.io/tools/n8n-harden-pack/",
+      "what_it_does": "Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.",
+      "summary": "Header-auth gateway, HMAC-signed webhook, dead-letter retry batch, HTTP timeout with fallback, and a secret redactor, plus a harden linter and tests.",
+      "category": "n8n",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "For n8n",
+          "price": "$9",
+          "url": "https://tidybyte.gumroad.com/l/n8n-harden-pack"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Free: n8n Harden",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/n8n-harden-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "An n8n instance and a JSON file to import.",
+      "output": "Five importable workflow files, a linter, and tests.",
       "translations": {}
     },
     {

@@ -267,7 +267,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
   - Source (MIT) (GitHub, Free): https://github.com/tidybytetools/anti-slop-rules
   - Free rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
   - Full Anti-Slop Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/anti-slop-kit
-- [All Tidy Byte Agent Packs](https://tidybytetools.github.io/tools/all-agent-packs/): 6 packs for Claude Code, Cursor, and Codex in one bundle: skills, hooks, AGENTS.md, and the Anti-Slop Kit.
+- [All Tidy Byte Agent Packs](https://tidybytetools.github.io/tools/all-agent-packs/): 12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.
   - The bundle (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
   - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
   - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
@@ -296,6 +296,18 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Claude Code Commands Cookbook](https://tidybytetools.github.io/tools/claude-code-commands-cookbook/): Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.
   - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/claude-code-commands-cookbook
   - Free: Claude Code Commands (Gumroad, Free): https://tidybyte.gumroad.com/l/claude-code-commands-free
+- [Agent Safety Lite (free)](https://tidybytetools.github.io/tools/agent-safety-lite-free/): A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.
+  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
+  - Full Agent Safety Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
+- [Agent Safety Kit](https://tidybytetools.github.io/tools/agent-safety-kit/): A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.
+  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
+  - Free: Agent Safety Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
+- [n8n Harden (free)](https://tidybytetools.github.io/tools/n8n-harden-free/): A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.
+  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
+  - Full Hardening Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
+- [n8n Production Hardening Pack](https://tidybytetools.github.io/tools/n8n-harden-pack/): Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.
+  - For n8n (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
+  - Free: n8n Harden (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
 - [Base64 Encode & Decode](https://tidybytetools.github.io/tools/base64-lite/): Encode or decode Base64 for text and local files, on your computer.
   - Free lite GitHub: https://github.com/tidybytetools/base64-lite
   - Pay per use (Apify, $0.001 per unique item): https://apify.com/tidybytetools/base64-encode-decode
@@ -565,7 +577,7 @@ You know the command. You just cannot remember the flag. These one-page sheets p
 - A test script that runs the safe examples (git, jq, grep, sed, awk, SQL, and the Python snippets).
 - Commands that delete things are marked DANGER or careful.
 - For your computer (Gumroad, $3): Not tested here: ssh, scp, rsync, Docker, crontab, and curl against a live server. Those limits are listed in the README.
-- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 6 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $24 (the struck-through price Gumroad shows).
+- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 12 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $81 (the struck-through price Gumroad shows).
 
 ### CSV Skills for Claude Code
 Claude runs a small, tested script and reads the short result, instead of loading a big CSV into the chat line by line. Your data stays on your computer.
@@ -585,7 +597,7 @@ Each skill is a SKILL.md file plus a small tested Python script that runs on you
 - For your computer (Gumroad, From $1): Pay what you want, suggested $7. Needs Python 3.9+. CSV and text only, not .xlsx. pii-redact is regex only, not a compliance tool.
 - Free skill sample (Gumroad, Free): The json-repair skill on its own. 1 of the 8 skills in this pack.
 - Also: Ship-Ready Skills Pack (Gumroad, From $1): 10 tested skills for code review, tests, secret scans, and changelogs. Suggested $7.
-- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 6 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $24 (the struck-through price Gumroad shows).
+- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 12 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $81 (the struck-through price Gumroad shows).
 
 ### AGENTS.md Starter Pack
 An AGENTS.md file is a plain note that lists your commands, your rules, and how the agent should prove its work. Copy one template, change a few lines, and you are done.
@@ -597,7 +609,7 @@ An AGENTS.md file is a plain note that lists your commands, your rules, and how 
 - Free skill sample (Gumroad, Free): A free JSON repair skill, also on GitHub at github.com/tidybytetools/json-repair-skill. Separate from this pack.
 - Also: Dev OS in Claude Code (Gumroad, $9): 15 skills, 5 subagents, and 4 safety hooks, plus an installer. A daily workflow kit for Claude Code.
 - Free: Agent Cost Saver (Gumroad, Free): A short guide and 4 scripts for cutting Claude Code, Cursor, and Codex token costs.
-- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 6 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $24 (the struck-through price Gumroad shows).
+- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 12 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $81 (the struck-through price Gumroad shows).
 
 ### Ship-Ready Skills Pack
 AI coding agents are fast, and they also say they are done when the tests never ran. This pack gives the agent 10 skills, 8 with a small Python script, so it works from real output.
@@ -608,7 +620,7 @@ AI coding agents are fast, and they also say they are done when the tests never 
 - Free sample skill (Gumroad, Free): The verify-before-done skill, plus a short definition-of-done block. 1 of the 10 skills in this pack.
 - Also: Dev OS in Claude Code (Gumroad, $9): 15 skills, 5 subagents, and 4 safety hooks, plus an installer. A daily workflow kit for Claude Code.
 - Free: Agent Cost Saver (Gumroad, Free): A short guide and 4 scripts for cutting Claude Code, Cursor, and Codex token costs. No made-up savings numbers.
-- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 6 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $24 (the struck-through price Gumroad shows).
+- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 12 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $81 (the struck-through price Gumroad shows).
 - Also: Anti-Slop Kit (Gumroad, $9): A tested checker, 4 skills, hooks, and CI that keep AI-written docs, commits, and PR text plain.
 
 ### Verify Before Done
@@ -641,7 +653,7 @@ Claude Code is powerful, but every day starts the same way: re-explain the proje
 - For your computer (Gumroad, $9): Fixed $9. You may use it in your own projects, including client work. Please do not resell it. The hooks match command patterns; they are not a sandbox. Keep Claude Code's permission prompts on.
 - Free: Agent Cost Saver (Gumroad, Free): A short guide and 4 scripts for cutting Claude Code, Cursor, and Codex token costs.
 - Also: Ship-Ready Skills Pack (Gumroad, From $1): 10 tested skills for code review, tests, secret scans, and changelogs. Suggested $7.
-- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 6 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $24 (the struck-through price Gumroad shows).
+- Also: All Tidy Byte Agent Packs (Gumroad, $19): All 12 agent packs in one bundle for $19. Bought alone at each pack's minimum, they come to $81 (the struck-through price Gumroad shows).
 - Also: Anti-Slop Kit (Gumroad, $9): A tested checker, 4 skills, hooks, and CI that keep AI-written docs, commits, and PR text plain.
 
 ### Anti-Slop Kit
@@ -651,7 +663,7 @@ AI coding agents often write the same way: "Certainly!", "blazing fast", "seamle
 - 12 writing rules, a Cursor rule, a settings file, before and after examples, and 35 tests you can run yourself.
 - For your computer (Gumroad, $9): Fixed $9. It is not an AI detector. It checks words and patterns, in English only. Free prompt-only anti-slop skills exist on GitHub; this kit adds the tested checker, hooks, and CI.
 - Free: Anti-Slop Rules (Gumroad, Free): 12 writing rules, a Cursor rule, an AGENTS.md block, and a de-slop skill. Instructions only. Nothing checks the result.
-- Also: All Tidy Byte Agent Packs (Gumroad, $19): This kit plus Ship-Ready, Dev OS, Agent Data Skills, the AGENTS.md Starter Pack, and Dev Cheat Sheets. $19. Bought alone at each pack's minimum, they come to $24.
+- Also: All Tidy Byte Agent Packs (Gumroad, $19): This kit plus 11 other packs (12 in all) for $19. Bought alone at each pack's minimum, they come to $81.
 
 ### Anti-Slop Rules
 Your AI coding agent writes READMEs, commit messages, and PR text. These free rules make it write them plainly, without "Certainly!", "blazing fast", or emoji bullets.
@@ -663,10 +675,12 @@ Your AI coding agent writes READMEs, commit messages, and PR text. These free ru
 - Full Anti-Slop Kit (Gumroad, $9): Adds the tested checker, a Claude Code hook, a git hook, a GitHub Action, and 4 skills. Fixed $9.
 
 ### All Tidy Byte Agent Packs
-Every Tidy Byte pack for AI coding agents, in one purchase. Each pack has its own README and tests. The bundle is $19. Bought alone at each pack's minimum price, they come to $24, which is the struck-through price Gumroad shows.
+Every Tidy Byte pack for AI coding agents, in one purchase. Each pack has its own README and tests. The bundle is $19. Bought alone at each pack's minimum price, they come to $81, which is the struck-through price Gumroad shows.
 - Ship-Ready Skills Pack (10 skills) and Dev OS in Claude Code (15 skills, 5 subagents, 4 safety hooks).
 - Anti-Slop Kit (checker, 4 skills, hooks, and CI) and Agent Data Skills Pack (8 skills for CSV, JSON, PII, and Markdown).
 - AGENTS.md Starter Pack (12 instruction files) and Dev Cheat Sheets (8 one-page PDFs).
+- n8n Builder Kit for Claude Code, Production Readiness Kit, n8n AI Workflow Pack, and Claude Code Commands Cookbook.
+- Agent Safety Kit (29-check scan) and n8n Production Hardening Pack (5 workflows).
 - The bundle (Gumroad, $19): Fixed $19. Some packs are pay-what-you-want from $1 on their own, so buying one or two alone can cost less. You may use them in your own and client projects. Please do not resell them.
 - Free: Anti-Slop Rules (Gumroad, Free): The free writing-rules pack. Not in the bundle. The paid Anti-Slop Kit is.
 - Free: Agent Cost Saver (Gumroad, Free): A short guide and 4 scripts for cutting Claude Code, Cursor, and Codex token costs. Not in the bundle.
@@ -735,6 +749,38 @@ Thirty commands that each do one job, five CLAUDE.md templates, and three short 
 - A Cursor converter, an installer, and tests.
 - For your computer (Gumroad, $9): Fixed $9. Not run inside a live Claude Code session. How well Claude follows each command depends on your model and repo.
 - Free: Claude Code Commands (Gumroad, Free): 8 commands, 1 template, and the folder map. MIT license.
+
+### Agent Safety Lite (free)
+Scans CLAUDE.md, AGENTS.md, .claude, .cursor, skills, hooks and MCP config for hard-coded keys, injection phrasing, broad permissions, and curl-to-shell hooks. A free sample of the 29-check kit.
+- 12 checks for secrets, injection phrasing, permissions, hooks, and one skill check. It never prints the secret values it finds.
+- Includes a skill you can copy into .claude, a short permission baseline, fixtures, and tests. MIT license.
+- Needs Python 3.9 or later.
+- Free sample (Gumroad, Free): MIT license. A file scan, not a live test of the agent.
+- Full Agent Safety Kit (Gumroad, $12): 29 checks, 10 questions, templates, a slash command, and a plugin.
+
+### Agent Safety Kit
+Scan a repo's agent setup before you add another skill, hook, or MCP server. Reports, templates, a slash command, a plugin folder, and tests are included.
+- 29 checks in 7 areas. 17 are not in the free sample, including private key files, hidden HTML comments, sandbox-off flags, deny-list gaps, hook URLs, and unpinned MCP packages.
+- JSON and Markdown reports, plus a flag to run one area at a time.
+- A skill, a /safety-scan command, a plugin folder, three templates (permission baseline, leaked-key plan, MCP allowlist), fixtures, and tests.
+- For your computer (Gumroad, $12): Fixed $12. A file scan, not a live test of the agent, and not a penetration test. It does not install hooks that block commands at run time.
+- Free: Agent Safety Lite (Gumroad, Free): 12 of the 29 checks. MIT license.
+
+### n8n Harden (free)
+One n8n webhook workflow that checks X-Webhook-Token or a Bearer token, plus a small linter for missing auth, http:// URLs, env leakage, and eval. A free sample of the 5-workflow pack.
+- Header-auth webhook gateway: 401 for a missing or wrong token, 422 for missing fields, 200 otherwise.
+- A lite harden linter and tests for the Code node logic, run in Node. MIT license.
+- Import it and click Test workflow before you activate it. Header auth in a Config field is weaker than n8n Header Auth.
+- Free sample (Gumroad, Free): MIT license. Demo token is a placeholder.
+- Full Hardening Pack (Gumroad, $9): 5 workflows and the full linter.
+
+### n8n Production Hardening Pack
+Header-auth gateway, HMAC-signed webhook, dead-letter retry batch, HTTP timeout with fallback, and a secret redactor, plus a harden linter and tests.
+- 5 workflows: header auth, HMAC-SHA256 signature check, dead-letter retries, HTTP timeout and fallback, and secret redaction.
+- A harden linter on top of the 27-rule n8n linter, and tests that lint every workflow and run the Code node logic in Node.
+- Demo mode is on, so nothing needs a key. The demo token and HMAC secret are placeholders.
+- For n8n (Gumroad, $9): Fixed $9. Not imported into a live n8n in this pass. The redactor does not catch every secret shape. Linted against the n8n 2.49.6 node list.
+- Free: n8n Harden (Gumroad, Free): The header-auth workflow and the lite linter. MIT license.
 
 ### Base64 Encode & Decode
 Turn text or a local file into Base64, or turn Base64 back into text or bytes. You can also use the URL-safe alphabet and data-URI output. It runs offline.

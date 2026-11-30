@@ -1285,7 +1285,7 @@
     {
       "name": "All Tidy Byte Agent Packs",
       "slug": "all-agent-packs",
-      "description": "6 packs for Claude Code, Cursor, and Codex in one bundle: skills, hooks, AGENTS.md, and the Anti-Slop Kit.",
+      "description": "12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.",
       "url": "https://tidybytetools.github.io/tools/all-agent-packs/",
       "github": null,
       "input": "Your project folder, plus the pack you want to install first.",
@@ -1370,6 +1370,46 @@
       "github": null,
       "input": "A repo and Claude Code (or Cursor).",
       "output": "Slash commands, templates, guides, and an installer.",
+      "translations": {}
+    },
+    {
+      "name": "Agent Safety Lite (free)",
+      "slug": "agent-safety-lite-free",
+      "description": "A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.",
+      "url": "https://tidybytetools.github.io/tools/agent-safety-lite-free/",
+      "github": null,
+      "input": "A repo with Claude Code or Cursor files.",
+      "output": "A GO, GO WITH RISKS, or NO-GO verdict and a list of findings.",
+      "translations": {}
+    },
+    {
+      "name": "Agent Safety Kit",
+      "slug": "agent-safety-kit",
+      "description": "A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.",
+      "url": "https://tidybytetools.github.io/tools/agent-safety-kit/",
+      "github": null,
+      "input": "A repo with Claude Code or Cursor files.",
+      "output": "A verdict, a JSON or Markdown report, and 10 follow-up questions.",
+      "translations": {}
+    },
+    {
+      "name": "n8n Harden (free)",
+      "slug": "n8n-harden-free",
+      "description": "A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.",
+      "url": "https://tidybytetools.github.io/tools/n8n-harden-free/",
+      "github": null,
+      "input": "An n8n instance and a JSON file to import.",
+      "output": "An importable workflow file, a linter, and tests.",
+      "translations": {}
+    },
+    {
+      "name": "n8n Production Hardening Pack",
+      "slug": "n8n-harden-pack",
+      "description": "Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.",
+      "url": "https://tidybytetools.github.io/tools/n8n-harden-pack/",
+      "github": null,
+      "input": "An n8n instance and a JSON file to import.",
+      "output": "Five importable workflow files, a linter, and tests.",
       "translations": {}
     },
     {
