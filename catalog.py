@@ -17,6 +17,7 @@ CATEGORIES = [
     ("media", "Images & video"),
     ("n8n", "n8n workflows"),
     ("safety", "Agent safety"),
+    ("money", "Money & career"),
 ]
 
 
@@ -2178,6 +2179,241 @@ Globex    https://globex.io             _copies: 1""",
         "apify_url": "https://apify.com/tidybytetools/dataset-merge-dedupe",
         "apify_pending": "The Apify listing goes public tonight (Dec 1, 2026).",
     },
+    {
+        "slug": "simple-budget-free",
+        "name": "Simple Monthly Budget",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",
+        "summary": (
+            "A simple monthly budget for Excel or Google Sheets. Type income, bills, spending and saving. "
+            "The sheet adds it up and shows what is left."
+        ),
+        "does": [
+            "One page: plan and actual columns for income, bills, spending and saving.",
+            "Left over updates as you type. A small box shows what share went to bills.",
+            "A blank file and an EXAMPLE file with made-up numbers. Excel or Google Sheets.",
+        ],
+        "thumb": PRODUCTS_DIR / "gumroad-next5" / "covers" / "budget-free-thumb.png",
+        "cover": PRODUCTS_DIR / "gumroad-next5" / "covers" / "budget-free-cover.png",
+        "input": "Your planned and actual income, bills, spending and saving.",
+        "output": "Totals and what is left this month.",
+        "example": E(
+            "Income, bills and spending on paper, added up by hand.",
+            "Type the plan and the actual numbers. The sheet shows what is left after bills, spending and saving.",
+            "A month of numbers",
+            "What is left",
+            "text",
+            "From the free Simple Monthly Budget EXAMPLE file.",
+        ),
+        "versions": [
+            V("Gumroad", "Free one-page budget", "Free",
+              "https://tidybyte.gumroad.com/l/simple-budget-free",
+              cta="Get free on Gumroad",
+              note="Excel or Google Sheets. Planning sheet, not financial advice. Tested in LibreOffice Calc."),
+            V("Gumroad", "Paycheck Budget Planner 2027", "$7",
+              "https://tidybyte.gumroad.com/l/paycheck-budget-planner",
+              cta="Buy on Gumroad",
+              note="Budget by paycheck, a spending log, and a debt payoff plan (Snowball or Avalanche)."),
+        ],
+        "repos": [],
+    },
+    {
+        "slug": "paycheck-budget-planner",
+        "name": "Paycheck Budget Planner 2027",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "Plan each paycheck, log what you spend, and see the month you will be debt-free.",
+        "summary": (
+            "Most budgets are monthly. Most paychecks are not. This 2027 planner starts from your paydays, "
+            "logs spending, and estimates a debt-free date."
+        ),
+        "does": [
+            "Pay schedules: weekly, every 2 weeks, twice a month, or monthly. Each 2027 payday gets its own row, with bills due before the next check.",
+            "A spending log, category totals by month, and a monthly overview with a chart.",
+            "Debt payoff for up to 10 debts. Pick Snowball or Avalanche. It shows the order, the month each debt is paid off, and total interest, month by month for up to 20 years.",
+        ],
+        "thumb": PRODUCTS_DIR / "gumroad-next5" / "covers" / "paycheck-budget-planner-thumb.png",
+        "cover": PRODUCTS_DIR / "gumroad-next5" / "covers" / "paycheck-budget-planner-cover.png",
+        "input": "First payday, how often you are paid, bills, spending, and up to 10 debts.",
+        "output": "A paycheck plan, spending vs. plan, and an estimated debt-free month.",
+        "example": E(
+            "Bills are due on all kinds of days. Paychecks land every two weeks. Debts have different balances and rates.",
+            "Each payday row adds the bills due before the next check. The debt tab shows the month you could be debt-free if you keep the same payment.",
+            "Paydays, bills and debts",
+            "A plan for each check",
+            "text",
+            "From the Paycheck Budget Planner 2027 EXAMPLE file. Planning numbers, not financial advice. Lender numbers win.",
+        ),
+        "versions": [
+            V("Gumroad", "For Excel or Google Sheets", "$7",
+              "https://tidybyte.gumroad.com/l/paycheck-budget-planner",
+              cta="Buy on Gumroad",
+              note="Fixed $7. Planning sheet, not financial advice. Debt numbers assume the same rate, the same total payment, and no new charges. Bill due days must be 1 to 28. Tested in LibreOffice Calc, not inside Excel or Google Sheets."),
+            V("Gumroad", "Free: Simple Monthly Budget", "Free",
+              "https://tidybyte.gumroad.com/l/simple-budget-free",
+              cta="Get free on Gumroad",
+              note="A one-page budget that shows what is left."),
+        ],
+        "repos": [],
+    },
+    {
+        "slug": "simple-invoice-free",
+        "name": "Simple Invoice Template",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "A free invoice that does the math, plus a small log that shows who still owes you.",
+        "summary": (
+            "Type your details, your client's, and the line items. Totals, tax and the due date fill in. "
+            "A small log tracks who still owes you."
+        ),
+        "does": [
+            "A printable invoice: quantity times rate, tax, and a due date.",
+            "A small who-owes-you log.",
+            "A blank file and an EXAMPLE file. Excel or Google Sheets. Print or save as PDF.",
+        ],
+        "thumb": PRODUCTS_DIR / "gumroad-next5" / "covers" / "invoice-free-thumb.png",
+        "cover": PRODUCTS_DIR / "gumroad-next5" / "covers" / "invoice-free-cover.png",
+        "input": "Your details, the client's details, line items, and a tax rate if you charge tax.",
+        "output": "A filled-in invoice and a short log of amounts owed.",
+        "example": E(
+            "Hours or items on a page, totals added by hand.",
+            "Type quantity and rate. The sheet fills in the line total, tax and the amount due.",
+            "An invoice you still have to add up",
+            "An invoice that adds itself up",
+            "text",
+            "From the free Simple Invoice EXAMPLE file. Record keeping only, not tax advice.",
+        ),
+        "versions": [
+            V("Gumroad", "Free invoice", "Free",
+              "https://tidybyte.gumroad.com/l/simple-invoice-free",
+              cta="Get free on Gumroad",
+              note="Excel or Google Sheets. Not tax or legal advice. Tested in LibreOffice Calc."),
+            V("Gumroad", "Freelancer Money Kit 2027", "$9",
+              "https://tidybyte.gumroad.com/l/freelancer-money-kit",
+              cta="Buy on Gumroad",
+              note="Invoices, a 300-invoice log, expenses, mileage and monthly profit in one file."),
+        ],
+        "repos": [],
+    },
+    {
+        "slug": "freelancer-money-kit",
+        "name": "Freelancer Money Kit 2027",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "Invoices, late payments, expenses, miles and monthly profit in one file.",
+        "summary": (
+            "One spreadsheet for freelance money in 2027: a printable invoice, a payment log, expenses, "
+            "mileage, and monthly profit."
+        ),
+        "does": [
+            "A printable invoice plus a log of up to 300 invoices. Status turns Late by itself when the due date passes.",
+            "Expense and mileage tabs, plus a profit tab that counts income on the date you were paid, and a client summary.",
+            "A set-aside percent you choose (it does not work out tax you owe). Blank file, EXAMPLE file, and a test log.",
+        ],
+        "thumb": PRODUCTS_DIR / "gumroad-next5" / "covers" / "freelancer-money-kit-thumb.png",
+        "cover": PRODUCTS_DIR / "gumroad-next5" / "covers" / "freelancer-money-kit-cover.png",
+        "input": "Your details, clients, invoices, expenses, trips, and a mileage rate you type yourself.",
+        "output": "Invoices, who still owes you, expenses, miles and profit by month.",
+        "example": E(
+            "Invoices in one place, expenses in another, no clear profit number.",
+            "The log marks late invoices. Profit by month counts payments on the day they arrived, minus expenses.",
+            "Scattered freelance records",
+            "One file for the year",
+            "text",
+            "From the Freelancer Money Kit 2027 EXAMPLE file. Record keeping only, not tax or legal advice.",
+        ),
+        "versions": [
+            V("Gumroad", "For Excel or Google Sheets", "$9",
+              "https://tidybyte.gumroad.com/l/freelancer-money-kit",
+              cta="Buy on Gumroad",
+              note="Fixed $9. Not tax or legal advice. You type the mileage rate (it changes). Tested in LibreOffice Calc, not inside Excel or Google Sheets."),
+            V("Gumroad", "Free: Simple Invoice", "Free",
+              "https://tidybyte.gumroad.com/l/simple-invoice-free",
+              cta="Get free on Gumroad",
+              note="A single invoice that adds itself up, plus a small who-owes-you log."),
+        ],
+        "repos": [],
+    },
+    {
+        "slug": "ats-resume-free",
+        "name": "ATS Resume Template",
+        "category": "money",
+        "icon": "doc",
+        "tagline": "A free one-column resume, a matching cover letter, and a 9-point checklist.",
+        "summary": (
+            "A clean one-column resume and cover letter that software and people can read, plus a short checklist. "
+            "Open in Word, Google Docs, or LibreOffice."
+        ),
+        "does": [
+            "One-column resume and a matching cover letter, with example text to replace.",
+            "A 9-point checklist of habits that make a resume easier for software and people to read.",
+            "No tables, text boxes, images, or text in the header or footer. When saved as PDF, the text comes out in order with the name first.",
+        ],
+        "thumb": PRODUCTS_DIR / "gumroad-next5" / "covers" / "ats-resume-free-thumb.png",
+        "cover": PRODUCTS_DIR / "gumroad-next5" / "covers" / "ats-resume-free-cover.png",
+        "input": "Your own true work history, skills and contact details (replace the example person).",
+        "output": "A plain resume, a cover letter, and a checklist.",
+        "example": E(
+            "A resume with tables, text boxes or a header that some software skips.",
+            "A one-column layout. The name is first in the PDF text. A short checklist sits next to it.",
+            "A layout some software struggles to read",
+            "A plain layout you can fill in",
+            "text",
+            "From the free ATS Resume Template. No template can promise you get past every ATS.",
+        ),
+        "versions": [
+            V("Gumroad", "Free resume + letter", "Free",
+              "https://tidybyte.gumroad.com/l/ats-resume-free",
+              cta="Get free on Gumroad",
+              note="Word, Google Docs or LibreOffice. Nobody can promise a resume passes every ATS. Each one differs."),
+            V("Gumroad", "Job Search Kit", "$9",
+              "https://tidybyte.gumroad.com/l/job-search-kit",
+              cta="Buy on Gumroad",
+              note="4 resume layouts, 3 cover letters, interview prep, follow-up emails, and an application tracker."),
+        ],
+        "repos": [],
+    },
+    {
+        "slug": "job-search-kit",
+        "name": "Job Search Kit",
+        "category": "money",
+        "icon": "doc",
+        "tagline": "4 resume layouts, 3 cover letters, interview prep, and a job application tracker.",
+        "summary": (
+            "Resumes for four situations, matching letters, STAR interview prep, follow-up emails, "
+            "and a tracker with follow-up dates."
+        ),
+        "does": [
+            "4 one-column resumes: Classic, Career Change, Student / First Job, and Experienced, plus PDF previews.",
+            "3 cover letters (standard, career change, and a short referral email), a STAR story worksheet, and 5 follow-up emails.",
+            "An application tracker (Excel or Google Sheets) with a status list, auto follow-up dates, a dashboard, and a keyword match percent, plus the same 9-point checklist as the free template.",
+        ],
+        "thumb": PRODUCTS_DIR / "gumroad-next5" / "covers" / "job-search-kit-thumb.png",
+        "cover": PRODUCTS_DIR / "gumroad-next5" / "covers" / "job-search-kit-cover.png",
+        "input": "Your true details, the jobs you are applying to, and (for the tracker) dates and status.",
+        "output": "Resumes, letters, interview notes, follow-up emails, and a job tracker.",
+        "example": E(
+            "One resume used for every job, and a list of applications in a notebook.",
+            "Pick a layout (classic, career change, first job, or experienced), log each application, and see the next follow-up date.",
+            "A generic resume and a loose list",
+            "A kit for the search",
+            "text",
+            "From the Job Search Kit. Every example person is made up. No template can promise you get a job or get past every ATS.",
+        ),
+        "versions": [
+            V("Gumroad", "For Word, Google Docs and Excel", "$9",
+              "https://tidybyte.gumroad.com/l/job-search-kit",
+              cta="Buy on Gumroad",
+              note="Fixed $9. Clean, plain layouts that software can read and people can skim. Not a promise about ATS results or job offers."),
+            V("Gumroad", "Free: ATS Resume Template", "Free",
+              "https://tidybyte.gumroad.com/l/ats-resume-free",
+              cta="Get free on Gumroad",
+              note="One resume, one cover letter, and the 9-point checklist."),
+        ],
+        "repos": [],
+    },
+
 ]
 
 
@@ -2596,7 +2832,7 @@ ALIASES = {
 
 
 HOME_FAQS = [
-    ("What is Tidy Byte Tools?", "A small shop of tools that clean up messy data. We sell downloads you run on your computer, and pay-per-use tools on Apify. Free lite tools are on GitHub and PyPI."),
+    ("What is Tidy Byte Tools?", "A small shop of tools that clean up messy data, plus simple money and career templates. We sell downloads you run on your computer, and pay-per-use tools on Apify. Free lite tools are on GitHub and PyPI."),
     ("Will you see my files?", "The download tools run on your computer, so those files stay with you. The Apify tools run in your own Apify account. This website does not take uploads."),
     ("What is the difference between free and paid?", "The free lite tools cover the common case, like a text PDF or a simple list of links. Paid versions add things like Excel output, scanned pages, Word files, or folder support. Each tool page lists the difference."),
     ("What does pay per use mean?", "On Apify you pay for what the tool does, such as each page with a table or each link checked. Failed or skipped items are free. Each run also has a $0.00005 start fee. The exact price is on the tool page and on Apify."),

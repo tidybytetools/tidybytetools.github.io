@@ -1698,6 +1698,66 @@
       }
     },
     {
+      "name": "Simple Monthly Budget",
+      "slug": "simple-budget-free",
+      "description": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",
+      "url": "https://tidybytetools.github.io/tools/simple-budget-free/",
+      "github": null,
+      "input": "Your planned and actual income, bills, spending and saving.",
+      "output": "Totals and what is left this month.",
+      "translations": {}
+    },
+    {
+      "name": "Paycheck Budget Planner 2027",
+      "slug": "paycheck-budget-planner",
+      "description": "Plan each paycheck, log what you spend, and see the month you will be debt-free.",
+      "url": "https://tidybytetools.github.io/tools/paycheck-budget-planner/",
+      "github": null,
+      "input": "First payday, how often you are paid, bills, spending, and up to 10 debts.",
+      "output": "A paycheck plan, spending vs. plan, and an estimated debt-free month.",
+      "translations": {}
+    },
+    {
+      "name": "Simple Invoice Template",
+      "slug": "simple-invoice-free",
+      "description": "A free invoice that does the math, plus a small log that shows who still owes you.",
+      "url": "https://tidybytetools.github.io/tools/simple-invoice-free/",
+      "github": null,
+      "input": "Your details, the client's details, line items, and a tax rate if you charge tax.",
+      "output": "A filled-in invoice and a short log of amounts owed.",
+      "translations": {}
+    },
+    {
+      "name": "Freelancer Money Kit 2027",
+      "slug": "freelancer-money-kit",
+      "description": "Invoices, late payments, expenses, miles and monthly profit in one file.",
+      "url": "https://tidybytetools.github.io/tools/freelancer-money-kit/",
+      "github": null,
+      "input": "Your details, clients, invoices, expenses, trips, and a mileage rate you type yourself.",
+      "output": "Invoices, who still owes you, expenses, miles and profit by month.",
+      "translations": {}
+    },
+    {
+      "name": "ATS Resume Template",
+      "slug": "ats-resume-free",
+      "description": "A free one-column resume, a matching cover letter, and a 9-point checklist.",
+      "url": "https://tidybytetools.github.io/tools/ats-resume-free/",
+      "github": null,
+      "input": "Your own true work history, skills and contact details (replace the example person).",
+      "output": "A plain resume, a cover letter, and a checklist.",
+      "translations": {}
+    },
+    {
+      "name": "Job Search Kit",
+      "slug": "job-search-kit",
+      "description": "4 resume layouts, 3 cover letters, interview prep, and a job application tracker.",
+      "url": "https://tidybytetools.github.io/tools/job-search-kit/",
+      "github": null,
+      "input": "Your true details, the jobs you are applying to, and (for the tracker) dates and status.",
+      "output": "Resumes, letters, interview notes, follow-up emails, and a job tracker.",
+      "translations": {}
+    },
+    {
       "name": "HTML Table Extractor",
       "slug": "html-table-extractor",
       "description": "Pull tables from web pages into CSV and JSON.",

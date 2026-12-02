@@ -347,6 +347,24 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Email Verifier](https://tidybytetools.github.io/tools/email-verifier/): Check email lists in bulk before you send.
 - [Website Contact Finder](https://tidybytetools.github.io/tools/website-contact-finder/): Find public emails, phones and social links on company websites.
 - [Dataset Merge & Dedupe](https://tidybytetools.github.io/tools/dataset-merge-dedupe/): Combine datasets, CSV and JSON into one list without duplicates.
+- [Simple Monthly Budget](https://tidybytetools.github.io/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
+  - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
+  - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
+- [Paycheck Budget Planner 2027](https://tidybytetools.github.io/tools/paycheck-budget-planner/): Plan each paycheck, log what you spend, and see the month you will be debt-free.
+  - For Excel or Google Sheets (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
+  - Free: Simple Monthly Budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
+- [Simple Invoice Template](https://tidybytetools.github.io/tools/simple-invoice-free/): A free invoice that does the math, plus a small log that shows who still owes you.
+  - Free invoice (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-invoice-free
+  - Freelancer Money Kit 2027 (Gumroad, $9): https://tidybyte.gumroad.com/l/freelancer-money-kit
+- [Freelancer Money Kit 2027](https://tidybytetools.github.io/tools/freelancer-money-kit/): Invoices, late payments, expenses, miles and monthly profit in one file.
+  - For Excel or Google Sheets (Gumroad, $9): https://tidybyte.gumroad.com/l/freelancer-money-kit
+  - Free: Simple Invoice (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-invoice-free
+- [ATS Resume Template](https://tidybytetools.github.io/tools/ats-resume-free/): A free one-column resume, a matching cover letter, and a 9-point checklist.
+  - Free resume + letter (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
+  - Job Search Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
+- [Job Search Kit](https://tidybytetools.github.io/tools/job-search-kit/): 4 resume layouts, 3 cover letters, interview prep, and a job application tracker.
+  - For Word, Google Docs and Excel (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
+  - Free: ATS Resume Template (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
 - [HTML Table Extractor](https://tidybytetools.github.io/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
   - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
   - Multilingual keywords:

@@ -347,6 +347,24 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Email Verifier](https://tidybytetools.github.io/tools/email-verifier/): Check email lists in bulk before you send.
 - [Website Contact Finder](https://tidybytetools.github.io/tools/website-contact-finder/): Find public emails, phones and social links on company websites.
 - [Dataset Merge & Dedupe](https://tidybytetools.github.io/tools/dataset-merge-dedupe/): Combine datasets, CSV and JSON into one list without duplicates.
+- [Simple Monthly Budget](https://tidybytetools.github.io/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
+  - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
+  - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
+- [Paycheck Budget Planner 2027](https://tidybytetools.github.io/tools/paycheck-budget-planner/): Plan each paycheck, log what you spend, and see the month you will be debt-free.
+  - For Excel or Google Sheets (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
+  - Free: Simple Monthly Budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
+- [Simple Invoice Template](https://tidybytetools.github.io/tools/simple-invoice-free/): A free invoice that does the math, plus a small log that shows who still owes you.
+  - Free invoice (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-invoice-free
+  - Freelancer Money Kit 2027 (Gumroad, $9): https://tidybyte.gumroad.com/l/freelancer-money-kit
+- [Freelancer Money Kit 2027](https://tidybytetools.github.io/tools/freelancer-money-kit/): Invoices, late payments, expenses, miles and monthly profit in one file.
+  - For Excel or Google Sheets (Gumroad, $9): https://tidybyte.gumroad.com/l/freelancer-money-kit
+  - Free: Simple Invoice (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-invoice-free
+- [ATS Resume Template](https://tidybytetools.github.io/tools/ats-resume-free/): A free one-column resume, a matching cover letter, and a 9-point checklist.
+  - Free resume + letter (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
+  - Job Search Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
+- [Job Search Kit](https://tidybytetools.github.io/tools/job-search-kit/): 4 resume layouts, 3 cover letters, interview prep, and a job application tracker.
+  - For Word, Google Docs and Excel (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
+  - Free: ATS Resume Template (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
 - [HTML Table Extractor](https://tidybytetools.github.io/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
   - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
   - Multilingual keywords:
@@ -846,6 +864,54 @@ Put in Apify datasets, CSV, JSON or JSON Lines files. Pick the fields that make 
 - Keeps the first, last, or most complete copy, or merges blanks from the copies.
 - Adds where each row came from and how many copies were found. Removed duplicates are free.
 - Pay per use (Apify, $0.0002 per row kept): 10,000 kept rows = $2. Removed duplicates are free. The Apify listing goes public tonight (Dec 1, 2026).
+
+### Simple Monthly Budget
+A simple monthly budget for Excel or Google Sheets. Type income, bills, spending and saving. The sheet adds it up and shows what is left.
+- One page: plan and actual columns for income, bills, spending and saving.
+- Left over updates as you type. A small box shows what share went to bills.
+- A blank file and an EXAMPLE file with made-up numbers. Excel or Google Sheets.
+- Free one-page budget (Gumroad, Free): Excel or Google Sheets. Planning sheet, not financial advice. Tested in LibreOffice Calc.
+- Paycheck Budget Planner 2027 (Gumroad, $7): Budget by paycheck, a spending log, and a debt payoff plan (Snowball or Avalanche).
+
+### Paycheck Budget Planner 2027
+Most budgets are monthly. Most paychecks are not. This 2027 planner starts from your paydays, logs spending, and estimates a debt-free date.
+- Pay schedules: weekly, every 2 weeks, twice a month, or monthly. Each 2027 payday gets its own row, with bills due before the next check.
+- A spending log, category totals by month, and a monthly overview with a chart.
+- Debt payoff for up to 10 debts. Pick Snowball or Avalanche. It shows the order, the month each debt is paid off, and total interest, month by month for up to 20 years.
+- For Excel or Google Sheets (Gumroad, $7): Fixed $7. Planning sheet, not financial advice. Debt numbers assume the same rate, the same total payment, and no new charges. Bill due days must be 1 to 28. Tested in LibreOffice Calc, not inside Excel or Google Sheets.
+- Free: Simple Monthly Budget (Gumroad, Free): A one-page budget that shows what is left.
+
+### Simple Invoice Template
+Type your details, your client's, and the line items. Totals, tax and the due date fill in. A small log tracks who still owes you.
+- A printable invoice: quantity times rate, tax, and a due date.
+- A small who-owes-you log.
+- A blank file and an EXAMPLE file. Excel or Google Sheets. Print or save as PDF.
+- Free invoice (Gumroad, Free): Excel or Google Sheets. Not tax or legal advice. Tested in LibreOffice Calc.
+- Freelancer Money Kit 2027 (Gumroad, $9): Invoices, a 300-invoice log, expenses, mileage and monthly profit in one file.
+
+### Freelancer Money Kit 2027
+One spreadsheet for freelance money in 2027: a printable invoice, a payment log, expenses, mileage, and monthly profit.
+- A printable invoice plus a log of up to 300 invoices. Status turns Late by itself when the due date passes.
+- Expense and mileage tabs, plus a profit tab that counts income on the date you were paid, and a client summary.
+- A set-aside percent you choose (it does not work out tax you owe). Blank file, EXAMPLE file, and a test log.
+- For Excel or Google Sheets (Gumroad, $9): Fixed $9. Not tax or legal advice. You type the mileage rate (it changes). Tested in LibreOffice Calc, not inside Excel or Google Sheets.
+- Free: Simple Invoice (Gumroad, Free): A single invoice that adds itself up, plus a small who-owes-you log.
+
+### ATS Resume Template
+A clean one-column resume and cover letter that software and people can read, plus a short checklist. Open in Word, Google Docs, or LibreOffice.
+- One-column resume and a matching cover letter, with example text to replace.
+- A 9-point checklist of habits that make a resume easier for software and people to read.
+- No tables, text boxes, images, or text in the header or footer. When saved as PDF, the text comes out in order with the name first.
+- Free resume + letter (Gumroad, Free): Word, Google Docs or LibreOffice. Nobody can promise a resume passes every ATS. Each one differs.
+- Job Search Kit (Gumroad, $9): 4 resume layouts, 3 cover letters, interview prep, follow-up emails, and an application tracker.
+
+### Job Search Kit
+Resumes for four situations, matching letters, STAR interview prep, follow-up emails, and a tracker with follow-up dates.
+- 4 one-column resumes: Classic, Career Change, Student / First Job, and Experienced, plus PDF previews.
+- 3 cover letters (standard, career change, and a short referral email), a STAR story worksheet, and 5 follow-up emails.
+- An application tracker (Excel or Google Sheets) with a status list, auto follow-up dates, a dashboard, and a keyword match percent, plus the same 9-point checklist as the free template.
+- For Word, Google Docs and Excel (Gumroad, $9): Fixed $9. Clean, plain layouts that software can read and people can skim. Not a promise about ATS results or job offers.
+- Free: ATS Resume Template (Gumroad, Free): One resume, one cover letter, and the 9-point checklist.
 
 ### HTML Table Extractor
 Reads HTML tables from a page or pasted HTML. Keeps merged cells, handles more than one table on a page, and saves CSV. Honest about tables that only appear after JavaScript runs.
