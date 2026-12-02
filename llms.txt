@@ -60,10 +60,10 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
 - [Fix weird characters](https://tidybytetools.com/tools/csv-char-fix/#try): Paste text with broken letters like JosÃ© or itâ€™s. You see it fixed right away. CLI: `python fix_chars.py contacts.csv`
 
 ## Public API (Cloudflare Worker)
-- [Landing page](https://tidybytetools.tidybytetools.workers.dev/): human docs, examples, and a free key form (POST /keys)
-- [Remote MCP](https://tidybytetools.tidybytetools.workers.dev/mcp): Streamable HTTP. Official registry name io.github.tidybytetools/api
-- [OpenAPI for this API](https://tidybytetools.tidybytetools.workers.dev/openapi.json): the Worker endpoints. This is not the same file as https://tidybytetools.com/openapi.json, which describes Apify actors.
-- [Prices](https://tidybytetools.tidybytetools.workers.dev/pricing) and [https://tidybytetools.tidybytetools.workers.dev/pricing.json](https://tidybytetools.tidybytetools.workers.dev/pricing.json): free daily caps are $0. Paid billing is not live.
+- [Landing page](https://api.tidybytetools.com/): human docs, examples, and a free key form (POST /keys)
+- [Remote MCP](https://api.tidybytetools.com/mcp): Streamable HTTP. Official registry name com.tidybytetools/api
+- [OpenAPI for this API](https://api.tidybytetools.com/openapi.json): the Worker endpoints. This is not the same file as https://tidybytetools.com/openapi.json, which describes Apify actors.
+- [Prices](https://api.tidybytetools.com/pricing) and [https://api.tidybytetools.com/pricing.json](https://api.tidybytetools.com/pricing.json): free daily caps are $0. Paid billing is not live.
 - [Site API page](https://tidybytetools.com/api/)
 
 ## Tools

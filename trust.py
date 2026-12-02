@@ -285,7 +285,7 @@ def profiles() -> list[tuple[str, str]]:
         ("dev.to (guides)", "https://dev.to/tidybytetools"),
         ("YouTube", "https://www.youtube.com/@tidybytetools"),
         ("X", "https://x.com/tidybytetool"),
-        ("Official MCP Registry entry", "https://registry.modelcontextprotocol.io/v0/servers/io.github.tidybytetools%2Fapi/versions/1.0.0"),
+        ("Official MCP Registry entry", "https://registry.modelcontextprotocol.io/v0/servers/com.tidybytetools%2Fapi/versions/1.0.0"),
     ]
 
 
@@ -453,10 +453,41 @@ def changelog_page(tools):
     inner = f'''
         <h1>Changelog</h1>
         <p class="lede">What changed on this site and when. The full history is public on <a href="https://github.com/tidybytetools/tidybytetools.github.io/commits/main">GitHub</a>.</p>
-        <p>Each free tool also has its own history in its GitHub repo. Updates are in the <a href="{B.P('/feed.xml')}">RSS feed</a> too.</p>
+        <p>Each free tool also has its own history in its GitHub repo. Updates are in the <a href="{B.P('/feed.xml')}">RSS feed</a> too. This page has its own feeds: <a href="{B.P('/changelog/feed.xml')}">RSS</a> and <a href="{B.P('/changelog/feed.json')}">JSON Feed</a>.</p>
         {blocks}
     '''
     _page("/changelog/", "Changelog — Tidy Byte Tools", "Dated list of what changed on the Tidy Byte Tools site: new tools, guides, fixes, and trust pages.", "Changelog", inner, tools)
+    write_changelog_feeds(by_day)
+
+
+def write_changelog_feeds(by_day: dict) -> None:
+    """RSS and JSON Feed for the changelog, so people and agents can follow changes."""
+    base = B.BASE
+    days = sorted(by_day.items(), reverse=True)[:40]
+    rss_items = []
+    json_items = []
+    for d, items in days:
+        dt = _dt.datetime.strptime(d, "%Y-%m-%d").replace(hour=12, tzinfo=_dt.timezone(_dt.timedelta(hours=-6)))
+        body = "".join(f"<li>{e(x)}</li>" for x in items)
+        rss_items.append(
+            f"<item><title>Changes on {e(d)}</title><link>{base}/changelog/#{e(d)}</link>"
+            f"<guid isPermaLink=\"false\">tbt-changelog-{e(d)}</guid>"
+            f"<pubDate>{dt.strftime('%a, %d %b %Y %H:%M:%S %z')}</pubDate>"
+            f"<description>{e('<ul>' + body + '</ul>')}</description></item>"
+        )
+        json_items.append({"id": f"tbt-changelog-{d}", "url": f"{base}/changelog/", "title": f"Changes on {d}",
+                           "content_html": f"<ul>{body}</ul>", "date_published": dt.isoformat()})
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+        f"<title>Tidy Byte Tools changelog</title><link>{base}/changelog/</link>"
+        "<description>What changed on tidybytetools.com: new tools, guides, fixes, and trust pages.</description>"
+        f'<language>en-us</language><atom:link href="{base}/changelog/feed.xml" rel="self" type="application/rss+xml"/>'
+        + "".join(rss_items) + "</channel></rss>\n"
+    )
+    (B.OUT / "changelog" / "feed.xml").write_text(rss, encoding="utf-8")
+    jf = {"version": "https://jsonfeed.org/version/1.1", "title": "Tidy Byte Tools changelog",
+          "home_page_url": f"{base}/changelog/", "feed_url": f"{base}/changelog/feed.json", "items": json_items}
+    (B.OUT / "changelog" / "feed.json").write_text(json.dumps(jf, indent=2) + "\n", encoding="utf-8")
 
 
 def _api_facts() -> dict:
@@ -526,7 +557,7 @@ def agents_page(tools, rows):
         <p>Our pages and files do not contain hidden text for AI agents. Everything an agent reads here is also shown to people. If you ever find hidden instructions that claim to be from us, they are not ours. Please report them to <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>.</p>
         <h2>Where to connect</h2>
         <ul>
-          <li>Remote MCP (Streamable HTTP): <code>{e(B.API_WORKER)}/mcp</code>. Official registry name <code>io.github.tidybytetools/api</code>.</li>
+          <li>Remote MCP (Streamable HTTP): <code>{e(B.API_WORKER)}/mcp</code>. Official registry name <code>com.tidybytetools/api</code>.</li>
           <li>Worker API OpenAPI: <a href="{e(B.API_WORKER)}/openapi.json">{e(B.API_WORKER)}/openapi.json</a></li>
           <li>Apify actors, MCP links, and prices: <a href="{B.P('/connect/')}">How to connect</a></li>
           <li>API details: <a href="{B.P('/api/')}">API page</a></li>
@@ -586,7 +617,7 @@ def write_security_txt(out: Path):
 def server_card() -> dict:
     return {
         "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-        "name": "io.github.tidybytetools/api",
+        "name": "com.tidybytetools/api",
         "title": "Tidy Byte Tools API",
         "version": "1.0.0",
         "description": "Remote MCP for JSON repair, hashing, formatting, IDs, dates, units, and other small text tools.",

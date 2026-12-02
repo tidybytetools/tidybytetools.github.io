@@ -107,8 +107,8 @@ base64-lite photo.png --action encode --data-uri
 printf &#x27;aGVsbG8gd29ybGQ=&#x27; | base64-lite --action decode</code></pre>
 <p>To use it from Claude Desktop or Cursor, see the <a href="https://github.com/tidybytetools/base64-lite#use-it-from-claude-desktop-or-cursor-mcp">repository README</a>. The product page is <a href="https://tidybytetools.com/tools/base64-lite/">on our site</a>.</p>
 <h2>Free HTTP API, with a daily cap</h2>
-<p>If you want a simple HTTPS call and the text is small (up to 16 KB), you can use our free <a href="https://tidybytetools.tidybytetools.workers.dev">Tidy Byte Tools API</a>:</p>
-<pre><code>curl -sS https://tidybytetools.tidybytetools.workers.dev/v1/base64 \
+<p>If you want a simple HTTPS call and the text is small (up to 16 KB), you can use our free <a href="https://api.tidybytetools.com">Tidy Byte Tools API</a>:</p>
+<pre><code>curl -sS https://api.tidybytetools.com/v1/base64 \
   -H &#x27;content-type: application/json&#x27; \
   -d &#x27;{&quot;action&quot;:&quot;encode&quot;,&quot;text&quot;:&quot;hello world&quot;}&#x27;</code></pre>
 <p>Anonymous use is 50 calls per IP per UTC day. A free key (<code>POST /keys</code>) raises that to 200 calls a day. This path is for short text, not large files and not file URLs.</p>
@@ -247,6 +247,7 @@ printf &#x27;aGVsbG8gd29ybGQ=&#x27; | base64-lite --action decode</code></pre>
         <li><a href="/feeds/">RSS feeds</a></li>
         <li><a href="/feed.xml">All updates (RSS)</a></li>
         <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
         <li><a href="/sitemap.xml">Sitemap</a></li>
       </ul>
     </div>

@@ -16,10 +16,10 @@
       ]
     },
     {
-      "anchor": "https://tidybytetools.tidybytetools.workers.dev/",
+      "anchor": "https://api.tidybytetools.com/",
       "service-desc": [
         {
-          "href": "https://tidybytetools.tidybytetools.workers.dev/openapi.json",
+          "href": "https://api.tidybytetools.com/openapi.json",
           "type": "application/vnd.oai.openapi+json"
         }
       ],
@@ -31,7 +31,11 @@
       ],
       "status": [
         {
-          "href": "https://tidybytetools.tidybytetools.workers.dev/v1/health",
+          "href": "https://api.tidybytetools.com/v1/health",
+          "type": "application/json"
+        },
+        {
+          "href": "https://status.tidybytetools.com/status.json",
           "type": "application/json"
         }
       ]

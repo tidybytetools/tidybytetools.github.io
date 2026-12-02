@@ -704,7 +704,7 @@ def write_api_catalog(out: Path) -> None:
         {"anchor": f"{B.API_WORKER}/",
          "service-desc": [{"href": f"{B.API_WORKER}/openapi.json", "type": "application/vnd.oai.openapi+json"}],
          "service-doc": [{"href": f"{base}/api/", "type": "text/html"}],
-         "status": [{"href": f"{B.API_WORKER}/v1/health", "type": "application/json"}]},
+         "status": [{"href": f"{B.API_WORKER}/v1/health", "type": "application/json"}, {"href": "https://status.tidybytetools.com/status.json", "type": "application/json"}]},
         {"anchor": f"{base}/",
          "item": [{"href": f"{base}/tools.json", "type": "application/json"},
                   {"href": f"{base}/catalog.json", "type": "application/json"},

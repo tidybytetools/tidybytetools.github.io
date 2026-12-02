@@ -45,7 +45,7 @@ BASE = os.environ.get("SITE_BASE", DEFAULT_BASE).rstrip("/")
 YEAR = "2026"
 
 # Live Cloudflare Worker API (separate from this site's Apify OpenAPI).
-API_WORKER = "https://tidybytetools.tidybytetools.workers.dev"
+API_WORKER = "https://api.tidybytetools.com"
 
 # APP NAVI site-ownership verification (official site claim).
 APPNAVI_SITE_VERIFY = "t3UDjH5QJeyBL81mSR58KVzHp3aUK3t1"
@@ -958,6 +958,7 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
         <li><a href="{P("/feeds/")}">RSS feeds</a></li>
         <li><a href="{P("/feed.xml")}">All updates (RSS)</a></li>
         <li><a href="{P("/checksums.txt")}">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
         <li><a href="{P("/sitemap.xml")}">Sitemap</a></li>
       </ul>
     </div>
@@ -1266,7 +1267,7 @@ def tools_catalog(tools: list[dict]) -> dict:
             "pricing": API_WORKER + "/pricing",
             "pricing_json": API_WORKER + "/pricing.json",
             "site_page": BASE + "/api/",
-            "registry": "io.github.tidybytetools/api",
+            "registry": "com.tidybytetools/api",
             "note": "Free public JSON API and remote MCP. 50 anonymous calls per IP per UTC day, or 200 with a free key from POST /keys. Paid billing is not live. The Worker OpenAPI is separate from this site's /openapi.json, which describes Apify actors.",
         },
         "catalog": BASE + "/catalog.json",
@@ -1893,7 +1894,7 @@ def api_page(tools: list[dict]) -> None:
     openapi = API_WORKER + "/openapi.json"
     pricing = API_WORKER + "/pricing"
     pricing_json = API_WORKER + "/pricing.json"
-    registry = "https://registry.modelcontextprotocol.io/v0/servers/io.github.tidybytetools%2Fapi/versions/1.0.0"
+    registry = "https://registry.modelcontextprotocol.io/v0/servers/com.tidybytetools%2Fapi/versions/1.0.0"
     body = f"""
     <section class="page-hero">
       <div class="wrap prose">
@@ -1911,7 +1912,7 @@ def api_page(tools: list[dict]) -> None:
         <p>The OpenAPI file above describes the Worker API. It is not the same file as <a href="{P('/openapi.json')}">{BASE}/openapi.json</a>, which describes how to call public Apify actors.</p>
         <h2>For AI agents</h2>
         <p>Point an MCP client at <code>{e(mcp)}</code> (Streamable HTTP). An API key is optional. A bad key is rejected with HTTP 401; it does not fall back to the anonymous cap.</p>
-        <p>Official MCP Registry name: <code>io.github.tidybytetools/api</code>. Record: <a href="{e(registry)}">{e(registry)}</a>.</p>
+        <p>Official MCP Registry name: <code>com.tidybytetools/api</code>. Record: <a href="{e(registry)}">{e(registry)}</a>.</p>
         <p>Limits, data handling, and checksums are on the <a href="{P('/agents/')}">agents trust page</a>.</p>
         <p>This site also lists the API in <a href="{P('/tools.json')}">/tools.json</a>, <a href="{P('/llms.txt')}">/llms.txt</a>, and <a href="{P('/.well-known/mcp.json')}">/.well-known/mcp.json</a>.</p>
       </div>
@@ -2008,7 +2009,7 @@ def write_mcp(tools: list[dict]) -> None:
             "transport": "streamable-http",
             "landing": API_WORKER + "/",
             "openapi": API_WORKER + "/openapi.json",
-            "registry": "io.github.tidybytetools/api",
+            "registry": "com.tidybytetools/api",
             "note": "API key optional. Anonymous use is allowed. A bad key is rejected with HTTP 401.",
         },
         "tools": entries,
@@ -2250,7 +2251,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "",
         "## Public API (Cloudflare Worker)",
         f"- [Landing page]({API_WORKER}/): human docs, examples, and a free key form (POST /keys)",
-        f"- [Remote MCP]({API_WORKER}/mcp): Streamable HTTP. Official registry name io.github.tidybytetools/api",
+        f"- [Remote MCP]({API_WORKER}/mcp): Streamable HTTP. Official registry name com.tidybytetools/api",
         f"- [OpenAPI for this API]({API_WORKER}/openapi.json): the Worker endpoints. This is not the same file as {BASE}/openapi.json, which describes Apify actors.",
         f"- [Prices]({API_WORKER}/pricing) and [{API_WORKER}/pricing.json]({API_WORKER}/pricing.json): free daily caps are $0. Paid billing is not live.",
         f"- [Site API page]({BASE}/api/)",
