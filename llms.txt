@@ -406,6 +406,10 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
 - [K–2 Math Practice Pack](https://tidybytetools.com/tools/k2-math-practice/): 120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.
   - Printable PDF pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
   - Free: K–2 Math Sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
+- [JSON Schema Generator](https://tidybytetools.com/tools/json-schema-generator/): Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.
+  - Free lite GitHub: https://github.com/tidybytetools/schema-guess-lite
+- [Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/): Test a site-move redirect map: does every old URL end on the right page?
+  - Free lite GitHub: https://github.com/tidybytetools/redirect-check-lite
 - [HTML Table Extractor](https://tidybytetools.com/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
   - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
   - Multilingual keywords:

@@ -142,6 +142,11 @@ def about_price_line(tool: dict, lang: str = "en") -> str | None:
     ev = tool.get("event")
     if not ev or not ev.get("price_usd"):
         return None
+    if not any(v.get("place") == "Apify" for v in tool.get("versions") or []):
+        # The Apify page is not public yet (its version was hidden): never show a live price for it.
+        if tool.get("apify_coming"):
+            return "A pay-per-use version is coming to Apify." if lang == "en" else None
+        return None
     usd = float(ev["price_usd"])
     if usd <= 0:
         return None
@@ -1977,7 +1982,7 @@ def write_mcp(tools: list[dict]) -> None:
             "output": tool.get("output"),
             "translations": I18N.tool_translations_obj(tool["slug"]),
         }
-        if actor:
+        if actor and (store or not tool.get("apify_coming")):
             item["actor"] = f"tidybytetools/{actor}"
             if store:
                 item["apify"] = store

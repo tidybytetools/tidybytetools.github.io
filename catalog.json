@@ -2,7 +2,7 @@
  "name": "Tidy Byte Tools catalog",
  "url": "https://tidybytetools.com/catalog.json",
  "updated": "2026-12-02",
- "count": 61,
+ "count": 63,
  "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
  "items": [
   {
@@ -2305,6 +2305,56 @@
    ],
    "places": [
     "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "json-schema-generator",
+   "name": "JSON Schema Generator",
+   "what": "Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.com/tools/json-schema-generator/",
+   "path": "/tools/json-schema-generator/",
+   "free": true,
+   "paid": false,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/schema-guess-lite"
+    }
+   ],
+   "places": [
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "redirect-map-checker",
+   "name": "Redirect Map Checker",
+   "what": "Test a site-move redirect map: does every old URL end on the right page?",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.com/tools/redirect-map-checker/",
+   "path": "/tools/redirect-map-checker/",
+   "free": true,
+   "paid": false,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/redirect-check-lite"
+    }
+   ],
+   "places": [
+    "github"
    ],
    "try_in_browser": null,
    "cli": null,

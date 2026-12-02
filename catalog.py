@@ -2556,6 +2556,117 @@ Globex    https://globex.io             _copies: 1""",
         ],
         "repos": [],
     },
+    {
+        "slug": "json-schema-generator",
+        "apify_coming": True,
+        "name": "JSON Schema Generator",
+        "category": "data",
+        "icon": "json",
+        "tagline": "Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.",
+        "summary": (
+            "Give it example data: an API reply, a scraper output or a CSV. It works out the fields and their types, "
+            "which fields are optional and which can be null, and writes a JSON Schema plus Python classes. "
+            "This is plain code, not an AI model, so the same samples always give the same answer."
+        ),
+        "does": [
+            "Reads sample JSON, JSON Lines or CSV, even when the records are inside a bigger reply.",
+            "Marks a field optional when some records leave it out, and nullable when some records have null.",
+            "Writes a JSON Schema, Pydantic v2 classes and TypedDict classes.",
+            "The free lite tool is a CLI and an MCP server you run on your computer. It reads the first 50 records.",
+            "A pay-per-use version is coming to Apify for big files and datasets, with more outputs. Its price is shown here once it is live.",
+        ],
+        "thumb": None,
+        "cover": None,
+        "gen_art": {"title": "json-schema-generator", "sub": "Sample data to JSON Schema", "badge": None},
+        "actor": "json-schema-generator",
+        "event": {"id": "schema-built", "price_usd": 0.003, "unit": "schemas", "title": "Schema built"},
+        "input": "Sample JSON, JSON Lines or CSV, as a file or pasted text.",
+        "output": "A JSON Schema, Pydantic classes and TypedDict classes.",
+        "example": E(
+            """[{"id": 1, "name": "Ann", "email": "ann@example.com", "address": {"city": "Austin"}},
+ {"id": 2, "name": "Bo", "email": "bo@example.com", "address": null, "phone": "555"}]""",
+            """class Address(BaseModel):
+    city: str
+
+
+class Customers(BaseModel):
+    id: int
+    name: str
+    email: str
+    address: Address | None
+    phone: str | None = None""",
+            "Two sample records",
+            "Pydantic classes (phone optional, address can be null)",
+            "python",
+            "From a real run of schema-guess-lite 0.1.0.",
+        ),
+        "versions": [
+            V("Apify", "Pay per use", "$0.003 per schema",
+              "https://apify.com/tidybytetools/json-schema-generator",
+              card_price="$0.003/schema",
+              cta="Try it on Apify"),
+            V("GitHub", "Free lite", "Free",
+              urls=[
+                  ("GitHub", "https://github.com/tidybytetools/schema-guess-lite"),
+              ],
+              note="First 50 records. JSON Schema, Pydantic and TypedDict only. CLI and MCP server. Install from GitHub with pip."),
+        ],
+        "repos": ["schema-guess-lite"],
+    },
+    {
+        "slug": "redirect-map-checker",
+        "apify_coming": True,
+        "name": "Redirect Map Checker",
+        "category": "web",
+        "icon": "link",
+        "tagline": "Test a site-move redirect map: does every old URL end on the right page?",
+        "summary": (
+            "Moving a website? Give it your old URL, new URL pairs. It visits every old URL, follows the redirects "
+            "one step at a time, and says pass, warn or fail for each pair, with the fix in plain words."
+        ),
+        "does": [
+            "Follows each redirect step by step and shows the status chain, like 301 > 200.",
+            "Gives one verdict per pair: ok, chain, temporary-redirect, wrong-target, no-redirect, not-redirected, target-broken, loop and more.",
+            "Warns about problems in the map itself, like the same old URL listed twice.",
+            "The free lite tool is a CLI and an MCP server you run on your computer. It checks the first 200 pairs and exits with code 2 when something fails.",
+            "A pay-per-use version is coming to Apify for big maps and API runs. Its price is shown here once it is live.",
+        ],
+        "thumb": None,
+        "cover": None,
+        "gen_art": {"title": "redirect-map-checker", "sub": "Test 301s after a site move", "badge": None},
+        "actor": "redirect-map-checker",
+        "event": {"id": "redirect-checked", "price_usd": 0.002, "unit": "pairs", "title": "Pair checked"},
+        "input": "A map of old URL, new URL pairs (CSV, tab, pipe, or an arrow like old -> new). Paths work if you give the site address.",
+        "output": "One row per pair with a verdict, the status chain, the final URL and a plain fix.",
+        "example": E(
+            """old,new
+/old-a,/new-a
+/old-c,/new-c
+/gone,/new-a""",
+            """PASS  /old-a  [301 > 200]        ok
+WARN  /old-c  [301 > 301 > 200]  chain
+      Fix: Point the old URL straight at the final page so there is only one redirect.
+FAIL  /gone   [404]              not-redirected
+      Fix: The old URL is gone and nothing sends visitors to the new page. Add a redirect rule.""",
+            "A redirect map",
+            "Report (from a test run on a local test site)",
+            "text",
+            "From a real run of redirect-check-lite 0.1.0 against its test site.",
+        ),
+        "versions": [
+            V("Apify", "Pay per use", "$0.002 per pair",
+              "https://apify.com/tidybytetools/redirect-map-checker",
+              card_price="$0.002/pair",
+              note="Pairs we could not reach, invalid pairs and duplicates are free.",
+              cta="Try it on Apify"),
+            V("GitHub", "Free lite", "Free",
+              urls=[
+                  ("GitHub", "https://github.com/tidybytetools/redirect-check-lite"),
+              ],
+              note="First 200 pairs. CLI and MCP server. Install from GitHub with pip."),
+        ],
+        "repos": ["redirect-check-lite"],
+    },
 ]
 
 

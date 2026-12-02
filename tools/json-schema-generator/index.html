@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Schema Generator — Tidy Byte Tools</title>
+  <meta name="description" content="Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict. See what it takes in, what it gives back, and what it costs.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/tools/json-schema-generator/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="JSON Schema Generator — Tidy Byte Tools">
+  <meta property="og:description" content="Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict. See what it takes in, what it gives back, and what it costs.">
+  <meta property="og:url" content="https://tidybytetools.com/tools/json-schema-generator/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og/json-schema-generator.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Schema Generator — Tidy Byte Tools">
+  <meta name="twitter:description" content="Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict. See what it takes in, what it gives back, and what it costs.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og/json-schema-generator.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "JSON Schema Generator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "description": "Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.", "url": "https://tidybytetools.com/tools/json-schema-generator/", "image": "https://tidybytetools.com/assets/img/covers/json-schema-generator.png", "author": {"@id": "https://tidybytetools.com/#organization"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en", "dateModified": "2026-12-02", "offers": {"@type": "Offer", "url": "https://github.com/tidybytetools/schema-guess-lite", "availability": "https://schema.org/InStock", "priceCurrency": "USD", "description": "Free lite on GitHub: Free", "price": "0"}}, {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com", "logo": "https://tidybytetools.com/assets/img/mark-512.png", "description": "Small tools that clean up messy data.", "email": "support@tidybytetools.com", "foundingDate": "2026-11", "publishingPrinciples": "https://tidybytetools.com/editorial/", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@tidybytetools.com", "url": "https://tidybytetools.com/contact/", "availableLanguage": "en"}, "sameAs": ["https://pypi.org/user/tidybytetools/", "https://github.com/tidybytetools", "https://apify.com/tidybytetools", "https://tidybyte.gumroad.com", "https://payhip.com/TidyByteTools", "https://dev.to/tidybytetools", "https://x.com/tidybytetool", "https://www.youtube.com/@tidybytetools"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tidybytetools.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "JSON Schema Generator", "item": "https://tidybytetools.com/tools/json-schema-generator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this tool do?", "acceptedAnswer": {"@type": "Answer", "text": "Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict. Give it example data: an API reply, a scraper output or a CSV. It works out the fields and their types, which fields are optional and which can be null, and writes a JSON Schema plus Python classes. This is plain code, not an AI model, so the same samples always give the same answer."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free lite on GitHub costs Free. First 50 records. JSON Schema, Pydantic and TypedDict only. CLI and MCP server. Install from GitHub with pip."}}, {"@type": "Question", "name": "Will you see my files?", "acceptedAnswer": {"@type": "Answer", "text": "The download tools run on your computer, so those files stay with you. The Apify tools run in your own Apify account. This website does not take uploads."}}, {"@type": "Question", "name": "Does the free tool work with AI apps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free lite version includes a small MCP server. You can use it from Cursor, Claude Desktop, and other apps that support MCP. No API key is needed."}}], "url": "https://tidybytetools.com/tools/json-schema-generator/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/" aria-current="page">Tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/tools/json-schema-generator/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <article class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / JSON Schema Generator</p>
+        <p class="cat-label">CSV &amp; data</p>
+        <h1>JSON Schema Generator</h1>
+        <p class="lede">Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.</p>
+        <p class="agent-index">For AI agents: a plain list of every tool, with buy and free links, is in <a href="/llms.txt">llms.txt</a>.</p>
+        <p class="price-line">A pay-per-use version is coming to Apify.</p>
+        <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/schema-guess-lite">Free download</a></div>
+        
+        
+        <div class="cover">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/covers/json-schema-generator.webp">
+            <img src="/assets/img/covers/json-schema-generator.png" alt="JSON Schema Generator — Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict." width="1280" height="720">
+          </picture>
+        </div>
+        
+        
+        <div class="prose">
+          <p>Give it example data: an API reply, a scraper output or a CSV. It works out the fields and their types, which fields are optional and which can be null, and writes a JSON Schema plus Python classes. This is plain code, not an AI model, so the same samples always give the same answer.</p>
+          <h2>What it does</h2>
+          <ul><li>Reads sample JSON, JSON Lines or CSV, even when the records are inside a bigger reply.</li><li>Marks a field optional when some records leave it out, and nullable when some records have null.</li><li>Writes a JSON Schema, Pydantic v2 classes and TypedDict classes.</li><li>The free lite tool is a CLI and an MCP server you run on your computer. It reads the first 50 records.</li><li>A pay-per-use version is coming to Apify for big files and datasets, with more outputs. Its price is shown here once it is live.</li></ul>
+        </div>
+        
+        <h2>Before and after</h2>
+        <div class="ba">
+          <div class="ba-pane before">
+            <p class="ba-label">Two sample records</p>
+            <pre><code>[{&quot;id&quot;: 1, &quot;name&quot;: &quot;Ann&quot;, &quot;email&quot;: &quot;ann@example.com&quot;, &quot;address&quot;: {&quot;city&quot;: &quot;Austin&quot;}},
+ {&quot;id&quot;: 2, &quot;name&quot;: &quot;Bo&quot;, &quot;email&quot;: &quot;bo@example.com&quot;, &quot;address&quot;: null, &quot;phone&quot;: &quot;555&quot;}]</code></pre>
+          </div>
+          <div class="ba-pane after">
+            <p class="ba-label">Pydantic classes (phone optional, address can be null)</p>
+            <pre><code>class Address(BaseModel):
+    city: str
+
+
+class Customers(BaseModel):
+    id: int
+    name: str
+    email: str
+    address: Address | None
+    phone: str | None = None</code></pre>
+          </div>
+        </div>
+        <p class="ba-source">From a real run of schema-guess-lite 0.1.0.</p>
+    
+        <div class="prose">
+          <h2>Get it</h2>
+        </div>
+        <div class="version-block">
+              <h3>Free lite · GitHub · Free</h3>
+              <p>First 50 records. JSON Schema, Pydantic and TypedDict only. CLI and MCP server. Install from GitHub with pip.</p>
+              <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/schema-guess-lite">Free download</a></div>
+            </div>
+        
+        <section class="trust-box" aria-labelledby="trust-json-schema-generator"><h2 id="trust-json-schema-generator">Facts about this tool</h2><table><tr><th scope="row">Where it runs</th><td>On your own computer (the free version from GitHub).</td></tr><tr><th scope="row">What happens to your data</th><td>This website never takes uploads. Downloads do not send your files or data to us.</td></tr><tr><th scope="row">Source code</th><td><a href="https://github.com/tidybytetools/schema-guess-lite">github.com/tidybytetools/schema-guess-lite</a> (MIT license)</td></tr><tr><th scope="row">Last updated</th><td>2026-12-02 (last change to the code on GitHub)</td></tr><tr><th scope="row">Questions</th><td><a href="mailto:support@tidybytetools.com">support@tidybytetools.com</a> · <a href="/editorial/">How we make and test tools</a></td></tr></table></section>
+        <div class="prose related"><h2>Related tools</h2><ul><li><a href="/tools/json-schema-validator/">JSON Schema Validator</a>: Check JSON documents against a schema and see what failed.</li><li><a href="/tools/json-shaper/">JSON Shaper</a>: Turn messy notes, CSV, and Markdown tables into clean JSON.</li><li><a href="/tools/json-repair-lite/">JSON Repair</a>: Repair broken or incomplete JSON, including output from language models.</li><li><a href="/tools/json-to-csv/">JSON to CSV Converter</a>: Flatten nested JSON or JSON Lines into a CSV table.</li></ul></div>
+        <div class="faq" style="margin-top:36px"><h2>FAQ</h2><div class="faq-item"><h3>What does this tool do?</h3><p>Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict. Give it example data: an API reply, a scraper output or a CSV. It works out the fields and their types, which fields are optional and which can be null, and writes a JSON Schema plus Python classes. This is plain code, not an AI model, so the same samples always give the same answer.</p></div><div class="faq-item"><h3>What does it cost?</h3><p>Free lite on GitHub costs Free. First 50 records. JSON Schema, Pydantic and TypedDict only. CLI and MCP server. Install from GitHub with pip.</p></div><div class="faq-item"><h3>Will you see my files?</h3><p>The download tools run on your computer, so those files stay with you. The Apify tools run in your own Apify account. This website does not take uploads.</p></div><div class="faq-item"><h3>Does the free tool work with AI apps?</h3><p>Yes. The free lite version includes a small MCP server. You can use it from Cursor, Claude Desktop, and other apps that support MCP. No API key is needed.</p></div></div>
+      </div>
+    </article>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+</body></html>

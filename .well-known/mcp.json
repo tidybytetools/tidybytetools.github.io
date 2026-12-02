@@ -1741,6 +1741,28 @@
       "translations": {}
     },
     {
+      "name": "JSON Schema Generator",
+      "slug": "json-schema-generator",
+      "description": "Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.",
+      "url": "https://tidybytetools.com/tools/json-schema-generator/",
+      "github": "https://github.com/tidybytetools/schema-guess-lite",
+      "input": "Sample JSON, JSON Lines or CSV, as a file or pasted text.",
+      "output": "A JSON Schema, Pydantic classes and TypedDict classes.",
+      "translations": {},
+      "local_mcp": "https://github.com/tidybytetools/schema-guess-lite"
+    },
+    {
+      "name": "Redirect Map Checker",
+      "slug": "redirect-map-checker",
+      "description": "Test a site-move redirect map: does every old URL end on the right page?",
+      "url": "https://tidybytetools.com/tools/redirect-map-checker/",
+      "github": "https://github.com/tidybytetools/redirect-check-lite",
+      "input": "A map of old URL, new URL pairs (CSV, tab, pipe, or an arrow like old -> new). Paths work if you give the site address.",
+      "output": "One row per pair with a verdict, the status chain, the final URL and a plain fix.",
+      "translations": {},
+      "local_mcp": "https://github.com/tidybytetools/redirect-check-lite"
+    },
+    {
       "name": "HTML Table Extractor",
       "slug": "html-table-extractor",
       "description": "Pull tables from web pages into CSV and JSON.",

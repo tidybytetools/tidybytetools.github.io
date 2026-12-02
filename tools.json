@@ -2964,6 +2964,56 @@
       "translations": {}
     },
     {
+      "name": "JSON Schema Generator",
+      "slug": "json-schema-generator",
+      "url": "https://tidybytetools.com/tools/json-schema-generator/",
+      "what_it_does": "Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.",
+      "summary": "Give it example data: an API reply, a scraper output or a CSV. It works out the fields and their types, which fields are optional and which can be null, and writes a JSON Schema plus Python classes. This is plain code, not an AI model, so the same samples always give the same answer.",
+      "category": "data",
+      "price": [
+        {
+          "place": "GitHub",
+          "label": "Free lite",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/schema-guess-lite"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": "https://github.com/tidybytetools/schema-guess-lite",
+      "github": "https://github.com/tidybytetools/schema-guess-lite",
+      "input": "Sample JSON, JSON Lines or CSV, as a file or pasted text.",
+      "output": "A JSON Schema, Pydantic classes and TypedDict classes.",
+      "try_in_browser": null,
+      "cli": null,
+      "translations": {}
+    },
+    {
+      "name": "Redirect Map Checker",
+      "slug": "redirect-map-checker",
+      "url": "https://tidybytetools.com/tools/redirect-map-checker/",
+      "what_it_does": "Test a site-move redirect map: does every old URL end on the right page?",
+      "summary": "Moving a website? Give it your old URL, new URL pairs. It visits every old URL, follows the redirects one step at a time, and says pass, warn or fail for each pair, with the fix in plain words.",
+      "category": "web",
+      "price": [
+        {
+          "place": "GitHub",
+          "label": "Free lite",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/redirect-check-lite"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": "https://github.com/tidybytetools/redirect-check-lite",
+      "github": "https://github.com/tidybytetools/redirect-check-lite",
+      "input": "A map of old URL, new URL pairs (CSV, tab, pipe, or an arrow like old -> new). Paths work if you give the site address.",
+      "output": "One row per pair with a verdict, the status chain, the final URL and a plain fix.",
+      "try_in_browser": null,
+      "cli": null,
+      "translations": {}
+    },
+    {
       "name": "HTML Table Extractor",
       "slug": "html-table-extractor",
       "url": "https://tidybytetools.com/tools/html-table-extractor/",

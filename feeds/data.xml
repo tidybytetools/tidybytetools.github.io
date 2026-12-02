@@ -116,6 +116,15 @@
       <media:content url="https://tidybytetools.com/assets/img/og/hash-lite.png" medium="image" />
     </item>
     <item>
+      <title>JSON Schema Generator</title>
+      <link>https://tidybytetools.com/tools/json-schema-generator/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/json-schema-generator/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/json-schema-generator.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/json-schema-generator.png" medium="image" />
+    </item>
+    <item>
       <title>JSON to CSV Converter</title>
       <link>https://tidybytetools.com/tools/json-to-csv/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-to-csv/</guid>

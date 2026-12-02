@@ -406,6 +406,10 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
 - [K–2 Math Practice Pack](https://tidybytetools.com/tools/k2-math-practice/): 120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.
   - Printable PDF pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
   - Free: K–2 Math Sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
+- [JSON Schema Generator](https://tidybytetools.com/tools/json-schema-generator/): Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.
+  - Free lite GitHub: https://github.com/tidybytetools/schema-guess-lite
+- [Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/): Test a site-move redirect map: does every old URL end on the right page?
+  - Free lite GitHub: https://github.com/tidybytetools/redirect-check-lite
 - [HTML Table Extractor](https://tidybytetools.com/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
   - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
   - Multilingual keywords:
@@ -962,6 +966,24 @@ Print-and-go math practice for kindergarten, 1st grade and 2nd grade. Large, pla
 - Grade 2, 40 pages: 2-digit addition and subtraction (with and without regrouping), skip counting, place value to 1,000, coin counting, time to 5 minutes. An answer key for each grade, plus a test log of what we checked.
 - Printable PDF pack (Gumroad, $9): Fixed $9. 120 pages plus an answer key for each grade. For your family or classroom. Please do not resell it.
 - Free: K–2 Math Sample (Gumroad, Free): 10 kindergarten pages with a matching answer key.
+
+### JSON Schema Generator
+Give it example data: an API reply, a scraper output or a CSV. It works out the fields and their types, which fields are optional and which can be null, and writes a JSON Schema plus Python classes. This is plain code, not an AI model, so the same samples always give the same answer.
+- Reads sample JSON, JSON Lines or CSV, even when the records are inside a bigger reply.
+- Marks a field optional when some records leave it out, and nullable when some records have null.
+- Writes a JSON Schema, Pydantic v2 classes and TypedDict classes.
+- The free lite tool is a CLI and an MCP server you run on your computer. It reads the first 50 records.
+- A pay-per-use version is coming to Apify for big files and datasets, with more outputs. Its price is shown here once it is live.
+- Free lite (GitHub, Free): First 50 records. JSON Schema, Pydantic and TypedDict only. CLI and MCP server. Install from GitHub with pip.
+
+### Redirect Map Checker
+Moving a website? Give it your old URL, new URL pairs. It visits every old URL, follows the redirects one step at a time, and says pass, warn or fail for each pair, with the fix in plain words.
+- Follows each redirect step by step and shows the status chain, like 301 > 200.
+- Gives one verdict per pair: ok, chain, temporary-redirect, wrong-target, no-redirect, not-redirected, target-broken, loop and more.
+- Warns about problems in the map itself, like the same old URL listed twice.
+- The free lite tool is a CLI and an MCP server you run on your computer. It checks the first 200 pairs and exits with code 2 when something fails.
+- A pay-per-use version is coming to Apify for big maps and API runs. Its price is shown here once it is live.
+- Free lite (GitHub, Free): First 200 pairs. CLI and MCP server. Install from GitHub with pip.
 
 ### HTML Table Extractor
 Reads HTML tables from a page or pasted HTML. Keeps merged cells, handles more than one table on a page, and saves CSV. Honest about tables that only appear after JavaScript runs.
