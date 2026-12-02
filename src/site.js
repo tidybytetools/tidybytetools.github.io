@@ -47,3 +47,37 @@
     });
   });
 })();
+
+/* Press / to search. Shows a public deal only between its real start and end dates. */
+(function () {
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var t = ev.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var box = document.getElementById("find-q") || document.getElementById("tool-search");
+    ev.preventDefault();
+    if (box) { box.focus(); return; }
+    var link = document.querySelector("[data-find-link]");
+    if (link) location.href = link.href;
+  });
+  var strip = document.querySelector("[data-deals]");
+  if (!strip) return;
+  var deals = [];
+  try { deals = JSON.parse(strip.querySelector("[data-deals-json]").textContent); } catch (e) { return; }
+  var now = Date.now();
+  for (var i = 0; i < deals.length; i++) {
+    var d = deals[i];
+    if (now >= Date.parse(d.start) && now <= Date.parse(d.end)) {
+      var p = strip.querySelector("[data-deal-text]");
+      p.textContent = d.text + " ";
+      (d.links || []).forEach(function (l, j) {
+        var a = document.createElement("a");
+        a.href = l[1]; a.textContent = l[0];
+        if (j) p.appendChild(document.createTextNode(" · "));
+        p.appendChild(a);
+      });
+      strip.hidden = false;
+      break;
+    }
+  }
+})();

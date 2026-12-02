@@ -33,6 +33,21 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [MCP catalog](https://tidybytetools.github.io/.well-known/mcp.json)
 - [OpenAPI](https://tidybytetools.github.io/openapi.json): call public actors with the Apify run-sync API
 - [Long catalog](https://tidybytetools.github.io/llms-full.txt)
+- [Compact catalog](https://tidybytetools.github.io/catalog.json): every product, free and paid, with prices, shops and browser demo links
+- [API catalog](https://tidybytetools.github.io/.well-known/api-catalog): RFC 9727 linkset of our API descriptions
+- [Public deals](https://tidybytetools.github.io/deals.json): public discount codes with real dates; empty means no sale
+
+## Try in the browser (no install, nothing uploaded)
+- [All browser demos](https://tidybytetools.github.io/try/)
+- [Find a tool](https://tidybytetools.github.io/find/): search every product; the data is https://tidybytetools.github.io/catalog.json
+- [Check an n8n workflow](https://tidybytetools.github.io/tools/n8n-lint-free/#try): Paste an n8n workflow (JSON). It finds typos in node names, broken connections, bad expressions, open webhooks and leaked keys. CLI: `python3 n8n_lint.py workflow.json`
+- [Turn a table or notes into JSON](https://tidybytetools.github.io/tools/json-shaper/#try): Paste a Markdown table, CSV, or key: value notes. You get clean JSON with real numbers, true/false and null. CLI: `json-shaper-lite input.txt`
+- [Split Markdown into chunks](https://tidybytetools.github.io/tools/markdown-chunker/#try): Paste Markdown. Each chunk keeps its heading path and line numbers, ready for AI search (RAG). CLI: `md-chunk-lite guide.md -o -`
+- [Repair broken JSON](https://tidybytetools.github.io/tools/json-repair-lite/#try): Paste broken JSON, like a cut-off answer from an AI model. You get valid JSON back. CLI: `json-repair-lite broken.json`
+- [Encode or decode Base64](https://tidybytetools.github.io/tools/base64-lite/#try): Paste text or Base64, or open a file. Auto mode decodes Base64 and encodes anything else. CLI: `base64-lite input.txt`
+- [Hash text or a file](https://tidybytetools.github.io/tools/hash-lite/#try): Paste text or open a file. You get SHA-256, SHA-1 and MD5 (and SHA-512 if you want it), in hex and Base64. CLI: `hash-lite input.bin`
+- [Find link problems in a page](https://tidybytetools.github.io/tools/link-check/#try): Paste Markdown or HTML. It lists every link and flags the ones it can tell are wrong without visiting them. CLI: `link-check-lite links.txt`
+- [Fix weird characters](https://tidybytetools.github.io/tools/csv-char-fix/#try): Paste text with broken letters like JosÃ© or itâ€™s. You see it fixed right away. CLI: `python fix_chars.py contacts.csv`
 
 ## Public API (Cloudflare Worker)
 - [Landing page](https://tidybytetools.tidybytetools.workers.dev/): human docs, examples, and a free key form (POST /keys)
@@ -463,7 +478,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [GitHub](https://github.com/tidybytetools)
 
 ## Free demos and guides elsewhere
-- [Fix Broken JSON](https://huggingface.co/spaces/runescapeprivateservers/fix-broken-json): paste broken JSON in your browser, nothing to install
+- [Fix Broken JSON](https://tidybytetools.github.io/tools/json-repair-lite/#try): paste broken JSON in your browser, nothing to install
 - [json-repair-skill](https://github.com/tidybytetools/json-repair-skill): free agent skill for Claude Code, Cursor, and Codex
 - [agent-cost-saver](https://github.com/tidybytetools/agent-cost-saver): free guide and scripts to cut Claude Code, Cursor, and Codex token costs
 - [anti-slop-rules](https://github.com/tidybytetools/anti-slop-rules): free plain-writing rules and a de-slop skill

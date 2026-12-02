@@ -1,0 +1,25 @@
+{
+  "note": "Public discount codes with real start and end dates (America/Chicago). Empty or past means no sale right now. No fake was-prices or timers.",
+  "deals": [
+    {
+      "code": "NEWYEAR27",
+      "start": "2027-01-01T00:00:00-06:00",
+      "end": "2027-01-14T23:59:59-06:00",
+      "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.",
+      "links": [
+        [
+          "Paycheck Budget Planner",
+          "https://tidybyte.gumroad.com/l/paycheck-budget-planner"
+        ],
+        [
+          "Freelancer Money Kit",
+          "https://tidybyte.gumroad.com/l/freelancer-money-kit"
+        ],
+        [
+          "Job Search Kit",
+          "https://tidybyte.gumroad.com/l/job-search-kit"
+        ]
+      ]
+    }
+  ]
+}

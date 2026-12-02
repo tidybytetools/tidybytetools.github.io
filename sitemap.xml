@@ -58,6 +58,10 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.github.io/catalog.json</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.github.io/es/</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.github.io/"/>
@@ -507,6 +511,14 @@
   </url>
   <url>
     <loc>https://tidybytetools.github.io/free/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.github.io/try/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.github.io/find/</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

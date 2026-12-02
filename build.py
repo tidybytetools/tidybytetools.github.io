@@ -26,6 +26,7 @@ from catalog import (
     PRODUCTS_DIR as CATALOG_PRODUCTS, ACTOR_START_USD,
 )
 import i18n as I18N
+import tryit
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -38,7 +39,8 @@ SEARCH_PAGES_DIR = PRODUCTS_DIR / "search-pages"
 BUILD_DATE = "2026-12-01"
 import os
 PATH_PREFIX = os.environ.get("PATH_PREFIX", "").rstrip("/")  # e.g. "/tidybytetools" for snowrsps.com
-BASE = os.environ.get("SITE_BASE", "https://tidybytetools.github.io").rstrip("/")
+DEFAULT_BASE = "https://tidybytetools.github.io"  # domain-switch branch sets https://tidybytetools.com
+BASE = os.environ.get("SITE_BASE", DEFAULT_BASE).rstrip("/")
 YEAR = "2026"
 
 # Live Cloudflare Worker API (separate from this site's Apify OpenAPI).
@@ -48,7 +50,7 @@ API_WORKER = "https://tidybytetools.tidybytetools.workers.dev"
 APPNAVI_SITE_VERIFY = "t3UDjH5QJeyBL81mSR58KVzHp3aUK3t1"
 
 # Free demos and cross-posts (linked from the site so people can find them).
-HF_FIX_BROKEN_JSON = "https://huggingface.co/spaces/runescapeprivateservers/fix-broken-json"
+HF_FIX_BROKEN_JSON = "/tools/json-repair-lite/#try"  # our own in-browser demo (was an outside page)
 JSON_REPAIR_SKILL = "https://github.com/tidybytetools/json-repair-skill"
 AGENT_COST_SAVER_REPO = "https://github.com/tidybytetools/agent-cost-saver"
 ANTI_SLOP_RULES_REPO = "https://github.com/tidybytetools/anti-slop-rules"
@@ -77,10 +79,8 @@ def json_repair_try_html() -> str:
     """Extra links on the JSON Repair tool page: browser demo and agent skill."""
     return (
         '<div class="prose">'
-        "<h2>Try it in your browser, or as an agent skill</h2>"
-        "<p>Paste broken JSON into the free "
-        f'<a href="{e(HF_FIX_BROKEN_JSON)}">Fix Broken JSON</a> page. '
-        "Nothing to install. The same repair is also a free "
+        "<h2>Use it as an agent skill</h2>"
+        "<p>The same repair is also a free "
         f'<a href="{e(JSON_REPAIR_SKILL)}">agent skill</a> '
         "for Claude Code, Cursor, and Codex.</p>"
         "</div>\n"
@@ -120,7 +120,7 @@ def configure() -> None:
     """Set BASE, PATH_PREFIX, and OUT from the environment."""
     global PATH_PREFIX, BASE, OUT, ASSETS
     PATH_PREFIX = os.environ.get("PATH_PREFIX", "").rstrip("/")
-    BASE = os.environ.get("SITE_BASE", "https://tidybytetools.github.io").rstrip("/")
+    BASE = os.environ.get("SITE_BASE", DEFAULT_BASE).rstrip("/")
     dest = os.environ.get("DEST")
     OUT = Path(dest).resolve() if dest else ROOT
     ASSETS = OUT / "assets"
@@ -702,6 +702,8 @@ def logo_html(lang: str = "en") -> str:
 
 
 FREE_NAV_LABELS = {"en": "Free", "de": "Gratis", "es": "Gratis", "fr": "Gratuit", "ja": "無料", "pt": "Grátis", "zh": "免费"}
+TRY_NAV_LABELS = {"en": "Try it", "de": "Testen", "es": "Probar", "fr": "Essayer", "ja": "試す", "pt": "Testar", "zh": "试用"}
+FIND_NAV_LABELS = {"en": "Find a tool", "de": "Suchen", "es": "Buscar", "fr": "Chercher", "ja": "検索", "pt": "Buscar", "zh": "搜索"}
 
 
 def nav_html(page: str, lang: str = "en") -> str:
@@ -710,9 +712,8 @@ def nav_html(page: str, lang: str = "en") -> str:
     links = [
         (P("/tools/"), u("nav_tools"), "tools"),
         (P("/guides/"), u("nav_guides"), "guides"),
+        (P("/try/"), TRY_NAV_LABELS.get(lang, "Try it"), "try"),
         (P("/free/"), I18N.ui(lang, "nav_free", FREE_NAV_LABELS.get(lang, "Free")), "free"),
-        (home + "#how", u("nav_how"), "how"),
-        (home + "#faq", u("nav_faq"), "faq"),
         (P("/connect/"), u("nav_connect"), "connect"),
         (P("/api/"), u("nav_api"), "api"),
         ("https://github.com/tidybytetools", u("nav_github"), "github"),
@@ -721,6 +722,14 @@ def nav_html(page: str, lang: str = "en") -> str:
     for href, label, key in links:
         cur = ' aria-current="page"' if page == key else ""
         items.append(f'<li><a href="{e(href)}"{cur}>{e(label)}</a></li>')
+    find_cur = ' aria-current="page"' if page == "find" else ""
+    find_label = FIND_NAV_LABELS.get(lang, "Find a tool")
+    items.append(
+        f'<li><a class="nav-find" href="{P("/find/")}" data-find-link{find_cur} title="{e(find_label)} (press /)">'
+        '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+        f'<span>{e(find_label)}</span></a></li>'
+    )
     return "<nav aria-label=\"Primary\"><ul>" + "".join(items) + "</ul></nav>"
 
 
@@ -938,9 +947,43 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
 """
 
 
+ORG_ID_SUFFIX = "/#organization"
+
+
+def org_ref() -> dict:
+    """Short pointer to the one Organization node on the site."""
+    return {"@id": BASE + ORG_ID_SUFFIX}
+
+
+def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
+    """items = [(name, absolute_url), ...] from the home page down to this page."""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+            for i, (n, u) in enumerate(items)
+        ],
+    }
+
+
+def search_console_meta(path: str) -> str:
+    """Google and Bing site-verification meta tags (home page only). Set GSC_VERIFY / BING_VERIFY at build time."""
+    if path != "/":
+        return ""
+    out = []
+    g = os.environ.get("GSC_VERIFY", "").strip()
+    b = os.environ.get("BING_VERIFY", "").strip()
+    if g:
+        out.append(f'<meta name="google-site-verification" content="{html.escape(g, quote=True)}">')
+    if b:
+        out.append(f'<meta name="msvalidate.01" content="{html.escape(b, quote=True)}">')
+    return "\n  ".join(out)
+
+
 def org_ld() -> dict:
     return {
         "@type": "Organization",
+        "@id": BASE + ORG_ID_SUFFIX,
         "name": "Tidy Byte Tools",
         "url": BASE,
         "logo": BASE + "/assets/img/mark-512.png",
@@ -949,6 +992,10 @@ def org_ld() -> dict:
             "https://github.com/tidybytetools",
             "https://apify.com/tidybytetools",
             "https://tidybyte.gumroad.com",
+            "https://payhip.com/TidyByteTools",
+            "https://dev.to/tidybytetools",
+            "https://x.com/tidybytetool",
+            "https://www.youtube.com/@tidybytetools",
         ],
     }
 
@@ -985,6 +1032,7 @@ def head_html(
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
   {appnavi_verify_meta}
+  {search_console_meta(path)}
   <link rel="canonical" href="{e(canon)}">
   <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="{P('/llms.txt')}">
   {hreflang}
@@ -1156,6 +1204,8 @@ def tools_catalog(tools: list[dict]) -> dict:
             "github": github,
             "input": tool.get("input"),
             "output": tool.get("output"),
+            "try_in_browser": f"{BASE}/tools/{tool['slug']}/#try" if tool["slug"] in tryit.DEMOS else None,
+            "cli": tryit.DEMOS[tool["slug"]]["cli"] if tool["slug"] in tryit.DEMOS and tool["slug"] != "csv-char-fix" else None,
             "translations": I18N.tool_translations_obj(tool["slug"]),
         })
     return {
@@ -1174,6 +1224,9 @@ def tools_catalog(tools: list[dict]) -> dict:
             "registry": "io.github.tidybytetools/api",
             "note": "Free public JSON API and remote MCP. 50 anonymous calls per IP per UTC day, or 200 with a free key from POST /keys. Paid billing is not live. The Worker OpenAPI is separate from this site's /openapi.json, which describes Apify actors.",
         },
+        "catalog": BASE + "/catalog.json",
+        "find": BASE + "/find/",
+        "try_in_browser": BASE + "/try/",
         "tools": entries,
     }
 
@@ -1208,7 +1261,7 @@ def page_shell(title, description, path, body, nav_page, tools, extra_head="", l
     if en_path is None:
         en_path = path if lang == "en" else "/"
     js = ""
-    if (SRC / "site.js").exists() and nav_page in {"home", "tools"}:
+    if (SRC / "site.js").exists():
         js = f'<script src="{P("/assets/js/site.js")}" defer></script>'
     extra = "\n  ".join(x for x in [feed_link_tags(family), article_head_tags(article), extra_head, js] if x)
     return "\n".join([
@@ -1221,6 +1274,7 @@ def page_shell(title, description, path, body, nav_page, tools, extra_head="", l
         nav_html(nav_page, lang),
         lang_switcher(lang, en_path if en_path != path or lang=="en" else "/"),
         "</div></div></header>",
+        tryit.deals_strip_html(),
         f'<main id="main">{body}</main>',
         footer_html(tools, lang),
         "</body></html>\n",
@@ -1332,9 +1386,11 @@ def home_page(tools: list[dict], lang: str = "en") -> None:
         {llms_note_html()}
         <div class="hero-actions">
           <a class="btn btn-primary" href="#tools">{e(u("cta_try"))}</a>
+          <a class="btn btn-secondary" href="{P("/try/")}">{e("Try in your browser" if lang == "en" else TRY_NAV_LABELS.get(lang, "Try it"))}</a>
           <a class="btn btn-secondary" href="https://github.com/tidybytetools">{e(u("cta_github"))}</a>
         </div>
       </div>
+      {'<div class="wrap hero-side">' + tryit.hero_demo_html() + '</div>' if lang == "en" else ""}
     </section>
     <div id="tools">
       <section>
@@ -1385,7 +1441,12 @@ def home_page(tools: list[dict], lang: str = "en") -> None:
                 "url": canon,
                 "description": u("home_desc"),
                 "inLanguage": I18N.LANG_BY_CODE[lang]["hreflang"],
-                "publisher": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+                "publisher": org_ref(),
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/find/?q={search_term_string}"},
+                    "query-input": "required name=search_term_string",
+                },
             },
             faq_page_ld(list(tuple(x) for x in faqs), canon),
         ],
@@ -1397,7 +1458,7 @@ def home_page(tools: list[dict], lang: str = "en") -> None:
         body,
         "home",
         tools,
-        extra_head=extra,
+        extra_head=extra + (f'\n  <script src="{P("/assets/js/tryit.js")}" defer></script>' if lang == "en" else ""),
         lang=lang,
         en_path="/",
         og_path="/assets/img/og.png",
@@ -1471,9 +1532,27 @@ def tool_page(tool: dict, tools: list[dict]) -> None:
         "author": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
         "inLanguage": "en",
     }
-    if offers:
+    if tool.get("category") in {"money", "school"}:
+        # Spreadsheets and printables are products, not developer apps. No ratings are invented.
+        ld_app = {
+            "@type": "Product",
+            "name": tool["name"],
+            "description": tool["tagline"],
+            "url": page_url,
+            "image": image_url,
+            "sku": tool["slug"],
+            "category": "Digital download (spreadsheet or printable)",
+            "brand": org_ref(),
+        }
+        if offers:
+            ld_app["offers"] = offers if len(offers) > 1 else offers[0]
+    elif offers:
         ld_app["offers"] = offers if len(offers) > 1 else offers[0]
-    graph: list[dict] = [ld_app]
+    graph: list[dict] = [
+        ld_app,
+        org_ld(),
+        breadcrumb_ld([("Home", BASE + "/"), ("Tools", BASE + "/tools/"), (tool["name"], page_url)]),
+    ] + tryit.try_ld(tool, page_url)
     apify_ver = next((v for v in tool["versions"] if v.get("place") == "Apify" and v.get("url")), None)
     if apify_ver:
         api_offer = offer_from_version(apify_ver)
@@ -1527,6 +1606,7 @@ def tool_page(tool: dict, tools: list[dict]) -> None:
         {llms_note_html()}
         {price_html}
         {top_cta_html}
+        {tryit.try_section_html(tool)}
         {cover_html}
         {gallery_html}
         <div class="prose">
@@ -1552,7 +1632,8 @@ def tool_page(tool: dict, tools: list[dict]) -> None:
         body,
         "tools",
         tools,
-        extra_head=ld_script(ld),
+        extra_head=ld_script(ld) + (
+            f'\n  <script src="{P("/assets/js/tryit.js")}" defer></script>' if tool["slug"] in tryit.DEMOS else ""),
         og_path=og_path,
     )
     write_page(f"tools/{tool['slug']}/index.html", html_text)
@@ -1567,10 +1648,11 @@ def privacy_page(tools: list[dict]) -> None:
         <p>This is a static website. It has no accounts, no contact forms, and no tracking cookies. We do not run analytics on this site, and we do not set tracking cookies.</p>
         <p>The free lite tools run on your own computer. They read the files you give them and write the result back to you. Those tools do not send your files to us.</p>
         <p>Paid download tools sold on Gumroad also run on your own computer. They do not send your files to us.</p>
+        <p>The “Try it” demos on tool pages run inside your browser. What you paste or open stays in that browser tab and is not sent to us or anyone else. The Python demos download the Pyodide runtime (Python for the browser) from the jsDelivr CDN the first time you press Run, and our tool code from this site. jsDelivr sees that download request, like any website file, but not your text or files.</p>
         <p>The tools on Apify run in your own Apify account. They process the input you give them so they can return a result. We do not use that input for advertising, training, or any other purpose. Apify is a separate company and has its own rules for how it handles data. Read the <a href="https://docs.apify.com/legal/privacy-policy">Apify privacy policy</a>.</p>
         <p>Links on this site go to other places, such as GitHub, Gumroad, Apify, and PyPI. Those sites have their own privacy policies. If you buy a tool or start a run there, your data is handled by that site.</p>
         <p>This site is run by Tidy Byte Tools. We do not list a personal email address here. For help or a privacy question, open an issue at <a href="https://github.com/tidybytetools">github.com/tidybytetools</a>, on the page for the tool you are using.</p>
-        <p>Last updated: November 10, {YEAR}.</p>
+        <p>Last updated: December 2, {YEAR}.</p>
       </div>
     </section>
     '''
@@ -2008,6 +2090,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "/llms-full.txt",
         "/openapi.json",
         "/.well-known/mcp.json",
+        "/catalog.json",
     ]}
     for lang in I18N.LANGS:
         if lang["prefix"]:
@@ -2075,6 +2158,10 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         f"- [MCP catalog]({BASE}/.well-known/mcp.json)",
         f"- [OpenAPI]({BASE}/openapi.json): call public actors with the Apify run-sync API",
         f"- [Long catalog]({BASE}/llms-full.txt)",
+        f"- [Compact catalog]({BASE}/catalog.json): every product, free and paid, with prices, shops and browser demo links",
+        f"- [API catalog]({BASE}/.well-known/api-catalog): RFC 9727 linkset of our API descriptions",
+        f"- [Public deals]({BASE}/deals.json): public discount codes with real dates; empty means no sale",
+    ] + tryit.llms_try_lines(tools) + [
         "",
         "## Public API (Cloudflare Worker)",
         f"- [Landing page]({API_WORKER}/): human docs, examples, and a free key form (POST /keys)",
@@ -2106,7 +2193,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "- [GitHub](https://github.com/tidybytetools)",
         "",
         "## Free demos and guides elsewhere",
-        f"- [Fix Broken JSON]({HF_FIX_BROKEN_JSON}): paste broken JSON in your browser, nothing to install",
+        f"- [Fix Broken JSON]({BASE}/tools/json-repair-lite/#try): paste broken JSON in your browser, nothing to install",
         f"- [json-repair-skill]({JSON_REPAIR_SKILL}): free agent skill for Claude Code, Cursor, and Codex",
         f"- [agent-cost-saver]({AGENT_COST_SAVER_REPO}): free guide and scripts to cut Claude Code, Cursor, and Codex token costs",
         f"- [anti-slop-rules]({ANTI_SLOP_RULES_REPO}): free plain-writing rules and a de-slop skill",
@@ -2142,23 +2229,35 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
     (OUT / ".nojekyll").write_text("")
 
 
+def write_cname() -> None:
+    """GitHub Pages reads the custom domain from a CNAME file at the site root. Only for a real custom domain."""
+    from urllib.parse import urlparse
+    host = urlparse(BASE).netloc
+    if PATH_PREFIX or not host or host.endswith("github.io"):
+        return
+    (OUT / "CNAME").write_text(host + "\n")
+    print("wrote CNAME", host)
+
+
 def write_readme() -> None:
     (ROOT / "README.md").write_text(
-        """# Tidy Byte Tools website
+        f"""# Tidy Byte Tools website
 
-This is the public homepage for [Tidy Byte Tools](https://tidybytetools.github.io).
+This is the public homepage for [Tidy Byte Tools]({BASE}).
 
-Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. A machine-readable catalog is at [tools.json](https://tidybytetools.github.io/tools.json). Agents can also read [llms.txt](https://tidybytetools.github.io/llms.txt), [/.well-known/mcp.json](https://tidybytetools.github.io/.well-known/mcp.json), and [openapi.json](https://tidybytetools.github.io/openapi.json).
+Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [{BASE}/try/]({BASE}/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [{BASE}/find/]({BASE}/find/).
+
+Machine-readable: [tools.json]({BASE}/tools.json), [catalog.json]({BASE}/catalog.json), [llms.txt]({BASE}/llms.txt), [/.well-known/mcp.json]({BASE}/.well-known/mcp.json), [/.well-known/api-catalog]({BASE}/.well-known/api-catalog) and [openapi.json]({BASE}/openapi.json).
 
 ## Rebuild
 
 ```
-python3 build.py
+python3 build.py --no-pack
 ```
 
-You need Pillow, fontTools, brotli, and (for generated product art) Google Chrome, which `build.py` uses through `/workspace/design/render.py` when a tool has no existing cover.
+You need Pillow, fontTools, brotli, and (for generated product art) Google Chrome, which `build.py` uses through `/workspace/design/render.py` when a tool has no existing cover. `tryit.py` builds the browser demos, the Find page, `catalog.json`, the deals strip and `/.well-known/api-catalog`.
 
-Fonts are a subset of [Geist](https://github.com/vercel/geist-font), SIL Open Font License 1.1. The license is in `assets/fonts/OFL.txt`.
+Fonts are a subset of [Geist](https://github.com/vercel/geist-font), SIL Open Font License 1.1. The license is in `assets/fonts/OFL.txt`. The in-browser demos use [Pyodide](https://pyodide.org) (MPL 2.0) from jsDelivr and the [json-repair](https://pypi.org/project/json-repair/) wheel (MIT).
 
 The site itself is MIT licensed. See `LICENSE`.
 """
@@ -2338,6 +2437,7 @@ def guide_page(guide: dict, tools: list[dict], guides: list[dict]) -> None:
     import re as _re
     article = _re.sub(r"^<h1>.*?</h1>\s*", "", article, count=1)
     article = prefix_root_hrefs(article, PATH_PREFIX)
+    article = article.replace("https://tidybytetools.github.io", BASE)  # older guide sources still say the old host
     faqs = faqs_from_html(article)
     others_kind = guide.get("kind") or "how-to"
     others = "".join(
@@ -2560,6 +2660,7 @@ def pack_snowrsps() -> None:
 
 
 def build_site() -> list[dict]:
+    tryit.bind(sys.modules[__name__])
     print("Building Tidy Byte Tools website…", "BASE=", BASE, "OUT=", OUT)
     tools = live_tools()
     guides = load_search_pages(SEARCH_PAGES_DIR) + load_guides(GUIDES_DIR)
@@ -2569,6 +2670,7 @@ def build_site() -> list[dict]:
     copy_galleries(tools)
     generate_og_images(tools)
     write_css()
+    tryit.write_assets(OUT, SRC)
     home_page(tools)
     for lang in I18N.LANGS:
         if lang["code"] != "en":
@@ -2587,8 +2689,13 @@ def build_site() -> list[dict]:
         guide_page(g, tools, guides)
     feed_paths = write_feeds(tools, guides)
     feed_paths.append(free_hub_page(tools))
+    feed_paths.append(tryit.try_hub_page(tools))
+    feed_paths.append(tryit.find_page(tools, tryit.write_catalog(OUT, tools)))
+    tryit.write_deals_json(OUT)
     write_meta(tools, guides, extra_paths=feed_paths)
+    tryit.write_api_catalog(OUT)
     if OUT.resolve() == ROOT.resolve():
+        write_cname()
         write_readme()
         write_gitignore()
     n_t = sum(1 for g in guides if g.get("kind") == "template")

@@ -1,0 +1,2758 @@
+{
+ "name": "Tidy Byte Tools catalog",
+ "url": "https://tidybytetools.github.io/catalog.json",
+ "updated": "2026-12-01",
+ "count": 64,
+ "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
+ "items": [
+  {
+   "slug": "pdf-table-pull",
+   "name": "PDF Table Pull",
+   "what": "Pull tables out of PDFs into Excel, CSV, or JSON.",
+   "category": "pdf",
+   "category_label": "PDF & docs",
+   "url": "https://tidybytetools.github.io/tools/pdf-table-pull/",
+   "path": "/tools/pdf-table-pull/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.003 per page with a table",
+     "url": "https://apify.com/tidybytetools/pdf-table-pull"
+    },
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$12",
+     "url": "https://tidybyte.gumroad.com/l/hkxqxh"
+    },
+    {
+     "place": "GitHub & PyPI",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/pdf-table-pull-lite"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "apify",
+    "github",
+    "pypi"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "PDF から CSV",
+    "PDF から Excel",
+    "PDF テーブル",
+    "PDF 表 抽出",
+    "PDF 表格",
+    "PDF 表格提取",
+    "PDF 转 CSV",
+    "PDF 转 Excel",
+    "extraer tablas pdf",
+    "extrair tabelas pdf",
+    "extraire tableaux pdf",
+    "pdf a csv",
+    "pdf a excel",
+    "pdf nach csv",
+    "pdf nach excel",
+    "pdf para csv",
+    "pdf para excel",
+    "pdf tabellen extrahieren",
+    "pdf vers csv",
+    "pdf vers excel",
+    "tabelas de pdf",
+    "tabellen aus pdf",
+    "tablas de un pdf",
+    "tableaux pdf"
+   ]
+  },
+  {
+   "slug": "doc2md",
+   "name": "Doc to Markdown",
+   "what": "Turn PDFs, Word files, and web pages into clean Markdown.",
+   "category": "pdf",
+   "category_label": "PDF & docs",
+   "url": "https://tidybytetools.github.io/tools/doc2md/",
+   "path": "/tools/doc2md/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.003 per file",
+     "url": "https://apify.com/tidybytetools/doc-to-markdown"
+    },
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$12",
+     "url": "https://tidybyte.gumroad.com/l/frlkv"
+    },
+    {
+     "place": "GitHub & PyPI",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/doc2md-lite"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "apify",
+    "github",
+    "pypi"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "AI 用 Markdown",
+    "HTML を Markdown",
+    "HTML 转 Markdown",
+    "PDF を Markdown",
+    "PDF 转 Markdown",
+    "Word を Markdown",
+    "Word 转 Markdown",
+    "html a markdown",
+    "html para markdown",
+    "html vers markdown",
+    "html zu markdown",
+    "markdown fur ki",
+    "markdown para ia",
+    "markdown pour ia",
+    "pdf a markdown",
+    "pdf para markdown",
+    "pdf vers markdown",
+    "pdf zu markdown",
+    "word a markdown",
+    "word para markdown",
+    "word vers markdown",
+    "word zu markdown",
+    "给 AI 的 Markdown"
+   ]
+  },
+  {
+   "slug": "sheet-scrub",
+   "name": "CSV & spreadsheet cleanup",
+   "what": "Clean messy CSV and Excel files: dates, phones, emails, and duplicates.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/sheet-scrub/",
+   "path": "/tools/sheet-scrub/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0005 per clean row",
+     "url": "https://apify.com/tidybytetools/csv-excel-data-cleaner"
+    },
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/cknndc"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "CSV クリーニング",
+    "Excel クリーニング",
+    "arreglar fechas",
+    "arrumar datas",
+    "corriger dates",
+    "csv bereinigen",
+    "daten standardisieren",
+    "duplikate entfernen",
+    "excel bereinigen",
+    "limpar csv",
+    "limpar excel",
+    "limpiar csv",
+    "limpiar excel",
+    "nettoyer csv",
+    "nettoyer excel",
+    "quitar duplicados",
+    "remover duplicatas",
+    "supprimer doublons",
+    "去重",
+    "日付の整形",
+    "清理 CSV",
+    "清理 Excel",
+    "统一日期",
+    "重複削除"
+   ]
+  },
+  {
+   "slug": "json-shaper",
+   "name": "JSON Shaper",
+   "what": "Turn messy notes, CSV, and Markdown tables into clean JSON.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/json-shaper/",
+   "path": "/tools/json-shaper/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "From $5",
+     "url": "https://tidybyte.gumroad.com/l/cznmeo"
+    },
+    {
+     "place": "GitHub & PyPI",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/json-shaper-lite"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github",
+    "pypi"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/json-shaper/#try",
+   "cli": [
+    "pipx install json-shaper-lite",
+    "json-shaper-lite input.txt"
+   ],
+   "keywords": [
+    "CSV を JSON",
+    "CSV 转 JSON",
+    "Markdown 表 を JSON",
+    "Markdown 表格转 JSON",
+    "csv a json",
+    "csv para json",
+    "csv vers json",
+    "csv zu json",
+    "markdown tabelle zu json",
+    "notas a json",
+    "notas para json",
+    "notes vers json",
+    "notizen zu json",
+    "tabela markdown para json",
+    "tabla markdown a json",
+    "tableau markdown vers json",
+    "text zu json",
+    "texte vers json",
+    "texto a json",
+    "texto para json",
+    "テキスト を JSON",
+    "メモ を JSON",
+    "文本转 JSON",
+    "笔记转 JSON"
+   ]
+  },
+  {
+   "slug": "lead-sheet-fixer",
+   "name": "Lead Sheet Fixer",
+   "what": "Clean a lead list: fix phones, check emails, and merge duplicates.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/lead-sheet-fixer/",
+   "path": "/tools/lead-sheet-fixer/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/iaiacv"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "arreglar teléfonos",
+    "arrumar telefones",
+    "duplikate zusammenführen",
+    "e-mails prüfen",
+    "formater telephones",
+    "fusionar duplicados",
+    "fusionner doublons",
+    "juntar duplicatas",
+    "leads bereinigen",
+    "limpar leads",
+    "limpiar leads",
+    "nettoyer prospects",
+    "telefone formatieren",
+    "validar emails",
+    "vérifier emails",
+    "メール 確認",
+    "リード クリーニング",
+    "合并重复",
+    "整理电话",
+    "检查邮箱",
+    "清理线索",
+    "重複 統合",
+    "電話番号 整形"
+   ]
+  },
+  {
+   "slug": "phone-validator",
+   "name": "Phone Number Validator",
+   "what": "Check phone numbers and format them as E.164, in bulk, offline.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/phone-validator/",
+   "path": "/tools/phone-validator/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per number",
+     "url": "https://apify.com/tidybytetools/phone-number-validator-formatter"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "E.164",
+    "E.164 格式",
+    "bulk telefone",
+    "e.164 format",
+    "format e.164",
+    "formato e.164",
+    "hors ligne",
+    "offline",
+    "sin conexión",
+    "telefones em lote",
+    "telefonnummern prüfen",
+    "telephones en lot",
+    "teléfonos en lote",
+    "validar telefones",
+    "validar teléfonos",
+    "valider telephones",
+    "オフライン",
+    "一括 電話番号",
+    "批量电话",
+    "离线",
+    "電話番号 検証",
+    "验证电话号码"
+   ]
+  },
+  {
+   "slug": "data-cleanup-bundle",
+   "name": "Data Cleanup Bundle",
+   "what": "Three desktop tools together: PDF tables, sheet cleanup, and JSON Shaper.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/data-cleanup-bundle/",
+   "path": "/tools/data-cleanup-bundle/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/qnlxiy"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "PDF Excel CSV",
+    "cleanup bundle",
+    "ferramentas offline",
+    "herramientas offline",
+    "offline tools",
+    "outils hors ligne",
+    "pack nettoyage",
+    "pacote de limpeza",
+    "paquete de limpieza",
+    "pdf excel csv",
+    "オフライン ツール",
+    "データ整理 セット",
+    "数据清理套装",
+    "离线工具"
+   ]
+  },
+  {
+   "slug": "link-check",
+   "name": "Broken Link Checker",
+   "what": "Check a list of links for status codes, redirects, and broken pages.",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.github.io/tools/link-check/",
+   "path": "/tools/link-check/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per link",
+     "url": "https://apify.com/tidybytetools/broken-link-checker"
+    },
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$7",
+     "url": "https://tidybyte.gumroad.com/l/link-check"
+    },
+    {
+     "place": "GitHub & PyPI",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/link-check-lite"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "apify",
+    "github",
+    "pypi"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/link-check/#try",
+   "cli": [
+    "pipx install link-check-lite",
+    "link-check-lite links.txt"
+   ],
+   "keywords": [
+    "checar links",
+    "comprobar links",
+    "enlaces rotos",
+    "kaputte links",
+    "liens cassés",
+    "links prüfen",
+    "links quebrados",
+    "redirecciones",
+    "redirecionamentos",
+    "redirections",
+    "sitemap",
+    "vérifier liens",
+    "weiterleitungen",
+    "サイトマップ",
+    "リダイレクト",
+    "リンク チェック",
+    "リンク切れ",
+    "失效链接",
+    "检查链接",
+    "网站地图",
+    "重定向"
+   ]
+  },
+  {
+   "slug": "server-pulse",
+   "name": "Server Pulse",
+   "what": "Get a Discord alert when a website or server goes down.",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.github.io/tools/server-pulse/",
+   "path": "/tools/server-pulse/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/cjatbj"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "Discord アラート",
+    "Discord 通知",
+    "alerta de caída",
+    "alerta de queda",
+    "alerte discord",
+    "alerte panne",
+    "ausfall alarm",
+    "aviso discord",
+    "discord benachrichtigung",
+    "monitorar site",
+    "monitoreo de sitio",
+    "surveiller site",
+    "uptime",
+    "website überwachen",
+    "アップタイム",
+    "サイト 監視",
+    "ダウン 通知",
+    "可用性",
+    "宕机提醒",
+    "网站监控"
+   ]
+  },
+  {
+   "slug": "markdown-chunker",
+   "name": "Markdown Chunker for RAG",
+   "what": "Split Markdown into chunks for AI search, with heading paths kept.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/markdown-chunker/",
+   "path": "/tools/markdown-chunker/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0001 per chunk",
+     "url": "https://apify.com/tidybytetools/markdown-rag-chunker"
+    },
+    {
+     "place": "GitHub & PyPI",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/md-chunk-lite"
+    }
+   ],
+   "places": [
+    "apify",
+    "github",
+    "pypi"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/markdown-chunker/#try",
+   "cli": [
+    "pipx install md-chunk-lite",
+    "md-chunk-lite guide.md -o -"
+   ],
+   "keywords": [
+    "AI 检索",
+    "AI 検索",
+    "Markdown 分割",
+    "RAG",
+    "RAG チャンク",
+    "RAG 分块",
+    "chunks para ia",
+    "chunks pour ia",
+    "dividir markdown",
+    "découper markdown",
+    "ki suche",
+    "markdown teilen",
+    "morceaux rag",
+    "pedaços rag",
+    "rag",
+    "rag chunks",
+    "trozos rag",
+    "拆分 Markdown"
+   ]
+  },
+  {
+   "slug": "gif-forge",
+   "name": "GIF Forge",
+   "what": "Turn a folder of videos into small, sharp GIFs, offline.",
+   "category": "media",
+   "category_label": "Images & video",
+   "url": "https://tidybytetools.github.io/tools/gif-forge/",
+   "path": "/tools/gif-forge/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$7",
+     "url": "https://tidybyte.gumroad.com/l/vjbsqs"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "GIF 作成",
+    "enlever fond",
+    "faire des gif",
+    "fazer gifs",
+    "gifs erstellen",
+    "hacer gifs",
+    "hintergrund entfernen",
+    "hors ligne",
+    "offline",
+    "quitar fondo",
+    "remover fundo",
+    "video a gif",
+    "video para gif",
+    "video vers gif",
+    "video zu gif",
+    "オフライン",
+    "制作 GIF",
+    "動画 を GIF",
+    "去除背景",
+    "离线",
+    "背景削除",
+    "视频转 GIF"
+   ]
+  },
+  {
+   "slug": "n8n-data-cleanup-pack",
+   "name": "n8n Data Cleanup Pack",
+   "what": "9 n8n workflows for messy CSVs, leads, invoices, sheets, and uptime alerts.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-data-cleanup-pack/",
+   "path": "/tools/n8n-data-cleanup-pack/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For n8n",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-cleanup-sampler"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: prompts and reliability",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: n8n Builder Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "alertas uptime",
+    "alertes uptime",
+    "automatisation n8n",
+    "automatización n8n",
+    "automação n8n",
+    "csv in n8n",
+    "flujos n8n",
+    "flux n8n",
+    "fluxos n8n",
+    "limpar csv n8n",
+    "limpiar csv n8n",
+    "n8n CSV 整理",
+    "n8n automatisierung",
+    "n8n workflows",
+    "n8n ワークフロー",
+    "n8n 工作流",
+    "n8n 清理 CSV",
+    "n8n 自动化",
+    "n8n 自動化",
+    "nettoyer csv n8n",
+    "uptime alerts",
+    "可用性提醒",
+    "稼働監視"
+   ]
+  },
+  {
+   "slug": "n8n-cleanup-sampler",
+   "name": "n8n Cleanup Sampler",
+   "what": "2 free n8n workflows from the Data Cleanup Pack: CSV cleanup and uptime alerts.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-cleanup-sampler/",
+   "path": "/tools/n8n-cleanup-sampler/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-cleanup-sampler"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full data cleanup pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: prompts and reliability",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: n8n Builder Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "alertas uptime",
+    "alertes uptime",
+    "amostra n8n",
+    "csv in n8n",
+    "limpar csv n8n",
+    "limpiar csv n8n",
+    "muestra n8n",
+    "n8n CSV",
+    "n8n gratis",
+    "n8n gratuit",
+    "n8n kostenlos",
+    "n8n sample",
+    "n8n サンプル",
+    "n8n 样例",
+    "n8n 清理 CSV",
+    "n8n 無料",
+    "nettoyer csv n8n",
+    "uptime alerts",
+    "échantillon n8n",
+    "免费 n8n",
+    "可用性提醒",
+    "稼働監視"
+   ]
+  },
+  {
+   "slug": "n8n-prompt-reliability-pack",
+   "name": "n8n Prompt + Reliability Pack",
+   "what": "12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-prompt-reliability-pack/",
+   "path": "/tools/n8n-prompt-reliability-pack/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For n8n",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free data-cleanup sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-cleanup-sampler"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: n8n Builder Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "csv-char-fix",
+   "name": "csv-char-fix",
+   "what": "Fix weird characters like Ã© and â€™ in CSV and text files.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/csv-char-fix/",
+   "path": "/tools/csv-char-fix/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$1",
+     "url": "https://tidybyte.gumroad.com/l/csv-char-fix"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/csv-char-fix/#try",
+   "cli": null,
+   "keywords": [
+    "UTF-8 CSV",
+    "accents cassés",
+    "arreglar caractères",
+    "corriger caractères",
+    "corrigir caractères",
+    "kaputte umlaute",
+    "letras quebradas",
+    "letras rotas",
+    "mojibake",
+    "utf-8 csv",
+    "zeichen reparieren",
+    "修复乱码",
+    "壊れた文字",
+    "奇怪字符",
+    "文字化け 修正"
+   ]
+  },
+  {
+   "slug": "csv-split",
+   "name": "csv-split",
+   "what": "Split a big CSV into smaller files. Every new file keeps the header.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/csv-split/",
+   "path": "/tools/csv-split/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$1",
+     "url": "https://tidybyte.gumroad.com/l/csv-split"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "CSV を分ける",
+    "CSV 分割",
+    "archivos más chicos",
+    "arquivos menores",
+    "csv nach spalte",
+    "csv par colonne",
+    "csv por columna",
+    "csv por coluna",
+    "csv splitten",
+    "csv teilen",
+    "dividir csv",
+    "diviser csv",
+    "découper csv",
+    "fichiers plus petits",
+    "kleinere dateien",
+    "partir csv",
+    "切割 CSV",
+    "列で分割",
+    "小さいファイル",
+    "小文件",
+    "拆分 CSV",
+    "按列拆分"
+   ]
+  },
+  {
+   "slug": "regex-pack",
+   "name": "Regex Pack for Messy Data",
+   "what": "49 ready-to-use regex patterns for emails, phones, dates, money, and more.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/regex-pack/",
+   "path": "/tools/regex-pack/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$2",
+     "url": "https://tidybyte.gumroad.com/l/regex-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: 8 dev cheat sheets",
+     "price": "$3",
+     "url": "https://tidybyte.gumroad.com/l/dev-cheat-sheets"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "motifs regex",
+    "padrões regex",
+    "patrones regex",
+    "regex datas",
+    "regex dates",
+    "regex datum",
+    "regex e-mail",
+    "regex email",
+    "regex fechas",
+    "regex muster",
+    "regex telefon",
+    "regex telefone",
+    "regex telephone",
+    "regex teléfono",
+    "メール 正規表現",
+    "日付 正規表現",
+    "日期正则",
+    "正则表达式",
+    "正規表現 パターン",
+    "电话正则",
+    "邮箱正则",
+    "電話 正規表現"
+   ]
+  },
+  {
+   "slug": "dev-cheat-sheets",
+   "name": "Dev Cheat Sheets",
+   "what": "8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/dev-cheat-sheets/",
+   "path": "/tools/dev-cheat-sheets/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$3",
+     "url": "https://tidybyte.gumroad.com/l/dev-cheat-sheets"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: All Tidy Byte Agent Packs",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "claude-data-skills",
+   "name": "CSV Skills for Claude Code",
+   "what": "4 Claude Code skills that profile, diff, fix, and split CSV files on your computer.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/claude-data-skills/",
+   "path": "/tools/claude-data-skills/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$3",
+     "url": "https://tidybyte.gumroad.com/l/claude-data-skills"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Bigger pack: 8 data skills",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/agent-data-skills"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: AGENTS.md starter pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/agents-md-starter-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Ship-Ready Skills Pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "CSV プロファイル",
+    "CSV 对比",
+    "CSV 差分",
+    "CSV 概览",
+    "Claude Code CSV",
+    "Claude スキル",
+    "Claude 技能",
+    "claude code csv",
+    "claude skills",
+    "csv diff",
+    "csv profil",
+    "diff csv",
+    "diff de csv",
+    "habilidades claude",
+    "perfil de csv",
+    "profil csv",
+    "skills claude"
+   ]
+  },
+  {
+   "slug": "agent-data-skills",
+   "name": "Agent Data Skills Pack",
+   "what": "8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/agent-data-skills/",
+   "path": "/tools/agent-data-skills/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/agent-data-skills"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free skill sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/json-repair-skill-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Ship-Ready Skills Pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: All Tidy Byte Agent Packs",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "agents-md-starter-pack",
+   "name": "AGENTS.md Starter Pack",
+   "what": "12 instruction files that tell Codex, Cursor, and Claude Code how your project works.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/agents-md-starter-pack/",
+   "path": "/tools/agents-md-starter-pack/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/agents-md-starter-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Ship-Ready Skills Pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free skill sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/json-repair-skill-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Dev OS in Claude Code",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/dev-os-claude-code"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Agent Cost Saver",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-cost-saver"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: All Tidy Byte Agent Packs",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "ship-ready-skills-pack",
+   "name": "Ship-Ready Skills Pack",
+   "what": "10 tested agent skills that make Claude Code, Cursor, and Codex prove the work before they say done.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/ship-ready-skills-pack/",
+   "path": "/tools/ship-ready-skills-pack/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free sample skill",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/verify-before-done-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Dev OS in Claude Code",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/dev-os-claude-code"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Agent Cost Saver",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-cost-saver"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: All Tidy Byte Agent Packs",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Anti-Slop Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-kit"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "verify-before-done-free",
+   "name": "Verify Before Done",
+   "what": "A free agent skill that makes Claude Code, Cursor, and Codex run your real tests before they say done.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/verify-before-done-free/",
+   "path": "/tools/verify-before-done-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/verify-before-done-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full 10-skill pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Agent Cost Saver",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-cost-saver"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Anti-Slop Rules",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-rules-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "agent-cost-saver",
+   "name": "Agent Cost Saver",
+   "what": "A free guide and 4 scripts to cut Claude Code, Cursor, and Codex token costs.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/agent-cost-saver/",
+   "path": "/tools/agent-cost-saver/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/agent-cost-saver"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free guide",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-cost-saver"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Ship-Ready Skills Pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: AGENTS.md starter pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/agents-md-starter-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Dev OS in Claude Code",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/dev-os-claude-code"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Anti-Slop Rules",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-rules-free"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "dev-os-claude-code",
+   "name": "Dev OS in Claude Code",
+   "what": "15 skills, 5 subagents, and 4 safety hooks that turn a Claude Code day into a repeatable loop.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/dev-os-claude-code/",
+   "path": "/tools/dev-os-claude-code/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/dev-os-claude-code"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Agent Cost Saver",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-cost-saver"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Ship-Ready Skills Pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/ship-ready-skills-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: All Tidy Byte Agent Packs",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: Anti-Slop Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-kit"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "anti-slop-kit",
+   "name": "Anti-Slop Kit",
+   "what": "A tested checker, 4 skills, hooks, and CI that keep AI-written READMEs, docs, commits, and PR text plain.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/anti-slop-kit/",
+   "path": "/tools/anti-slop-kit/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-kit"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Anti-Slop Rules",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-rules-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: All Tidy Byte Agent Packs",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "anti-slop-rules-free",
+   "name": "Anti-Slop Rules",
+   "what": "Free: 12 plain-writing rules and a de-slop skill for Claude Code, Cursor, and Codex.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/anti-slop-rules-free/",
+   "path": "/tools/anti-slop-rules-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/anti-slop-rules"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free rules",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-rules-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full Anti-Slop Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-kit"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "all-agent-packs",
+   "name": "All Tidy Byte Agent Packs",
+   "what": "12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/all-agent-packs/",
+   "path": "/tools/all-agent-packs/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "The bundle",
+     "price": "$19",
+     "url": "https://tidybyte.gumroad.com/l/all-agent-packs"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Anti-Slop Rules",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/anti-slop-rules-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Agent Cost Saver",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-cost-saver"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "n8n-lint-free",
+   "name": "n8n Lint",
+   "what": "A free 27-rule linter and node lookup for n8n workflow JSON.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-lint-free/",
+   "path": "/tools/n8n-lint-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/n8n-lint"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free linter",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-lint-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full n8n Builder Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/n8n-lint-free/#try",
+   "cli": [
+    "git clone https://github.com/tidybytetools/n8n-lint",
+    "cd n8n-lint/skills/n8n-lint/scripts",
+    "python3 n8n_lint.py workflow.json"
+   ],
+   "keywords": []
+  },
+  {
+   "slug": "n8n-builder-kit-claude-code",
+   "name": "n8n Builder Kit for Claude Code",
+   "what": "3 skills, a 27-rule linter, and a node lookup so AI agents write n8n workflows that import and run.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-builder-kit-claude-code/",
+   "path": "/tools/n8n-builder-kit-claude-code/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: n8n Lint",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-lint-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Also: n8n Data Cleanup Pack",
+     "price": "From $1",
+     "url": "https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "production-readiness-lite-free",
+   "name": "Production Readiness Lite",
+   "what": "A free 15-check release scanner and a go or no-go sheet.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/production-readiness-lite-free/",
+   "path": "/tools/production-readiness-lite-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/production-readiness-lite"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free scanner",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/production-readiness-lite-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full Production Readiness Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/production-readiness-kit"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "production-readiness-kit",
+   "name": "Production Readiness Kit",
+   "what": "A read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/production-readiness-kit/",
+   "path": "/tools/production-readiness-kit/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/production-readiness-kit"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Production Readiness Lite",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/production-readiness-lite-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "n8n-ai-workflows-free",
+   "name": "n8n AI Workflows (free)",
+   "what": "Three n8n AI workflows you can import and run now, with no accounts and demo mode on.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/n8n-ai-workflows-free/",
+   "path": "/tools/n8n-ai-workflows-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-ai-workflows-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full n8n AI Workflow Pack",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "n8n-ai-workflow-pack",
+   "name": "n8n AI Workflow Pack",
+   "what": "Eight n8n AI workflows you can import and run with no accounts, each run in a real n8n.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/n8n-ai-workflow-pack/",
+   "path": "/tools/n8n-ai-workflow-pack/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For n8n",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: n8n AI Workflows",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-ai-workflows-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "claude-code-commands-free",
+   "name": "Claude Code Commands (free)",
+   "what": "Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/claude-code-commands-free/",
+   "path": "/tools/claude-code-commands-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/claude-code-commands"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free commands",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/claude-code-commands-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full Cookbook",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/claude-code-commands-cookbook"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "claude-code-commands-cookbook",
+   "name": "Claude Code Commands Cookbook",
+   "what": "Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/claude-code-commands-cookbook/",
+   "path": "/tools/claude-code-commands-cookbook/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/claude-code-commands-cookbook"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Claude Code Commands",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/claude-code-commands-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "agent-safety-lite-free",
+   "name": "Agent Safety Lite (free)",
+   "what": "A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.",
+   "category": "safety",
+   "category_label": "Agent safety",
+   "url": "https://tidybytetools.github.io/tools/agent-safety-lite-free/",
+   "path": "/tools/agent-safety-lite-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/agent-safety-lite"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-safety-lite-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full Agent Safety Kit",
+     "price": "$12",
+     "url": "https://tidybyte.gumroad.com/l/agent-safety-kit"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "agent-safety-kit",
+   "name": "Agent Safety Kit",
+   "what": "A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.",
+   "category": "safety",
+   "category_label": "Agent safety",
+   "url": "https://tidybytetools.github.io/tools/agent-safety-kit/",
+   "path": "/tools/agent-safety-kit/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$12",
+     "url": "https://tidybyte.gumroad.com/l/agent-safety-kit"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Agent Safety Lite",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/agent-safety-lite-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "root-cause-lite-free",
+   "name": "Root Cause Lite (free)",
+   "what": "A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/root-cause-lite-free/",
+   "path": "/tools/root-cause-lite-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/root-cause-lite-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full Root Cause Kit",
+     "price": "$12",
+     "url": "https://tidybyte.gumroad.com/l/root-cause-kit"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "root-cause-kit",
+   "name": "Root Cause Kit",
+   "what": "Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/root-cause-kit/",
+   "path": "/tools/root-cause-kit/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For your computer",
+     "price": "$12",
+     "url": "https://tidybyte.gumroad.com/l/root-cause-kit"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Root Cause Lite",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/root-cause-lite-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "n8n-harden-free",
+   "name": "n8n Harden (free)",
+   "what": "A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-harden-free/",
+   "path": "/tools/n8n-harden-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free source (MIT)",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/n8n-harden-lite"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-harden-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Full Hardening Pack",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-harden-pack"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "github"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "n8n-harden-pack",
+   "name": "n8n Production Hardening Pack",
+   "what": "Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.",
+   "category": "n8n",
+   "category_label": "n8n workflows",
+   "url": "https://tidybytetools.github.io/tools/n8n-harden-pack/",
+   "path": "/tools/n8n-harden-pack/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For n8n",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/n8n-harden-pack"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: n8n Harden",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/n8n-harden-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "base64-lite",
+   "name": "Base64 Encode & Decode",
+   "what": "Encode or decode Base64 for text and local files, on your computer.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/base64-lite/",
+   "path": "/tools/base64-lite/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/base64-lite"
+    },
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per unique item",
+     "url": "https://apify.com/tidybytetools/base64-encode-decode"
+    }
+   ],
+   "places": [
+    "apify",
+    "github"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/base64-lite/#try",
+   "cli": [
+    "pipx install base64-lite",
+    "base64-lite input.txt"
+   ],
+   "keywords": [
+    "Base64",
+    "Base64 エンコード",
+    "Base64 デコード",
+    "Base64 编码",
+    "Base64 解码",
+    "base64",
+    "base64 dekodieren",
+    "base64 kodieren",
+    "codificar base64",
+    "data URI",
+    "data uri",
+    "decodificar base64",
+    "décoder base64",
+    "encoder base64"
+   ]
+  },
+  {
+   "slug": "json-repair-lite",
+   "name": "JSON Repair",
+   "what": "Repair broken or incomplete JSON, including output from language models.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/json-repair-lite/",
+   "path": "/tools/json-repair-lite/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/json-repair-lite"
+    },
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per document",
+     "url": "https://apify.com/tidybytetools/json-repair"
+    }
+   ],
+   "places": [
+    "apify",
+    "github"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/json-repair-lite/#try",
+   "cli": [
+    "pipx install json-repair-lite",
+    "json-repair-lite broken.json"
+   ],
+   "keywords": [
+    "JSON 修復",
+    "JSON 修正",
+    "LLM JSON",
+    "arreglar json",
+    "consertar json",
+    "corriger json",
+    "json casse",
+    "json d'un modèle",
+    "json de um modelo",
+    "json de un modelo",
+    "json fixen",
+    "json quebrado",
+    "json reparieren",
+    "json roto",
+    "kaputtes json",
+    "llm json",
+    "reparar json",
+    "réparer json",
+    "修复 JSON",
+    "壊れた JSON",
+    "损坏的 JSON",
+    "整理 JSON",
+    "模型输出 JSON"
+   ]
+  },
+  {
+   "slug": "hash-lite",
+   "name": "Hash & Checksum",
+   "what": "Hash text or local files with SHA-256, SHA-1, MD5, and optional SHA-512.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/hash-lite/",
+   "path": "/tools/hash-lite/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "GitHub",
+     "label": "Free lite",
+     "price": "Free",
+     "url": "https://github.com/tidybytetools/hash-lite"
+    },
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per unique input",
+     "url": "https://apify.com/tidybytetools/hash-checksum"
+    }
+   ],
+   "places": [
+    "apify",
+    "github"
+   ],
+   "try_in_browser": "https://tidybytetools.github.io/tools/hash-lite/#try",
+   "cli": [
+    "pipx install git+https://github.com/tidybytetools/hash-lite",
+    "hash-lite input.bin"
+   ],
+   "keywords": [
+    "MD5",
+    "SHA-1",
+    "SHA-256 ハッシュ",
+    "SHA-256 哈希",
+    "checksum",
+    "hash sha-256",
+    "md5",
+    "sha-1",
+    "somme de contrôle",
+    "チェックサム",
+    "校验和"
+   ]
+  },
+  {
+   "slug": "email-verifier",
+   "name": "Email Verifier",
+   "what": "Check email lists in bulk before you send.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/email-verifier/",
+   "path": "/tools/email-verifier/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.002 per email",
+     "url": null
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "website-contact-finder",
+   "name": "Website Contact Finder",
+   "what": "Find public emails, phones and social links on company websites.",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.github.io/tools/website-contact-finder/",
+   "path": "/tools/website-contact-finder/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.004 per website",
+     "url": null
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "dataset-merge-dedupe",
+   "name": "Dataset Merge & Dedupe",
+   "what": "Combine datasets, CSV and JSON into one list without duplicates.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/dataset-merge-dedupe/",
+   "path": "/tools/dataset-merge-dedupe/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0002 per row kept",
+     "url": null
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "simple-budget-free",
+   "name": "Simple Monthly Budget",
+   "what": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.github.io/tools/simple-budget-free/",
+   "path": "/tools/simple-budget-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free one-page budget",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/simple-budget-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Paycheck Budget Planner 2027",
+     "price": "$7",
+     "url": "https://tidybyte.gumroad.com/l/paycheck-budget-planner"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "paycheck-budget-planner",
+   "name": "Paycheck Budget Planner 2027",
+   "what": "Plan each paycheck, log what you spend, and see the month you will be debt-free.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.github.io/tools/paycheck-budget-planner/",
+   "path": "/tools/paycheck-budget-planner/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For Excel or Google Sheets",
+     "price": "$7",
+     "url": "https://tidybyte.gumroad.com/l/paycheck-budget-planner"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Simple Monthly Budget",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/simple-budget-free"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "simple-invoice-free",
+   "name": "Simple Invoice Template",
+   "what": "A free invoice that does the math, plus a small log that shows who still owes you.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.github.io/tools/simple-invoice-free/",
+   "path": "/tools/simple-invoice-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free invoice",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/simple-invoice-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Freelancer Money Kit 2027",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/freelancer-money-kit"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "freelancer-money-kit",
+   "name": "Freelancer Money Kit 2027",
+   "what": "Invoices, late payments, expenses, miles and monthly profit in one file.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.github.io/tools/freelancer-money-kit/",
+   "path": "/tools/freelancer-money-kit/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For Excel or Google Sheets",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/freelancer-money-kit"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Simple Invoice",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/simple-invoice-free"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "ats-resume-free",
+   "name": "ATS Resume Template",
+   "what": "A free one-column resume, a matching cover letter, and a 9-point checklist.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.github.io/tools/ats-resume-free/",
+   "path": "/tools/ats-resume-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free resume + letter",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/ats-resume-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Job Search Kit",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/job-search-kit"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "job-search-kit",
+   "name": "Job Search Kit",
+   "what": "4 resume layouts, 3 cover letters, interview prep, and a job application tracker.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.github.io/tools/job-search-kit/",
+   "path": "/tools/job-search-kit/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For Word, Google Docs and Excel",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/job-search-kit"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: ATS Resume Template",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/ats-resume-free"
+    }
+   ],
+   "places": [
+    "gumroad",
+    "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "k-math-sample-free",
+   "name": "K–2 Math Sample",
+   "what": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",
+   "category": "school",
+   "category_label": "School printables",
+   "url": "https://tidybytetools.github.io/tools/k-math-sample-free/",
+   "path": "/tools/k-math-sample-free/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free 10-page sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/k-math-sample-free"
+    },
+    {
+     "place": "Gumroad",
+     "label": "K–2 Math Practice Pack",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/k2-math-practice"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "k2-math-practice",
+   "name": "K–2 Math Practice Pack",
+   "what": "120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.",
+   "category": "school",
+   "category_label": "School printables",
+   "url": "https://tidybytetools.github.io/tools/k2-math-practice/",
+   "path": "/tools/k2-math-practice/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Printable PDF pack",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/k2-math-practice"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: K–2 Math Sample",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/k-math-sample-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "html-table-extractor",
+   "name": "HTML Table Extractor",
+   "what": "Pull tables from web pages into CSV and JSON.",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.github.io/tools/html-table-extractor/",
+   "path": "/tools/html-table-extractor/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0005 per data row",
+     "url": "https://apify.com/tidybytetools/html-table-extractor"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "HTML を CSV",
+    "HTML を JSON",
+    "HTML 表 抽出",
+    "HTML 转 CSV",
+    "HTML 转 JSON",
+    "extraer tablas html",
+    "extrair tabelas html",
+    "extraire tableaux html",
+    "html a csv",
+    "html a json",
+    "html nach csv",
+    "html nach json",
+    "html para csv",
+    "html para json",
+    "html tabellen extrahieren",
+    "html vers csv",
+    "html vers json",
+    "tabelas de uma página",
+    "tablas de una web",
+    "tableaux d'une page",
+    "web tabellen",
+    "ウェブ テーブル",
+    "提取 HTML 表格",
+    "网页表格"
+   ]
+  },
+  {
+   "slug": "llm-token-counter",
+   "name": "LLM Token Counter",
+   "what": "Count tokens and estimate cost for GPT, Claude, and Gemini.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/llm-token-counter/",
+   "path": "/tools/llm-token-counter/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0005 per unique text",
+     "url": "https://apify.com/tidybytetools/llm-token-counter"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "Claude token",
+    "Claude トークン",
+    "GPT token",
+    "GPT トークン",
+    "LLM 費用",
+    "LLM 费用",
+    "claude tokens",
+    "compter tokens",
+    "contar tokens",
+    "costo de llm",
+    "coût llm",
+    "custo de llm",
+    "gpt tokens",
+    "llm kosten",
+    "tokens claude",
+    "tokens gpt",
+    "tokens zählen",
+    "トークン カウント",
+    "统计 token"
+   ]
+  },
+  {
+   "slug": "json-to-csv",
+   "name": "JSON to CSV Converter",
+   "what": "Flatten nested JSON or JSON Lines into a CSV table.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/json-to-csv/",
+   "path": "/tools/json-to-csv/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0001 per row",
+     "url": "https://apify.com/tidybytetools/json-to-csv-flattener"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "JSON Lines を CSV",
+    "JSON Lines 转 CSV",
+    "JSON を CSV",
+    "JSON 平坦化",
+    "JSON 转 CSV",
+    "achatar json",
+    "aplanar json",
+    "aplatir json",
+    "json a csv",
+    "json anidado",
+    "json aninhado",
+    "json flach machen",
+    "json imbriqué",
+    "json lines a csv",
+    "json lines para csv",
+    "json lines vers csv",
+    "json lines zu csv",
+    "json para csv",
+    "json vers csv",
+    "json zu csv",
+    "verschachteltes json",
+    "入れ子 JSON",
+    "展平 JSON",
+    "嵌套 JSON"
+   ]
+  },
+  {
+   "slug": "csv-encoding-fixer",
+   "name": "CSV Encoding Fixer",
+   "what": "Fix broken characters in CSV files and split large files.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/csv-encoding-fixer/",
+   "path": "/tools/csv-encoding-fixer/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.01 per file",
+     "url": "https://apify.com/tidybytetools/csv-encoding-fixer-splitter"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "CSV 乱码",
+    "CSV 分割",
+    "CSV 文字コード 修正",
+    "CSV 文字化け",
+    "Excel UTF-8",
+    "arreglar encoding csv",
+    "corriger encodage csv",
+    "corrigir encoding csv",
+    "csv encoding reparieren",
+    "csv teilen",
+    "dividir csv",
+    "découper csv",
+    "mojibake csv",
+    "partir csv",
+    "utf-8 excel",
+    "修复 CSV 编码",
+    "拆分 CSV"
+   ]
+  },
+  {
+   "slug": "json-schema-validator",
+   "name": "JSON Schema Validator",
+   "what": "Check JSON documents against a schema and see what failed.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/json-schema-validator/",
+   "path": "/tools/json-schema-validator/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per document",
+     "url": "https://apify.com/tidybytetools/json-schema-validator"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "JSON Schema 検証",
+    "JSON スキーマ",
+    "JSON バリデーション",
+    "JSON 模式",
+    "Schema 错误",
+    "erreurs de schema",
+    "errores de schema",
+    "erros de schema",
+    "esquema json",
+    "json schema",
+    "json schema prüfen",
+    "json validieren",
+    "schema fehler",
+    "schema json",
+    "validar json",
+    "validar json schema",
+    "valider json",
+    "valider json schema",
+    "スキーマ エラー",
+    "校验 JSON Schema",
+    "验证 JSON"
+   ]
+  },
+  {
+   "slug": "link-preview",
+   "name": "Link Preview",
+   "what": "Pull the title, description, and image from a web page.",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.github.io/tools/link-preview/",
+   "path": "/tools/link-preview/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.002 per page",
+     "url": "https://apify.com/tidybytetools/link-preview"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "Open Graph",
+    "Twitter Card",
+    "Twitterカード",
+    "aperçu de lien",
+    "balises meta",
+    "link vorschau",
+    "meta tags",
+    "meta 标签",
+    "open graph",
+    "prévia de link",
+    "twitter card",
+    "vista prévia de enlace",
+    "メタタグ",
+    "リンク プレビュー",
+    "链接预览"
+   ]
+  },
+  {
+   "slug": "language-detector",
+   "name": "Language Detector",
+   "what": "Detect the language of a text, offline, with a confidence score.",
+   "category": "ai",
+   "category_label": "AI / RAG",
+   "url": "https://tidybytetools.github.io/tools/language-detector/",
+   "path": "/tools/language-detector/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0008 per unique text",
+     "url": "https://apify.com/tidybytetools/language-detector"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "ISO 言語コード",
+    "ISO 语言代码",
+    "code iso langue",
+    "código iso de idioma",
+    "código iso idioma",
+    "detectar idioma",
+    "détecter la langue",
+    "hors ligne",
+    "idioma de um texto",
+    "idioma de un texto",
+    "iso sprachcode",
+    "langue d'un texte",
+    "offline",
+    "sprache erkennen",
+    "textsprache",
+    "オフライン",
+    "テキストの言語",
+    "文本语言",
+    "离线",
+    "言語判定",
+    "语言检测"
+   ]
+  },
+  {
+   "slug": "date-timezone",
+   "name": "Date & Timezone Normalizer",
+   "what": "Turn messy dates into a timezone you choose, as ISO 8601.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.github.io/tools/date-timezone/",
+   "path": "/tools/date-timezone/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.001 per date",
+     "url": "https://apify.com/tidybytetools/date-timezone-normalizer"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": [
+    "ISO 8601",
+    "analyser dates",
+    "daten normalisieren",
+    "daten parsen",
+    "fuseau horaire",
+    "fuso horário",
+    "interpretar datas",
+    "iso 8601",
+    "normaliser dates",
+    "normalizar datas",
+    "normalizar fechas",
+    "parsear fechas",
+    "zeitzone",
+    "zona horaria",
+    "タイムゾーン",
+    "日付 正規化",
+    "日付 解析",
+    "时区转换",
+    "规范化日期",
+    "解析日期"
+   ]
+  }
+ ]
+}

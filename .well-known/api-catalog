@@ -1,0 +1,61 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://tidybytetools.github.io/openapi.json",
+      "service-desc": [
+        {
+          "href": "https://tidybytetools.github.io/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://tidybytetools.github.io/connect/",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://tidybytetools.tidybytetools.workers.dev/",
+      "service-desc": [
+        {
+          "href": "https://tidybytetools.tidybytetools.workers.dev/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://tidybytetools.github.io/api/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://tidybytetools.tidybytetools.workers.dev/v1/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://tidybytetools.github.io/",
+      "item": [
+        {
+          "href": "https://tidybytetools.github.io/tools.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://tidybytetools.github.io/catalog.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://tidybytetools.github.io/.well-known/mcp.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://tidybytetools.github.io/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    }
+  ]
+}
