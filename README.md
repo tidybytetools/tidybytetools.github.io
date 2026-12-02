@@ -4,6 +4,8 @@ This is the public homepage for [Tidy Byte Tools](https://tidybytetools.github.i
 
 Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [https://tidybytetools.github.io/try/](https://tidybytetools.github.io/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [https://tidybytetools.github.io/find/](https://tidybytetools.github.io/find/).
 
+Pay-per-use cloud tools are on [Apify](https://apify.com/tidybytetools?ref=readme).
+
 Machine-readable: [tools.json](https://tidybytetools.github.io/tools.json), [catalog.json](https://tidybytetools.github.io/catalog.json), [llms.txt](https://tidybytetools.github.io/llms.txt), [/.well-known/mcp.json](https://tidybytetools.github.io/.well-known/mcp.json), [/.well-known/api-catalog](https://tidybytetools.github.io/.well-known/api-catalog) and [openapi.json](https://tidybytetools.github.io/openapi.json).
 
 ## Rebuild
