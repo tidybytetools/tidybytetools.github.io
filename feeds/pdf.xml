@@ -2,28 +2,28 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Tidy Byte Tools — PDF &amp; docs</title>
-    <link>https://tidybytetools.github.io/feeds/pdf.xml</link>
+    <link>https://tidybytetools.com/feeds/pdf.xml</link>
     <description>Templates and tools in PDF &amp; docs.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
-    <atom:link href="https://tidybytetools.github.io/feeds/pdf.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://tidybytetools.com/feeds/pdf.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>PDF Table Pull</title>
-      <link>https://tidybytetools.github.io/tools/pdf-table-pull/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/pdf-table-pull/</guid>
+      <link>https://tidybytetools.com/tools/pdf-table-pull/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/pdf-table-pull/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>Pull tables out of PDFs into Excel, CSV, or JSON.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/pdf-table-pull.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/pdf-table-pull.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
     </item>
     <item>
       <title>Doc to Markdown</title>
-      <link>https://tidybytetools.github.io/tools/doc2md/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/doc2md/</guid>
+      <link>https://tidybytetools.com/tools/doc2md/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/doc2md/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn PDFs, Word files, and web pages into clean Markdown.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/doc2md.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/doc2md.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
     </item>
   </channel>
 </rss>

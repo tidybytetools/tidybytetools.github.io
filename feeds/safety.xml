@@ -2,28 +2,28 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Tidy Byte Tools — Agent safety</title>
-    <link>https://tidybytetools.github.io/feeds/safety.xml</link>
+    <link>https://tidybytetools.com/feeds/safety.xml</link>
     <description>Templates and tools in Agent safety.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
-    <atom:link href="https://tidybytetools.github.io/feeds/safety.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://tidybytetools.com/feeds/safety.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Agent Safety Lite (free)</title>
-      <link>https://tidybytetools.github.io/tools/agent-safety-lite-free/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/agent-safety-lite-free/</guid>
+      <link>https://tidybytetools.com/tools/agent-safety-lite-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/agent-safety-lite-free/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/agent-safety-lite-free.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/agent-safety-lite-free.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/agent-safety-lite-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/agent-safety-lite-free.png" medium="image" />
     </item>
     <item>
       <title>Agent Safety Kit</title>
-      <link>https://tidybytetools.github.io/tools/agent-safety-kit/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/agent-safety-kit/</guid>
+      <link>https://tidybytetools.com/tools/agent-safety-kit/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/agent-safety-kit/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/agent-safety-kit.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/agent-safety-kit.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/agent-safety-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/agent-safety-kit.png" medium="image" />
     </item>
   </channel>
 </rss>

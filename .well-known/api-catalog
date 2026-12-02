@@ -1,16 +1,16 @@
 {
   "linkset": [
     {
-      "anchor": "https://tidybytetools.github.io/openapi.json",
+      "anchor": "https://tidybytetools.com/openapi.json",
       "service-desc": [
         {
-          "href": "https://tidybytetools.github.io/openapi.json",
+          "href": "https://tidybytetools.com/openapi.json",
           "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://tidybytetools.github.io/connect/",
+          "href": "https://tidybytetools.com/connect/",
           "type": "text/html"
         }
       ]
@@ -25,7 +25,7 @@
       ],
       "service-doc": [
         {
-          "href": "https://tidybytetools.github.io/api/",
+          "href": "https://tidybytetools.com/api/",
           "type": "text/html"
         }
       ],
@@ -37,22 +37,22 @@
       ]
     },
     {
-      "anchor": "https://tidybytetools.github.io/",
+      "anchor": "https://tidybytetools.com/",
       "item": [
         {
-          "href": "https://tidybytetools.github.io/tools.json",
+          "href": "https://tidybytetools.com/tools.json",
           "type": "application/json"
         },
         {
-          "href": "https://tidybytetools.github.io/catalog.json",
+          "href": "https://tidybytetools.com/catalog.json",
           "type": "application/json"
         },
         {
-          "href": "https://tidybytetools.github.io/.well-known/mcp.json",
+          "href": "https://tidybytetools.com/.well-known/mcp.json",
           "type": "application/json"
         },
         {
-          "href": "https://tidybytetools.github.io/llms.txt",
+          "href": "https://tidybytetools.com/llms.txt",
           "type": "text/plain"
         }
       ]

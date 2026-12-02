@@ -1,6 +1,6 @@
 {
   "name": "Tidy Byte Tools",
-  "url": "https://tidybytetools.github.io/",
+  "url": "https://tidybytetools.com/",
   "description": "Small tools that clean up messy data. Each one does one job and does it well.",
   "updated": "2026-12-01",
   "api": {
@@ -10,18 +10,18 @@
     "openapi": "https://tidybytetools.tidybytetools.workers.dev/openapi.json",
     "pricing": "https://tidybytetools.tidybytetools.workers.dev/pricing",
     "pricing_json": "https://tidybytetools.tidybytetools.workers.dev/pricing.json",
-    "site_page": "https://tidybytetools.github.io/api/",
+    "site_page": "https://tidybytetools.com/api/",
     "registry": "io.github.tidybytetools/api",
     "note": "Free public JSON API and remote MCP. 50 anonymous calls per IP per UTC day, or 200 with a free key from POST /keys. Paid billing is not live. The Worker OpenAPI is separate from this site's /openapi.json, which describes Apify actors."
   },
-  "catalog": "https://tidybytetools.github.io/catalog.json",
-  "find": "https://tidybytetools.github.io/find/",
-  "try_in_browser": "https://tidybytetools.github.io/try/",
+  "catalog": "https://tidybytetools.com/catalog.json",
+  "find": "https://tidybytetools.com/find/",
+  "try_in_browser": "https://tidybytetools.com/try/",
   "tools": [
     {
       "name": "PDF Table Pull",
       "slug": "pdf-table-pull",
-      "url": "https://tidybytetools.github.io/tools/pdf-table-pull/",
+      "url": "https://tidybytetools.com/tools/pdf-table-pull/",
       "what_it_does": "Pull tables out of PDFs into Excel, CSV, or JSON.",
       "summary": "Copying tables out of a PDF by hand is slow, and pasting them into Excel often wrecks the columns. This tool finds the tables and saves clean rows.",
       "category": "pdf",
@@ -113,7 +113,7 @@
     {
       "name": "Doc to Markdown",
       "slug": "doc2md",
-      "url": "https://tidybytetools.github.io/tools/doc2md/",
+      "url": "https://tidybytetools.com/tools/doc2md/",
       "what_it_does": "Turn PDFs, Word files, and web pages into clean Markdown.",
       "summary": "Get Markdown you can use in notes, docs, or AI apps. Tables stay as Markdown tables. The paid version also writes chunks for AI search.",
       "category": "pdf",
@@ -205,7 +205,7 @@
     {
       "name": "CSV & spreadsheet cleanup",
       "slug": "sheet-scrub",
-      "url": "https://tidybytetools.github.io/tools/sheet-scrub/",
+      "url": "https://tidybytetools.com/tools/sheet-scrub/",
       "what_it_does": "Clean messy CSV and Excel files: dates, phones, emails, and duplicates.",
       "summary": "Got a sheet full of extra spaces, mixed date styles, and repeat rows? These tools tidy the file and give you a clean table back.",
       "category": "data",
@@ -291,7 +291,7 @@
     {
       "name": "JSON Shaper",
       "slug": "json-shaper",
-      "url": "https://tidybytetools.github.io/tools/json-shaper/",
+      "url": "https://tidybytetools.com/tools/json-shaper/",
       "what_it_does": "Turn messy notes, CSV, and Markdown tables into clean JSON.",
       "summary": "Free converters do well with neat CSV. JSON Shaper is for the messy stuff: pasted notes, key: value lists, and tables.",
       "category": "data",
@@ -315,7 +315,7 @@
       "github": "https://github.com/tidybytetools/json-shaper-lite",
       "input": "Notes, a CSV or TSV file, or a Markdown table. Paid also reads app logs.",
       "output": "Typed JSON. Numbers, booleans, and nulls stay as real types.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/json-shaper/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/json-shaper/#try",
       "cli": [
         "pipx install json-shaper-lite",
         "json-shaper-lite input.txt"
@@ -380,7 +380,7 @@
     {
       "name": "Lead Sheet Fixer",
       "slug": "lead-sheet-fixer",
-      "url": "https://tidybytetools.github.io/tools/lead-sheet-fixer/",
+      "url": "https://tidybytetools.com/tools/lead-sheet-fixer/",
       "what_it_does": "Clean a lead list: fix phones, check emails, and merge duplicates.",
       "summary": "Clean the lead list you already have. Phones are formatted, bad emails are flagged, names can be split, and duplicate rows can be merged.",
       "category": "data",
@@ -460,7 +460,7 @@
     {
       "name": "Phone Number Validator",
       "slug": "phone-validator",
-      "url": "https://tidybytetools.github.io/tools/phone-validator/",
+      "url": "https://tidybytetools.com/tools/phone-validator/",
       "what_it_does": "Check phone numbers and format them as E.164, in bulk, offline.",
       "summary": "See if each number is valid and write it in three common formats. The tool also shows country, line type, area, and time zone. It works offline and never calls or texts anyone.",
       "category": "data",
@@ -540,7 +540,7 @@
     {
       "name": "Data Cleanup Bundle",
       "slug": "data-cleanup-bundle",
-      "url": "https://tidybytetools.github.io/tools/data-cleanup-bundle/",
+      "url": "https://tidybytetools.com/tools/data-cleanup-bundle/",
       "what_it_does": "Three desktop tools together: PDF tables, sheet cleanup, and JSON Shaper.",
       "summary": "Get pdf-table-pull, sheet-scrub, and json-shaper in one purchase. Bought one by one they cost at least $26. The bundle is $19, so you save $7.",
       "category": "data",
@@ -614,7 +614,7 @@
     {
       "name": "Broken Link Checker",
       "slug": "link-check",
-      "url": "https://tidybytetools.github.io/tools/link-check/",
+      "url": "https://tidybytetools.com/tools/link-check/",
       "what_it_does": "Check a list of links for status codes, redirects, and broken pages.",
       "summary": "Paste a list, give a sitemap, or scan pages for their links. Get a clear report of what works, what is broken, and where redirects end up.",
       "category": "web",
@@ -644,7 +644,7 @@
       "github": "https://github.com/tidybytetools/link-check-lite",
       "input": "A list of links, a sitemap, or pages to scan for links.",
       "output": "Status code, redirect chain, final URL, and a short report of broken links.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/link-check/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/link-check/#try",
       "cli": [
         "pipx install link-check-lite",
         "link-check-lite links.txt"
@@ -709,7 +709,7 @@
     {
       "name": "Server Pulse",
       "slug": "server-pulse",
-      "url": "https://tidybytetools.github.io/tools/server-pulse/",
+      "url": "https://tidybytetools.com/tools/server-pulse/",
       "what_it_does": "Get a Discord alert when a website or server goes down.",
       "summary": "Server Pulse watches a site or server and sends a Discord message if it goes down. It can also post Stripe and PayPal donation alerts to Discord.",
       "category": "web",
@@ -789,7 +789,7 @@
     {
       "name": "Markdown Chunker for RAG",
       "slug": "markdown-chunker",
-      "url": "https://tidybytetools.github.io/tools/markdown-chunker/",
+      "url": "https://tidybytetools.com/tools/markdown-chunker/",
       "what_it_does": "Split Markdown into chunks for AI search, with heading paths kept.",
       "summary": "Split a Markdown file by heading so each chunk stays on one topic. Code blocks and tables stay whole when they fit. Each chunk keeps its heading path and line numbers. This is plain code, not an AI model, so the same file always gives the same chunks.",
       "category": "ai",
@@ -813,7 +813,7 @@
       "github": "https://github.com/tidybytetools/md-chunk-lite",
       "input": "Markdown or plain text, plus a max chunk size.",
       "output": "JSON lines with text, heading path, line numbers, and an id for each chunk.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/markdown-chunker/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/markdown-chunker/#try",
       "cli": [
         "pipx install md-chunk-lite",
         "md-chunk-lite guide.md -o -"
@@ -878,7 +878,7 @@
     {
       "name": "GIF Forge",
       "slug": "gif-forge",
-      "url": "https://tidybytetools.github.io/tools/gif-forge/",
+      "url": "https://tidybytetools.com/tools/gif-forge/",
       "what_it_does": "Turn a folder of videos into small, sharp GIFs, offline.",
       "summary": "Drop in a folder of clips and get a folder of small, sharp, looping GIFs. It can also remove solid image backgrounds, all on your computer.",
       "category": "media",
@@ -958,7 +958,7 @@
     {
       "name": "n8n Data Cleanup Pack",
       "slug": "n8n-data-cleanup-pack",
-      "url": "https://tidybytetools.github.io/tools/n8n-data-cleanup-pack/",
+      "url": "https://tidybytetools.com/tools/n8n-data-cleanup-pack/",
       "what_it_does": "9 n8n workflows for messy CSVs, leads, invoices, sheets, and uptime alerts.",
       "summary": "Import a file, pick your logins, and run. These workflows clean messy data in n8n, using only the nodes that come with n8n.",
       "category": "n8n",
@@ -1056,7 +1056,7 @@
     {
       "name": "n8n Cleanup Sampler",
       "slug": "n8n-cleanup-sampler",
-      "url": "https://tidybytetools.github.io/tools/n8n-cleanup-sampler/",
+      "url": "https://tidybytetools.com/tools/n8n-cleanup-sampler/",
       "what_it_does": "2 free n8n workflows from the Data Cleanup Pack: CSV cleanup and uptime alerts.",
       "summary": "Try two workflows for free before you buy the full pack. Import a file, follow the setup note inside, and run. No logins are stored in the files.",
       "category": "n8n",
@@ -1154,7 +1154,7 @@
     {
       "name": "n8n Prompt + Reliability Pack",
       "slug": "n8n-prompt-reliability-pack",
-      "url": "https://tidybytetools.github.io/tools/n8n-prompt-reliability-pack/",
+      "url": "https://tidybytetools.com/tools/n8n-prompt-reliability-pack/",
       "what_it_does": "12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.",
       "summary": "Most n8n workflows work on day one and break on day thirty. This pack helps you build faster with AI, and build so a failure is not silent.",
       "category": "n8n",
@@ -1191,7 +1191,7 @@
     {
       "name": "csv-char-fix",
       "slug": "csv-char-fix",
-      "url": "https://tidybytetools.github.io/tools/csv-char-fix/",
+      "url": "https://tidybytetools.com/tools/csv-char-fix/",
       "what_it_does": "Fix weird characters like Ã© and â€™ in CSV and text files.",
       "summary": "Did an export turn José into JosÃ© or it's into itâ€™s? This small script puts the text back the way it should be and saves the file so Excel shows accents right.",
       "category": "data",
@@ -1209,7 +1209,7 @@
       "github": null,
       "input": "A CSV or text file with broken letters such as JosÃ©.",
       "output": "The same file with letters fixed, saved as Excel-friendly UTF-8.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/csv-char-fix/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/csv-char-fix/#try",
       "cli": null,
       "translations": {
         "es": {
@@ -1271,7 +1271,7 @@
     {
       "name": "csv-split",
       "slug": "csv-split",
-      "url": "https://tidybytetools.github.io/tools/csv-split/",
+      "url": "https://tidybytetools.com/tools/csv-split/",
       "what_it_does": "Split a big CSV into smaller files. Every new file keeps the header.",
       "summary": "Use it when a CSV is too big for Excel, too big to upload, or when you want one file per group, like one file per state.",
       "category": "data",
@@ -1351,7 +1351,7 @@
     {
       "name": "Regex Pack for Messy Data",
       "slug": "regex-pack",
-      "url": "https://tidybytetools.github.io/tools/regex-pack/",
+      "url": "https://tidybytetools.com/tools/regex-pack/",
       "what_it_does": "49 ready-to-use regex patterns for emails, phones, dates, money, and more.",
       "summary": "Copy a pattern into your tool, or use the small helper script to check or fix a CSV column. Every pattern comes with examples that are tested in Python and JavaScript.",
       "category": "data",
@@ -1437,7 +1437,7 @@
     {
       "name": "Dev Cheat Sheets",
       "slug": "dev-cheat-sheets",
-      "url": "https://tidybytetools.github.io/tools/dev-cheat-sheets/",
+      "url": "https://tidybytetools.com/tools/dev-cheat-sheets/",
       "what_it_does": "8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.",
       "summary": "You know the command. You just cannot remember the flag. These one-page sheets put the answers where you can see them. Print them, or keep the PDF open.",
       "category": "data",
@@ -1468,7 +1468,7 @@
     {
       "name": "CSV Skills for Claude Code",
       "slug": "claude-data-skills",
-      "url": "https://tidybytetools.github.io/tools/claude-data-skills/",
+      "url": "https://tidybytetools.com/tools/claude-data-skills/",
       "what_it_does": "4 Claude Code skills that profile, diff, fix, and split CSV files on your computer.",
       "summary": "Claude runs a small, tested script and reads the short result, instead of loading a big CSV into the chat line by line. Your data stays on your computer.",
       "category": "ai",
@@ -1566,7 +1566,7 @@
     {
       "name": "Agent Data Skills Pack",
       "slug": "agent-data-skills",
-      "url": "https://tidybytetools.github.io/tools/agent-data-skills/",
+      "url": "https://tidybytetools.com/tools/agent-data-skills/",
       "what_it_does": "8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.",
       "summary": "Each skill is a SKILL.md file plus a small tested Python script that runs on your computer. The agent runs the script and reads a short result, instead of loading a whole file into the chat.",
       "category": "ai",
@@ -1609,7 +1609,7 @@
     {
       "name": "AGENTS.md Starter Pack",
       "slug": "agents-md-starter-pack",
-      "url": "https://tidybytetools.github.io/tools/agents-md-starter-pack/",
+      "url": "https://tidybytetools.com/tools/agents-md-starter-pack/",
       "what_it_does": "12 instruction files that tell Codex, Cursor, and Claude Code how your project works.",
       "summary": "An AGENTS.md file is a plain note that lists your commands, your rules, and how the agent should prove its work. Copy one template, change a few lines, and you are done.",
       "category": "ai",
@@ -1664,7 +1664,7 @@
     {
       "name": "Ship-Ready Skills Pack",
       "slug": "ship-ready-skills-pack",
-      "url": "https://tidybytetools.github.io/tools/ship-ready-skills-pack/",
+      "url": "https://tidybytetools.com/tools/ship-ready-skills-pack/",
       "what_it_does": "10 tested agent skills that make Claude Code, Cursor, and Codex prove the work before they say done.",
       "summary": "AI coding agents are fast, and they also say they are done when the tests never ran. This pack gives the agent 10 skills, 8 with a small Python script, so it works from real output.",
       "category": "ai",
@@ -1719,7 +1719,7 @@
     {
       "name": "Verify Before Done",
       "slug": "verify-before-done-free",
-      "url": "https://tidybytetools.github.io/tools/verify-before-done-free/",
+      "url": "https://tidybytetools.com/tools/verify-before-done-free/",
       "what_it_does": "A free agent skill that makes Claude Code, Cursor, and Codex run your real tests before they say done.",
       "summary": "Your AI coding agent says it is done. Did it run the tests? This free skill finds your real lint, type, test, and build commands, runs them, and shows PASS or FAIL.",
       "category": "ai",
@@ -1762,7 +1762,7 @@
     {
       "name": "Agent Cost Saver",
       "slug": "agent-cost-saver",
-      "url": "https://tidybytetools.github.io/tools/agent-cost-saver/",
+      "url": "https://tidybytetools.com/tools/agent-cost-saver/",
       "what_it_does": "A free guide and 4 scripts to cut Claude Code, Cursor, and Codex token costs.",
       "summary": "Your AI coding agent costs more than it should. Most of the waste comes from a few habits and a few big files. This free pack shows you which ones, then lets you measure before and after.",
       "category": "ai",
@@ -1817,7 +1817,7 @@
     {
       "name": "Dev OS in Claude Code",
       "slug": "dev-os-claude-code",
-      "url": "https://tidybytetools.github.io/tools/dev-os-claude-code/",
+      "url": "https://tidybytetools.com/tools/dev-os-claude-code/",
       "what_it_does": "15 skills, 5 subagents, and 4 safety hooks that turn a Claude Code day into a repeatable loop.",
       "summary": "Claude Code is powerful, but every day starts the same way: re-explain the project, hope it checks its work, hope it does not run something nasty. This kit installs into a project in about 5 minutes.",
       "category": "ai",
@@ -1866,7 +1866,7 @@
     {
       "name": "Anti-Slop Kit",
       "slug": "anti-slop-kit",
-      "url": "https://tidybytetools.github.io/tools/anti-slop-kit/",
+      "url": "https://tidybytetools.com/tools/anti-slop-kit/",
       "what_it_does": "A tested checker, 4 skills, hooks, and CI that keep AI-written READMEs, docs, commits, and PR text plain.",
       "summary": "AI coding agents often write the same way: \"Certainly!\", \"blazing fast\", \"seamless\", \"It's not X, it's Y\", em dashes, and emoji bullets. This kit finds those patterns with a script and gives Claude Code, Cursor, and Codex the rules to write plainly.",
       "category": "ai",
@@ -1903,7 +1903,7 @@
     {
       "name": "Anti-Slop Rules",
       "slug": "anti-slop-rules-free",
-      "url": "https://tidybytetools.github.io/tools/anti-slop-rules-free/",
+      "url": "https://tidybytetools.com/tools/anti-slop-rules-free/",
       "what_it_does": "Free: 12 plain-writing rules and a de-slop skill for Claude Code, Cursor, and Codex.",
       "summary": "Your AI coding agent writes READMEs, commit messages, and PR text. These free rules make it write them plainly, without \"Certainly!\", \"blazing fast\", or emoji bullets.",
       "category": "ai",
@@ -1940,7 +1940,7 @@
     {
       "name": "All Tidy Byte Agent Packs",
       "slug": "all-agent-packs",
-      "url": "https://tidybytetools.github.io/tools/all-agent-packs/",
+      "url": "https://tidybytetools.com/tools/all-agent-packs/",
       "what_it_does": "12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.",
       "summary": "Every Tidy Byte pack for AI coding agents, in one purchase. Each pack has its own README and tests. The bundle is $19. Bought alone at each pack's minimum price, they come to $81, which is the struck-through price Gumroad shows.",
       "category": "ai",
@@ -1977,7 +1977,7 @@
     {
       "name": "n8n Lint",
       "slug": "n8n-lint-free",
-      "url": "https://tidybytetools.github.io/tools/n8n-lint-free/",
+      "url": "https://tidybytetools.com/tools/n8n-lint-free/",
       "what_it_does": "A free 27-rule linter and node lookup for n8n workflow JSON.",
       "summary": "Check n8n workflow JSON before you import it. Catch invented node names, wrong typeVersion numbers, broken connections, and keys left in the file.",
       "category": "n8n",
@@ -2007,7 +2007,7 @@
       "github": "https://github.com/tidybytetools/n8n-lint",
       "input": "An n8n workflow JSON file, or a folder of them.",
       "output": "A list of errors and warnings, each with a code, the node name, and a plain fix, or a close name for a typo.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/n8n-lint-free/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/n8n-lint-free/#try",
       "cli": [
         "git clone https://github.com/tidybytetools/n8n-lint",
         "cd n8n-lint/skills/n8n-lint/scripts",
@@ -2018,7 +2018,7 @@
     {
       "name": "n8n Builder Kit for Claude Code",
       "slug": "n8n-builder-kit-claude-code",
-      "url": "https://tidybytetools.github.io/tools/n8n-builder-kit-claude-code/",
+      "url": "https://tidybytetools.com/tools/n8n-builder-kit-claude-code/",
       "what_it_does": "3 skills, a 27-rule linter, and a node lookup so AI agents write n8n workflows that import and run.",
       "summary": "AI agents get n8n wrong in the same few ways: they invent node names, use old typeVersion numbers, link connections by id, and forget the '=' in an expression. This kit catches those before you import the file.",
       "category": "n8n",
@@ -2055,7 +2055,7 @@
     {
       "name": "Production Readiness Lite",
       "slug": "production-readiness-lite-free",
-      "url": "https://tidybytetools.github.io/tools/production-readiness-lite-free/",
+      "url": "https://tidybytetools.com/tools/production-readiness-lite-free/",
       "what_it_does": "A free 15-check release scanner and a go or no-go sheet.",
       "summary": "A small scanner that finds the problems that most often cause release-day outages: a committed .env, missing tests or CI, no health check, no timeouts, a container running as root.",
       "category": "ai",
@@ -2092,7 +2092,7 @@
     {
       "name": "Production Readiness Kit",
       "slug": "production-readiness-kit",
-      "url": "https://tidybytetools.github.io/tools/production-readiness-kit/",
+      "url": "https://tidybytetools.com/tools/production-readiness-kit/",
       "what_it_does": "A read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call.",
       "summary": "Most outages on release day come from the same short list: a committed .env, no health check, no timeouts, a container running as root, a migration nobody could roll back, no one on call. This kit finds the ones that files can show, and makes you answer the ones they cannot.",
       "category": "ai",
@@ -2123,7 +2123,7 @@
     {
       "name": "n8n AI Workflows (free)",
       "slug": "n8n-ai-workflows-free",
-      "url": "https://tidybytetools.github.io/tools/n8n-ai-workflows-free/",
+      "url": "https://tidybytetools.com/tools/n8n-ai-workflows-free/",
       "what_it_does": "Three n8n AI workflows you can import and run now, with no accounts and demo mode on.",
       "summary": "Three n8n workflows with no API keys needed: a social post writer, a text-to-JSON extractor with retry, and an error alert with a repeat blocker. A free sample of the 8-workflow pack.",
       "category": "ai",
@@ -2154,7 +2154,7 @@
     {
       "name": "n8n AI Workflow Pack",
       "slug": "n8n-ai-workflow-pack",
-      "url": "https://tidybytetools.github.io/tools/n8n-ai-workflow-pack/",
+      "url": "https://tidybytetools.com/tools/n8n-ai-workflow-pack/",
       "what_it_does": "Eight n8n AI workflows you can import and run with no accounts, each run in a real n8n.",
       "summary": "Eight workflows: social posts, lead scorer, ticket triage, blog repurposer, meeting notes, text-to-JSON, page change monitor, and error alerts. Demo mode is on by default.",
       "category": "ai",
@@ -2185,7 +2185,7 @@
     {
       "name": "Claude Code Commands (free)",
       "slug": "claude-code-commands-free",
-      "url": "https://tidybytetools.github.io/tools/claude-code-commands-free/",
+      "url": "https://tidybytetools.com/tools/claude-code-commands-free/",
       "what_it_does": "Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.",
       "summary": "Eight plain Markdown slash commands that read a read-only snapshot of your repo first. None pre-approves edits or commits. A free sample of the cookbook.",
       "category": "ai",
@@ -2222,7 +2222,7 @@
     {
       "name": "Claude Code Commands Cookbook",
       "slug": "claude-code-commands-cookbook",
-      "url": "https://tidybytetools.github.io/tools/claude-code-commands-cookbook/",
+      "url": "https://tidybytetools.com/tools/claude-code-commands-cookbook/",
       "what_it_does": "Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.",
       "summary": "Thirty commands that each do one job, five CLAUDE.md templates, and three short guides. None pre-approves edits or commits.",
       "category": "ai",
@@ -2253,7 +2253,7 @@
     {
       "name": "Agent Safety Lite (free)",
       "slug": "agent-safety-lite-free",
-      "url": "https://tidybytetools.github.io/tools/agent-safety-lite-free/",
+      "url": "https://tidybytetools.com/tools/agent-safety-lite-free/",
       "what_it_does": "A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.",
       "summary": "Scans CLAUDE.md, AGENTS.md, .claude, .cursor, skills, hooks and MCP config for hard-coded keys, injection phrasing, broad permissions, and curl-to-shell hooks. A free sample of the 29-check kit.",
       "category": "safety",
@@ -2290,7 +2290,7 @@
     {
       "name": "Agent Safety Kit",
       "slug": "agent-safety-kit",
-      "url": "https://tidybytetools.github.io/tools/agent-safety-kit/",
+      "url": "https://tidybytetools.com/tools/agent-safety-kit/",
       "what_it_does": "A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.",
       "summary": "Scan a repo's agent setup before you add another skill, hook, or MCP server. Reports, templates, a slash command, a plugin folder, and tests are included.",
       "category": "safety",
@@ -2321,7 +2321,7 @@
     {
       "name": "Root Cause Lite (free)",
       "slug": "root-cause-lite-free",
-      "url": "https://tidybytetools.github.io/tools/root-cause-lite-free/",
+      "url": "https://tidybytetools.com/tools/root-cause-lite-free/",
       "what_it_does": "A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.",
       "summary": "Turns a noisy log into a short ranked list of distinct problems, and gives your AI agent a simple rule: reproduce the bug first, then fix the cause. A free sample of the Root Cause Kit.",
       "category": "ai",
@@ -2352,7 +2352,7 @@
     {
       "name": "Root Cause Kit",
       "slug": "root-cause-kit",
-      "url": "https://tidybytetools.github.io/tools/root-cause-kit/",
+      "url": "https://tidybytetools.com/tools/root-cause-kit/",
       "what_it_does": "Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.",
       "summary": "A root-cause skill, 6 slash commands, 3 tested scripts (log triage, flaky test check, safe git bisect) and 3 templates, so your agent finds the real cause instead of hiding the bug.",
       "category": "ai",
@@ -2383,7 +2383,7 @@
     {
       "name": "n8n Harden (free)",
       "slug": "n8n-harden-free",
-      "url": "https://tidybytetools.github.io/tools/n8n-harden-free/",
+      "url": "https://tidybytetools.com/tools/n8n-harden-free/",
       "what_it_does": "A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.",
       "summary": "One n8n webhook workflow that checks X-Webhook-Token or a Bearer token, plus a small linter for missing auth, http:// URLs, env leakage, and eval. A free sample of the 5-workflow pack.",
       "category": "n8n",
@@ -2420,7 +2420,7 @@
     {
       "name": "n8n Production Hardening Pack",
       "slug": "n8n-harden-pack",
-      "url": "https://tidybytetools.github.io/tools/n8n-harden-pack/",
+      "url": "https://tidybytetools.com/tools/n8n-harden-pack/",
       "what_it_does": "Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.",
       "summary": "Header-auth gateway, HMAC-signed webhook, dead-letter retry batch, HTTP timeout with fallback, and a secret redactor, plus a harden linter and tests.",
       "category": "n8n",
@@ -2451,7 +2451,7 @@
     {
       "name": "Base64 Encode & Decode",
       "slug": "base64-lite",
-      "url": "https://tidybytetools.github.io/tools/base64-lite/",
+      "url": "https://tidybytetools.com/tools/base64-lite/",
       "what_it_does": "Encode or decode Base64 for text and local files, on your computer.",
       "summary": "Turn text or a local file into Base64, or turn Base64 back into text or bytes. You can also use the URL-safe alphabet and data-URI output. It runs offline.",
       "category": "data",
@@ -2475,7 +2475,7 @@
       "github": "https://github.com/tidybytetools/base64-lite",
       "input": "Text or a local file, plus encode, decode, or auto.",
       "output": "Base64 text, a data URI, or the decoded text or bytes.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/base64-lite/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/base64-lite/#try",
       "cli": [
         "pipx install base64-lite",
         "base64-lite input.txt"
@@ -2540,7 +2540,7 @@
     {
       "name": "JSON Repair",
       "slug": "json-repair-lite",
-      "url": "https://tidybytetools.github.io/tools/json-repair-lite/",
+      "url": "https://tidybytetools.com/tools/json-repair-lite/",
       "what_it_does": "Repair broken or incomplete JSON, including output from language models.",
       "summary": "Paste JSON that is missing quotes or has a trailing comma, and get valid JSON back. Already-valid JSON is left alone. It runs offline. No API key is needed.",
       "category": "data",
@@ -2564,7 +2564,7 @@
       "github": "https://github.com/tidybytetools/json-repair-lite",
       "input": "Broken or incomplete JSON, or a local JSON or JSON Lines file.",
       "output": "Valid JSON. Already-valid input is left alone and marked as wasValid.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/json-repair-lite/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/json-repair-lite/#try",
       "cli": [
         "pipx install json-repair-lite",
         "json-repair-lite broken.json"
@@ -2629,7 +2629,7 @@
     {
       "name": "Hash & Checksum",
       "slug": "hash-lite",
-      "url": "https://tidybytetools.github.io/tools/hash-lite/",
+      "url": "https://tidybytetools.com/tools/hash-lite/",
       "what_it_does": "Hash text or local files with SHA-256, SHA-1, MD5, and optional SHA-512.",
       "summary": "Get hex and Base64 hashes for text or a local file. SHA-256, SHA-1, and MD5 are on by default. Prefer SHA-256 or SHA-512 for new security work.",
       "category": "data",
@@ -2653,7 +2653,7 @@
       "github": "https://github.com/tidybytetools/hash-lite",
       "input": "Text or a local file, plus the hash algorithms to use.",
       "output": "Hex and Base64 hashes for each selected algorithm.",
-      "try_in_browser": "https://tidybytetools.github.io/tools/hash-lite/#try",
+      "try_in_browser": "https://tidybytetools.com/tools/hash-lite/#try",
       "cli": [
         "pipx install git+https://github.com/tidybytetools/hash-lite",
         "hash-lite input.bin"
@@ -2718,7 +2718,7 @@
     {
       "name": "Email Verifier",
       "slug": "email-verifier",
-      "url": "https://tidybytetools.github.io/tools/email-verifier/",
+      "url": "https://tidybytetools.com/tools/email-verifier/",
       "what_it_does": "Check email lists in bulk before you send.",
       "summary": "Paste a list or link a CSV. Each unique address gets valid, risky, invalid or unknown, with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com.",
       "category": "data",
@@ -2743,7 +2743,7 @@
     {
       "name": "Website Contact Finder",
       "slug": "website-contact-finder",
-      "url": "https://tidybytetools.github.io/tools/website-contact-finder/",
+      "url": "https://tidybytetools.com/tools/website-contact-finder/",
       "what_it_does": "Find public emails, phones and social links on company websites.",
       "summary": "Give it websites. It reads each home page plus a few contact and about pages on the same site and returns one row with emails, phone links and social profiles. It follows robots.txt.",
       "category": "web",
@@ -2768,7 +2768,7 @@
     {
       "name": "Dataset Merge & Dedupe",
       "slug": "dataset-merge-dedupe",
-      "url": "https://tidybytetools.github.io/tools/dataset-merge-dedupe/",
+      "url": "https://tidybytetools.com/tools/dataset-merge-dedupe/",
       "what_it_does": "Combine datasets, CSV and JSON into one list without duplicates.",
       "summary": "Put in Apify datasets, CSV, JSON or JSON Lines files. Pick the fields that make a row unique. Get one clean list back, with loose matching for case, spaces, http/https and www.",
       "category": "data",
@@ -2793,7 +2793,7 @@
     {
       "name": "Simple Monthly Budget",
       "slug": "simple-budget-free",
-      "url": "https://tidybytetools.github.io/tools/simple-budget-free/",
+      "url": "https://tidybytetools.com/tools/simple-budget-free/",
       "what_it_does": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",
       "summary": "A simple monthly budget for Excel or Google Sheets. Type income, bills, spending and saving. The sheet adds it up and shows what is left.",
       "category": "money",
@@ -2824,7 +2824,7 @@
     {
       "name": "Paycheck Budget Planner 2027",
       "slug": "paycheck-budget-planner",
-      "url": "https://tidybytetools.github.io/tools/paycheck-budget-planner/",
+      "url": "https://tidybytetools.com/tools/paycheck-budget-planner/",
       "what_it_does": "Plan each paycheck, log what you spend, and see the month you will be debt-free.",
       "summary": "Most budgets are monthly. Most paychecks are not. This 2027 planner starts from your paydays, logs spending, and estimates a debt-free date.",
       "category": "money",
@@ -2855,7 +2855,7 @@
     {
       "name": "Simple Invoice Template",
       "slug": "simple-invoice-free",
-      "url": "https://tidybytetools.github.io/tools/simple-invoice-free/",
+      "url": "https://tidybytetools.com/tools/simple-invoice-free/",
       "what_it_does": "A free invoice that does the math, plus a small log that shows who still owes you.",
       "summary": "Type your details, your client's, and the line items. Totals, tax and the due date fill in. A small log tracks who still owes you.",
       "category": "money",
@@ -2886,7 +2886,7 @@
     {
       "name": "Freelancer Money Kit 2027",
       "slug": "freelancer-money-kit",
-      "url": "https://tidybytetools.github.io/tools/freelancer-money-kit/",
+      "url": "https://tidybytetools.com/tools/freelancer-money-kit/",
       "what_it_does": "Invoices, late payments, expenses, miles and monthly profit in one file.",
       "summary": "One spreadsheet for freelance money in 2027: a printable invoice, a payment log, expenses, mileage, and monthly profit.",
       "category": "money",
@@ -2917,7 +2917,7 @@
     {
       "name": "ATS Resume Template",
       "slug": "ats-resume-free",
-      "url": "https://tidybytetools.github.io/tools/ats-resume-free/",
+      "url": "https://tidybytetools.com/tools/ats-resume-free/",
       "what_it_does": "A free one-column resume, a matching cover letter, and a 9-point checklist.",
       "summary": "A clean one-column resume and cover letter that software and people can read, plus a short checklist. Open in Word, Google Docs, or LibreOffice.",
       "category": "money",
@@ -2948,7 +2948,7 @@
     {
       "name": "Job Search Kit",
       "slug": "job-search-kit",
-      "url": "https://tidybytetools.github.io/tools/job-search-kit/",
+      "url": "https://tidybytetools.com/tools/job-search-kit/",
       "what_it_does": "4 resume layouts, 3 cover letters, interview prep, and a job application tracker.",
       "summary": "Resumes for four situations, matching letters, STAR interview prep, follow-up emails, and a tracker with follow-up dates.",
       "category": "money",
@@ -2979,7 +2979,7 @@
     {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
-      "url": "https://tidybytetools.github.io/tools/k-math-sample-free/",
+      "url": "https://tidybytetools.com/tools/k-math-sample-free/",
       "what_it_does": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",
       "summary": "10 printable kindergarten math pages, plus an answer key for the same 10 pages. A free sample of the K–2 Math Practice Pack.",
       "category": "school",
@@ -3010,7 +3010,7 @@
     {
       "name": "K–2 Math Practice Pack",
       "slug": "k2-math-practice",
-      "url": "https://tidybytetools.github.io/tools/k2-math-practice/",
+      "url": "https://tidybytetools.com/tools/k2-math-practice/",
       "what_it_does": "120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.",
       "summary": "Print-and-go math practice for kindergarten, 1st grade and 2nd grade. Large, plain type and room to write. No filler coloring pages.",
       "category": "school",
@@ -3041,7 +3041,7 @@
     {
       "name": "HTML Table Extractor",
       "slug": "html-table-extractor",
-      "url": "https://tidybytetools.github.io/tools/html-table-extractor/",
+      "url": "https://tidybytetools.com/tools/html-table-extractor/",
       "what_it_does": "Pull tables from web pages into CSV and JSON.",
       "summary": "Reads HTML tables from a page or pasted HTML. Keeps merged cells, handles more than one table on a page, and saves CSV. Honest about tables that only appear after JavaScript runs.",
       "category": "web",
@@ -3121,7 +3121,7 @@
     {
       "name": "LLM Token Counter",
       "slug": "llm-token-counter",
-      "url": "https://tidybytetools.github.io/tools/llm-token-counter/",
+      "url": "https://tidybytetools.com/tools/llm-token-counter/",
       "what_it_does": "Count tokens and estimate cost for GPT, Claude, and Gemini.",
       "summary": "Counts tokens offline for OpenAI models and estimates Claude and Gemini. Uses public list prices. No API key. Paste text or add file links.",
       "category": "ai",
@@ -3201,7 +3201,7 @@
     {
       "name": "JSON to CSV Converter",
       "slug": "json-to-csv",
-      "url": "https://tidybytetools.github.io/tools/json-to-csv/",
+      "url": "https://tidybytetools.com/tools/json-to-csv/",
       "what_it_does": "Flatten nested JSON or JSON Lines into a CSV table.",
       "summary": "Turn nested JSON into a flat table for Excel and Google Sheets. You pick how lists are handled.",
       "category": "data",
@@ -3281,7 +3281,7 @@
     {
       "name": "CSV Encoding Fixer",
       "slug": "csv-encoding-fixer",
-      "url": "https://tidybytetools.github.io/tools/csv-encoding-fixer/",
+      "url": "https://tidybytetools.com/tools/csv-encoding-fixer/",
       "what_it_does": "Fix broken characters in CSV files and split large files.",
       "summary": "Fixes garbled letters such as Ã© instead of é, then saves clean UTF-8 that opens right in Excel. Can also split a large file and keep the header on every part.",
       "category": "data",
@@ -3361,7 +3361,7 @@
     {
       "name": "JSON Schema Validator",
       "slug": "json-schema-validator",
-      "url": "https://tidybytetools.github.io/tools/json-schema-validator/",
+      "url": "https://tidybytetools.com/tools/json-schema-validator/",
       "what_it_does": "Check JSON documents against a schema and see what failed.",
       "summary": "Paste a schema and your JSON. Each document gets a clear pass or fail, the field that broke, and a plain message. It works offline. No API key is needed.",
       "category": "data",
@@ -3441,7 +3441,7 @@
     {
       "name": "Link Preview",
       "slug": "link-preview",
-      "url": "https://tidybytetools.github.io/tools/link-preview/",
+      "url": "https://tidybytetools.com/tools/link-preview/",
       "what_it_does": "Pull the title, description, and image from a web page.",
       "summary": "Give it a link and get a ready preview: title, description, image, and other common tags. It reads Open Graph, Twitter Card, and JSON-LD when they are on the page.",
       "category": "web",
@@ -3521,7 +3521,7 @@
     {
       "name": "Language Detector",
       "slug": "language-detector",
-      "url": "https://tidybytetools.github.io/tools/language-detector/",
+      "url": "https://tidybytetools.com/tools/language-detector/",
       "what_it_does": "Detect the language of a text, offline, with a confidence score.",
       "summary": "Paste text and get the language name, ISO codes, and how sure the tool is. Short or mixed texts are marked as less reliable. No API key is needed.",
       "category": "ai",
@@ -3601,7 +3601,7 @@
     {
       "name": "Date & Timezone Normalizer",
       "slug": "date-timezone",
-      "url": "https://tidybytetools.github.io/tools/date-timezone/",
+      "url": "https://tidybytetools.com/tools/date-timezone/",
       "what_it_does": "Turn messy dates into a timezone you choose, as ISO 8601.",
       "summary": "It reads dates like \"March 5, 2024 3:30pm\" and dates that could be read two ways. You get ISO 8601, UTC, and a Unix timestamp. Strings it cannot parse are free.",
       "category": "data",
