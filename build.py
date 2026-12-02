@@ -811,7 +811,7 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
         <li><a href="{P("/api/")}">{e(u("nav_api"))}</a></li>
         <li><a href="{P("/privacy/")}">{e(u("nav_privacy"))}</a></li>
         <li><a href="{P("/terms/")}">{e(u("nav_terms"))}</a></li>
-        <li><a href="{P("/llms.txt")}">llms.txt</a></li>
+        <li><a href="{P("/llms.txt")}">llms.txt (for AI agents)</a></li>
         <li><a href="{P("/tools.json")}">tools.json</a></li>
         <li><a href="{P("/.well-known/mcp.json")}">mcp.json</a></li>
         <li><a href="{P("/openapi.json")}">openapi.json</a></li>
@@ -876,6 +876,7 @@ def head_html(
   <meta name="description" content="{e(description)}">
   {appnavi_verify_meta}
   <link rel="canonical" href="{e(canon)}">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="{P('/llms.txt')}">
   {hreflang}
   <link rel="icon" href="{P("/favicon.ico")}" sizes="any">
   <link rel="icon" type="image/svg+xml" href="{P("/assets/img/favicon.svg")}">
@@ -1153,6 +1154,14 @@ def toolbar_html(tools: list[dict], lang: str) -> str:
     '''
 
 
+def llms_note_html() -> str:
+    """Visible pointer so AI agents (and people) can find /llms.txt."""
+    return (
+        '<p class="agent-index">For AI agents: a plain list of every tool, with buy and free links, '
+        f'is in <a href="{P("/llms.txt")}">llms.txt</a>.</p>'
+    )
+
+
 def home_page(tools: list[dict], lang: str = "en") -> None:
     u = lambda k: I18N.ui(lang, k)
     cats = u("cats") or {}
@@ -1183,6 +1192,7 @@ def home_page(tools: list[dict], lang: str = "en") -> None:
         <p class="eyebrow">{e(u("eyebrow"))}</p>
         <h1>{e(u("hero_title"))}</h1>
         <p class="lede">{e(u("hero_lede"))}</p>
+        {llms_note_html()}
         <div class="hero-actions">
           <a class="btn btn-primary" href="#tools">{e(u("cta_try"))}</a>
           <a class="btn btn-secondary" href="https://github.com/tidybytetools">{e(u("cta_github"))}</a>
@@ -1267,6 +1277,7 @@ def tools_index(tools: list[dict]) -> None:
         <p class="crumb"><a href="{P('/')}">Home</a> / Tools</p>
         <h1>All tools</h1>
         <p class="lede">Downloads for your computer, free lite tools, and pay-per-use tools on Apify.</p>
+        {llms_note_html()}
         {toolbar_html(tools, "en")}
       </div>
     </section>
@@ -1376,6 +1387,7 @@ def tool_page(tool: dict, tools: list[dict]) -> None:
         <p class="cat-label">{e(cat)}</p>
         <h1>{e(tool["name"])}</h1>
         <p class="lede">{e(tool["tagline"])}</p>
+        {llms_note_html()}
         {price_html}
         {top_cta_html}
         {cover_html}

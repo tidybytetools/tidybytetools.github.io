@@ -226,6 +226,13 @@ nav a:hover, nav a[aria-current="page"] {
   max-width: 44ch;
   margin: 0 0 28px;
 }
+
+.agent-index {
+  font-size: 14.5px;
+  color: var(--slate);
+  max-width: 52ch;
+  margin: -12px 0 22px;
+}
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
 
 .btn {
