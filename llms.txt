@@ -371,6 +371,12 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Job Search Kit](https://tidybytetools.github.io/tools/job-search-kit/): 4 resume layouts, 3 cover letters, interview prep, and a job application tracker.
   - For Word, Google Docs and Excel (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
   - Free: ATS Resume Template (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
+- [K–2 Math Sample](https://tidybytetools.github.io/tools/k-math-sample-free/): Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.
+  - Free 10-page sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
+  - K–2 Math Practice Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
+- [K–2 Math Practice Pack](https://tidybytetools.github.io/tools/k2-math-practice/): 120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.
+  - Printable PDF pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
+  - Free: K–2 Math Sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
 - [HTML Table Extractor](https://tidybytetools.github.io/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
   - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
   - Multilingual keywords:

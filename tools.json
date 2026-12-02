@@ -2844,6 +2844,64 @@
       "translations": {}
     },
     {
+      "name": "K–2 Math Sample",
+      "slug": "k-math-sample-free",
+      "url": "https://tidybytetools.github.io/tools/k-math-sample-free/",
+      "what_it_does": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",
+      "summary": "10 printable kindergarten math pages, plus an answer key for the same 10 pages. A free sample of the K–2 Math Practice Pack.",
+      "category": "school",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Free 10-page sample",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/k-math-sample-free"
+        },
+        {
+          "place": "Gumroad",
+          "label": "K–2 Math Practice Pack",
+          "price": "$9",
+          "url": "https://tidybyte.gumroad.com/l/k2-math-practice"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "A printer, or a tablet you can write on.",
+      "output": "10 student pages and a matching answer key, as letter-size PDFs.",
+      "translations": {}
+    },
+    {
+      "name": "K–2 Math Practice Pack",
+      "slug": "k2-math-practice",
+      "url": "https://tidybytetools.github.io/tools/k2-math-practice/",
+      "what_it_does": "120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.",
+      "summary": "Print-and-go math practice for kindergarten, 1st grade and 2nd grade. Large, plain type and room to write. No filler coloring pages.",
+      "category": "school",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Printable PDF pack",
+          "price": "$9",
+          "url": "https://tidybyte.gumroad.com/l/k2-math-practice"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Free: K–2 Math Sample",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/k-math-sample-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "A printer, or a tablet you can write on.",
+      "output": "120 student pages and 3 answer keys, as letter-size PDFs.",
+      "translations": {}
+    },
+    {
       "name": "HTML Table Extractor",
       "slug": "html-table-extractor",
       "url": "https://tidybytetools.github.io/tools/html-table-extractor/",

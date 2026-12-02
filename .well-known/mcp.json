@@ -1778,6 +1778,26 @@
       "translations": {}
     },
     {
+      "name": "K–2 Math Sample",
+      "slug": "k-math-sample-free",
+      "description": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",
+      "url": "https://tidybytetools.github.io/tools/k-math-sample-free/",
+      "github": null,
+      "input": "A printer, or a tablet you can write on.",
+      "output": "10 student pages and a matching answer key, as letter-size PDFs.",
+      "translations": {}
+    },
+    {
+      "name": "K–2 Math Practice Pack",
+      "slug": "k2-math-practice",
+      "description": "120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.",
+      "url": "https://tidybytetools.github.io/tools/k2-math-practice/",
+      "github": null,
+      "input": "A printer, or a tablet you can write on.",
+      "output": "120 student pages and 3 answer keys, as letter-size PDFs.",
+      "translations": {}
+    },
+    {
       "name": "HTML Table Extractor",
       "slug": "html-table-extractor",
       "description": "Pull tables from web pages into CSV and JSON.",

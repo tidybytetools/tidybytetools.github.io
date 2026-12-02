@@ -27,7 +27,8 @@
       "ai": "AI / RAG",
       "media": "Images & video",
       "n8n": "n8n workflows",
-      "money": "Money & career"
+      "money": "Money & career",
+      "school": "School printables"
     },
     "how_title": "How it works",
     "how_intro": "Pick the tool that matches your file. You can run it yourself, or start a run in the cloud.",
@@ -120,7 +121,8 @@
       "ai": "IA / RAG",
       "media": "Imágenes y video",
       "n8n": "Flujos de n8n",
-      "money": "Dinero y empleo"
+      "money": "Dinero y empleo",
+      "school": "Fichas escolares"
     },
     "how_title": "Cómo funciona",
     "how_intro": "Elige la herramienta que encaje con tu archivo. Puedes usarla tú, o lanzarla en la nube.",
@@ -213,7 +215,8 @@
       "ai": "IA / RAG",
       "media": "Imagens e vídeo",
       "n8n": "Fluxos do n8n",
-      "money": "Dinheiro e carreira"
+      "money": "Dinheiro e carreira",
+      "school": "Folhas escolares"
     },
     "how_title": "Como funciona",
     "how_intro": "Escolha a ferramenta que combina com o seu arquivo. Você pode rodar na sua máquina ou iniciar uma execução na nuvem.",
@@ -306,7 +309,8 @@
       "ai": "KI / RAG",
       "media": "Bilder und Video",
       "n8n": "n8n-Workflows",
-      "money": "Geld und Beruf"
+      "money": "Geld und Beruf",
+      "school": "Schul-Arbeitsblätter"
     },
     "how_title": "So funktioniert's",
     "how_intro": "Wähle das Werkzeug, das zu deiner Datei passt. Du kannst es selbst ausführen oder einen Lauf in der Cloud starten.",
@@ -399,7 +403,8 @@
       "ai": "IA / RAG",
       "media": "Images et vidéo",
       "n8n": "Flux n8n",
-      "money": "Argent et carrière"
+      "money": "Argent et carrière",
+      "school": "Fiches scolaires"
     },
     "how_title": "Comment ça marche",
     "how_intro": "Choisissez l’outil qui correspond à votre fichier. Vous pouvez le lancer vous-même, ou démarrer une exécution dans le nuage.",
@@ -492,7 +497,8 @@
       "ai": "AI / RAG",
       "media": "画像と動画",
       "n8n": "n8nワークフロー",
-      "money": "お金と仕事"
+      "money": "お金と仕事",
+      "school": "学校用プリント"
     },
     "how_title": "使い方",
     "how_intro": "ファイルに合うツールを選びます。自分で実行することも、クラウドで実行を始めることもできます。",
@@ -585,7 +591,8 @@
       "ai": "AI / RAG",
       "media": "图片与视频",
       "n8n": "n8n 工作流",
-      "money": "理财与求职"
+      "money": "理财与求职",
+      "school": "学校打印纸"
     },
     "how_title": "使用方法",
     "how_intro": "选择适合你文件的工具。你可以自己运行，也可以在云端开始一次处理。",
