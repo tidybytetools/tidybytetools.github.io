@@ -21,12 +21,23 @@ def parse_guide(path: Path) -> dict:
     slug = meta.get("slug") or path.stem
     title = meta.get("title") or slug
     description = meta.get("description") or title
+    date = meta.get("date") or meta.get("updated") or ""
+    updated = meta.get("updated") or date
     return {
         "slug": slug,
         "title": title,
         "description": description,
         "body_md": body,
         "path": path,
+        "date": date,
+        "updated": updated,
+        "family": meta.get("family") or "",
+        "kind": meta.get("kind") or "how-to",
+        "schema": meta.get("schema") or "Article",
+        "free_slug": meta.get("free_slug") or "",
+        "paid_slug": meta.get("paid_slug") or "",
+        "og_slug": meta.get("og_slug") or "",
+        "section": meta.get("section") or "",
     }
 
 
@@ -149,6 +160,40 @@ def load_guides(guides_dir: Path) -> list[dict]:
     if not guides_dir.exists():
         return []
     return [parse_guide(p) for p in sorted(guides_dir.glob("how-to-*.md"))]
+
+
+def load_search_pages(pages_dir: Path) -> list[dict]:
+    """Buyer-intent template pages (markdown in products/search-pages)."""
+    if not pages_dir.exists():
+        return []
+    pages = [parse_guide(p) for p in sorted(pages_dir.glob("*.md"))]
+    for g in pages:
+        g["kind"] = g.get("kind") or "template"
+    return pages
+
+
+def faqs_from_html(html: str) -> list[tuple[str, str]]:
+    """Pull question/answer pairs from a Questions or FAQ section."""
+    headers = re.findall(r"<h2>(.*?)</h2>", html, flags=re.S)
+    parts = re.split(r"<h2>.*?</h2>", html, flags=re.S)
+    out: list[tuple[str, str]] = []
+    for h, body in zip(headers, parts[1:]):
+        label = re.sub(r"<[^>]+>", "", h).strip().lower()
+        if label not in {"questions", "faq", "frequently asked questions"}:
+            continue
+        for q, a in re.findall(r"<h3>(.*?)</h3>\s*<p>(.*?)</p>", body, flags=re.S):
+            q_t = re.sub(r"<[^>]+>", "", q).strip()
+            a_t = re.sub(r"<[^>]+>", "", a).strip()
+            if q_t and a_t:
+                out.append((q_t, a_t))
+    return out
+
+
+def prefix_root_hrefs(html: str, path_prefix: str) -> str:
+    """Prefix site-root links so the snowrsps.com mirror keeps working."""
+    if not path_prefix:
+        return html
+    return re.sub(r'href="/(?!/)', f'href="{path_prefix}/', html)
 
 
 def rewrite_guide_links(html: str, guides: list[dict], path_prefix_fn) -> str:

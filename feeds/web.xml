@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Tidy Byte Tools — Links &amp; web</title>
+    <link>https://tidybytetools.github.io/feeds/web.xml</link>
+    <description>Templates and tools in Links &amp; web.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <atom:link href="https://tidybytetools.github.io/feeds/web.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Broken Link Checker</title>
+      <link>https://tidybytetools.github.io/tools/link-check/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/link-check/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Check a list of links for status codes, redirects, and broken pages.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/link-check.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/link-check.png" medium="image" />
+    </item>
+    <item>
+      <title>Server Pulse</title>
+      <link>https://tidybytetools.github.io/tools/server-pulse/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/server-pulse/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Get a Discord alert when a website or server goes down.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/server-pulse.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/server-pulse.png" medium="image" />
+    </item>
+    <item>
+      <title>Website Contact Finder</title>
+      <link>https://tidybytetools.github.io/tools/website-contact-finder/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/website-contact-finder/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Find public emails, phones and social links on company websites.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/website-contact-finder.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/website-contact-finder.png" medium="image" />
+    </item>
+    <item>
+      <title>HTML Table Extractor</title>
+      <link>https://tidybytetools.github.io/tools/html-table-extractor/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/html-table-extractor/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Pull tables from web pages into CSV and JSON.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/html-table-extractor.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/html-table-extractor.png" medium="image" />
+    </item>
+    <item>
+      <title>Link Preview</title>
+      <link>https://tidybytetools.github.io/tools/link-preview/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/link-preview/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Pull the title, description, and image from a web page.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/link-preview.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/link-preview.png" medium="image" />
+    </item>
+  </channel>
+</rss>

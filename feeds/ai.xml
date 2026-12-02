@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Tidy Byte Tools — AI / RAG</title>
+    <link>https://tidybytetools.github.io/feeds/ai.xml</link>
+    <description>Templates and tools in AI / RAG.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <atom:link href="https://tidybytetools.github.io/feeds/ai.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Markdown Chunker for RAG</title>
+      <link>https://tidybytetools.github.io/tools/markdown-chunker/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/markdown-chunker/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Split Markdown into chunks for AI search, with heading paths kept.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/markdown-chunker.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/markdown-chunker.png" medium="image" />
+    </item>
+    <item>
+      <title>CSV Skills for Claude Code</title>
+      <link>https://tidybytetools.github.io/tools/claude-data-skills/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/claude-data-skills/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>4 Claude Code skills that profile, diff, fix, and split CSV files on your computer.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/claude-data-skills.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/claude-data-skills.png" medium="image" />
+    </item>
+    <item>
+      <title>Agent Data Skills Pack</title>
+      <link>https://tidybytetools.github.io/tools/agent-data-skills/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/agent-data-skills/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/agent-data-skills.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/agent-data-skills.png" medium="image" />
+    </item>
+    <item>
+      <title>AGENTS.md Starter Pack</title>
+      <link>https://tidybytetools.github.io/tools/agents-md-starter-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/agents-md-starter-pack/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>12 instruction files that tell Codex, Cursor, and Claude Code how your project works.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/agents-md-starter-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/agents-md-starter-pack.png" medium="image" />
+    </item>
+    <item>
+      <title>Ship-Ready Skills Pack</title>
+      <link>https://tidybytetools.github.io/tools/ship-ready-skills-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/ship-ready-skills-pack/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>10 tested agent skills that make Claude Code, Cursor, and Codex prove the work before they say done.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/ship-ready-skills-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/ship-ready-skills-pack.png" medium="image" />
+    </item>
+    <item>
+      <title>Verify Before Done</title>
+      <link>https://tidybytetools.github.io/tools/verify-before-done-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/verify-before-done-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free agent skill that makes Claude Code, Cursor, and Codex run your real tests before they say done.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/verify-before-done-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/verify-before-done-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Agent Cost Saver</title>
+      <link>https://tidybytetools.github.io/tools/agent-cost-saver/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/agent-cost-saver/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free guide and 4 scripts to cut Claude Code, Cursor, and Codex token costs.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/agent-cost-saver.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/agent-cost-saver.png" medium="image" />
+    </item>
+    <item>
+      <title>Dev OS in Claude Code</title>
+      <link>https://tidybytetools.github.io/tools/dev-os-claude-code/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/dev-os-claude-code/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>15 skills, 5 subagents, and 4 safety hooks that turn a Claude Code day into a repeatable loop.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/dev-os-claude-code.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/dev-os-claude-code.png" medium="image" />
+    </item>
+    <item>
+      <title>Anti-Slop Kit</title>
+      <link>https://tidybytetools.github.io/tools/anti-slop-kit/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/anti-slop-kit/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A tested checker, 4 skills, hooks, and CI that keep AI-written READMEs, docs, commits, and PR text plain.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/anti-slop-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/anti-slop-kit.png" medium="image" />
+    </item>
+    <item>
+      <title>Anti-Slop Rules</title>
+      <link>https://tidybytetools.github.io/tools/anti-slop-rules-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/anti-slop-rules-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Free: 12 plain-writing rules and a de-slop skill for Claude Code, Cursor, and Codex.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/anti-slop-rules-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/anti-slop-rules-free.png" medium="image" />
+    </item>
+    <item>
+      <title>All Tidy Byte Agent Packs</title>
+      <link>https://tidybytetools.github.io/tools/all-agent-packs/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/all-agent-packs/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/all-agent-packs.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/all-agent-packs.png" medium="image" />
+    </item>
+    <item>
+      <title>Production Readiness Lite</title>
+      <link>https://tidybytetools.github.io/tools/production-readiness-lite-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/production-readiness-lite-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free 15-check release scanner and a go or no-go sheet.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/production-readiness-lite-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/production-readiness-lite-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Production Readiness Kit</title>
+      <link>https://tidybytetools.github.io/tools/production-readiness-kit/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/production-readiness-kit/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/production-readiness-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/production-readiness-kit.png" medium="image" />
+    </item>
+    <item>
+      <title>n8n AI Workflows (free)</title>
+      <link>https://tidybytetools.github.io/tools/n8n-ai-workflows-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-ai-workflows-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Three n8n AI workflows you can import and run now, with no accounts and demo mode on.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-ai-workflows-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-ai-workflows-free.png" medium="image" />
+    </item>
+    <item>
+      <title>n8n AI Workflow Pack</title>
+      <link>https://tidybytetools.github.io/tools/n8n-ai-workflow-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-ai-workflow-pack/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Eight n8n AI workflows you can import and run with no accounts, each run in a real n8n.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-ai-workflow-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-ai-workflow-pack.png" medium="image" />
+    </item>
+    <item>
+      <title>Claude Code Commands (free)</title>
+      <link>https://tidybytetools.github.io/tools/claude-code-commands-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/claude-code-commands-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/claude-code-commands-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/claude-code-commands-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Claude Code Commands Cookbook</title>
+      <link>https://tidybytetools.github.io/tools/claude-code-commands-cookbook/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/claude-code-commands-cookbook/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/claude-code-commands-cookbook.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/claude-code-commands-cookbook.png" medium="image" />
+    </item>
+    <item>
+      <title>Root Cause Lite (free)</title>
+      <link>https://tidybytetools.github.io/tools/root-cause-lite-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/root-cause-lite-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/root-cause-lite-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/root-cause-lite-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Root Cause Kit</title>
+      <link>https://tidybytetools.github.io/tools/root-cause-kit/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/root-cause-kit/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/root-cause-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/root-cause-kit.png" medium="image" />
+    </item>
+    <item>
+      <title>LLM Token Counter</title>
+      <link>https://tidybytetools.github.io/tools/llm-token-counter/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/llm-token-counter/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Count tokens and estimate cost for GPT, Claude, and Gemini.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/llm-token-counter.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/llm-token-counter.png" medium="image" />
+    </item>
+    <item>
+      <title>Language Detector</title>
+      <link>https://tidybytetools.github.io/tools/language-detector/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/language-detector/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Detect the language of a text, offline, with a confidence score.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/language-detector.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/language-detector.png" medium="image" />
+    </item>
+  </channel>
+</rss>

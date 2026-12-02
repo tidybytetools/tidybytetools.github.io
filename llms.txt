@@ -16,7 +16,14 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Japanese home](https://tidybytetools.github.io/ja/)
 - [Chinese home](https://tidybytetools.github.io/zh/)
 - [All tools](https://tidybytetools.github.io/tools/)
-- [Guides](https://tidybytetools.github.io/guides/)
+- [Guides and templates](https://tidybytetools.github.io/guides/)
+- [Free monthly budget template 2027](https://tidybytetools.github.io/guides/free-monthly-budget-template-2027/)
+- [Paycheck budget spreadsheet 2027](https://tidybytetools.github.io/guides/paycheck-budget-spreadsheet-2027/)
+- [Free invoice template for freelancers](https://tidybytetools.github.io/guides/free-invoice-template-for-freelancers/)
+- [Freelance income and expense tracker 2027](https://tidybytetools.github.io/guides/freelance-income-and-expense-tracker/)
+- [Free ATS resume template and job search tracker](https://tidybytetools.github.io/guides/ats-resume-template/)
+- [n8n workflow linter](https://tidybytetools.github.io/guides/n8n-workflow-linter/)
+- [RSS feeds](https://tidybytetools.github.io/feeds/): all updates at https://tidybytetools.github.io/feed.xml, plus one feed per product family
 - [How to connect](https://tidybytetools.github.io/connect/): Apify actor URLs, MCP endpoints, prices, and input/output
 - [API](https://tidybytetools.github.io/api/): public JSON API and remote MCP (landing, /mcp, and Worker OpenAPI)
 - [Privacy](https://tidybytetools.github.io/privacy/)

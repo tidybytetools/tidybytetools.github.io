@@ -13,7 +13,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from guide_build import load_guides, md_to_html, rewrite_guide_links
+from guide_build import (
+    load_guides,
+    load_search_pages,
+    md_to_html,
+    rewrite_guide_links,
+    faqs_from_html,
+    prefix_root_hrefs,
+)
 from catalog import (
     TOOLS, OPTIONAL_APIFY, CATEGORIES, GALLERIES, ALIASES, HOME_FAQS,
     PRODUCTS_DIR as CATALOG_PRODUCTS, ACTOR_START_USD,
@@ -27,6 +34,8 @@ OUT = ROOT
 BRAND = Path("/workspace/design/brand")
 PRODUCTS_DIR = Path("/workspace/products")
 GUIDES_DIR = PRODUCTS_DIR / "guides"
+SEARCH_PAGES_DIR = PRODUCTS_DIR / "search-pages"
+BUILD_DATE = "2026-12-01"
 import os
 PATH_PREFIX = os.environ.get("PATH_PREFIX", "").rstrip("/")  # e.g. "/tidybytetools" for snowrsps.com
 BASE = os.environ.get("SITE_BASE", "https://tidybytetools.github.io").rstrip("/")
@@ -815,6 +824,8 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
         <li><a href="{P("/tools.json")}">tools.json</a></li>
         <li><a href="{P("/.well-known/mcp.json")}">mcp.json</a></li>
         <li><a href="{P("/openapi.json")}">openapi.json</a></li>
+        <li><a href="{P("/feeds/")}">RSS feeds</a></li>
+        <li><a href="{P("/feed.xml")}">All updates (RSS)</a></li>
         <li><a href="{P("/sitemap.xml")}">Sitemap</a></li>
       </ul>
     </div>
@@ -1068,14 +1079,41 @@ def tools_catalog(tools: list[dict]) -> dict:
     }
 
 
-def page_shell(title, description, path, body, nav_page, tools, extra_head="", lang="en", en_path=None, og_path=None):
+def article_head_tags(info: dict | None) -> str:
+    """Extra Open Graph tags for Pinterest article Rich Pins and social shares."""
+    if not info:
+        return ""
+    bits = []
+    if info.get("published"):
+        bits.append(f'<meta property="article:published_time" content="{e(info["published"])}">')
+    if info.get("modified"):
+        bits.append(f'<meta property="article:modified_time" content="{e(info["modified"])}">')
+    bits.append('<meta property="article:author" content="Tidy Byte Tools">')
+    if info.get("section"):
+        bits.append(f'<meta property="article:section" content="{e(info["section"])}">')
+    return "\n  ".join(bits)
+
+
+def feed_link_tags(family: str = "") -> str:
+    tags = [
+        f'<link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="{P("/feed.xml")}">'
+    ]
+    if family:
+        tags.append(
+            f'<link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools — {e(family)}" href="{P(f"/feeds/{family}.xml")}">'
+        )
+    return "\n  ".join(tags)
+
+
+def page_shell(title, description, path, body, nav_page, tools, extra_head="", lang="en", en_path=None, og_path=None, page_type="website", article=None, family=""):
     if en_path is None:
         en_path = path if lang == "en" else "/"
     js = ""
     if (SRC / "site.js").exists() and nav_page in {"home", "tools"}:
         js = f'<script src="{P("/assets/js/site.js")}" defer></script>'
+    extra = "\n  ".join(x for x in [feed_link_tags(family), article_head_tags(article), extra_head, js] if x)
     return "\n".join([
-        head_html(title, description, path, extra=extra_head + js, lang=lang, en_path=en_path, og_path=og_path),
+        head_html(title, description, path, page_type=page_type, extra=extra, lang=lang, en_path=en_path, og_path=og_path),
         "<body>",
         f'<a class="skip" href="#main">{e(I18N.ui(lang, "skip"))}</a>',
         '<header class="site-header"><div class="header-inner">',
@@ -1819,8 +1857,9 @@ def write_openapi(tools: list[dict]) -> None:
     print("wrote openapi.json", "paths", len(paths))
 
 
-def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
+def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths: list[str] | None = None) -> None:
     guides = guides or []
+    extra_paths = extra_paths or []
     robots = [
         "User-agent: *",
         "Allow: /",
@@ -1857,7 +1896,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
     ]
     (OUT / "robots.txt").write_text("\n".join(robots))
 
-    urls = [
+    lastmods: dict[str, str] = {p: BUILD_DATE for p in [
         "/",
         "/tools/",
         "/tools.json",
@@ -1870,12 +1909,16 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
         "/llms-full.txt",
         "/openapi.json",
         "/.well-known/mcp.json",
-    ]
+    ]}
     for lang in I18N.LANGS:
         if lang["prefix"]:
-            urls.append(f"/{lang['prefix']}/")
-    urls += [f"/tools/{t['slug']}/" for t in tools]
-    urls += [f"/guides/{g['slug']}/" for g in guides]
+            lastmods[f"/{lang['prefix']}/"] = BUILD_DATE
+    for t in tools:
+        lastmods[f"/tools/{t['slug']}/"] = BUILD_DATE
+    for g in guides:
+        lastmods[f"/guides/{g['slug']}/"] = iso_date(g.get("updated") or g.get("date"))
+    for path in extra_paths:
+        lastmods.setdefault(path, BUILD_DATE)
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1883,8 +1926,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     home_paths = {"/"} | {f"/{lang['prefix']}/" for lang in I18N.LANGS if lang["prefix"]}
-    for path in urls:
-        loc = e(BASE + path)
+    for path, lastmod in lastmods.items():
         extras = []
         if path in home_paths:
             for lang in I18N.LANGS:
@@ -1893,12 +1935,10 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
                     f'    <xhtml:link rel="alternate" hreflang="{e(lang["hreflang"])}" href="{e(href)}"/>'
                 )
             extras.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{e(BASE + "/")}"/>')
-        if extras:
-            parts.append(f"  <url>\n    <loc>{loc}</loc>\n" + "\n".join(extras) + "\n  </url>")
-        else:
-            parts.append(f"  <url><loc>{loc}</loc></url>")
+        parts.append(sitemap_url_block(path, lastmod, extras or None))
     parts.append("</urlset>\n")
     (OUT / "sitemap.xml").write_text("\n".join(parts))
+
 
     lines = [
         "# Tidy Byte Tools",
@@ -1919,7 +1959,14 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
         f"- [Japanese home]({BASE}/ja/)",
         f"- [Chinese home]({BASE}/zh/)",
         f"- [All tools]({BASE}/tools/)",
-        f"- [Guides]({BASE}/guides/)",
+        f"- [Guides and templates]({BASE}/guides/)",
+        f"- [Free monthly budget template 2027]({BASE}/guides/free-monthly-budget-template-2027/)",
+        f"- [Paycheck budget spreadsheet 2027]({BASE}/guides/paycheck-budget-spreadsheet-2027/)",
+        f"- [Free invoice template for freelancers]({BASE}/guides/free-invoice-template-for-freelancers/)",
+        f"- [Freelance income and expense tracker 2027]({BASE}/guides/freelance-income-and-expense-tracker/)",
+        f"- [Free ATS resume template and job search tracker]({BASE}/guides/ats-resume-template/)",
+        f"- [n8n workflow linter]({BASE}/guides/n8n-workflow-linter/)",
+        f"- [RSS feeds]({BASE}/feeds/): all updates at {BASE}/feed.xml, plus one feed per product family",
         f"- [How to connect]({BASE}/connect/): Apify actor URLs, MCP endpoints, prices, and input/output",
         f"- [API]({BASE}/api/): public JSON API and remote MCP (landing, /mcp, and Worker OpenAPI)",
         f"- [Privacy]({BASE}/privacy/)",
@@ -2034,27 +2081,151 @@ def write_gitignore() -> None:
     )
 
 
+def tool_by_slug(tools: list[dict], slug: str) -> dict | None:
+    return next((t for t in tools if t["slug"] == slug), None)
+
+
+def iso_date(value: str | None, default: str = BUILD_DATE) -> str:
+    v = (value or "").strip()
+    if len(v) >= 10 and v[4] == "-" and v[7] == "-":
+        return v[:10]
+    return default
+
+
+def rfc822_date(value: str | None) -> str:
+    """RSS pubDate. Dates on this site are America/Chicago; December 2026 is UTC-6."""
+    d = iso_date(value)
+    import datetime as dt
+    t = dt.datetime.strptime(d, "%Y-%m-%d")
+    return t.strftime("%a, %d %b %Y 12:00:00 -0600")
+
+
+def xml_text(s: str) -> str:
+    return (
+        s.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def sitemap_url_block(path: str, lastmod: str | None, extras: list[str] | None = None) -> str:
+    loc = e(BASE + path)
+    lines = [f"    <loc>{loc}</loc>"]
+    if lastmod:
+        lines.append(f"    <lastmod>{e(lastmod)}</lastmod>")
+    if extras:
+        lines.extend(extras)
+    return "  <url>\n" + "\n".join(lines) + "\n  </url>"
+
+
+def guide_og_path(guide: dict) -> str:
+    slug = guide.get("og_slug") or ""
+    if slug:
+        return f"/assets/img/og/{slug}.png"
+    return "/assets/img/og.png"
+
+
+def guide_offers(guide: dict, tools: list[dict]) -> list[dict]:
+    offers = []
+    for key in ("free_slug", "paid_slug"):
+        t = tool_by_slug(tools, guide.get(key) or "")
+        if not t:
+            continue
+        for ver in t["versions"]:
+            offer = offer_from_version(ver)
+            if offer:
+                offers.append(offer)
+    seen = set()
+    out = []
+    for o in offers:
+        u = o.get("url")
+        if u in seen:
+            continue
+        seen.add(u)
+        out.append(o)
+    return out
+
+
+def guide_jsonld(guide: dict, tools: list[dict], page_url: str, image_url: str, faqs: list) -> str:
+    published = iso_date(guide.get("date"))
+    modified = iso_date(guide.get("updated") or guide.get("date"))
+    graph: list[dict] = [
+        {
+            "@type": "Article",
+            "headline": guide["title"],
+            "description": guide["description"],
+            "mainEntityOfPage": page_url,
+            "url": page_url,
+            "image": image_url,
+            "datePublished": published,
+            "dateModified": modified,
+            "author": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+            "publisher": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+            "inLanguage": "en",
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"},
+                {"@type": "ListItem", "position": 3, "name": guide["title"], "item": page_url},
+            ],
+        },
+    ]
+    if guide.get("kind") == "template":
+        schema = guide.get("schema") or "Product"
+        product = {
+            "@type": schema,
+            "name": guide["title"],
+            "description": guide["description"],
+            "url": page_url,
+            "image": image_url,
+            "brand": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+        }
+        if schema == "SoftwareApplication":
+            product["applicationCategory"] = "DeveloperApplication"
+            product["operatingSystem"] = "Windows, macOS, Linux"
+        offers = guide_offers(guide, tools)
+        if offers:
+            product["offers"] = offers if len(offers) > 1 else offers[0]
+        graph.insert(1, product)
+    if faqs:
+        graph.append(faq_page_ld(faqs, page_url))
+    return ld_script({"@context": "https://schema.org", "@graph": graph})
+
+
 def guides_index(tools: list[dict], guides: list[dict]) -> None:
-    cards = []
-    for g in guides:
-        cards.append(
-            f'<article class="card"><h3><a href="{P(f"/guides/{g["slug"]}/")}">{e(g["title"])}</a></h3>'
-            f'<p class="tagline">{e(g["description"])}</p></article>'
-        )
-    body = f'''
+    def cards_for(subset: list[dict]) -> str:
+        cards = []
+        for g in subset:
+            cards.append(
+                f'<article class="card"><h3><a href="{P(f"/guides/{g["slug"]}/")}">{e(g["title"])}</a></h3>'
+                f'<p class="tagline">{e(g["description"])}</p></article>'
+            )
+        return "".join(cards)
+
+    templates = [g for g in guides if g.get("kind") == "template"]
+    howtos = [g for g in guides if g.get("kind") != "template"]
+    body = f"""
     <section class="wrap page-hero">
       <p class="crumb"><a href="{P("/")}">Home</a> / Guides</p>
-      <h1>How-to guides</h1>
-      <p class="lede">Short, honest guides for common file jobs. Free options first, then our tools when they help.</p>
+      <h1>Guides and templates</h1>
+      <p class="lede">Free templates and short how-to guides. The free file on each template page is complete on its own. Paid versions add more tabs or layouts. We state what we tested and what we did not.</p>
       {devto_guides_index_html()}
     </section>
-    <section class="wrap" style="padding-bottom:48px">
-      <div class="card-grid">{"".join(cards)}</div>
+    <section class="wrap" style="padding-bottom:24px">
+      <h2>Templates</h2>
+      <div class="card-grid">{cards_for(templates)}</div>
     </section>
-    '''
+    <section class="wrap" style="padding-bottom:48px">
+      <h2>How-to guides</h2>
+      <div class="card-grid">{cards_for(howtos)}</div>
+    </section>
+    """
     html_text = page_shell(
-        "How-to guides · Tidy Byte Tools",
-        "Short how-to guides for PDF tables, Markdown for AI, broken links, LLM tokens, and JSON to CSV.",
+        "Guides and templates · Tidy Byte Tools",
+        "Free budget, invoice and resume templates, an n8n workflow linter, and short how-to guides. Free files first.",
         "/guides/",
         body,
         "guides",
@@ -2067,12 +2238,20 @@ def guide_page(guide: dict, tools: list[dict], guides: list[dict]) -> None:
     article = rewrite_guide_links(md_to_html(guide["body_md"], P), guides, P)
     import re as _re
     article = _re.sub(r"^<h1>.*?</h1>\s*", "", article, count=1)
+    article = prefix_root_hrefs(article, PATH_PREFIX)
+    faqs = faqs_from_html(article)
+    others_kind = guide.get("kind") or "how-to"
     others = "".join(
         f'<li><a href="{P(f"/guides/{g["slug"]}/")}">{e(g["title"])}</a></li>'
         for g in guides
-        if g["slug"] != guide["slug"]
+        if g["slug"] != guide["slug"] and (g.get("kind") or "how-to") == others_kind
     )
-    body = f'''
+    more_title = "More templates" if others_kind == "template" else "More guides"
+    updated = iso_date(guide.get("updated") or guide.get("date"))
+    page_url = f"{BASE}/guides/{guide['slug']}/"
+    og = guide_og_path(guide)
+    image_url = BASE + og
+    body = f"""
     <section class="wrap page-hero">
       <p class="crumb"><a href="{P("/")}">Home</a> / <a href="{P("/guides/")}">Guides</a> / {e(guide["title"])}</p>
       <h1>{e(guide["title"])}</h1>
@@ -2081,12 +2260,13 @@ def guide_page(guide: dict, tools: list[dict], guides: list[dict]) -> None:
     </section>
     <section class="wrap" style="padding-bottom:48px">
       <article class="prose guide-body">{article}</article>
+      <p class="lede" style="margin-top:28px">Updated {e(updated)}.</p>
       <aside style="margin-top:36px">
-        <h2>More guides</h2>
+        <h2>{e(more_title)}</h2>
         <ul>{others}</ul>
       </aside>
     </section>
-    '''
+    """
     html_text = page_shell(
         f'{guide["title"]} · Tidy Byte Tools',
         guide["description"],
@@ -2094,8 +2274,161 @@ def guide_page(guide: dict, tools: list[dict], guides: list[dict]) -> None:
         body,
         "guides",
         tools,
+        extra_head=guide_jsonld(guide, tools, page_url, image_url, faqs),
+        og_path=og,
+        page_type="article",
+        article={
+            "published": iso_date(guide.get("date")),
+            "modified": updated,
+            "section": guide.get("section") or ("Templates" if others_kind == "template" else "Guides"),
+        },
+        family=guide.get("family") or "",
     )
     write_page(f'guides/{guide["slug"]}/index.html', html_text)
+
+
+def rss_item(title: str, link: str, desc: str, date: str, image: str | None = None, guid: str | None = None) -> str:
+    parts = [
+        "    <item>",
+        f"      <title>{xml_text(title)}</title>",
+        f"      <link>{xml_text(link)}</link>",
+        f'      <guid isPermaLink="true">{xml_text(guid or link)}</guid>',
+        f"      <pubDate>{rfc822_date(date)}</pubDate>",
+        f"      <description>{xml_text(desc)}</description>",
+    ]
+    if image:
+        typ = "image/png" if image.endswith(".png") else "image/jpeg" if image.endswith((".jpg", ".jpeg")) else "image/webp"
+        parts.append(f'      <enclosure url="{xml_text(image)}" type="{typ}" />')
+        parts.append(f'      <media:content url="{xml_text(image)}" medium="image" />')
+    parts.append("    </item>")
+    return "\n".join(parts)
+
+
+def write_rss_file(rel: str, title: str, desc: str, self_path: str, items: list[str]) -> None:
+    xml = "\n".join(
+        [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
+            "  <channel>",
+            f"    <title>{xml_text(title)}</title>",
+            f"    <link>{xml_text(BASE + self_path)}</link>",
+            f"    <description>{xml_text(desc)}</description>",
+            "    <language>en-us</language>",
+            f"    <lastBuildDate>{rfc822_date(BUILD_DATE)}</lastBuildDate>",
+            f'    <atom:link href="{xml_text(BASE + self_path)}" rel="self" type="application/rss+xml"/>',
+            *items,
+            "  </channel>",
+            "</rss>",
+            "",
+        ]
+    )
+    dest = OUT / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(xml)
+    print("wrote", dest.relative_to(OUT))
+
+
+def feed_items_for_guides(guides: list[dict]) -> list[str]:
+    items = []
+    for g in sorted(guides, key=lambda x: iso_date(x.get("updated") or x.get("date")), reverse=True):
+        img = BASE + guide_og_path(g)
+        items.append(
+            rss_item(
+                g["title"],
+                f"{BASE}/guides/{g['slug']}/",
+                g["description"],
+                iso_date(g.get("updated") or g.get("date")),
+                img,
+            )
+        )
+    return items
+
+
+def feed_items_for_tools(tools: list[dict]) -> list[str]:
+    items = []
+    for t in tools:
+        og_file = OUT / "assets/img/og" / f"{t['slug']}.png"
+        if t.get("og_path"):
+            img = BASE + t["og_path"]
+        elif og_file.exists():
+            img = BASE + f"/assets/img/og/{t['slug']}.png"
+        else:
+            img = BASE + "/assets/img/og.png"
+        items.append(
+            rss_item(
+                t["name"],
+                f"{BASE}/tools/{t['slug']}/",
+                t["tagline"],
+                BUILD_DATE,
+                img,
+            )
+        )
+    return items
+
+
+def write_feeds(tools: list[dict], guides: list[dict]) -> list[str]:
+    """Write the site feed and one RSS file per product family. Returns feed paths for the sitemap."""
+    templates = [g for g in guides if g.get("kind") == "template"]
+    howtos = [g for g in guides if g.get("kind") != "template"]
+    write_rss_file(
+        "feed.xml",
+        "Tidy Byte Tools",
+        "New templates, tools, and how-to guides from Tidy Byte Tools.",
+        "/feed.xml",
+        feed_items_for_guides(guides) + feed_items_for_tools(tools)[:20],
+    )
+    write_rss_file(
+        "feeds/guides.xml",
+        "Tidy Byte Tools guides",
+        "How-to guides and templates from Tidy Byte Tools.",
+        "/feeds/guides.xml",
+        feed_items_for_guides(guides),
+    )
+    paths = ["/feed.xml", "/feeds/guides.xml", "/feeds/"]
+    family_cards = []
+    for key, label in CATEGORIES:
+        family_tools = [t for t in tools if t.get("category") == key]
+        family_guides = [g for g in guides if g.get("family") == key]
+        if not family_tools and not family_guides:
+            continue
+        items = feed_items_for_guides(family_guides) + feed_items_for_tools(family_tools)
+        write_rss_file(
+            f"feeds/{key}.xml",
+            f"Tidy Byte Tools — {label}",
+            f"Templates and tools in {label}.",
+            f"/feeds/{key}.xml",
+            items,
+        )
+        paths.append(f"/feeds/{key}.xml")
+        family_cards.append(
+            f'<li><a href="{P(f"/feeds/{key}.xml")}">{e(label)}</a> '
+            f"({len(family_tools)} tools, {len(family_guides)} guides)</li>"
+        )
+    cards = "".join(family_cards)
+    body = f"""
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="{P("/")}">Home</a> / RSS feeds</p>
+      <h1>RSS feeds</h1>
+      <p class="lede">Subscribe to new templates and tools. Each product family has its own feed. These feeds are also used for Pinterest Rich Pins once the site is claimed.</p>
+    </section>
+    <section class="wrap prose" style="padding-bottom:48px">
+      <ul>
+        <li><a href="{P("/feed.xml")}">All updates</a></li>
+        <li><a href="{P("/feeds/guides.xml")}">Guides and templates</a> ({len(templates)} templates, {len(howtos)} how-to guides)</li>
+        {cards}
+      </ul>
+    </section>
+    """
+    html_text = page_shell(
+        "RSS feeds · Tidy Byte Tools",
+        "RSS feeds for every Tidy Byte Tools product family, plus all guides and templates.",
+        "/feeds/",
+        body,
+        "guides",
+        tools,
+    )
+    write_page("feeds/index.html", html_text)
+    return paths
 
 
 def pack_snowrsps() -> None:
@@ -2130,7 +2463,7 @@ def pack_snowrsps() -> None:
 def build_site() -> list[dict]:
     print("Building Tidy Byte Tools website…", "BASE=", BASE, "OUT=", OUT)
     tools = live_tools()
-    guides = load_guides(GUIDES_DIR)
+    guides = load_search_pages(SEARCH_PAGES_DIR) + load_guides(GUIDES_DIR)
     subset_fonts()
     generate_missing_art(tools)
     copy_brand_assets(tools)
@@ -2153,11 +2486,13 @@ def build_site() -> list[dict]:
     guides_index(tools, guides)
     for g in guides:
         guide_page(g, tools, guides)
-    write_meta(tools, guides)
+    feed_paths = write_feeds(tools, guides)
+    write_meta(tools, guides, extra_paths=feed_paths)
     if OUT.resolve() == ROOT.resolve():
         write_readme()
         write_gitignore()
-    print(f"done: {len(tools)} tools, {len(guides)} guides, out={OUT}")
+    n_t = sum(1 for g in guides if g.get("kind") == "template")
+    print(f"done: {len(tools)} tools, {n_t} templates, {len(guides) - n_t} how-to guides, out={OUT}")
     return tools
 
 

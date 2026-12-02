@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Tidy Byte Tools — Money &amp; career</title>
+    <link>https://tidybytetools.github.io/feeds/money.xml</link>
+    <description>Templates and tools in Money &amp; career.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <atom:link href="https://tidybytetools.github.io/feeds/money.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Free ATS resume template and job search tracker</title>
+      <link>https://tidybytetools.github.io/guides/ats-resume-template/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/ats-resume-template/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-column resume, a matching cover letter, and a 9-point checklist. The $9 kit adds four layouts, interview prep, and an application tracker.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/ats-resume-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/ats-resume-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Free invoice template for freelancers (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/free-invoice-template-for-freelancers/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/free-invoice-template-for-freelancers/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free invoice that does the math, plus a small log of who still owes you. Print it or save it as a PDF. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/simple-invoice-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/simple-invoice-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Free monthly budget template 2027 (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/free-monthly-budget-template-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/free-monthly-budget-template-2027/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-page budget for 2027. Type what you plan and what really happened. The sheet shows what is left. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/simple-budget-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/simple-budget-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Freelance income and expense tracker 2027 (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/freelance-income-and-expense-tracker/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/freelance-income-and-expense-tracker/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A $9 spreadsheet for 2027 with a printable invoice, a payment log, expenses, mileage, and monthly profit. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/freelancer-money-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/freelancer-money-kit.png" medium="image" />
+    </item>
+    <item>
+      <title>Paycheck budget spreadsheet 2027 (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/paycheck-budget-spreadsheet-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/paycheck-budget-spreadsheet-2027/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A $7 planner for 2027 that starts from your paydays. It logs spending and estimates the month you could be debt-free. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/paycheck-budget-planner.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/paycheck-budget-planner.png" medium="image" />
+    </item>
+    <item>
+      <title>Simple Monthly Budget</title>
+      <link>https://tidybytetools.github.io/tools/simple-budget-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/simple-budget-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-page budget. Type what you plan and what really happened. It shows what is left.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/simple-budget-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/simple-budget-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Paycheck Budget Planner 2027</title>
+      <link>https://tidybytetools.github.io/tools/paycheck-budget-planner/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/paycheck-budget-planner/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Plan each paycheck, log what you spend, and see the month you will be debt-free.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/paycheck-budget-planner.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/paycheck-budget-planner.png" medium="image" />
+    </item>
+    <item>
+      <title>Simple Invoice Template</title>
+      <link>https://tidybytetools.github.io/tools/simple-invoice-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/simple-invoice-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free invoice that does the math, plus a small log that shows who still owes you.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/simple-invoice-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/simple-invoice-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Freelancer Money Kit 2027</title>
+      <link>https://tidybytetools.github.io/tools/freelancer-money-kit/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/freelancer-money-kit/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Invoices, late payments, expenses, miles and monthly profit in one file.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/freelancer-money-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/freelancer-money-kit.png" medium="image" />
+    </item>
+    <item>
+      <title>ATS Resume Template</title>
+      <link>https://tidybytetools.github.io/tools/ats-resume-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/ats-resume-free/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-column resume, a matching cover letter, and a 9-point checklist.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/ats-resume-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/ats-resume-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Job Search Kit</title>
+      <link>https://tidybytetools.github.io/tools/job-search-kit/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/job-search-kit/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>4 resume layouts, 3 cover letters, interview prep, and a job application tracker.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/job-search-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/job-search-kit.png" medium="image" />
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Tidy Byte Tools</title>
+    <link>https://tidybytetools.github.io/feed.xml</link>
+    <description>New templates, tools, and how-to guides from Tidy Byte Tools.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <atom:link href="https://tidybytetools.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Free ATS resume template and job search tracker</title>
+      <link>https://tidybytetools.github.io/guides/ats-resume-template/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/ats-resume-template/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-column resume, a matching cover letter, and a 9-point checklist. The $9 kit adds four layouts, interview prep, and an application tracker.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/ats-resume-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/ats-resume-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Free invoice template for freelancers (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/free-invoice-template-for-freelancers/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/free-invoice-template-for-freelancers/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free invoice that does the math, plus a small log of who still owes you. Print it or save it as a PDF. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/simple-invoice-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/simple-invoice-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Free monthly budget template 2027 (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/free-monthly-budget-template-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/free-monthly-budget-template-2027/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-page budget for 2027. Type what you plan and what really happened. The sheet shows what is left. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/simple-budget-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/simple-budget-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Freelance income and expense tracker 2027 (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/freelance-income-and-expense-tracker/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/freelance-income-and-expense-tracker/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A $9 spreadsheet for 2027 with a printable invoice, a payment log, expenses, mileage, and monthly profit. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/freelancer-money-kit.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/freelancer-money-kit.png" medium="image" />
+    </item>
+    <item>
+      <title>n8n workflow linter — check workflow JSON before you import it</title>
+      <link>https://tidybytetools.github.io/guides/n8n-workflow-linter/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/n8n-workflow-linter/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free 27-rule linter and node lookup for n8n workflow JSON. It catches invented node names, bad connections, and keys left in the file. Runs on your computer.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-lint-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-lint-free.png" medium="image" />
+    </item>
+    <item>
+      <title>Paycheck budget spreadsheet 2027 (Excel and Google Sheets)</title>
+      <link>https://tidybytetools.github.io/guides/paycheck-budget-spreadsheet-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/paycheck-budget-spreadsheet-2027/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A $7 planner for 2027 that starts from your paydays. It logs spending and estimates the month you could be debt-free. Opens in Excel or Google Sheets.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/paycheck-budget-planner.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/paycheck-budget-planner.png" medium="image" />
+    </item>
+    <item>
+      <title>Anti-slop skills compared: free prompts, a rewriter, or a checker</title>
+      <link>https://tidybytetools.github.io/guides/anti-slop-skills-compared/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/anti-slop-skills-compared/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Three honest ways to stop AI-written READMEs and commits from sounding generic. What each one does well, where it falls short, and which to pick.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</title>
+      <link>https://tidybytetools.github.io/guides/claude-md-vs-agents-md-vs-cursor-rules/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/claude-md-vs-agents-md-vs-cursor-rules/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Which instruction file each coding agent reads, how to avoid writing the same rules twice, and how long each file should be.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to install a Claude Code skill: three ways, and what to check first</title>
+      <link>https://tidybytetools.github.io/guides/install-a-claude-code-skill/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/install-a-claude-code-skill/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Install a Claude Code skill with the skills CLI, with a plugin marketplace, or by hand. Where the folders go, how to list a repo without installing, and what to read first.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>AI slop in a README: the words and patterns to cut, with plain swaps</title>
+      <link>https://tidybytetools.github.io/guides/ai-slop-in-a-readme/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/ai-slop-in-a-readme/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
+      <description>A short list of the phrases that make AI-written READMEs and docs sound generic, what to write instead, and the free tools that check for them.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to test a Claude Code skill pack before you install it</title>
+      <link>https://tidybytetools.github.io/guides/test-a-claude-code-skill-pack-before-installing/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/test-a-claude-code-skill-pack-before-installing/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Skill packs can cost context and tokens, and some do little. Here is a plain 4-step test with a filler-text control, and what to read first.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to write Cursor rules (.mdc): where they go and what to put in them</title>
+      <link>https://tidybytetools.github.io/guides/write-cursor-rules/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/write-cursor-rules/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Where Cursor project rules live, the four rule types, the frontmatter fields, and plain tips for short rules that the agent follows. Includes a copy-paste example.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to encode or decode Base64 for text and files</title>
+      <link>https://tidybytetools.github.io/guides/encode-or-decode-base64/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/encode-or-decode-base64/</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Encode or decode Base64 for text and files. Start with built-in commands or a free local tool. Use the cloud Actor when you have many items or file links.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to check a website for broken links</title>
+      <link>https://tidybytetools.github.io/guides/check-a-website-for-broken-links/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/check-a-website-for-broken-links/</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Find broken links, redirects, and slow pages on a site or sitemap. Start with a free local checker. Use the Apify Actor when you want a scheduled cloud run and a ready-made report.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to count LLM tokens and estimate cost</title>
+      <link>https://tidybytetools.github.io/guides/count-llm-tokens-and-estimate-cost/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/count-llm-tokens-and-estimate-cost/</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Count tokens for OpenAI, Claude, and Gemini models offline, then estimate what a batch of texts will cost before you send them to an API.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to extract tables from a PDF into Excel or CSV</title>
+      <link>https://tidybytetools.github.io/guides/extract-pdf-tables-to-excel-or-csv/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/extract-pdf-tables-to-excel-or-csv/</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Pull tables out of a PDF into a spreadsheet. Start with a free local tool that writes CSV. Use the Apify Actor when you need Excel, tables that run across pages, or scanned pages.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to flatten nested JSON into CSV</title>
+      <link>https://tidybytetools.github.io/guides/flatten-nested-json-into-csv/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/flatten-nested-json-into-csv/</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Turn nested JSON or JSON Lines into flat rows you can open in Excel or Google Sheets. Start with a free local idea, then use a pay-per-use cloud tool for larger files.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>How to turn a PDF or Word file into Markdown for AI and notes</title>
+      <link>https://tidybytetools.github.io/guides/turn-pdf-or-word-into-markdown-for-ai/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/guides/turn-pdf-or-word-into-markdown-for-ai/</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 -0600</pubDate>
+      <description>Convert a PDF, Word file, or web page into clean Markdown you can paste into a notes app or a RAG pipeline. A free local tool handles many text files. The Apify Actor adds Word, OCR, and ready-made chunks.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>PDF Table Pull</title>
+      <link>https://tidybytetools.github.io/tools/pdf-table-pull/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/pdf-table-pull/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Pull tables out of PDFs into Excel, CSV, or JSON.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/pdf-table-pull.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/pdf-table-pull.png" medium="image" />
+    </item>
+    <item>
+      <title>Doc to Markdown</title>
+      <link>https://tidybytetools.github.io/tools/doc2md/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/doc2md/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Turn PDFs, Word files, and web pages into clean Markdown.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>CSV &amp; spreadsheet cleanup</title>
+      <link>https://tidybytetools.github.io/tools/sheet-scrub/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/sheet-scrub/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Clean messy CSV and Excel files: dates, phones, emails, and duplicates.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/sheet-scrub.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/sheet-scrub.png" medium="image" />
+    </item>
+    <item>
+      <title>JSON Shaper</title>
+      <link>https://tidybytetools.github.io/tools/json-shaper/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/json-shaper/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Turn messy notes, CSV, and Markdown tables into clean JSON.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/json-shaper.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/json-shaper.png" medium="image" />
+    </item>
+    <item>
+      <title>Lead Sheet Fixer</title>
+      <link>https://tidybytetools.github.io/tools/lead-sheet-fixer/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/lead-sheet-fixer/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Clean a lead list: fix phones, check emails, and merge duplicates.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/lead-sheet-fixer.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/lead-sheet-fixer.png" medium="image" />
+    </item>
+    <item>
+      <title>Phone Number Validator</title>
+      <link>https://tidybytetools.github.io/tools/phone-validator/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/phone-validator/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Check phone numbers and format them as E.164, in bulk, offline.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/phone-validator.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/phone-validator.png" medium="image" />
+    </item>
+    <item>
+      <title>Data Cleanup Bundle</title>
+      <link>https://tidybytetools.github.io/tools/data-cleanup-bundle/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/data-cleanup-bundle/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Three desktop tools together: PDF tables, sheet cleanup, and JSON Shaper.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/data-cleanup-bundle.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/data-cleanup-bundle.png" medium="image" />
+    </item>
+    <item>
+      <title>Broken Link Checker</title>
+      <link>https://tidybytetools.github.io/tools/link-check/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/link-check/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Check a list of links for status codes, redirects, and broken pages.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/link-check.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/link-check.png" medium="image" />
+    </item>
+    <item>
+      <title>Server Pulse</title>
+      <link>https://tidybytetools.github.io/tools/server-pulse/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/server-pulse/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Get a Discord alert when a website or server goes down.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/server-pulse.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/server-pulse.png" medium="image" />
+    </item>
+    <item>
+      <title>Markdown Chunker for RAG</title>
+      <link>https://tidybytetools.github.io/tools/markdown-chunker/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/markdown-chunker/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Split Markdown into chunks for AI search, with heading paths kept.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/markdown-chunker.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/markdown-chunker.png" medium="image" />
+    </item>
+    <item>
+      <title>GIF Forge</title>
+      <link>https://tidybytetools.github.io/tools/gif-forge/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/gif-forge/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Turn a folder of videos into small, sharp GIFs, offline.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/gif-forge.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/gif-forge.png" medium="image" />
+    </item>
+    <item>
+      <title>n8n Data Cleanup Pack</title>
+      <link>https://tidybytetools.github.io/tools/n8n-data-cleanup-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-data-cleanup-pack/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>9 n8n workflows for messy CSVs, leads, invoices, sheets, and uptime alerts.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-data-cleanup-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-data-cleanup-pack.png" medium="image" />
+    </item>
+    <item>
+      <title>n8n Cleanup Sampler</title>
+      <link>https://tidybytetools.github.io/tools/n8n-cleanup-sampler/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-cleanup-sampler/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>2 free n8n workflows from the Data Cleanup Pack: CSV cleanup and uptime alerts.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-cleanup-sampler.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-cleanup-sampler.png" medium="image" />
+    </item>
+    <item>
+      <title>n8n Prompt + Reliability Pack</title>
+      <link>https://tidybytetools.github.io/tools/n8n-prompt-reliability-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-prompt-reliability-pack/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-prompt-reliability-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-prompt-reliability-pack.png" medium="image" />
+    </item>
+    <item>
+      <title>csv-char-fix</title>
+      <link>https://tidybytetools.github.io/tools/csv-char-fix/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/csv-char-fix/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Fix weird characters like Ã© and â€™ in CSV and text files.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/csv-char-fix.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/csv-char-fix.png" medium="image" />
+    </item>
+    <item>
+      <title>csv-split</title>
+      <link>https://tidybytetools.github.io/tools/csv-split/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/csv-split/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Split a big CSV into smaller files. Every new file keeps the header.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/csv-split.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/csv-split.png" medium="image" />
+    </item>
+    <item>
+      <title>Regex Pack for Messy Data</title>
+      <link>https://tidybytetools.github.io/tools/regex-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/regex-pack/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>49 ready-to-use regex patterns for emails, phones, dates, money, and more.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/regex-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/regex-pack.png" medium="image" />
+    </item>
+    <item>
+      <title>Dev Cheat Sheets</title>
+      <link>https://tidybytetools.github.io/tools/dev-cheat-sheets/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/dev-cheat-sheets/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/dev-cheat-sheets.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/dev-cheat-sheets.png" medium="image" />
+    </item>
+    <item>
+      <title>CSV Skills for Claude Code</title>
+      <link>https://tidybytetools.github.io/tools/claude-data-skills/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/claude-data-skills/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>4 Claude Code skills that profile, diff, fix, and split CSV files on your computer.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/claude-data-skills.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/claude-data-skills.png" medium="image" />
+    </item>
+    <item>
+      <title>Agent Data Skills Pack</title>
+      <link>https://tidybytetools.github.io/tools/agent-data-skills/</link>
+      <guid isPermaLink="true">https://tidybytetools.github.io/tools/agent-data-skills/</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <description>8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.</description>
+      <enclosure url="https://tidybytetools.github.io/assets/img/og/agent-data-skills.png" type="image/png" />
+      <media:content url="https://tidybytetools.github.io/assets/img/og/agent-data-skills.png" medium="image" />
+    </item>
+  </channel>
+</rss>
