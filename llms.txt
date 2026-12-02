@@ -307,6 +307,12 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Agent Safety Kit](https://tidybytetools.github.io/tools/agent-safety-kit/): A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.
   - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
   - Free: Agent Safety Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
+- [Root Cause Lite (free)](https://tidybytetools.github.io/tools/root-cause-lite-free/): A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.
+  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/root-cause-lite-free
+  - Full Root Cause Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/root-cause-kit
+- [Root Cause Kit](https://tidybytetools.github.io/tools/root-cause-kit/): Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.
+  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/root-cause-kit
+  - Free: Root Cause Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/root-cause-lite-free
 - [n8n Harden (free)](https://tidybytetools.github.io/tools/n8n-harden-free/): A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.
   - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/n8n-harden-lite
   - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free

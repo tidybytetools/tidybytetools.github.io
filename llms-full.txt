@@ -307,6 +307,12 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Agent Safety Kit](https://tidybytetools.github.io/tools/agent-safety-kit/): A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.
   - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
   - Free: Agent Safety Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
+- [Root Cause Lite (free)](https://tidybytetools.github.io/tools/root-cause-lite-free/): A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.
+  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/root-cause-lite-free
+  - Full Root Cause Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/root-cause-kit
+- [Root Cause Kit](https://tidybytetools.github.io/tools/root-cause-kit/): Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.
+  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/root-cause-kit
+  - Free: Root Cause Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/root-cause-lite-free
 - [n8n Harden (free)](https://tidybytetools.github.io/tools/n8n-harden-free/): A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.
   - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/n8n-harden-lite
   - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
@@ -796,6 +802,22 @@ Scan a repo's agent setup before you add another skill, hook, or MCP server. Rep
 - A skill, a /safety-scan command, a plugin folder, three templates (permission baseline, leaked-key plan, MCP allowlist), fixtures, and tests.
 - For your computer (Gumroad, $12): Fixed $12. A file scan, not a live test of the agent, and not a penetration test. It does not install hooks that block commands at run time.
 - Free: Agent Safety Lite (Gumroad, Free): 12 of the 29 checks. MIT license.
+
+### Root Cause Lite (free)
+Turns a noisy log into a short ranked list of distinct problems, and gives your AI agent a simple rule: reproduce the bug first, then fix the cause. A free sample of the Root Cause Kit.
+- log_triage.py groups a noisy log into distinct problems. Timestamps, ids, IPs and numbers are normalized, so near-copies count as one problem.
+- A root-cause-lite skill, 2 slash commands (/reproduce and /five-whys), and an 8-line RCA template. MIT license.
+- Needs Python 3.9 or later. No installs.
+- Free sample (Gumroad, Free): MIT license. Log triage, a lite skill, 2 commands, and a template.
+- Full Root Cause Kit (Gumroad, $12): Adds a flaky-test checker, a safe git bisect runner, 4 more commands, 2 more templates, a plugin folder and tests.
+
+### Root Cause Kit
+A root-cause skill, 6 slash commands, 3 tested scripts (log triage, flaky test check, safe git bisect) and 3 templates, so your agent finds the real cause instead of hiding the bug.
+- flaky_check.py runs a test N times and says FLAKY or STABLE, the pass rate, and the lines that only show up in failing runs.
+- bisect_run.py runs git bisect in a throwaway worktree, so your branch and uncommitted work are never touched, then names the first bad commit.
+- Hard rules for the agent: no catch-and-ignore, no raised timeouts to hide races, no deleting failing tests. Plugin folder, install.sh and tests included.
+- For your computer (Gumroad, $12): Fixed $12. Python 3.9 or later, no installs.
+- Free: Root Cause Lite (Gumroad, Free): Log triage and the lite skill. MIT license.
 
 ### n8n Harden (free)
 One n8n webhook workflow that checks X-Webhook-Token or a Bearer token, plus a small linter for missing auth, http:// URLs, env leakage, and eval. A free sample of the 5-workflow pack.

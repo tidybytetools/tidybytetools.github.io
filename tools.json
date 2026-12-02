@@ -2227,6 +2227,64 @@
       "translations": {}
     },
     {
+      "name": "Root Cause Lite (free)",
+      "slug": "root-cause-lite-free",
+      "url": "https://tidybytetools.github.io/tools/root-cause-lite-free/",
+      "what_it_does": "A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.",
+      "summary": "Turns a noisy log into a short ranked list of distinct problems, and gives your AI agent a simple rule: reproduce the bug first, then fix the cause. A free sample of the Root Cause Kit.",
+      "category": "ai",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Free sample",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/root-cause-lite-free"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Full Root Cause Kit",
+          "price": "$12",
+          "url": "https://tidybyte.gumroad.com/l/root-cause-kit"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "A log file, or a bug you want your agent to fix.",
+      "output": "A ranked list of distinct problems, with first and last line for each.",
+      "translations": {}
+    },
+    {
+      "name": "Root Cause Kit",
+      "slug": "root-cause-kit",
+      "url": "https://tidybytetools.github.io/tools/root-cause-kit/",
+      "what_it_does": "Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.",
+      "summary": "A root-cause skill, 6 slash commands, 3 tested scripts (log triage, flaky test check, safe git bisect) and 3 templates, so your agent finds the real cause instead of hiding the bug.",
+      "category": "ai",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "For your computer",
+          "price": "$12",
+          "url": "https://tidybyte.gumroad.com/l/root-cause-kit"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Free: Root Cause Lite",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/root-cause-lite-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "A project with a bug, a flaky test, or a bad commit somewhere in history.",
+      "output": "A ranked problem list, a FLAKY or STABLE verdict, the first bad commit, and an RCA note.",
+      "translations": {}
+    },
+    {
       "name": "n8n Harden (free)",
       "slug": "n8n-harden-free",
       "url": "https://tidybytetools.github.io/tools/n8n-harden-free/",

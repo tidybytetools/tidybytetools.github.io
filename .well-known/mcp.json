@@ -1393,6 +1393,26 @@
       "translations": {}
     },
     {
+      "name": "Root Cause Lite (free)",
+      "slug": "root-cause-lite-free",
+      "description": "A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.",
+      "url": "https://tidybytetools.github.io/tools/root-cause-lite-free/",
+      "github": null,
+      "input": "A log file, or a bug you want your agent to fix.",
+      "output": "A ranked list of distinct problems, with first and last line for each.",
+      "translations": {}
+    },
+    {
+      "name": "Root Cause Kit",
+      "slug": "root-cause-kit",
+      "description": "Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.",
+      "url": "https://tidybytetools.github.io/tools/root-cause-kit/",
+      "github": null,
+      "input": "A project with a bug, a flaky test, or a bad commit somewhere in history.",
+      "output": "A ranked problem list, a FLAKY or STABLE verdict, the first bad commit, and an RCA note.",
+      "translations": {}
+    },
+    {
       "name": "n8n Harden (free)",
       "slug": "n8n-harden-free",
       "description": "A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.",
