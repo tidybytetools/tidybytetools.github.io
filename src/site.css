@@ -554,6 +554,81 @@ a.card, .card { color: inherit; }
   font-size: 13px;
 }
 
+/* Newsletter signup in the footer */
+.newsletter {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 8px;
+  margin-top: 28px;
+}
+.site-footer .newsletter h2 {
+  font-family: var(--font);
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+.newsletter p {
+  margin: 0 0 16px;
+  color: var(--slate);
+  max-width: 48ch;
+  font-size: 14.5px;
+}
+.newsletter form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 460px;
+  align-items: center;
+}
+.newsletter input[type="email"] {
+  flex: 1 1 200px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+}
+.newsletter input[type="email"]::placeholder {
+  color: var(--mist);
+}
+.newsletter button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  font-weight: 620;
+  font-size: 15px;
+  line-height: 1;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.newsletter button[type="submit"]:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+@media (prefers-color-scheme: dark) {
+  .newsletter button[type="submit"] {
+    background: var(--mint);
+    color: #0D1512;
+    border-color: var(--mint);
+  }
+  .newsletter button[type="submit"]:hover {
+    filter: brightness(1.05);
+  }
+}
+
 /* Inner pages */
 .page-hero { padding: 48px 0 16px; }
 .crumb {

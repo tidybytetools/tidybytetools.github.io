@@ -758,6 +758,23 @@ def fazier_badge_html() -> str:
     return footer_dir_badges_html("en")
 
 
+def newsletter_html() -> str:
+    """Kit signup form (form 10272016). Wording matches products/newsletter/embed-snippet.html."""
+    return """
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get the free 12-check safety scan</h2>
+      <p>One email with the scan, then about one email a week. Unsubscribe any time.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" required>
+        <button type="submit">Send me the scan</button>
+      </form>
+    </div>
+  </section>
+"""
+
+
 def footer_html(tools: list[dict], lang: str = "en") -> str:
     tool_links = "\n".join(
         f'<li><a href="{P("/tools/")}{e(t["slug"])}/">{e(t["name"])}</a></li>' for t in tools
@@ -802,6 +819,7 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
       </ul>
     </div>
   </div>
+  {newsletter_html()}
   <div class="wrap legal">
     <p>{e(u("footer_legal").format(year=YEAR))}</p>
     {footer_dir_badges_html(lang)}
