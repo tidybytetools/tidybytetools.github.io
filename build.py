@@ -2247,6 +2247,8 @@ This is the public homepage for [Tidy Byte Tools]({BASE}).
 
 Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [{BASE}/try/]({BASE}/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [{BASE}/find/]({BASE}/find/).
 
+Pay-per-use cloud tools are on [Apify](https://apify.com/tidybytetools?ref=readme).
+
 Machine-readable: [tools.json]({BASE}/tools.json), [catalog.json]({BASE}/catalog.json), [llms.txt]({BASE}/llms.txt), [/.well-known/mcp.json]({BASE}/.well-known/mcp.json), [/.well-known/api-catalog]({BASE}/.well-known/api-catalog) and [openapi.json]({BASE}/openapi.json).
 
 ## Rebuild
