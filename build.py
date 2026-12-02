@@ -701,12 +701,16 @@ def logo_html(lang: str = "en") -> str:
     '''
 
 
+FREE_NAV_LABELS = {"en": "Free", "de": "Gratis", "es": "Gratis", "fr": "Gratuit", "ja": "無料", "pt": "Grátis", "zh": "免费"}
+
+
 def nav_html(page: str, lang: str = "en") -> str:
     u = lambda k: I18N.ui(lang, k)
     home = lang_href(lang, "/")
     links = [
         (P("/tools/"), u("nav_tools"), "tools"),
         (P("/guides/"), u("nav_guides"), "guides"),
+        (P("/free/"), I18N.ui(lang, "nav_free", FREE_NAV_LABELS.get(lang, "Free")), "free"),
         (home + "#how", u("nav_how"), "how"),
         (home + "#faq", u("nav_faq"), "faq"),
         (P("/connect/"), u("nav_connect"), "connect"),
@@ -767,21 +771,116 @@ def fazier_badge_html() -> str:
     return footer_dir_badges_html("en")
 
 
-def newsletter_html() -> str:
-    """Kit signup form (form 10272016). Wording matches products/newsletter/embed-snippet.html."""
-    return """
+def newsletter_html(form_id: str = "kit-email", show_free_link: bool = True) -> str:
+    """Kit signup form (form 10272016). Plain, honest wording (see products/newsletter/)."""
+    free_link = (
+        f' <a href="{P("/free/")}">See every free download</a>.' if show_free_link else ""
+    )
+    return f"""
   <section class="newsletter" aria-label="Newsletter">
     <div class="wrap">
-      <h2>Get the free 12-check safety scan</h2>
-      <p>One email with the scan, then about one email a week. Unsubscribe any time.</p>
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time.{free_link}</p>
       <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
-        <label for="kit-email" class="sr-only">Email</label>
-        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" required>
-        <button type="submit">Send me the scan</button>
+        <label for="{form_id}" class="sr-only">Email</label>
+        <input id="{form_id}" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
       </form>
     </div>
   </section>
 """
+
+
+FREE_HUB_GROUPS = [
+    ("money", "Money and career templates", "Budgets, invoices and resumes. Open them in Excel or Google Sheets, or Word and Google Docs."),
+    ("school", "School printables", "Printable practice pages for young kids."),
+    ("dev", "Developer and AI tools", "Small free tools and agent skills for Claude Code, Cursor and n8n."),
+]
+
+
+def _free_hub_items(tools: list[dict]) -> list[dict]:
+    """Every tool whose own Gumroad listing is free, with its paid twin if there is one."""
+    by_url = {}
+    for t in tools:
+        for v in t.get("versions", []):
+            if v.get("url") and v is t.get("versions", [None])[0]:
+                by_url.setdefault(v["url"], t)
+    items = []
+    for t in tools:
+        vers = t.get("versions", [])
+        free_v = next(
+            (v for v in vers if v.get("place") == "Gumroad" and str(v.get("price", "")).lower() == "free"
+             and v.get("url") and v["url"].rstrip("/").endswith("/" + t["slug"])),
+            None,
+        )
+        if not free_v:
+            continue
+        paid_v = next((v for v in vers if v.get("url") and str(v.get("price", "")).lower() != "free"), None)
+        paid_t = by_url.get(paid_v["url"]) if paid_v else None
+        group = t["category"] if t["category"] in ("money", "school") else "dev"
+        items.append({"tool": t, "free": free_v, "paid_v": paid_v, "paid_t": paid_t, "group": group})
+    return items
+
+
+def free_hub_page(tools: list[dict]) -> str:
+    items = _free_hub_items(tools)
+    sections = []
+    for key, label, blurb in FREE_HUB_GROUPS:
+        rows = [i for i in items if i["group"] == key]
+        if not rows:
+            continue
+        lis = []
+        for i in rows:
+            t = i["tool"]
+            paid = ""
+            if i["paid_v"] and i["paid_t"]:
+                pt = i["paid_t"]
+                paid = (
+                    f'<p class="price-line">Want more? The paid version is '
+                    f'<a href="{P("/tools/")}{e(pt["slug"])}/">{e(pt["name"])}</a> ({e(i["paid_v"]["price"])}).</p>'
+                )
+            lis.append(f"""
+<article class="card">
+  <div class="card-top">
+    <div class="card-icon" aria-hidden="true">{icon_svg(t.get("icon") or "doc")}</div>
+    <div>
+      <h3><a href="{P("/tools/")}{e(t["slug"])}/">{e(t["name"])}</a></h3>
+      <p class="tagline">{e(t["tagline"])}</p>
+      <p><a class="btn" href="{e(i["free"]["url"])}">Get it free</a></p>
+      {paid}
+    </div>
+  </div>
+</article>""")
+        sections.append(f"""
+    <section>
+      <div class="wrap">
+        <h2>{e(label)}</h2>
+        <p class="lede">{e(blurb)}</p>
+        <div class="grid">{"".join(lis)}</div>
+      </div>
+    </section>""")
+    body = f"""
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="{P("/")}">Home</a> / Free downloads</p>
+        <h1>Free downloads</h1>
+        <p class="lede">Every paid item in our shop has a free version. Try the free one first. If it helps, the paid one does more. The free ones stay free.</p>
+        <p>Free items download from our Gumroad shop. Gumroad asks for an email so it can send you the file. Type 0 in the price box if it shows one.</p>
+      </div>
+    </section>
+    {newsletter_html(form_id="kit-email-free", show_free_link=False)}
+    {"".join(sections)}
+    """
+    html_text = page_shell(
+        "Free downloads: budget, invoice, resume templates and tools · Tidy Byte Tools",
+        "Free budget, invoice and resume templates, school printables, and small developer tools. Each one has a paid version with more, if you want it.",
+        "/free/",
+        body,
+        "free",
+        tools,
+    )
+    write_page("free/index.html", html_text)
+    return "/free/"
 
 
 def footer_html(tools: list[dict], lang: str = "en") -> str:
@@ -2487,6 +2586,7 @@ def build_site() -> list[dict]:
     for g in guides:
         guide_page(g, tools, guides)
     feed_paths = write_feeds(tools, guides)
+    feed_paths.append(free_hub_page(tools))
     write_meta(tools, guides, extra_paths=feed_paths)
     if OUT.resolve() == ROOT.resolve():
         write_readme()

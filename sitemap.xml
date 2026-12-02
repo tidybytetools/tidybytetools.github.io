@@ -505,4 +505,8 @@
     <loc>https://tidybytetools.github.io/feeds/school.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
+  <url>
+    <loc>https://tidybytetools.github.io/free/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>
