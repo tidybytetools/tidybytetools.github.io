@@ -15,7 +15,7 @@ import sys
 
 from json_repair import repair_json
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 APIFY_URL = "https://apify.com/tidybytetools/json-repair"
 PRO_LINE = f"Need it at scale or from an AI agent? Use the Apify version: {APIFY_URL}"
 

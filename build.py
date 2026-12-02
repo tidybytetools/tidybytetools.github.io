@@ -39,7 +39,7 @@ SEARCH_PAGES_DIR = PRODUCTS_DIR / "search-pages"
 BUILD_DATE = "2026-12-01"
 import os
 PATH_PREFIX = os.environ.get("PATH_PREFIX", "").rstrip("/")  # e.g. "/tidybytetools" for snowrsps.com
-DEFAULT_BASE = "https://tidybytetools.github.io"  # domain-switch branch sets https://tidybytetools.com
+DEFAULT_BASE = "https://tidybytetools.com"  # custom domain; GitHub Pages serves it from CNAME
 BASE = os.environ.get("SITE_BASE", DEFAULT_BASE).rstrip("/")
 YEAR = "2026"
 

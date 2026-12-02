@@ -28,4 +28,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://tidybytetools.github.io/sitemap.xml
+Sitemap: https://tidybytetools.com/sitemap.xml

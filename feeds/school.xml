@@ -2,28 +2,28 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Tidy Byte Tools — School printables</title>
-    <link>https://tidybytetools.github.io/feeds/school.xml</link>
+    <link>https://tidybytetools.com/feeds/school.xml</link>
     <description>Templates and tools in School printables.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
-    <atom:link href="https://tidybytetools.github.io/feeds/school.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://tidybytetools.com/feeds/school.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>K–2 Math Sample</title>
-      <link>https://tidybytetools.github.io/tools/k-math-sample-free/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/k-math-sample-free/</guid>
+      <link>https://tidybytetools.com/tools/k-math-sample-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/k-math-sample-free/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/k-math-sample-free.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/k-math-sample-free.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/k-math-sample-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/k-math-sample-free.png" medium="image" />
     </item>
     <item>
       <title>K–2 Math Practice Pack</title>
-      <link>https://tidybytetools.github.io/tools/k2-math-practice/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/k2-math-practice/</guid>
+      <link>https://tidybytetools.com/tools/k2-math-practice/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/k2-math-practice/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/k2-math-practice.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/k2-math-practice.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/k2-math-practice.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/k2-math-practice.png" medium="image" />
     </item>
   </channel>
 </rss>

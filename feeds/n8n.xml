@@ -2,82 +2,82 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Tidy Byte Tools — n8n workflows</title>
-    <link>https://tidybytetools.github.io/feeds/n8n.xml</link>
+    <link>https://tidybytetools.com/feeds/n8n.xml</link>
     <description>Templates and tools in n8n workflows.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
-    <atom:link href="https://tidybytetools.github.io/feeds/n8n.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://tidybytetools.com/feeds/n8n.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>n8n workflow linter — check workflow JSON before you import it</title>
-      <link>https://tidybytetools.github.io/guides/n8n-workflow-linter/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/guides/n8n-workflow-linter/</guid>
+      <link>https://tidybytetools.com/guides/n8n-workflow-linter/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/n8n-workflow-linter/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>A free 27-rule linter and node lookup for n8n workflow JSON. It catches invented node names, bad connections, and keys left in the file. Runs on your computer.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-lint-free.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-lint-free.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-lint-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-lint-free.png" medium="image" />
     </item>
     <item>
       <title>n8n Data Cleanup Pack</title>
-      <link>https://tidybytetools.github.io/tools/n8n-data-cleanup-pack/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-data-cleanup-pack/</guid>
+      <link>https://tidybytetools.com/tools/n8n-data-cleanup-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-data-cleanup-pack/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>9 n8n workflows for messy CSVs, leads, invoices, sheets, and uptime alerts.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-data-cleanup-pack.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-data-cleanup-pack.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-data-cleanup-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-data-cleanup-pack.png" medium="image" />
     </item>
     <item>
       <title>n8n Cleanup Sampler</title>
-      <link>https://tidybytetools.github.io/tools/n8n-cleanup-sampler/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-cleanup-sampler/</guid>
+      <link>https://tidybytetools.com/tools/n8n-cleanup-sampler/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-cleanup-sampler/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>2 free n8n workflows from the Data Cleanup Pack: CSV cleanup and uptime alerts.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-cleanup-sampler.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-cleanup-sampler.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-cleanup-sampler.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-cleanup-sampler.png" medium="image" />
     </item>
     <item>
       <title>n8n Prompt + Reliability Pack</title>
-      <link>https://tidybytetools.github.io/tools/n8n-prompt-reliability-pack/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-prompt-reliability-pack/</guid>
+      <link>https://tidybytetools.com/tools/n8n-prompt-reliability-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-prompt-reliability-pack/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-prompt-reliability-pack.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-prompt-reliability-pack.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-prompt-reliability-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-prompt-reliability-pack.png" medium="image" />
     </item>
     <item>
       <title>n8n Lint</title>
-      <link>https://tidybytetools.github.io/tools/n8n-lint-free/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-lint-free/</guid>
+      <link>https://tidybytetools.com/tools/n8n-lint-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-lint-free/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>A free 27-rule linter and node lookup for n8n workflow JSON.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-lint-free.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-lint-free.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-lint-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-lint-free.png" medium="image" />
     </item>
     <item>
       <title>n8n Builder Kit for Claude Code</title>
-      <link>https://tidybytetools.github.io/tools/n8n-builder-kit-claude-code/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-builder-kit-claude-code/</guid>
+      <link>https://tidybytetools.com/tools/n8n-builder-kit-claude-code/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-builder-kit-claude-code/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>3 skills, a 27-rule linter, and a node lookup so AI agents write n8n workflows that import and run.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-builder-kit-claude-code.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-builder-kit-claude-code.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-builder-kit-claude-code.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-builder-kit-claude-code.png" medium="image" />
     </item>
     <item>
       <title>n8n Harden (free)</title>
-      <link>https://tidybytetools.github.io/tools/n8n-harden-free/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-harden-free/</guid>
+      <link>https://tidybytetools.com/tools/n8n-harden-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-harden-free/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-harden-free.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-harden-free.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-harden-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-harden-free.png" medium="image" />
     </item>
     <item>
       <title>n8n Production Hardening Pack</title>
-      <link>https://tidybytetools.github.io/tools/n8n-harden-pack/</link>
-      <guid isPermaLink="true">https://tidybytetools.github.io/tools/n8n-harden-pack/</guid>
+      <link>https://tidybytetools.com/tools/n8n-harden-pack/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-harden-pack/</guid>
       <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
       <description>Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.</description>
-      <enclosure url="https://tidybytetools.github.io/assets/img/og/n8n-harden-pack.png" type="image/png" />
-      <media:content url="https://tidybytetools.github.io/assets/img/og/n8n-harden-pack.png" medium="image" />
+      <enclosure url="https://tidybytetools.com/assets/img/og/n8n-harden-pack.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/n8n-harden-pack.png" medium="image" />
     </item>
   </channel>
 </rss>

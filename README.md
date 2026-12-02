@@ -1,12 +1,12 @@
 # Tidy Byte Tools website
 
-This is the public homepage for [Tidy Byte Tools](https://tidybytetools.github.io).
+This is the public homepage for [Tidy Byte Tools](https://tidybytetools.com).
 
-Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [https://tidybytetools.github.io/try/](https://tidybytetools.github.io/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [https://tidybytetools.github.io/find/](https://tidybytetools.github.io/find/).
+Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [https://tidybytetools.com/try/](https://tidybytetools.com/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [https://tidybytetools.com/find/](https://tidybytetools.com/find/).
 
 Pay-per-use cloud tools are on [Apify](https://apify.com/tidybytetools?ref=readme).
 
-Machine-readable: [tools.json](https://tidybytetools.github.io/tools.json), [catalog.json](https://tidybytetools.github.io/catalog.json), [llms.txt](https://tidybytetools.github.io/llms.txt), [/.well-known/mcp.json](https://tidybytetools.github.io/.well-known/mcp.json), [/.well-known/api-catalog](https://tidybytetools.github.io/.well-known/api-catalog) and [openapi.json](https://tidybytetools.github.io/openapi.json).
+Machine-readable: [tools.json](https://tidybytetools.com/tools.json), [catalog.json](https://tidybytetools.com/catalog.json), [llms.txt](https://tidybytetools.com/llms.txt), [/.well-known/mcp.json](https://tidybytetools.com/.well-known/mcp.json), [/.well-known/api-catalog](https://tidybytetools.com/.well-known/api-catalog) and [openapi.json](https://tidybytetools.com/openapi.json).
 
 ## Rebuild
 
