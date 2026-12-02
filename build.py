@@ -1011,6 +1011,14 @@ def head_html(
     og_path: str | None = None,
 ) -> str:
     info = I18N.LANG_BY_CODE[lang]
+    # Search results cut titles near 60-65 characters, so drop the brand suffix on long titles.
+    doc_title = title
+    for suffix in (" · Tidy Byte Tools", " \u2014 Tidy Byte Tools"):
+        if len(title) > 65 and title.endswith(suffix):
+            doc_title = title[: -len(suffix)]
+    # Very short tool blurbs make weak search snippets; add one plain sentence.
+    if lang == "en" and path.startswith("/tools/") and len(description) < 70:
+        description = description.rstrip() + " See what it takes in, what it gives back, and what it costs."
     # English pages always canonicalize to themselves. Translated homes canonicalize to themselves too.
     if lang == "en":
         canon = BASE + path
@@ -1029,8 +1037,10 @@ def head_html(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(title)}</title>
+  <title>{e(doc_title)}</title>
   <meta name="description" content="{e(description)}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
   {appnavi_verify_meta}
   {search_console_meta(path)}
   <link rel="canonical" href="{e(canon)}">
