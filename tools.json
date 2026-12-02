@@ -2,7 +2,7 @@
   "name": "Tidy Byte Tools",
   "url": "https://tidybytetools.github.io/",
   "description": "Small tools that clean up messy data. Each one does one job and does it well.",
-  "updated": "2026-11-10",
+  "updated": "2026-12-01",
   "api": {
     "name": "Tidy Byte Tools API",
     "url": "https://tidybytetools.tidybytetools.workers.dev/",
@@ -1915,6 +1915,12 @@
       "category": "n8n",
       "price": [
         {
+          "place": "GitHub",
+          "label": "Free source (MIT)",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/n8n-lint"
+        },
+        {
           "place": "Gumroad",
           "label": "Free linter",
           "price": "Free",
@@ -1930,7 +1936,7 @@
       "apify": null,
       "apify_mcp": null,
       "mcp": null,
-      "github": null,
+      "github": "https://github.com/tidybytetools/n8n-lint",
       "input": "An n8n workflow JSON file, or a folder of them.",
       "output": "A list of errors and warnings, each with a code, the node name, and a plain fix, or a close name for a typo.",
       "translations": {}
@@ -1979,6 +1985,12 @@
       "category": "ai",
       "price": [
         {
+          "place": "GitHub",
+          "label": "Free source (MIT)",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/production-readiness-lite"
+        },
+        {
           "place": "Gumroad",
           "label": "Free scanner",
           "price": "Free",
@@ -1994,7 +2006,7 @@
       "apify": null,
       "apify_mcp": null,
       "mcp": null,
-      "github": null,
+      "github": "https://github.com/tidybytetools/production-readiness-lite",
       "input": "A repository folder on your computer.",
       "output": "A verdict (GO, GO WITH RISKS, or NO-GO), each failed check with a file, line, and fix, plus 4 questions for a person.",
       "translations": {}
@@ -2095,6 +2107,12 @@
       "category": "ai",
       "price": [
         {
+          "place": "GitHub",
+          "label": "Free source (MIT)",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/claude-code-commands"
+        },
+        {
           "place": "Gumroad",
           "label": "Free commands",
           "price": "Free",
@@ -2110,7 +2128,7 @@
       "apify": null,
       "apify_mcp": null,
       "mcp": null,
-      "github": null,
+      "github": "https://github.com/tidybytetools/claude-code-commands",
       "input": "A repo and Claude Code (or Cursor).",
       "output": "Slash commands, a CLAUDE.md template, and a .claude folder map.",
       "translations": {}
@@ -2153,6 +2171,12 @@
       "category": "safety",
       "price": [
         {
+          "place": "GitHub",
+          "label": "Free source (MIT)",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/agent-safety-lite"
+        },
+        {
           "place": "Gumroad",
           "label": "Free sample",
           "price": "Free",
@@ -2168,7 +2192,7 @@
       "apify": null,
       "apify_mcp": null,
       "mcp": null,
-      "github": null,
+      "github": "https://github.com/tidybytetools/agent-safety-lite",
       "input": "A repo with Claude Code or Cursor files.",
       "output": "A GO, GO WITH RISKS, or NO-GO verdict and a list of findings.",
       "translations": {}
@@ -2211,6 +2235,12 @@
       "category": "n8n",
       "price": [
         {
+          "place": "GitHub",
+          "label": "Free source (MIT)",
+          "price": "Free",
+          "url": "https://github.com/tidybytetools/n8n-harden-lite"
+        },
+        {
           "place": "Gumroad",
           "label": "Free sample",
           "price": "Free",
@@ -2226,7 +2256,7 @@
       "apify": null,
       "apify_mcp": null,
       "mcp": null,
-      "github": null,
+      "github": "https://github.com/tidybytetools/n8n-harden-lite",
       "input": "An n8n instance and a JSON file to import.",
       "output": "An importable workflow file, a linter, and tests.",
       "translations": {}
@@ -2511,6 +2541,75 @@
           ]
         }
       }
+    },
+    {
+      "name": "Email Verifier",
+      "slug": "email-verifier",
+      "url": "https://tidybytetools.github.io/tools/email-verifier/",
+      "what_it_does": "Check email lists in bulk before you send.",
+      "summary": "Paste a list or link a CSV. Each unique address gets valid, risky, invalid or unknown, with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com.",
+      "category": "data",
+      "price": [
+        {
+          "place": "Apify",
+          "label": "Pay per use",
+          "price": "$0.002 per email",
+          "url": null
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "Email addresses (pasted, a list, or CSV/text file links).",
+      "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
+      "translations": {}
+    },
+    {
+      "name": "Website Contact Finder",
+      "slug": "website-contact-finder",
+      "url": "https://tidybytetools.github.io/tools/website-contact-finder/",
+      "what_it_does": "Find public emails, phones and social links on company websites.",
+      "summary": "Give it websites. It reads each home page plus a few contact and about pages on the same site and returns one row with emails, phone links and social profiles. It follows robots.txt.",
+      "category": "web",
+      "price": [
+        {
+          "place": "Apify",
+          "label": "Pay per use",
+          "price": "$0.004 per website",
+          "url": null
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "Websites (domains or links).",
+      "output": "One row per site: emails, phones, social links, title, and pages visited.",
+      "translations": {}
+    },
+    {
+      "name": "Dataset Merge & Dedupe",
+      "slug": "dataset-merge-dedupe",
+      "url": "https://tidybytetools.github.io/tools/dataset-merge-dedupe/",
+      "what_it_does": "Combine datasets, CSV and JSON into one list without duplicates.",
+      "summary": "Put in Apify datasets, CSV, JSON or JSON Lines files. Pick the fields that make a row unique. Get one clean list back, with loose matching for case, spaces, http/https and www.",
+      "category": "data",
+      "price": [
+        {
+          "place": "Apify",
+          "label": "Pay per use",
+          "price": "$0.0002 per row kept",
+          "url": null
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "Apify dataset IDs, file links, or pasted JSON / CSV, plus the fields to match on.",
+      "output": "One row per unique record, with _source and _copies.",
+      "translations": {}
     },
     {
       "name": "HTML Table Extractor",

@@ -1494,6 +1494,7 @@ examples/error-alert-repeat-blocker.json: 0 error(s), 0 warning(s)""",
             "Run Nov 25, 2026 against n8n 2.49.6. The typo file was made from a pack example; the clean file is examples/error-alert-repeat-blocker.json.",
         ),
         "versions": [
+            V("GitHub", "Free source (MIT)", "Free", "https://github.com/tidybytetools/n8n-lint", card_price="Free", note="Same free files, with tests and CI.", cta="View on GitHub"),
             V("Gumroad", "Free linter", "Free",
               "https://tidybyte.gumroad.com/l/n8n-lint-free",
               cta="Get free on Gumroad",
@@ -1503,7 +1504,7 @@ examples/error-alert-repeat-blocker.json: 0 error(s), 0 warning(s)""",
               cta="Buy on Gumroad",
               note="Adds a builder skill, a review skill, a debug skill, 7 reference pages, 3 slash commands, 12 prompts, and 3 working example workflows."),
         ],
-        "repos": [],
+        "repos": ["n8n-lint"],
     },
     {
         "slug": "n8n-builder-kit-claude-code",
@@ -1586,6 +1587,7 @@ VERDICT: NO-GO    (some pass, some fail)
             "The scanner was tested Nov 25, 2026 on good and bad sample repos. This sample is shortened from a real run.",
         ),
         "versions": [
+            V("GitHub", "Free source (MIT)", "Free", "https://github.com/tidybytetools/production-readiness-lite", card_price="Free", note="Same free files, with tests and CI.", cta="View on GitHub"),
             V("Gumroad", "Free scanner", "Free",
               "https://tidybyte.gumroad.com/l/production-readiness-lite-free",
               cta="Get free on Gumroad",
@@ -1595,7 +1597,7 @@ VERDICT: NO-GO    (some pass, some fail)
               cta="Buy on Gumroad",
               note="All 45 scanned checks and 22 questions, a skill and 4 slash commands, 6 templates, 3 starter services, and stack pages for Node, Python, Java, and Go."),
         ],
-        "repos": [],
+        "repos": ["production-readiness-lite"],
     },
     {
         "slug": "production-readiness-kit",
@@ -1731,6 +1733,7 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
             'Checked for format, safety, and the exact commands they run. Not run inside a live Claude Code session.',
         ),
         "versions": [
+            V("GitHub", "Free source (MIT)", "Free", "https://github.com/tidybytetools/claude-code-commands", card_price="Free", note="Same free files, with tests and CI.", cta="View on GitHub"),
             V("Gumroad", 'Free commands', 'Free',
               "https://tidybyte.gumroad.com/l/claude-code-commands-free",
               cta='Get free on Gumroad',
@@ -1740,7 +1743,7 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
               cta='Buy on Gumroad',
               note='30 commands, 5 templates, and 3 guides.'),
         ],
-        "repos": [],
+        "repos": ["claude-code-commands"],
     },
     {
         "slug": 'claude-code-commands-cookbook',
@@ -1796,6 +1799,7 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
             'A file scan, not a live test of the agent. Findings are pattern matches and can be wrong.',
         ),
         "versions": [
+            V("GitHub", "Free source (MIT)", "Free", "https://github.com/tidybytetools/agent-safety-lite", card_price="Free", note="Same free files, with tests and CI.", cta="View on GitHub"),
             V("Gumroad", 'Free sample', 'Free',
               "https://tidybyte.gumroad.com/l/agent-safety-lite-free",
               cta='Get free on Gumroad',
@@ -1805,7 +1809,7 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
               cta='Buy on Gumroad',
               note='29 checks, 10 questions, templates, a slash command, and a plugin.'),
         ],
-        "repos": [],
+        "repos": ["agent-safety-lite"],
     },
     {
         "slug": 'agent-safety-kit',
@@ -1860,6 +1864,7 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
             'The Code node logic was run in Node and the JSON was linted. Not imported into a live n8n in this pass.',
         ),
         "versions": [
+            V("GitHub", "Free source (MIT)", "Free", "https://github.com/tidybytetools/n8n-harden-lite", card_price="Free", note="Same free files, with tests and CI.", cta="View on GitHub"),
             V("Gumroad", 'Free sample', 'Free',
               "https://tidybyte.gumroad.com/l/n8n-harden-free",
               cta='Get free on Gumroad',
@@ -1869,7 +1874,7 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
               cta='Buy on Gumroad',
               note='5 workflows and the full linter.'),
         ],
-        "repos": [],
+        "repos": ["n8n-harden-lite"],
     },
     {
         "slug": 'n8n-harden-pack',
@@ -2037,6 +2042,141 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
               cta="Try it on Apify"),
         ],
         "repos": ["hash-lite"],
+    },
+    {
+        "slug": "email-verifier",
+        "name": "Email Verifier",
+        "category": "data",
+        "icon": "check",
+        "tagline": "Check email lists in bulk before you send.",
+        "summary": (
+            "Paste a list or link a CSV. Each unique address gets valid, risky, invalid or unknown, "
+            "with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com."
+        ),
+        "does": [
+            "Checks syntax, including international addresses.",
+            "Looks up the domain's MX records and catches missing domains and null MX.",
+            "Flags disposable inboxes, role addresses like info@, and free webmail.",
+            "Suggests fixes for domain typos. No SMTP probing, so it never claims an inbox exists.",
+        ],
+        "thumb": None,
+        "cover": None,
+        "gen_art": {"title": "email-verifier", "sub": "syntax, MX, disposable, role", "badge": "PAY PER USE"},
+        "actor": "email-verifier",
+        "event": {"id": "email-checked", "price_usd": 0.002, "unit": "emails", "title": "Email checked"},
+        "input": "Email addresses (pasted, a list, or CSV/text file links).",
+        "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
+        "example": E(
+            """hello@apify.com
+jane.doe@gmial.com
+not-an-email""",
+            """hello@apify.com     risky    role address (shared inbox)
+jane.doe@gmial.com  risky    disposable / throwaway (didYouMean jane.doe@gmail.com)
+not-an-email        invalid  must have exactly one @-sign""",
+            "Email list",
+            "Status and reason",
+            "text",
+            "From a verification run on Apify, Dec 1, 2026.",
+        ),
+        "versions": [
+            V("Apify", "Pay per use", "$0.002 per email",
+              "https://apify.com/tidybytetools/email-verifier",
+              card_price="$0.002/email",
+              note="Repeats in the same run are free.",
+              cta="Try it on Apify"),
+        ],
+        "repos": [],
+        "apify_url": "https://apify.com/tidybytetools/email-verifier",
+        "apify_pending": "The Apify listing goes public tonight (Dec 1, 2026).",
+    },
+    {
+        "slug": "website-contact-finder",
+        "name": "Website Contact Finder",
+        "category": "web",
+        "icon": "leads",
+        "tagline": "Find public emails, phones and social links on company websites.",
+        "summary": (
+            "Give it websites. It reads each home page plus a few contact and about pages on the same site "
+            "and returns one row with emails, phone links and social profiles. It follows robots.txt."
+        ),
+        "does": [
+            "Finds emails from mailto links, page text, and name [at] site [dot] com.",
+            "Finds phone numbers from tel: links.",
+            "Finds LinkedIn, X, Facebook, Instagram, YouTube, TikTok, GitHub, Threads and Pinterest pages.",
+            "Stays on the site you gave, skips pages robots.txt blocks. Failed sites are free.",
+        ],
+        "thumb": None,
+        "cover": None,
+        "gen_art": {"title": "contact-finder", "sub": "emails, phones, socials", "badge": "PAY PER USE"},
+        "actor": "website-contact-finder",
+        "event": {"id": "site-scanned", "price_usd": 0.004, "unit": "sites", "title": "Website scanned"},
+        "input": "Websites (domains or links).",
+        "output": "One row per site: emails, phones, social links, title, and pages visited.",
+        "example": E(
+            """apify.com""",
+            """emails:   hello@apify.com, support@apify.com
+linkedin: https://www.linkedin.com/company/apify
+github:   https://github.com/apify""",
+            "Website",
+            "Contact row",
+            "text",
+            "From a local test run, Dec 1, 2026.",
+        ),
+        "versions": [
+            V("Apify", "Pay per use", "$0.004 per website",
+              "https://apify.com/tidybytetools/website-contact-finder",
+              card_price="$0.004/site",
+              note="Up to 5 pages per site by default (max 20). Failed sites and repeats are free.",
+              cta="Try it on Apify"),
+        ],
+        "repos": [],
+        "apify_url": "https://apify.com/tidybytetools/website-contact-finder",
+        "apify_pending": "The Apify listing goes public tonight (Dec 1, 2026).",
+    },
+    {
+        "slug": "dataset-merge-dedupe",
+        "name": "Dataset Merge & Dedupe",
+        "category": "data",
+        "icon": "split",
+        "tagline": "Combine datasets, CSV and JSON into one list without duplicates.",
+        "summary": (
+            "Put in Apify datasets, CSV, JSON or JSON Lines files. Pick the fields that make a row unique. "
+            "Get one clean list back, with loose matching for case, spaces, http/https and www."
+        ),
+        "does": [
+            "Merges any mix of Apify datasets, CSV (delimiter detected), JSON and JSON Lines.",
+            "Removes duplicates by the fields you pick, including nested fields like address.city.",
+            "Keeps the first, last, or most complete copy, or merges blanks from the copies.",
+            "Adds where each row came from and how many copies were found. Removed duplicates are free.",
+        ],
+        "thumb": None,
+        "cover": None,
+        "gen_art": {"title": "merge-dedupe", "sub": "datasets, CSV, JSON", "badge": "PAY PER USE"},
+        "actor": "dataset-merge-dedupe",
+        "event": {"id": "row-kept", "price_usd": 0.0002, "unit": "rows kept", "title": "Row kept"},
+        "input": "Apify dataset IDs, file links, or pasted JSON / CSV, plus the fields to match on.",
+        "output": "One row per unique record, with _source and _copies.",
+        "example": E(
+            """Acme Inc  https://acme.com/     (no email)
+ACME Inc  http://www.acme.com   hi@acme.com
+Globex    https://globex.io""",
+            """Acme Inc  https://acme.com/  hi@acme.com  _copies: 2
+Globex    https://globex.io             _copies: 1""",
+            "Rows from two sources",
+            "Match on website, keep merge",
+            "text",
+            "From dataset-merge-dedupe-apify/tests/test_dedupe.py.",
+        ),
+        "versions": [
+            V("Apify", "Pay per use", "$0.0002 per row kept",
+              "https://apify.com/tidybytetools/dataset-merge-dedupe",
+              card_price="$0.0002/row",
+              note="10,000 kept rows = $2. Removed duplicates are free.",
+              cta="Try it on Apify"),
+        ],
+        "repos": [],
+        "apify_url": "https://apify.com/tidybytetools/dataset-merge-dedupe",
+        "apify_pending": "The Apify listing goes public tonight (Dec 1, 2026).",
     },
 ]
 

@@ -22,6 +22,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 - [Privacy](https://tidybytetools.github.io/privacy/)
 - [Terms](https://tidybytetools.github.io/terms/)
 - [Machine-readable catalog](https://tidybytetools.github.io/tools.json): name, what it does, price, Apify, MCP, GitHub, and translations
+- [Claude Code plugin catalog](https://github.com/tidybytetools/claude-plugins): free plugins, install with /plugin marketplace add tidybytetools/claude-plugins
 - [MCP catalog](https://tidybytetools.github.io/.well-known/mcp.json)
 - [OpenAPI](https://tidybytetools.github.io/openapi.json): call public actors with the Apify run-sync API
 - [Long catalog](https://tidybytetools.github.io/llms-full.txt)
@@ -272,6 +273,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
   - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
   - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
 - [n8n Lint](https://tidybytetools.github.io/tools/n8n-lint-free/): A free 27-rule linter and node lookup for n8n workflow JSON.
+  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/n8n-lint
   - Free linter (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-lint-free
   - Full n8n Builder Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code
 - [n8n Builder Kit for Claude Code](https://tidybytetools.github.io/tools/n8n-builder-kit-claude-code/): 3 skills, a 27-rule linter, and a node lookup so AI agents write n8n workflows that import and run.
@@ -279,6 +281,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
   - Free: n8n Lint (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-lint-free
   - Also: n8n Data Cleanup Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack
 - [Production Readiness Lite](https://tidybytetools.github.io/tools/production-readiness-lite-free/): A free 15-check release scanner and a go or no-go sheet.
+  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/production-readiness-lite
   - Free scanner (Gumroad, Free): https://tidybyte.gumroad.com/l/production-readiness-lite-free
   - Full Production Readiness Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/production-readiness-kit
 - [Production Readiness Kit](https://tidybytetools.github.io/tools/production-readiness-kit/): A read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call.
@@ -291,18 +294,21 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
   - For n8n (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack
   - Free: n8n AI Workflows (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-ai-workflows-free
 - [Claude Code Commands (free)](https://tidybytetools.github.io/tools/claude-code-commands-free/): Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.
+  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/claude-code-commands
   - Free commands (Gumroad, Free): https://tidybyte.gumroad.com/l/claude-code-commands-free
   - Full Cookbook (Gumroad, $9): https://tidybyte.gumroad.com/l/claude-code-commands-cookbook
 - [Claude Code Commands Cookbook](https://tidybytetools.github.io/tools/claude-code-commands-cookbook/): Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.
   - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/claude-code-commands-cookbook
   - Free: Claude Code Commands (Gumroad, Free): https://tidybyte.gumroad.com/l/claude-code-commands-free
 - [Agent Safety Lite (free)](https://tidybytetools.github.io/tools/agent-safety-lite-free/): A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.
+  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/agent-safety-lite
   - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
   - Full Agent Safety Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
 - [Agent Safety Kit](https://tidybytetools.github.io/tools/agent-safety-kit/): A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.
   - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
   - Free: Agent Safety Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
 - [n8n Harden (free)](https://tidybytetools.github.io/tools/n8n-harden-free/): A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.
+  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/n8n-harden-lite
   - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
   - Full Hardening Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
 - [n8n Production Hardening Pack](https://tidybytetools.github.io/tools/n8n-harden-pack/): Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.
@@ -338,6 +344,9 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
     - fr: Calculer des empreintes de texte ou de fichiers locaux avec SHA-256, SHA-1, MD5 et SHA-512 en option. | hash sha-256, somme de contrôle, md5, sha-1
     - ja: テキストや手元のファイルをSHA-256、SHA-1、MD5、必要ならSHA-512でハッシュします。 | SHA-256 ハッシュ, チェックサム, MD5, SHA-1
     - zh-CN: 用 SHA-256、SHA-1、MD5 以及可选的 SHA-512，给文本或本地文件做哈希。 | SHA-256 哈希, 校验和, MD5, SHA-1
+- [Email Verifier](https://tidybytetools.github.io/tools/email-verifier/): Check email lists in bulk before you send.
+- [Website Contact Finder](https://tidybytetools.github.io/tools/website-contact-finder/): Find public emails, phones and social links on company websites.
+- [Dataset Merge & Dedupe](https://tidybytetools.github.io/tools/dataset-merge-dedupe/): Combine datasets, CSV and JSON into one list without duplicates.
 - [HTML Table Extractor](https://tidybytetools.github.io/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
   - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
   - Multilingual keywords:

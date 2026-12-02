@@ -1033,7 +1033,7 @@ def tools_catalog(tools: list[dict]) -> dict:
         "name": "Tidy Byte Tools",
         "url": BASE + "/",
         "description": "Small tools that clean up messy data. Each one does one job and does it well.",
-        "updated": f"{YEAR}-11-10",
+        "updated": f"{YEAR}-12-01",
         "api": {
             "name": "Tidy Byte Tools API",
             "url": API_WORKER + "/",
@@ -1895,6 +1895,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None) -> None:
         f"- [Privacy]({BASE}/privacy/)",
         f"- [Terms]({BASE}/terms/)",
         f"- [Machine-readable catalog]({BASE}/tools.json): name, what it does, price, Apify, MCP, GitHub, and translations",
+        "- [Claude Code plugin catalog](https://github.com/tidybytetools/claude-plugins): free plugins, install with /plugin marketplace add tidybytetools/claude-plugins",
         f"- [MCP catalog]({BASE}/.well-known/mcp.json)",
         f"- [OpenAPI]({BASE}/openapi.json): call public actors with the Apify run-sync API",
         f"- [Long catalog]({BASE}/llms-full.txt)",

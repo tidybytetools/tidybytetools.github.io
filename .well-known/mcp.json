@@ -1297,7 +1297,7 @@
       "slug": "n8n-lint-free",
       "description": "A free 27-rule linter and node lookup for n8n workflow JSON.",
       "url": "https://tidybytetools.github.io/tools/n8n-lint-free/",
-      "github": null,
+      "github": "https://github.com/tidybytetools/n8n-lint",
       "input": "An n8n workflow JSON file, or a folder of them.",
       "output": "A list of errors and warnings, each with a code, the node name, and a plain fix, or a close name for a typo.",
       "translations": {}
@@ -1317,7 +1317,7 @@
       "slug": "production-readiness-lite-free",
       "description": "A free 15-check release scanner and a go or no-go sheet.",
       "url": "https://tidybytetools.github.io/tools/production-readiness-lite-free/",
-      "github": null,
+      "github": "https://github.com/tidybytetools/production-readiness-lite",
       "input": "A repository folder on your computer.",
       "output": "A verdict (GO, GO WITH RISKS, or NO-GO), each failed check with a file, line, and fix, plus 4 questions for a person.",
       "translations": {}
@@ -1357,7 +1357,7 @@
       "slug": "claude-code-commands-free",
       "description": "Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.",
       "url": "https://tidybytetools.github.io/tools/claude-code-commands-free/",
-      "github": null,
+      "github": "https://github.com/tidybytetools/claude-code-commands",
       "input": "A repo and Claude Code (or Cursor).",
       "output": "Slash commands, a CLAUDE.md template, and a .claude folder map.",
       "translations": {}
@@ -1377,7 +1377,7 @@
       "slug": "agent-safety-lite-free",
       "description": "A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.",
       "url": "https://tidybytetools.github.io/tools/agent-safety-lite-free/",
-      "github": null,
+      "github": "https://github.com/tidybytetools/agent-safety-lite",
       "input": "A repo with Claude Code or Cursor files.",
       "output": "A GO, GO WITH RISKS, or NO-GO verdict and a list of findings.",
       "translations": {}
@@ -1397,7 +1397,7 @@
       "slug": "n8n-harden-free",
       "description": "A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.",
       "url": "https://tidybytetools.github.io/tools/n8n-harden-free/",
-      "github": null,
+      "github": "https://github.com/tidybytetools/n8n-harden-lite",
       "input": "An n8n instance and a JSON file to import.",
       "output": "An importable workflow file, a linter, and tests.",
       "translations": {}
@@ -1639,6 +1639,63 @@
         "start_fee_usd": 5e-05
       },
       "local_mcp": "https://github.com/tidybytetools/hash-lite"
+    },
+    {
+      "name": "Email Verifier",
+      "slug": "email-verifier",
+      "description": "Check email lists in bulk before you send.",
+      "url": "https://tidybytetools.github.io/tools/email-verifier/",
+      "github": null,
+      "input": "Email addresses (pasted, a list, or CSV/text file links).",
+      "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
+      "translations": {},
+      "actor": "tidybytetools/email-verifier",
+      "apify_status": "The public store page is not up yet.",
+      "price": {
+        "event": "email-checked",
+        "title": "Email checked",
+        "usd": 0.002,
+        "unit": "emails",
+        "start_fee_usd": 5e-05
+      }
+    },
+    {
+      "name": "Website Contact Finder",
+      "slug": "website-contact-finder",
+      "description": "Find public emails, phones and social links on company websites.",
+      "url": "https://tidybytetools.github.io/tools/website-contact-finder/",
+      "github": null,
+      "input": "Websites (domains or links).",
+      "output": "One row per site: emails, phones, social links, title, and pages visited.",
+      "translations": {},
+      "actor": "tidybytetools/website-contact-finder",
+      "apify_status": "The public store page is not up yet.",
+      "price": {
+        "event": "site-scanned",
+        "title": "Website scanned",
+        "usd": 0.004,
+        "unit": "sites",
+        "start_fee_usd": 5e-05
+      }
+    },
+    {
+      "name": "Dataset Merge & Dedupe",
+      "slug": "dataset-merge-dedupe",
+      "description": "Combine datasets, CSV and JSON into one list without duplicates.",
+      "url": "https://tidybytetools.github.io/tools/dataset-merge-dedupe/",
+      "github": null,
+      "input": "Apify dataset IDs, file links, or pasted JSON / CSV, plus the fields to match on.",
+      "output": "One row per unique record, with _source and _copies.",
+      "translations": {},
+      "actor": "tidybytetools/dataset-merge-dedupe",
+      "apify_status": "The public store page is not up yet.",
+      "price": {
+        "event": "row-kept",
+        "title": "Row kept",
+        "usd": 0.0002,
+        "unit": "rows kept",
+        "start_fee_usd": 5e-05
+      }
     },
     {
       "name": "HTML Table Extractor",
