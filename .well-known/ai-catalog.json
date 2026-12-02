@@ -1,0 +1,23 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:tidybytetools.com:mcp:api",
+      "type": "application/mcp-server-card+json",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "io.github.tidybytetools/api",
+        "title": "Tidy Byte Tools API",
+        "version": "1.0.0",
+        "description": "Remote MCP for JSON repair, hashing, formatting, IDs, dates, units, and other small text tools.",
+        "websiteUrl": "https://tidybytetools.com/api/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://tidybytetools.tidybytetools.workers.dev/mcp"
+          }
+        ]
+      }
+    }
+  ]
+}

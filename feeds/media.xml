@@ -5,13 +5,13 @@
     <link>https://tidybytetools.com/feeds/media.xml</link>
     <description>Templates and tools in Images &amp; video.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/media.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>GIF Forge</title>
       <link>https://tidybytetools.com/tools/gif-forge/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/gif-forge/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn a folder of videos into small, sharp GIFs, offline.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/gif-forge.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/gif-forge.png" medium="image" />

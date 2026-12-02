@@ -5,7 +5,7 @@
     <link>https://tidybytetools.com/feed.xml</link>
     <description>New templates, tools, and how-to guides from Tidy Byte Tools.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Free ATS resume template and job search tracker</title>
@@ -173,7 +173,7 @@
       <title>PDF Table Pull</title>
       <link>https://tidybytetools.com/tools/pdf-table-pull/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/pdf-table-pull/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Pull tables out of PDFs into Excel, CSV, or JSON.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
@@ -182,7 +182,7 @@
       <title>Doc to Markdown</title>
       <link>https://tidybytetools.com/tools/doc2md/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/doc2md/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn PDFs, Word files, and web pages into clean Markdown.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
@@ -191,7 +191,7 @@
       <title>CSV &amp; spreadsheet cleanup</title>
       <link>https://tidybytetools.com/tools/sheet-scrub/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/sheet-scrub/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Clean messy CSV and Excel files: dates, phones, emails, and duplicates.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/sheet-scrub.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/sheet-scrub.png" medium="image" />
@@ -200,7 +200,7 @@
       <title>JSON Shaper</title>
       <link>https://tidybytetools.com/tools/json-shaper/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-shaper/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn messy notes, CSV, and Markdown tables into clean JSON.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/json-shaper.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/json-shaper.png" medium="image" />
@@ -209,7 +209,7 @@
       <title>Lead Sheet Fixer</title>
       <link>https://tidybytetools.com/tools/lead-sheet-fixer/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/lead-sheet-fixer/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Clean a lead list: fix phones, check emails, and merge duplicates.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/lead-sheet-fixer.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/lead-sheet-fixer.png" medium="image" />
@@ -218,7 +218,7 @@
       <title>Phone Number Validator</title>
       <link>https://tidybytetools.com/tools/phone-validator/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/phone-validator/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Check phone numbers and format them as E.164, in bulk, offline.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/phone-validator.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/phone-validator.png" medium="image" />
@@ -227,7 +227,7 @@
       <title>Data Cleanup Bundle</title>
       <link>https://tidybytetools.com/tools/data-cleanup-bundle/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/data-cleanup-bundle/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Three desktop tools together: PDF tables, sheet cleanup, and JSON Shaper.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/data-cleanup-bundle.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/data-cleanup-bundle.png" medium="image" />
@@ -236,7 +236,7 @@
       <title>Broken Link Checker</title>
       <link>https://tidybytetools.com/tools/link-check/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/link-check/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Check a list of links for status codes, redirects, and broken pages.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/link-check.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/link-check.png" medium="image" />
@@ -245,7 +245,7 @@
       <title>Server Pulse</title>
       <link>https://tidybytetools.com/tools/server-pulse/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/server-pulse/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Get a Discord alert when a website or server goes down.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/server-pulse.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/server-pulse.png" medium="image" />
@@ -254,7 +254,7 @@
       <title>Markdown Chunker for RAG</title>
       <link>https://tidybytetools.com/tools/markdown-chunker/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/markdown-chunker/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Split Markdown into chunks for AI search, with heading paths kept.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/markdown-chunker.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/markdown-chunker.png" medium="image" />
@@ -263,7 +263,7 @@
       <title>GIF Forge</title>
       <link>https://tidybytetools.com/tools/gif-forge/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/gif-forge/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn a folder of videos into small, sharp GIFs, offline.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/gif-forge.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/gif-forge.png" medium="image" />
@@ -272,7 +272,7 @@
       <title>n8n Data Cleanup Pack</title>
       <link>https://tidybytetools.com/tools/n8n-data-cleanup-pack/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-data-cleanup-pack/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>9 n8n workflows for messy CSVs, leads, invoices, sheets, and uptime alerts.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/n8n-data-cleanup-pack.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/n8n-data-cleanup-pack.png" medium="image" />
@@ -281,7 +281,7 @@
       <title>n8n Cleanup Sampler</title>
       <link>https://tidybytetools.com/tools/n8n-cleanup-sampler/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-cleanup-sampler/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>2 free n8n workflows from the Data Cleanup Pack: CSV cleanup and uptime alerts.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/n8n-cleanup-sampler.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/n8n-cleanup-sampler.png" medium="image" />
@@ -290,7 +290,7 @@
       <title>n8n Prompt + Reliability Pack</title>
       <link>https://tidybytetools.com/tools/n8n-prompt-reliability-pack/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/n8n-prompt-reliability-pack/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/n8n-prompt-reliability-pack.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/n8n-prompt-reliability-pack.png" medium="image" />
@@ -299,7 +299,7 @@
       <title>csv-char-fix</title>
       <link>https://tidybytetools.com/tools/csv-char-fix/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/csv-char-fix/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Fix weird characters like Ã© and â€™ in CSV and text files.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/csv-char-fix.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/csv-char-fix.png" medium="image" />
@@ -308,7 +308,7 @@
       <title>csv-split</title>
       <link>https://tidybytetools.com/tools/csv-split/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/csv-split/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Split a big CSV into smaller files. Every new file keeps the header.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/csv-split.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/csv-split.png" medium="image" />
@@ -317,7 +317,7 @@
       <title>Regex Pack for Messy Data</title>
       <link>https://tidybytetools.com/tools/regex-pack/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/regex-pack/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>49 ready-to-use regex patterns for emails, phones, dates, money, and more.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/regex-pack.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/regex-pack.png" medium="image" />
@@ -326,7 +326,7 @@
       <title>Dev Cheat Sheets</title>
       <link>https://tidybytetools.com/tools/dev-cheat-sheets/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/dev-cheat-sheets/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/dev-cheat-sheets.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/dev-cheat-sheets.png" medium="image" />
@@ -335,7 +335,7 @@
       <title>CSV Skills for Claude Code</title>
       <link>https://tidybytetools.com/tools/claude-data-skills/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/claude-data-skills/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>4 Claude Code skills that profile, diff, fix, and split CSV files on your computer.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/claude-data-skills.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/claude-data-skills.png" medium="image" />
@@ -344,7 +344,7 @@
       <title>Agent Data Skills Pack</title>
       <link>https://tidybytetools.com/tools/agent-data-skills/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/agent-data-skills/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/agent-data-skills.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/agent-data-skills.png" medium="image" />

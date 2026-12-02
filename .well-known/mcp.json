@@ -1661,63 +1661,6 @@
       "local_mcp": "https://github.com/tidybytetools/hash-lite"
     },
     {
-      "name": "Email Verifier",
-      "slug": "email-verifier",
-      "description": "Check email lists in bulk before you send.",
-      "url": "https://tidybytetools.com/tools/email-verifier/",
-      "github": null,
-      "input": "Email addresses (pasted, a list, or CSV/text file links).",
-      "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
-      "translations": {},
-      "actor": "tidybytetools/email-verifier",
-      "apify_status": "The public store page is not up yet.",
-      "price": {
-        "event": "email-checked",
-        "title": "Email checked",
-        "usd": 0.002,
-        "unit": "emails",
-        "start_fee_usd": 5e-05
-      }
-    },
-    {
-      "name": "Website Contact Finder",
-      "slug": "website-contact-finder",
-      "description": "Find public emails, phones and social links on company websites.",
-      "url": "https://tidybytetools.com/tools/website-contact-finder/",
-      "github": null,
-      "input": "Websites (domains or links).",
-      "output": "One row per site: emails, phones, social links, title, and pages visited.",
-      "translations": {},
-      "actor": "tidybytetools/website-contact-finder",
-      "apify_status": "The public store page is not up yet.",
-      "price": {
-        "event": "site-scanned",
-        "title": "Website scanned",
-        "usd": 0.004,
-        "unit": "sites",
-        "start_fee_usd": 5e-05
-      }
-    },
-    {
-      "name": "Dataset Merge & Dedupe",
-      "slug": "dataset-merge-dedupe",
-      "description": "Combine datasets, CSV and JSON into one list without duplicates.",
-      "url": "https://tidybytetools.com/tools/dataset-merge-dedupe/",
-      "github": null,
-      "input": "Apify dataset IDs, file links, or pasted JSON / CSV, plus the fields to match on.",
-      "output": "One row per unique record, with _source and _copies.",
-      "translations": {},
-      "actor": "tidybytetools/dataset-merge-dedupe",
-      "apify_status": "The public store page is not up yet.",
-      "price": {
-        "event": "row-kept",
-        "title": "Row kept",
-        "usd": 0.0002,
-        "unit": "rows kept",
-        "start_fee_usd": 5e-05
-      }
-    },
-    {
       "name": "Simple Monthly Budget",
       "slug": "simple-budget-free",
       "description": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",

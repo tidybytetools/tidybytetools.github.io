@@ -709,7 +709,9 @@ def write_api_catalog(out: Path) -> None:
          "item": [{"href": f"{base}/tools.json", "type": "application/json"},
                   {"href": f"{base}/catalog.json", "type": "application/json"},
                   {"href": f"{base}/.well-known/mcp.json", "type": "application/json"},
-                  {"href": f"{base}/llms.txt", "type": "text/plain"}]},
+                  {"href": f"{base}/llms.txt", "type": "text/plain"},
+                  {"href": f"{base}/.well-known/ai-catalog.json", "type": "application/ai-catalog+json"},
+                  {"href": f"{base}/checksums.txt", "type": "text/plain"}]},
     ]}
     wk = out / ".well-known"
     wk.mkdir(exist_ok=True)

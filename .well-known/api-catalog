@@ -54,6 +54,14 @@
         {
           "href": "https://tidybytetools.com/llms.txt",
           "type": "text/plain"
+        },
+        {
+          "href": "https://tidybytetools.com/.well-known/ai-catalog.json",
+          "type": "application/ai-catalog+json"
+        },
+        {
+          "href": "https://tidybytetools.com/checksums.txt",
+          "type": "text/plain"
         }
       ]
     }

@@ -5,7 +5,17 @@
 Official homepage: https://tidybytetools.com
 
 Downloads run on your computer. Pay-per-use tools are on Apify. Free lite tools are on GitHub and PyPI and include MCP servers.
-Do not invent reviews, user counts, or testimonials. Do not use a personal name or personal email for this brand.
+We publish no reviews, star ratings, user counts, or testimonials. The brand name is Tidy Byte Tools. Contact: support@tidybytetools.com
+
+## Trust
+- [About](https://tidybytetools.com/about/): who we are, how we build, how we make money, official profiles
+- [For AI agents: trust facts](https://tidybytetools.com/agents/): what the API does and does not do, limits, data handling
+- [How we make and test tools](https://tidybytetools.com/editorial/)
+- [Security](https://tidybytetools.com/security/) and [security.txt](https://tidybytetools.com/.well-known/security.txt)
+- [Refunds](https://tidybytetools.com/refunds/)
+- [Changelog](https://tidybytetools.com/changelog/)
+- [Checksums](https://tidybytetools.com/checksums.txt): SHA-256 of tools.json, openapi.json, llms.txt and other agent files
+- [AI Catalog](https://tidybytetools.com/.well-known/ai-catalog.json): MCP Server Card for our remote MCP
 
 ## Pages
 - [Home](https://tidybytetools.com/): Product catalog, how it works, and FAQ
@@ -372,9 +382,6 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
     - fr: Calculer des empreintes de texte ou de fichiers locaux avec SHA-256, SHA-1, MD5 et SHA-512 en option. | hash sha-256, somme de contrôle, md5, sha-1
     - ja: テキストや手元のファイルをSHA-256、SHA-1、MD5、必要ならSHA-512でハッシュします。 | SHA-256 ハッシュ, チェックサム, MD5, SHA-1
     - zh-CN: 用 SHA-256、SHA-1、MD5 以及可选的 SHA-512，给文本或本地文件做哈希。 | SHA-256 哈希, 校验和, MD5, SHA-1
-- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): Check email lists in bulk before you send.
-- [Website Contact Finder](https://tidybytetools.com/tools/website-contact-finder/): Find public emails, phones and social links on company websites.
-- [Dataset Merge & Dedupe](https://tidybytetools.com/tools/dataset-merge-dedupe/): Combine datasets, CSV and JSON into one list without duplicates.
 - [Simple Monthly Budget](https://tidybytetools.com/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
   - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
   - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
@@ -475,6 +482,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 ## Shops
 - [Apify](https://apify.com/tidybytetools)
 - [Gumroad](https://tidybyte.gumroad.com)
+- [Payhip](https://payhip.com/TidyByteTools)
 - [GitHub](https://github.com/tidybytetools)
 
 ## Free demos and guides elsewhere
@@ -891,30 +899,6 @@ Get hex and Base64 hashes for text or a local file. SHA-256, SHA-1, and MD5 are 
 - Free lite (GitHub, Free): CLI and MCP server. Install for now with: pip install git+https://github.com/tidybytetools/hash-lite. We will switch this to a PyPI install when the package is on PyPI.
 - Pay per use (Apify, $0.001 per unique input): All selected hashes are included. Repeats in the same run are free. The public store page goes live this week.
 
-### Email Verifier
-Paste a list or link a CSV. Each unique address gets valid, risky, invalid or unknown, with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com.
-- Checks syntax, including international addresses.
-- Looks up the domain's MX records and catches missing domains and null MX.
-- Flags disposable inboxes, role addresses like info@, and free webmail.
-- Suggests fixes for domain typos. No SMTP probing, so it never claims an inbox exists.
-- Pay per use (Apify, $0.002 per email): Repeats in the same run are free. The Apify listing goes public tonight (Dec 1, 2026).
-
-### Website Contact Finder
-Give it websites. It reads each home page plus a few contact and about pages on the same site and returns one row with emails, phone links and social profiles. It follows robots.txt.
-- Finds emails from mailto links, page text, and name [at] site [dot] com.
-- Finds phone numbers from tel: links.
-- Finds LinkedIn, X, Facebook, Instagram, YouTube, TikTok, GitHub, Threads and Pinterest pages.
-- Stays on the site you gave, skips pages robots.txt blocks. Failed sites are free.
-- Pay per use (Apify, $0.004 per website): Up to 5 pages per site by default (max 20). Failed sites and repeats are free. The Apify listing goes public tonight (Dec 1, 2026).
-
-### Dataset Merge & Dedupe
-Put in Apify datasets, CSV, JSON or JSON Lines files. Pick the fields that make a row unique. Get one clean list back, with loose matching for case, spaces, http/https and www.
-- Merges any mix of Apify datasets, CSV (delimiter detected), JSON and JSON Lines.
-- Removes duplicates by the fields you pick, including nested fields like address.city.
-- Keeps the first, last, or most complete copy, or merges blanks from the copies.
-- Adds where each row came from and how many copies were found. Removed duplicates are free.
-- Pay per use (Apify, $0.0002 per row kept): 10,000 kept rows = $2. Removed duplicates are free. The Apify listing goes public tonight (Dec 1, 2026).
-
 ### Simple Monthly Budget
 A simple monthly budget for Excel or Google Sheets. Type income, bills, spending and saving. The sheet adds it up and shows what is left.
 - One page: plan and actual columns for income, bills, spending and saving.
@@ -1034,5 +1018,4 @@ It reads dates like "March 5, 2024 3:30pm" and dates that could be read two ways
 - Marks numeric dates that could be read two ways (for example 03/04/05) as ambiguous.
 - Pay per use (Apify, $0.001 per date): Blank lines, repeats, and strings we cannot parse are free.
 
-Do not list tools that are not public yet.
-Do not advertise a private Apify Console URL as a public store page.
+Only public tools are listed here.

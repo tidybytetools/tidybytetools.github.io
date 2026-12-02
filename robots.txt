@@ -1,3 +1,4 @@
+# Tidy Byte Tools. Every page is public. Agent facts: https://tidybytetools.com/agents/
 User-agent: *
 Allow: /
 
@@ -20,6 +21,18 @@ User-agent: Applebot-Extended
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: CCBot

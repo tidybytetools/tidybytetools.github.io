@@ -5,7 +5,17 @@
 Official homepage: https://tidybytetools.com
 
 Downloads run on your computer. Pay-per-use tools are on Apify. Free lite tools are on GitHub and PyPI and include MCP servers.
-Do not invent reviews, user counts, or testimonials. Do not use a personal name or personal email for this brand.
+We publish no reviews, star ratings, user counts, or testimonials. The brand name is Tidy Byte Tools. Contact: support@tidybytetools.com
+
+## Trust
+- [About](https://tidybytetools.com/about/): who we are, how we build, how we make money, official profiles
+- [For AI agents: trust facts](https://tidybytetools.com/agents/): what the API does and does not do, limits, data handling
+- [How we make and test tools](https://tidybytetools.com/editorial/)
+- [Security](https://tidybytetools.com/security/) and [security.txt](https://tidybytetools.com/.well-known/security.txt)
+- [Refunds](https://tidybytetools.com/refunds/)
+- [Changelog](https://tidybytetools.com/changelog/)
+- [Checksums](https://tidybytetools.com/checksums.txt): SHA-256 of tools.json, openapi.json, llms.txt and other agent files
+- [AI Catalog](https://tidybytetools.com/.well-known/ai-catalog.json): MCP Server Card for our remote MCP
 
 ## Pages
 - [Home](https://tidybytetools.com/): Product catalog, how it works, and FAQ
@@ -372,9 +382,6 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
     - fr: Calculer des empreintes de texte ou de fichiers locaux avec SHA-256, SHA-1, MD5 et SHA-512 en option. | hash sha-256, somme de contrôle, md5, sha-1
     - ja: テキストや手元のファイルをSHA-256、SHA-1、MD5、必要ならSHA-512でハッシュします。 | SHA-256 ハッシュ, チェックサム, MD5, SHA-1
     - zh-CN: 用 SHA-256、SHA-1、MD5 以及可选的 SHA-512，给文本或本地文件做哈希。 | SHA-256 哈希, 校验和, MD5, SHA-1
-- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): Check email lists in bulk before you send.
-- [Website Contact Finder](https://tidybytetools.com/tools/website-contact-finder/): Find public emails, phones and social links on company websites.
-- [Dataset Merge & Dedupe](https://tidybytetools.com/tools/dataset-merge-dedupe/): Combine datasets, CSV and JSON into one list without duplicates.
 - [Simple Monthly Budget](https://tidybytetools.com/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
   - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
   - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
@@ -475,6 +482,7 @@ Do not invent reviews, user counts, or testimonials. Do not use a personal name 
 ## Shops
 - [Apify](https://apify.com/tidybytetools)
 - [Gumroad](https://tidybyte.gumroad.com)
+- [Payhip](https://payhip.com/TidyByteTools)
 - [GitHub](https://github.com/tidybytetools)
 
 ## Free demos and guides elsewhere

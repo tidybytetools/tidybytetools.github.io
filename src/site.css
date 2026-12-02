@@ -1029,3 +1029,14 @@ a.card, .card { color: inherit; }
 .tag-place { color: var(--slate); }
 @media (prefers-color-scheme: dark) { .tag-free { background: var(--amber); color: #0D1512; border-color: var(--amber); } }
 .newsletter p a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Trust box, related links, byline (Dec 2026) */
+.trust-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 28px 0 12px; }
+.trust-box h2 { margin: 0 0 10px; font-size: 20px; }
+.trust-box table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.trust-box th { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; width: 32%; color: var(--ink); font-weight: 600; }
+.trust-box td { padding: 8px 0; color: var(--slate); overflow-wrap: anywhere; }
+.trust-box tr + tr th, .trust-box tr + tr td { border-top: 1px solid var(--line); }
+.related { margin-top: 28px; }
+.byline { font-size: 14.5px; color: var(--slate); margin: 0 0 20px; }
+code.hash { font-size: 12px; overflow-wrap: anywhere; word-break: break-all; }

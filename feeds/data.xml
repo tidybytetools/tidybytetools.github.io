@@ -5,13 +5,13 @@
     <link>https://tidybytetools.com/feeds/data.xml</link>
     <description>Templates and tools in CSV &amp; data.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/data.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>CSV &amp; spreadsheet cleanup</title>
       <link>https://tidybytetools.com/tools/sheet-scrub/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/sheet-scrub/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Clean messy CSV and Excel files: dates, phones, emails, and duplicates.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/sheet-scrub.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/sheet-scrub.png" medium="image" />
@@ -20,7 +20,7 @@
       <title>JSON Shaper</title>
       <link>https://tidybytetools.com/tools/json-shaper/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-shaper/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn messy notes, CSV, and Markdown tables into clean JSON.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/json-shaper.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/json-shaper.png" medium="image" />
@@ -29,7 +29,7 @@
       <title>Lead Sheet Fixer</title>
       <link>https://tidybytetools.com/tools/lead-sheet-fixer/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/lead-sheet-fixer/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Clean a lead list: fix phones, check emails, and merge duplicates.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/lead-sheet-fixer.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/lead-sheet-fixer.png" medium="image" />
@@ -38,7 +38,7 @@
       <title>Phone Number Validator</title>
       <link>https://tidybytetools.com/tools/phone-validator/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/phone-validator/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Check phone numbers and format them as E.164, in bulk, offline.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/phone-validator.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/phone-validator.png" medium="image" />
@@ -47,7 +47,7 @@
       <title>Data Cleanup Bundle</title>
       <link>https://tidybytetools.com/tools/data-cleanup-bundle/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/data-cleanup-bundle/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Three desktop tools together: PDF tables, sheet cleanup, and JSON Shaper.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/data-cleanup-bundle.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/data-cleanup-bundle.png" medium="image" />
@@ -56,7 +56,7 @@
       <title>csv-char-fix</title>
       <link>https://tidybytetools.com/tools/csv-char-fix/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/csv-char-fix/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Fix weird characters like Ã© and â€™ in CSV and text files.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/csv-char-fix.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/csv-char-fix.png" medium="image" />
@@ -65,7 +65,7 @@
       <title>csv-split</title>
       <link>https://tidybytetools.com/tools/csv-split/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/csv-split/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Split a big CSV into smaller files. Every new file keeps the header.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/csv-split.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/csv-split.png" medium="image" />
@@ -74,7 +74,7 @@
       <title>Regex Pack for Messy Data</title>
       <link>https://tidybytetools.com/tools/regex-pack/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/regex-pack/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>49 ready-to-use regex patterns for emails, phones, dates, money, and more.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/regex-pack.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/regex-pack.png" medium="image" />
@@ -83,7 +83,7 @@
       <title>Dev Cheat Sheets</title>
       <link>https://tidybytetools.com/tools/dev-cheat-sheets/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/dev-cheat-sheets/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/dev-cheat-sheets.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/dev-cheat-sheets.png" medium="image" />
@@ -92,7 +92,7 @@
       <title>Base64 Encode &amp; Decode</title>
       <link>https://tidybytetools.com/tools/base64-lite/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/base64-lite/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Encode or decode Base64 for text and local files, on your computer.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/base64-lite.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/base64-lite.png" medium="image" />
@@ -101,7 +101,7 @@
       <title>JSON Repair</title>
       <link>https://tidybytetools.com/tools/json-repair-lite/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-repair-lite/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Repair broken or incomplete JSON, including output from language models.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" medium="image" />
@@ -110,34 +110,16 @@
       <title>Hash &amp; Checksum</title>
       <link>https://tidybytetools.com/tools/hash-lite/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/hash-lite/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Hash text or local files with SHA-256, SHA-1, MD5, and optional SHA-512.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/hash-lite.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/hash-lite.png" medium="image" />
     </item>
     <item>
-      <title>Email Verifier</title>
-      <link>https://tidybytetools.com/tools/email-verifier/</link>
-      <guid isPermaLink="true">https://tidybytetools.com/tools/email-verifier/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
-      <description>Check email lists in bulk before you send.</description>
-      <enclosure url="https://tidybytetools.com/assets/img/og/email-verifier.png" type="image/png" />
-      <media:content url="https://tidybytetools.com/assets/img/og/email-verifier.png" medium="image" />
-    </item>
-    <item>
-      <title>Dataset Merge &amp; Dedupe</title>
-      <link>https://tidybytetools.com/tools/dataset-merge-dedupe/</link>
-      <guid isPermaLink="true">https://tidybytetools.com/tools/dataset-merge-dedupe/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
-      <description>Combine datasets, CSV and JSON into one list without duplicates.</description>
-      <enclosure url="https://tidybytetools.com/assets/img/og/dataset-merge-dedupe.png" type="image/png" />
-      <media:content url="https://tidybytetools.com/assets/img/og/dataset-merge-dedupe.png" medium="image" />
-    </item>
-    <item>
       <title>JSON to CSV Converter</title>
       <link>https://tidybytetools.com/tools/json-to-csv/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-to-csv/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Flatten nested JSON or JSON Lines into a CSV table.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/json-to-csv.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/json-to-csv.png" medium="image" />
@@ -146,7 +128,7 @@
       <title>CSV Encoding Fixer</title>
       <link>https://tidybytetools.com/tools/csv-encoding-fixer/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/csv-encoding-fixer/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Fix broken characters in CSV files and split large files.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/csv-encoding-fixer.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/csv-encoding-fixer.png" medium="image" />
@@ -155,7 +137,7 @@
       <title>JSON Schema Validator</title>
       <link>https://tidybytetools.com/tools/json-schema-validator/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-schema-validator/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Check JSON documents against a schema and see what failed.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/json-schema-validator.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/json-schema-validator.png" medium="image" />
@@ -164,7 +146,7 @@
       <title>Date &amp; Timezone Normalizer</title>
       <link>https://tidybytetools.com/tools/date-timezone/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/date-timezone/</guid>
-      <pubDate>Tue, 01 Dec 2026 12:00:00 -0600</pubDate>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
       <description>Turn messy dates into a timezone you choose, as ISO 8601.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/date-timezone.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/date-timezone.png" medium="image" />

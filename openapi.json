@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Tidy Byte Tools Apify API",
-    "description": "Call public Tidy Byte Tools actors with the Apify run-sync API. POST the actor input as JSON. You need an Apify API token. See also https://mcp.apify.com/ and this site's /connect/ page. Actors whose public store page is not up yet are omitted here.",
+    "description": "Call public Tidy Byte Tools actors with the Apify run-sync API. POST the actor input as JSON. You need an Apify API token. See also https://mcp.apify.com/ and this site's /connect/ page. Only actors with a public store page are listed.",
     "version": "2026-11-10"
   },
   "servers": [

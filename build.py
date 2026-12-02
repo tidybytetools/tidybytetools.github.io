@@ -27,6 +27,7 @@ from catalog import (
 )
 import i18n as I18N
 import tryit
+import trust
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -36,7 +37,7 @@ BRAND = Path("/workspace/design/brand")
 PRODUCTS_DIR = Path("/workspace/products")
 GUIDES_DIR = PRODUCTS_DIR / "guides"
 SEARCH_PAGES_DIR = PRODUCTS_DIR / "search-pages"
-BUILD_DATE = "2026-12-01"
+BUILD_DATE = "2026-12-02"
 import os
 PATH_PREFIX = os.environ.get("PATH_PREFIX", "").rstrip("/")  # e.g. "/tidybytetools" for snowrsps.com
 DEFAULT_BASE = "https://tidybytetools.com"  # custom domain; GitHub Pages serves it from CNAME
@@ -303,20 +304,26 @@ def _sanitize_apify_versions(tool: dict) -> dict:
         ver = dict(ver)
         url = ver.get("url")
         if ver.get("place") == "Apify" and url and url.startswith("https://apify.com/") and not http_ok(url):
-            print(f"hiding unpublished Apify store link for {tool.get('slug')}")
-            ver["url"] = None
-            ver["cta"] = None
-            note = ver.get("note") or ""
-            extra = pending or "The public store page is not up yet."
-            if extra not in note:
-                ver["note"] = (note + " " + extra).strip()
+            # No placeholder text on the site: leave the Apify version out until its store page is live.
+            print(f"hiding unpublished Apify version for {tool.get('slug')}")
+            continue
         versions.append(ver)
     tool["versions"] = versions
     return tool
 
 
+HIDDEN_SLUGS: set[str] = set()
+
+
 def live_tools() -> list[dict]:
-    tools = [_sanitize_apify_versions(dict(t)) for t in TOOLS]
+    tools = []
+    for t in TOOLS:
+        t = _sanitize_apify_versions(dict(t))
+        if not t["versions"]:
+            print(f"skipping {t['slug']} (no live link yet; it comes back when its store page is live)")
+            HIDDEN_SLUGS.add(t["slug"])
+            continue
+        tools.append(t)
     for item in OPTIONAL_APIFY:
         item = dict(item)
         store = item["apify_url"]
@@ -337,9 +344,7 @@ def live_tools() -> list[dict]:
             if ver.get("url") == store:
                 ver["url"] = console
                 ver["cta"] = "Open in Apify Console"
-                extra = (
-                    "The public store page is not up yet, so this link opens the working Apify Console page."
-                )
+                extra = "This link opens the tool in Apify Console."
                 ver["note"] = (ver.get("note") + " " if ver.get("note") else "") + extra
             versions.append(ver)
         item["versions"] = versions
@@ -703,6 +708,7 @@ def logo_html(lang: str = "en") -> str:
 
 FREE_NAV_LABELS = {"en": "Free", "de": "Gratis", "es": "Gratis", "fr": "Gratuit", "ja": "無料", "pt": "Grátis", "zh": "免费"}
 TRY_NAV_LABELS = {"en": "Try it", "de": "Testen", "es": "Probar", "fr": "Essayer", "ja": "試す", "pt": "Testar", "zh": "试用"}
+ABOUT_NAV_LABELS = {"en": "About", "de": "Über uns", "es": "Nosotros", "fr": "À propos", "ja": "概要", "pt": "Sobre", "zh": "关于"}
 FIND_NAV_LABELS = {"en": "Find a tool", "de": "Suchen", "es": "Buscar", "fr": "Chercher", "ja": "検索", "pt": "Buscar", "zh": "搜索"}
 
 
@@ -717,6 +723,7 @@ def nav_html(page: str, lang: str = "en") -> str:
         (P("/connect/"), u("nav_connect"), "connect"),
         (P("/api/"), u("nav_api"), "api"),
         ("https://github.com/tidybytetools", u("nav_github"), "github"),
+        (P("/about/"), ABOUT_NAV_LABELS.get(lang, "About"), "about"),
     ]
     items = []
     for href, label, key in links:
@@ -736,6 +743,8 @@ def nav_html(page: str, lang: str = "en") -> str:
 def featured_on_html(lang: str = "en") -> str:
     items = []  # badges go here when a directory lists us
     logos = "".join(items)
+    if not logos:
+        return ""  # no empty "featured on" box with placeholder text
     return f"""
   <section class="featured-on" aria-label="{e(I18N.ui(lang, "footer_featured"))}">
     <div class="wrap">
@@ -914,7 +923,23 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
       <ul>
         <li><a href="https://apify.com/tidybytetools">Apify</a></li>
         <li><a href="https://tidybyte.gumroad.com">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
         <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="{P("/store/")}">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="{P("/about/")}">About us</a></li>
+        <li><a href="{P("/contact/")}">Contact</a></li>
+        <li><a href="{P("/editorial/")}">How we make and test tools</a></li>
+        <li><a href="{P("/agents/")}">For AI agents: trust facts</a></li>
+        <li><a href="{P("/security/")}">Security</a></li>
+        <li><a href="{P("/refunds/")}">Refunds</a></li>
+        <li><a href="{P("/changelog/")}">Changelog</a></li>
+        <li><a href="{P("/privacy/")}">{e(u("nav_privacy"))}</a></li>
+        <li><a href="{P("/terms/")}">{e(u("nav_terms"))}</a></li>
       </ul>
     </div>
     <div>
@@ -926,14 +951,13 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
         <li><a href="{JSON_REPAIR_SKILL}">JSON repair skill</a></li>
         <li><a href="{P("/connect/")}">{e(u("nav_connect"))}</a></li>
         <li><a href="{P("/api/")}">{e(u("nav_api"))}</a></li>
-        <li><a href="{P("/privacy/")}">{e(u("nav_privacy"))}</a></li>
-        <li><a href="{P("/terms/")}">{e(u("nav_terms"))}</a></li>
         <li><a href="{P("/llms.txt")}">llms.txt (for AI agents)</a></li>
         <li><a href="{P("/tools.json")}">tools.json</a></li>
         <li><a href="{P("/.well-known/mcp.json")}">mcp.json</a></li>
         <li><a href="{P("/openapi.json")}">openapi.json</a></li>
         <li><a href="{P("/feeds/")}">RSS feeds</a></li>
         <li><a href="{P("/feed.xml")}">All updates (RSS)</a></li>
+        <li><a href="{P("/checksums.txt")}">Checksums</a></li>
         <li><a href="{P("/sitemap.xml")}">Sitemap</a></li>
       </ul>
     </div>
@@ -988,7 +1012,18 @@ def org_ld() -> dict:
         "url": BASE,
         "logo": BASE + "/assets/img/mark-512.png",
         "description": "Small tools that clean up messy data.",
+        "email": trust.SUPPORT_EMAIL,
+        "foundingDate": trust.STARTED,
+        "publishingPrinciples": BASE + "/editorial/",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": trust.SUPPORT_EMAIL,
+            "url": BASE + "/contact/",
+            "availableLanguage": "en",
+        },
         "sameAs": [
+            "https://pypi.org/user/tidybytetools/",
             "https://github.com/tidybytetools",
             "https://apify.com/tidybytetools",
             "https://tidybyte.gumroad.com",
@@ -1447,7 +1482,9 @@ def home_page(tools: list[dict], lang: str = "en") -> None:
             {**org_ld(), "inLanguage": I18N.LANG_BY_CODE[lang]["hreflang"]},
             {
                 "@type": "WebSite",
+                "@id": canon + "#website" if lang != "en" else BASE + "/#website",
                 "name": "Tidy Byte Tools",
+                "alternateName": "TidyByteTools",
                 "url": canon,
                 "description": u("home_desc"),
                 "inLanguage": I18N.LANG_BY_CODE[lang]["hreflang"],
@@ -1506,7 +1543,9 @@ def tools_index(tools: list[dict]) -> None:
     write_page("tools/index.html", html_text)
 
 
-def tool_page(tool: dict, tools: list[dict]) -> None:
+def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -> None:
+    guides = guides or []
+    tfacts = trust.tool_facts(tool)
     bullets = "".join(f"<li>{e(x)}</li>" for x in tool["does"])
     version_blocks = []
     offers = []
@@ -1539,9 +1578,14 @@ def tool_page(tool: dict, tools: list[dict]) -> None:
         "description": tool["tagline"],
         "url": page_url,
         "image": image_url,
-        "author": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+        "author": org_ref(),
+        "publisher": org_ref(),
         "inLanguage": "en",
+        "dateModified": tfacts["updated"],
     }
+    if tfacts.get("version"):
+        ld_app["softwareVersion"] = tfacts["version"]
+
     if tool.get("category") in {"money", "school"}:
         # Spreadsheets and printables are products, not developer apps. No ratings are invented.
         ld_app = {
@@ -1630,6 +1674,8 @@ def tool_page(tool: dict, tools: list[dict]) -> None:
         </div>
         {"".join(version_blocks)}
         {json_repair_try_html() if tool.get("slug") == "json-repair-lite" else ""}
+        {trust.trust_box_html(tool)}
+        {trust.related_html(tool, tools, guides)}
         {faq_html(faqs)}
       </div>
     </article>
@@ -1657,12 +1703,14 @@ def privacy_page(tools: list[dict]) -> None:
         <h1>Privacy</h1>
         <p>This is a static website. It has no accounts, no contact forms, and no tracking cookies. We do not run analytics on this site, and we do not set tracking cookies.</p>
         <p>The free lite tools run on your own computer. They read the files you give them and write the result back to you. Those tools do not send your files to us.</p>
-        <p>Paid download tools sold on Gumroad also run on your own computer. They do not send your files to us.</p>
+        <p>Paid downloads sold on Gumroad and Payhip also run or open on your own computer. They do not send your files to us. Gumroad and Payhip handle checkout and payment, so we never see your card number.</p>
         <p>The “Try it” demos on tool pages run inside your browser. What you paste or open stays in that browser tab and is not sent to us or anyone else. The Python demos download the Pyodide runtime (Python for the browser) from the jsDelivr CDN the first time you press Run, and our tool code from this site. jsDelivr sees that download request, like any website file, but not your text or files.</p>
         <p>The tools on Apify run in your own Apify account. They process the input you give them so they can return a result. We do not use that input for advertising, training, or any other purpose. Apify is a separate company and has its own rules for how it handles data. Read the <a href="https://docs.apify.com/legal/privacy-policy">Apify privacy policy</a>.</p>
-        <p>Links on this site go to other places, such as GitHub, Gumroad, Apify, and PyPI. Those sites have their own privacy policies. If you buy a tool or start a run there, your data is handled by that site.</p>
-        <p>This site is run by Tidy Byte Tools. We do not list a personal email address here. For help or a privacy question, open an issue at <a href="https://github.com/tidybytetools">github.com/tidybytetools</a>, on the page for the tool you are using.</p>
-        <p>Last updated: December 2, {YEAR}.</p>
+        <p>The <a href="{P('/api/')}">Tidy Byte Tools API</a> works on the text you send and returns the result in the same response. It does not keep that text. Its logs keep the path, status, time taken, and size of each call. To count free calls, it keeps a daily counter per IP address or per key. A free key is stored only as a hash.</p>
+        <p>If you join our email list, the list is run by Kit. You can leave any time from the link in each email.</p>
+        <p>Links on this site go to other places, such as GitHub, Gumroad, Payhip, Apify, and PyPI. Those sites have their own privacy policies. If you buy a tool or start a run there, your data is handled by that site.</p>
+        <p>This site is run by Tidy Byte Tools. For help or a privacy question, email <a href="mailto:{trust.SUPPORT_EMAIL}">{trust.SUPPORT_EMAIL}</a>. See the <a href="{P('/contact/')}">contact page</a> for other ways.</p>
+        <p>Last updated: {BUILD_DATE}.</p>
       </div>
     </section>
     '''
@@ -1673,6 +1721,7 @@ def privacy_page(tools: list[dict]) -> None:
         body,
         "privacy",
         tools,
+        extra_head=ld_script({"@context": "https://schema.org", **breadcrumb_ld([("Home", BASE + "/"), ("Privacy", BASE + "/privacy/")])}),
     )
     write_page("privacy/index.html", html_text)
 
@@ -1685,13 +1734,13 @@ def terms_page(tools: list[dict]) -> None:
         <h1>Terms</h1>
         <p>This website is a catalog of tools from Tidy Byte Tools. The pages describe the tools in plain language. They are not a contract for a paid run or a paid download.</p>
         <p>The free lite tools are released under the license in each GitHub repository. Read that license before you use the tool.</p>
-        <p>Paid downloads sold on Gumroad are covered by the terms of that sale and by the license that comes with the download.</p>
+        <p>Paid downloads sold on Gumroad or Payhip are covered by the terms of that sale and by the license that comes with the download. See <a href="{P('/refunds/')}">refunds</a> if something does not work.</p>
         <p>Tools you run on Apify are also covered by Apify’s terms, including the <a href="https://docs.apify.com/legal/general-terms-and-conditions">Apify General Terms and Conditions</a> and the <a href="https://docs.apify.com/legal/actor-terms-and-conditions">Apify Actor Terms and Conditions</a>. Prices shown here are the public pay-per-event prices we know about. The price you pay is the price Apify shows you when you start a run. Each run also has a $0.00005 start fee charged by Apify.</p>
         <p>The tools are offered as-is. We work to make them accurate, but we do not promise that a result will be perfect or fit a particular purpose. You are responsible for checking the output before you rely on it.</p>
         <p>This site does not use tracking cookies and does not take uploads. See the <a href="{P('/privacy/')}">privacy page</a> for how data is handled.</p>
         <p>These terms are for this website. If a word here disagrees with the license of a specific tool or with the terms of Gumroad or Apify for a purchase, the terms of that purchase or license come first.</p>
-        <p>For questions, open an issue at <a href="https://github.com/tidybytetools">github.com/tidybytetools</a>.</p>
-        <p>Last updated: November 10, {YEAR}.</p>
+        <p>For questions, email <a href="mailto:{trust.SUPPORT_EMAIL}">{trust.SUPPORT_EMAIL}</a> or open an issue at <a href="https://github.com/tidybytetools">github.com/tidybytetools</a>.</p>
+        <p>Last updated: {BUILD_DATE}.</p>
       </div>
     </section>
     '''
@@ -1702,6 +1751,7 @@ def terms_page(tools: list[dict]) -> None:
         body,
         "terms",
         tools,
+        extra_head=ld_script({"@context": "https://schema.org", **breadcrumb_ld([("Home", BASE + "/"), ("Terms", BASE + "/terms/")])}),
     )
     write_page("terms/index.html", html_text)
 
@@ -1761,15 +1811,15 @@ def connect_page(tools: list[dict]) -> None:
             actor_cell = f'<a href="{e(store)}">tidybytetools/{e(actor)}</a>'
             mcp_cell = f'<a href="https://mcp.apify.com/?tools=tidybytetools/{e(actor)}"><code>https://mcp.apify.com/?tools=tidybytetools/{e(actor)}</code></a>'
         elif actor:
-            actor_cell = f'tidybytetools/{e(actor)} <span class="note">(public store page is not up yet)</span>'
-            mcp_cell = "Available when the public store page is up."
+            actor_cell = "Not on Apify."
+            mcp_cell = "—"
         else:
             actor_cell = "No Apify actor."
             mcp_cell = "—"
         github, local_mcp = tool_github_and_mcp(tool)
         if local_mcp:
             mcp_cell += f'<br>Local lite MCP: <a href="{e(local_mcp)}">{e(local_mcp)}</a>'
-        price = _event_price_line(tool) if actor else "Free or paid download. See the tool page."
+        price = _event_price_line(tool) if (actor and store) else "Free or paid download. See the tool page."
         rows.append(
             "<tr>"
             f'<td><a href="{P("/tools/")}{e(tool["slug"])}/">{e(tool["name"])}</a></td>'
@@ -1795,6 +1845,7 @@ def connect_page(tools: list[dict]) -> None:
         <p>For a free lite tool, install it from GitHub and run its MCP server on your computer. Some tools are not on PyPI yet. For those, install with <code>pip install git+https://github.com/tidybytetools/&lt;repo&gt;</code> until a PyPI package is up. Then point your app at the local MCP command shown in that tool’s README.</p>
         <h2>Free agent skill and browser demo</h2>
         <p>If you use Claude Code, Cursor, or Codex, you can install our free <a href="{e(JSON_REPAIR_SKILL)}">JSON repair skill</a>. It repairs broken JSON from AI chats and exports. You can also paste broken JSON into a free <a href="{e(HF_FIX_BROKEN_JSON)}">Fix Broken JSON</a> page, with nothing to install.</p>
+        <p>Before you connect, read <a href="{P('/agents/')}">what our tools and API do and do not do</a>, with checksums for every agent file.</p>
         <p>Machine-readable lists of the same tools are at <a href="{P('/.well-known/mcp.json')}">/.well-known/mcp.json</a>, <a href="{P('/tools.json')}">/tools.json</a>, and <a href="{P('/llms.txt')}">/llms.txt</a>.</p>
         <p>Each Apify run has a ${ACTOR_START_USD} start fee in addition to the event price below. Failed or skipped items are free, as described on each tool page.</p>
       </div>
@@ -1829,6 +1880,7 @@ def connect_page(tools: list[dict]) -> None:
         body,
         "connect",
         tools,
+        extra_head=ld_script({"@context": "https://schema.org", **breadcrumb_ld([("Home", BASE + "/"), ("How to connect", BASE + "/connect/")])}),
     )
     write_page("connect/index.html", html_text)
 
@@ -1860,6 +1912,7 @@ def api_page(tools: list[dict]) -> None:
         <h2>For AI agents</h2>
         <p>Point an MCP client at <code>{e(mcp)}</code> (Streamable HTTP). An API key is optional. A bad key is rejected with HTTP 401; it does not fall back to the anonymous cap.</p>
         <p>Official MCP Registry name: <code>io.github.tidybytetools/api</code>. Record: <a href="{e(registry)}">{e(registry)}</a>.</p>
+        <p>Limits, data handling, and checksums are on the <a href="{P('/agents/')}">agents trust page</a>.</p>
         <p>This site also lists the API in <a href="{P('/tools.json')}">/tools.json</a>, <a href="{P('/llms.txt')}">/llms.txt</a>, and <a href="{P('/.well-known/mcp.json')}">/.well-known/mcp.json</a>.</p>
       </div>
     </section>
@@ -1871,6 +1924,7 @@ def api_page(tools: list[dict]) -> None:
         body,
         "api",
         tools,
+        extra_head=ld_script({"@context": "https://schema.org", **breadcrumb_ld([("Home", BASE + "/"), ("API", BASE + "/api/")])}),
     )
     write_page("api/index.html", html_text)
 
@@ -1927,9 +1981,7 @@ def write_mcp(tools: list[dict]) -> None:
             if store:
                 item["apify"] = store
                 item["mcp"] = f"https://mcp.apify.com/?tools=tidybytetools/{actor}"
-            else:
-                item["apify_status"] = "The public store page is not up yet."
-        if ev:
+        if ev and store:
             item["price"] = {
                 "event": ev.get("id"),
                 "title": ev.get("title"),
@@ -2027,7 +2079,7 @@ def write_openapi(tools: list[dict]) -> None:
                 "Call public Tidy Byte Tools actors with the Apify run-sync API. "
                 "POST the actor input as JSON. You need an Apify API token. "
                 "See also https://mcp.apify.com/ and this site's /connect/ page. "
-                "Actors whose public store page is not up yet are omitted here."
+                "Only actors with a public store page are listed."
             ),
             "version": f"{YEAR}-11-10",
         },
@@ -2052,6 +2104,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
     guides = guides or []
     extra_paths = extra_paths or []
     robots = [
+        f"# Tidy Byte Tools. Every page is public. Agent facts: {BASE}/agents/",
         "User-agent: *",
         "Allow: /",
         "",
@@ -2074,6 +2127,18 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "Allow: /",
         "",
         "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: Perplexity-User",
+        "Allow: /",
+        "",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "",
+        "User-agent: Claude-SearchBot",
+        "Allow: /",
+        "",
+        "User-agent: Claude-User",
         "Allow: /",
         "",
         "User-agent: CCBot",
@@ -2101,7 +2166,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "/openapi.json",
         "/.well-known/mcp.json",
         "/catalog.json",
-    ]}
+    ] + trust.TRUST_PAGES}
     for lang in I18N.LANGS:
         if lang["prefix"]:
             lastmods[f"/{lang['prefix']}/"] = BUILD_DATE
@@ -2140,7 +2205,17 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         f"Official homepage: {BASE}",
         "",
         "Downloads run on your computer. Pay-per-use tools are on Apify. Free lite tools are on GitHub and PyPI and include MCP servers.",
-        "Do not invent reviews, user counts, or testimonials. Do not use a personal name or personal email for this brand.",
+        "We publish no reviews, star ratings, user counts, or testimonials. The brand name is Tidy Byte Tools. Contact: " + trust.SUPPORT_EMAIL,
+        "",
+        "## Trust",
+        f"- [About]({BASE}/about/): who we are, how we build, how we make money, official profiles",
+        f"- [For AI agents: trust facts]({BASE}/agents/): what the API does and does not do, limits, data handling",
+        f"- [How we make and test tools]({BASE}/editorial/)",
+        f"- [Security]({BASE}/security/) and [security.txt]({BASE}/.well-known/security.txt)",
+        f"- [Refunds]({BASE}/refunds/)",
+        f"- [Changelog]({BASE}/changelog/)",
+        f"- [Checksums]({BASE}/checksums.txt): SHA-256 of tools.json, openapi.json, llms.txt and other agent files",
+        f"- [AI Catalog]({BASE}/.well-known/ai-catalog.json): MCP Server Card for our remote MCP",
         "",
         "## Pages",
         f"- [Home]({BASE}/): Product catalog, how it works, and FAQ",
@@ -2200,6 +2275,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "## Shops",
         "- [Apify](https://apify.com/tidybytetools)",
         "- [Gumroad](https://tidybyte.gumroad.com)",
+        "- [Payhip](https://payhip.com/TidyByteTools)",
         "- [GitHub](https://github.com/tidybytetools)",
         "",
         "## Free demos and guides elsewhere",
@@ -2227,8 +2303,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
             if ver.get("note"):
                 full.append("- %s (%s, %s): %s" % (ver["label"], ver["place"], ver["price"], ver["note"]))
         full.append("")
-    full.append("Do not list tools that are not public yet.")
-    full.append("Do not advertise a private Apify Console URL as a public store page.")
+    full.append("Only public tools are listed here.")
     full.append("")
     (OUT / "llms-full.txt").write_text("\n".join(full))
     catalog = tools_catalog(tools)
@@ -2370,8 +2445,8 @@ def guide_jsonld(guide: dict, tools: list[dict], page_url: str, image_url: str, 
             "image": image_url,
             "datePublished": published,
             "dateModified": modified,
-            "author": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
-            "publisher": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+            "author": {"@type": "Organization", "@id": BASE + ORG_ID_SUFFIX, "name": "Tidy Byte Tools", "url": BASE + "/about/"},
+            "publisher": org_ref(),
             "inLanguage": "en",
         },
         {
@@ -2470,8 +2545,9 @@ def guide_page(guide: dict, tools: list[dict], guides: list[dict]) -> None:
       {devto_link_for(guide["slug"])}
     </section>
     <section class="wrap" style="padding-bottom:48px">
+      {trust.byline_html(updated, iso_date(guide.get("date")))}
       <article class="prose guide-body">{article}</article>
-      <p class="lede" style="margin-top:28px">Updated {e(updated)}.</p>
+      {trust.guide_tools_html(guide, tools)}
       <aside style="margin-top:36px">
         <h2>{e(more_title)}</h2>
         <ul>{others}</ul>
@@ -2671,8 +2747,18 @@ def pack_snowrsps() -> None:
     print(f"wrote {zip_path} ({file_count} files in tidybytetools/)")
 
 
+def remove_hidden_tool_pages() -> None:
+    """Delete old pages for tools we hid (no live link). They come back once the link is live."""
+    for slug in HIDDEN_SLUGS:
+        d = OUT / "tools" / slug
+        if d.is_dir() and slug not in ALIASES:
+            shutil.rmtree(d)
+            print("removed hidden tool page", slug)
+
+
 def build_site() -> list[dict]:
     tryit.bind(sys.modules[__name__])
+    trust.bind(sys.modules[__name__])
     print("Building Tidy Byte Tools website…", "BASE=", BASE, "OUT=", OUT)
     tools = live_tools()
     guides = load_search_pages(SEARCH_PAGES_DIR) + load_guides(GUIDES_DIR)
@@ -2689,10 +2775,11 @@ def build_site() -> list[dict]:
             home_page(tools, lang=lang["code"])
     tools_index(tools)
     for tool in tools:
-        tool_page(tool, tools)
+        tool_page(tool, tools, guides)
     write_aliases(tools)
     privacy_page(tools)
     terms_page(tools)
+    trust.build_trust_pages(tools)
     connect_page(tools)
     api_page(tools)
     not_found_page(tools)
@@ -2706,6 +2793,10 @@ def build_site() -> list[dict]:
     tryit.write_deals_json(OUT)
     write_meta(tools, guides, extra_paths=feed_paths)
     tryit.write_api_catalog(OUT)
+    trust.write_security_txt(OUT)
+    trust.write_ai_catalog(OUT)
+    trust.agents_page(tools, trust.write_checksums(OUT))
+    remove_hidden_tool_pages()
     if OUT.resolve() == ROOT.resolve():
         write_cname()
         write_readme()

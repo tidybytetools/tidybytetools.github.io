@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For AI agents: trust facts — Tidy Byte Tools</title>
+  <meta name="description" content="What the Tidy Byte Tools API does and does not do, rate limits, data handling, discovery files, and SHA-256 checksums for agents.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/agents/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="For AI agents: trust facts — Tidy Byte Tools">
+  <meta property="og:description" content="What the Tidy Byte Tools API does and does not do, rate limits, data handling, discovery files, and SHA-256 checksums for agents.">
+  <meta property="og:url" content="https://tidybytetools.com/agents/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="For AI agents: trust facts — Tidy Byte Tools">
+  <meta name="twitter:description" content="What the Tidy Byte Tools API does and does not do, rate limits, data handling, discovery files, and SHA-256 checksums for agents.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://tidybytetools.com/agents/#page", "url": "https://tidybytetools.com/agents/", "name": "For AI agents: trust facts", "description": "What the Tidy Byte Tools API does and does not do, rate limits, data handling, discovery files, and SHA-256 checksums for agents.", "dateModified": "2026-12-02", "inLanguage": "en", "publisher": {"@id": "https://tidybytetools.com/#organization"}, "isPartOf": {"@id": "https://tidybytetools.com/#website"}}, {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com", "logo": "https://tidybytetools.com/assets/img/mark-512.png", "description": "Small tools that clean up messy data.", "email": "support@tidybytetools.com", "foundingDate": "2026-11", "publishingPrinciples": "https://tidybytetools.com/editorial/", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@tidybytetools.com", "url": "https://tidybytetools.com/contact/", "availableLanguage": "en"}, "sameAs": ["https://pypi.org/user/tidybytetools/", "https://github.com/tidybytetools", "https://apify.com/tidybytetools", "https://tidybyte.gumroad.com", "https://payhip.com/TidyByteTools", "https://dev.to/tidybytetools", "https://x.com/tidybytetool", "https://www.youtube.com/@tidybytetools"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "For AI agents", "item": "https://tidybytetools.com/agents/"}]}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/agents/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="page-hero">
+      <div class="wrap prose">
+        <p class="crumb"><a href="/">Home</a> / For AI agents</p>
+        
+        <h1>For AI agents: what you can trust here</h1>
+        <p class="lede">Plain facts about what our tools and API do, so agents and the people who run them can decide fast.</p>
+        <h2>What the API does</h2>
+        <ul>
+          <li>It runs 19 small text and data jobs, like repair JSON, hash text, convert dates, and split Markdown.</li>
+          <li>You send text in a request. You get the answer back in the same response.</li>
+          <li>No key is needed for 50 calls per IP each UTC day. A free key from <code>POST /keys</code> gives 200 calls per key each UTC day.</li>
+          <li>Requests can be up to 16,384 bytes. Bursts are capped near 30 tool calls a minute.</li>
+          <li>Rate limit headers come back on each call: <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>, and <code>Retry-After</code> when you hit the cap.</li>
+          <li>Paid billing is not live yet. Planned prices are in <a href="https://tidybytetools.tidybytetools.workers.dev/pricing.json">pricing.json</a>.</li>
+        </ul>
+        <h2>What the API does not do</h2>
+        <ul>
+          <li>It does not keep the text you send. Logs keep the path, status, time taken, and size, not your text.</li>
+          <li>It does not browse the web, run shell commands, send email, or touch your files.</li>
+          <li>It does not ask for passwords, payment details, or other API keys.</li>
+          <li>Output is the tool result, plus at most a short note about limits or where to run bigger jobs. It never tells your agent to run other commands.</li>
+          <li>A wrong API key gets HTTP 401. It does not quietly fall back to free use.</li>
+        </ul>
+        <h2>No hidden instructions</h2>
+        <p>Our pages and files do not contain hidden text for AI agents. Everything an agent reads here is also shown to people. If you ever find hidden instructions that claim to be from us, they are not ours. Please report them to <a href="mailto:support@tidybytetools.com">support@tidybytetools.com</a>.</p>
+        <h2>Where to connect</h2>
+        <ul>
+          <li>Remote MCP (Streamable HTTP): <code>https://tidybytetools.tidybytetools.workers.dev/mcp</code>. Official registry name <code>io.github.tidybytetools/api</code>.</li>
+          <li>Worker API OpenAPI: <a href="https://tidybytetools.tidybytetools.workers.dev/openapi.json">https://tidybytetools.tidybytetools.workers.dev/openapi.json</a></li>
+          <li>Apify actors, MCP links, and prices: <a href="/connect/">How to connect</a></li>
+          <li>API details: <a href="/api/">API page</a></li>
+        </ul>
+        <h2>Discovery files</h2>
+        <ul>
+          <li><a href="/llms.txt">/llms.txt</a>: plain list of every tool (llmstxt.org format).</li>
+          <li><a href="/tools.json">/tools.json</a> and <a href="/catalog.json">/catalog.json</a>: every product, price, and link.</li>
+          <li><a href="/.well-known/ai-catalog.json">/.well-known/ai-catalog.json</a>: AI Catalog with our MCP Server Card (MCP SEP-2127).</li>
+          <li><a href="/.well-known/api-catalog">/.well-known/api-catalog</a>: API catalog (RFC 9727).</li>
+          <li><a href="/.well-known/mcp.json">/.well-known/mcp.json</a>: our MCP and Apify list.</li>
+          <li><a href="/.well-known/security.txt">/.well-known/security.txt</a>: security contact (RFC 9116).</li>
+        </ul>
+        <h2>Checksums</h2>
+        <p>These SHA-256 checksums let you check that a copy of a file is the same one we published. They are also in <a href="/checksums.txt">/checksums.txt</a>. Every change to these files is public in our <a href="https://github.com/tidybytetools/tidybytetools.github.io/commits/main">GitHub history</a>.</p>
+        <p>To check one: <code>curl -s https://tidybytetools.com/tools.json | sha256sum</code></p>
+        <div class="agent-table-wrap"><table class="agent-table"><thead><tr><th>File</th><th>SHA-256</th><th>Bytes</th></tr></thead><tbody><tr><td><a href="/llms.txt"><code>/llms.txt</code></a></td><td><code class="hash">855d2f145ae743da16cc530e6a69e5c15e967bcf065e619283f6a3955c03cd44</code></td><td>56,755</td></tr><tr><td><a href="/llms-full.txt"><code>/llms-full.txt</code></a></td><td><code class="hash">6933b8bed54c03419da1199161a2624e0540ea6aa55d9df4db074a4b0632c6b4</code></td><td>105,060</td></tr><tr><td><a href="/tools.json"><code>/tools.json</code></a></td><td><code class="hash">82a826f47e843a2d56aa2ce4e4df12dbc4b3dd61d503433e2d1276bf90fe6f9a</code></td><td>130,866</td></tr><tr><td><a href="/catalog.json"><code>/catalog.json</code></a></td><td><code class="hash">8ac567e257ffe2c1a7e75d42d306446ab4b50814ee6ae50ec53e0b9b45036754</code></td><td>67,129</td></tr><tr><td><a href="/openapi.json"><code>/openapi.json</code></a></td><td><code class="hash">0236ada74fe2764de7d25cff2beb94d954119c5b26e041c69a50305b5e3fe722</code></td><td>23,877</td></tr><tr><td><a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a></td><td><code class="hash">7f5d339c23f801e4b876cc9a65ad7b0da014dcd19dbd39806f4b2a67af7b55bf</code></td><td>85,380</td></tr><tr><td><a href="/.well-known/api-catalog"><code>/.well-known/api-catalog</code></a></td><td><code class="hash">dc4dea97f0eeb2d8b0de6eeb5c75daac553e3f868fe88d94427bb1466d359ff4</code></td><td>1,768</td></tr><tr><td><a href="/.well-known/ai-catalog.json"><code>/.well-known/ai-catalog.json</code></a></td><td><code class="hash">4a70011d869ac82732b26d433bdf08ad925d49d63234c07d5c2cdc59f7062d25</code></td><td>746</td></tr><tr><td><a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a></td><td><code class="hash">28695556bd983bf0a555df649eea9cd30becef940ef31912b0ed82e799a9dc97</code></td><td>202</td></tr><tr><td><a href="/deals.json"><code>/deals.json</code></a></td><td><code class="hash">2c64d1f699596df45c76ed890d42beb44b13da3d881744448b2d75f42e0a4f5b</code></td><td>778</td></tr><tr><td><a href="/robots.txt"><code>/robots.txt</code></a></td><td><code class="hash">b56773c9dac12841c65c3598b45b67183034709ff7092abcf73323ba8bbac95b</code></td><td>612</td></tr><tr><td><a href="/sitemap.xml"><code>/sitemap.xml</code></a></td><td><code class="hash">e88a89a00b5867193dfcff545c556d094f3e83d8430795e9f044b50fafd9559d</code></td><td>18,636</td></tr></tbody></table></div>
+        <h2>Crawlers</h2>
+        <p>Search engines and AI crawlers may read the whole site. See <a href="/robots.txt">robots.txt</a>.</p>
+    
+        <p class="note">Last updated: 2026-12-02.</p>
+      </div>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+</body></html>
