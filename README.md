@@ -1,5 +1,7 @@
 # Tidy Byte Tools website
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/tidybytetools.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/tidybytetools.github.io)
+
 This is the public homepage for [Tidy Byte Tools](https://tidybytetools.com).
 
 Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [https://tidybytetools.com/try/](https://tidybytetools.com/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [https://tidybytetools.com/find/](https://tidybytetools.com/find/).
