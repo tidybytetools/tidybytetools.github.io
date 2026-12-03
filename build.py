@@ -1602,7 +1602,7 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
             "image": image_url,
             "sku": tool["slug"],
             "category": "Digital download (spreadsheet or printable)",
-            "brand": org_ref(),
+            "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
         }
         if offers:
             ld_app["offers"] = offers if len(offers) > 1 else offers[0]
@@ -2472,7 +2472,7 @@ def guide_jsonld(guide: dict, tools: list[dict], page_url: str, image_url: str, 
             "description": guide["description"],
             "url": page_url,
             "image": image_url,
-            "brand": {"@type": "Organization", "name": "Tidy Byte Tools", "url": BASE},
+            "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
         }
         if schema == "SoftwareApplication":
             product["applicationCategory"] = "DeveloperApplication"
