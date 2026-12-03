@@ -2479,6 +2479,43 @@ Globex    https://globex.io             _copies: 1""",
         "repos": [],
     },
     {
+        "slug": "seller-income-log-free",
+        "name": "Seller Income Log",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "A free one-tab log. Paste your sales and see what the fees took each month.",
+        "summary": (
+            "A free sales and fees tracker for Excel or Google Sheets. Type or paste date, product and price for each sale. "
+            "The sheet shows month totals: number of sales, money from buyers, fees, and what you keep."
+        ),
+        "does": [
+            "One tab. Type or paste date, product and price for each sale (300 rows).",
+            "Month totals on the right: number of sales, money from buyers, fees, and what you keep.",
+            "A fee estimate you set once. If your export shows the real fee, type it in and it wins.",
+            "A Check column that tells you when a row needs a fix.",
+            "A blank file and an EXAMPLE file with made-up sales. A Google Sheets copy guide is included.",
+        ],
+        "thumb": PRODUCTS_DIR / "drafts" / "nontool-2026-12" / "seller-sales-book" / "covers" / "seller-income-log-free-thumb.png",
+        "cover": PRODUCTS_DIR / "drafts" / "nontool-2026-12" / "seller-sales-book" / "covers" / "seller-income-log-free-cover.png",
+        "input": "Date, product and price for each sale, plus a fee rate you set once.",
+        "output": "Month totals: sales count, money from buyers, fees, and what you keep.",
+        "example": E(
+            "A list of sales in a payout export, with fees you still have to add up.",
+            "Paste each sale. The sheet estimates the fee, or uses the real fee if you type it, and shows what you keep each month.",
+            "A month of sales",
+            "What you kept after fees",
+            "text",
+            "From the free Seller Income Log EXAMPLE file. Bookkeeping helper, not tax or accounting advice.",
+        ),
+        "versions": [
+            V("Gumroad", "Free sales and fees tracker", "Free",
+              "https://tidybyte.gumroad.com/l/seller-income-log-free",
+              cta="Get free on Gumroad",
+              note="Excel or Google Sheets. Pay what you want, minimum $0. Bookkeeping helper, not tax or accounting advice. Tested in LibreOffice Calc."),
+        ],
+        "repos": [],
+    },
+    {
         "slug": "k-math-sample-free",
         "name": "K–2 Math Sample",
         "category": "school",

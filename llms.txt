@@ -400,6 +400,8 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
 - [Job Search Kit](https://tidybytetools.com/tools/job-search-kit/): 4 resume layouts, 3 cover letters, interview prep, and a job application tracker.
   - For Word, Google Docs and Excel (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
   - Free: ATS Resume Template (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
+- [Seller Income Log](https://tidybytetools.com/tools/seller-income-log-free/): A free one-tab log. Paste your sales and see what the fees took each month.
+  - Free sales and fees tracker (Gumroad, Free): https://tidybyte.gumroad.com/l/seller-income-log-free
 - [K–2 Math Sample](https://tidybytetools.com/tools/k-math-sample-free/): Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.
   - Free 10-page sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
   - K–2 Math Practice Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice

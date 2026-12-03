@@ -2,7 +2,7 @@
  "name": "Tidy Byte Tools catalog",
  "url": "https://tidybytetools.com/catalog.json",
  "updated": "2026-12-02",
- "count": 63,
+ "count": 64,
  "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
  "items": [
   {
@@ -2243,6 +2243,31 @@
    "places": [
     "gumroad",
     "payhip"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "seller-income-log-free",
+   "name": "Seller Income Log",
+   "what": "A free one-tab log. Paste your sales and see what the fees took each month.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.com/tools/seller-income-log-free/",
+   "path": "/tools/seller-income-log-free/",
+   "free": true,
+   "paid": false,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free sales and fees tracker",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/seller-income-log-free"
+    }
+   ],
+   "places": [
+    "gumroad"
    ],
    "try_in_browser": null,
    "cli": null,

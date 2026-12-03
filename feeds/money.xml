@@ -106,5 +106,14 @@
       <enclosure url="https://tidybytetools.com/assets/img/og/job-search-kit.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/job-search-kit.png" medium="image" />
     </item>
+    <item>
+      <title>Seller Income Log</title>
+      <link>https://tidybytetools.com/tools/seller-income-log-free/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/seller-income-log-free/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A free one-tab log. Paste your sales and see what the fees took each month.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/seller-income-log-free.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/seller-income-log-free.png" medium="image" />
+    </item>
   </channel>
 </rss>

@@ -2902,6 +2902,31 @@
       "translations": {}
     },
     {
+      "name": "Seller Income Log",
+      "slug": "seller-income-log-free",
+      "url": "https://tidybytetools.com/tools/seller-income-log-free/",
+      "what_it_does": "A free one-tab log. Paste your sales and see what the fees took each month.",
+      "summary": "A free sales and fees tracker for Excel or Google Sheets. Type or paste date, product and price for each sale. The sheet shows month totals: number of sales, money from buyers, fees, and what you keep.",
+      "category": "money",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Free sales and fees tracker",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/seller-income-log-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "Date, product and price for each sale, plus a fee rate you set once.",
+      "output": "Month totals: sales count, money from buyers, fees, and what you keep.",
+      "try_in_browser": null,
+      "cli": null,
+      "translations": {}
+    },
+    {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
       "url": "https://tidybytetools.com/tools/k-math-sample-free/",

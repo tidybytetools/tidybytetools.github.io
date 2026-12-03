@@ -1721,6 +1721,16 @@
       "translations": {}
     },
     {
+      "name": "Seller Income Log",
+      "slug": "seller-income-log-free",
+      "description": "A free one-tab log. Paste your sales and see what the fees took each month.",
+      "url": "https://tidybytetools.com/tools/seller-income-log-free/",
+      "github": null,
+      "input": "Date, product and price for each sale, plus a fee rate you set once.",
+      "output": "Month totals: sales count, money from buyers, fees, and what you keep.",
+      "translations": {}
+    },
+    {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
       "description": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",
