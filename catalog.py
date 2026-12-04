@@ -2516,6 +2516,42 @@ Globex    https://globex.io             _copies: 1""",
         "repos": [],
     },
     {
+        "slug": "safe-to-spend-today-free",
+        "name": "Safe-to-Spend Today",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "A free one-tab sheet. Money in, bills out, one number for today.",
+        "summary": (
+            "A free one-tab budget sheet for Excel or Google Sheets. Type your bank balance, your next payday and a small cushion. "
+            "List up to 8 bills with their due dates. The sheet shows one number: what you can spend today and still pay your bills."
+        ),
+        "does": [
+            "One tab. Type your bank balance, your next payday and a small cushion. List up to 8 bills with their due dates.",
+            "The big number: safe to spend today, this week, and until payday. A plain sentence says it in words.",
+            "If nothing is safe to spend, it says so kindly. Bills come first. Tomorrow is a fresh day.",
+            "A blank file, an EXAMPLE file with made-up numbers, a one-page paper version (PDF) and a Google Sheets copy guide (PDF).",
+        ],
+        "thumb": PRODUCTS_DIR / "drafts" / "nontool-2026-12" / "safe-to-spend-budget" / "covers" / "safe-to-spend-today-free-thumb.png",
+        "cover": PRODUCTS_DIR / "drafts" / "nontool-2026-12" / "safe-to-spend-budget" / "covers" / "safe-to-spend-today-free-cover.png",
+        "input": "Your bank balance, your next payday, a small cushion, and up to 8 bills with due dates.",
+        "output": "One number: what you can spend today, this week, and until payday, also said in a plain sentence.",
+        "example": E(
+            "A bank balance and a list of bills, and you are not sure what is safe to spend today.",
+            "Type the balance, payday, cushion and bills. The sheet shows the number for today, this week and until payday.",
+            "What you type",
+            "What you see",
+            "text",
+            "From the free Safe-to-Spend Today EXAMPLE file. Planning sheet, not financial advice. Your bank balance is the real number.",
+        ),
+        "versions": [
+            V("Gumroad", "Free one-number budget sheet", "Free",
+              "https://tidybyte.gumroad.com/l/safe-to-spend-today-free",
+              cta="Get free on Gumroad",
+              note="Excel or Google Sheets. Pay what you want, minimum $0. Planning sheet, not financial advice. Tested in LibreOffice Calc."),
+        ],
+        "repos": [],
+    },
+    {
         "slug": "k-math-sample-free",
         "name": "K–2 Math Sample",
         "category": "school",

@@ -5,10 +5,17 @@
   "feed_url": "https://tidybytetools.com/changelog/feed.json",
   "items": [
     {
+      "id": "tbt-changelog-2026-12-03",
+      "url": "https://tidybytetools.com/changelog/",
+      "title": "Changes on 2026-12-03",
+      "content_html": "<ul><li>Product JSON-LD: brand is a schema.org Brand (Search Console &#x27;Invalid object type for field brand&#x27;)</li></ul>",
+      "date_published": "2026-12-03T12:00:00-06:00"
+    },
+    {
       "id": "tbt-changelog-2026-12-02",
       "url": "https://tidybytetools.com/changelog/",
       "title": "Changes on 2026-12-02",
-      "content_html": "<ul><li>Add About, Contact, Security, Refunds, Changelog, and How we test pages</li><li>Add a facts box to every tool page: where it runs, what happens to your data, source code, and last update</li><li>Add an agents trust page with checksums for our agent files, plus security.txt and an AI catalog</li><li>Add JSON Schema Generator and Redirect Map Checker pages (free lite tools; pay-per-use version shown as coming until its Apify page is live)</li><li>Add Dependabot, CodeQL, OpenSSF Scorecard, and a security policy</li><li>Point API and MCP links at api.tidybytetools.com, list com.tidybytetools/api, add changelog RSS and JSON feeds, add status page link</li><li>Add trust pages, tool facts boxes, and agent checksums</li><li>Shorter search titles, fuller tool blurbs, referrer and CSP meta</li><li>Switch site to tidybytetools.com</li><li>Try-in-browser demos (Pyodide + JS), Find a tool page, catalog.json, deals strip, api-catalog, JSON-LD (Product, Breadcrumb, WebApplication, HowTo, SearchAction)</li></ul>",
+      "content_html": "<ul><li>Add About, Contact, Security, Refunds, Changelog, and How we test pages</li><li>Add a facts box to every tool page: where it runs, what happens to your data, source code, and last update</li><li>Add an agents trust page with checksums for our agent files, plus security.txt and an AI catalog</li><li>Add Seller Income Log page (free Gumroad sales and fees tracker)</li><li>Add JSON Schema Generator and Redirect Map Checker pages (free lite tools; pay-per-use version shown as coming until its Apify page is live)</li><li>Add Dependabot, CodeQL, OpenSSF Scorecard, and a security policy</li><li>Point API and MCP links at api.tidybytetools.com, list com.tidybytetools/api, add changelog RSS and JSON feeds, add status page link</li><li>Add trust pages, tool facts boxes, and agent checksums</li><li>Shorter search titles, fuller tool blurbs, referrer and CSP meta</li><li>Switch site to tidybytetools.com</li><li>Try-in-browser demos (Pyodide + JS), Find a tool page, catalog.json, deals strip, api-catalog, JSON-LD (Product, Breadcrumb, WebApplication, HowTo, SearchAction)</li></ul>",
       "date_published": "2026-12-02T12:00:00-06:00"
     },
     {

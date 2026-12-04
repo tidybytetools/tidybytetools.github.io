@@ -2927,6 +2927,31 @@
       "translations": {}
     },
     {
+      "name": "Safe-to-Spend Today",
+      "slug": "safe-to-spend-today-free",
+      "url": "https://tidybytetools.com/tools/safe-to-spend-today-free/",
+      "what_it_does": "A free one-tab sheet. Money in, bills out, one number for today.",
+      "summary": "A free one-tab budget sheet for Excel or Google Sheets. Type your bank balance, your next payday and a small cushion. List up to 8 bills with their due dates. The sheet shows one number: what you can spend today and still pay your bills.",
+      "category": "money",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "Free one-number budget sheet",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/safe-to-spend-today-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "Your bank balance, your next payday, a small cushion, and up to 8 bills with due dates.",
+      "output": "One number: what you can spend today, this week, and until payday, also said in a plain sentence.",
+      "try_in_browser": null,
+      "cli": null,
+      "translations": {}
+    },
+    {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
       "url": "https://tidybytetools.com/tools/k-math-sample-free/",

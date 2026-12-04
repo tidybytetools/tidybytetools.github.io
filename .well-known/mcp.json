@@ -1731,6 +1731,16 @@
       "translations": {}
     },
     {
+      "name": "Safe-to-Spend Today",
+      "slug": "safe-to-spend-today-free",
+      "description": "A free one-tab sheet. Money in, bills out, one number for today.",
+      "url": "https://tidybytetools.com/tools/safe-to-spend-today-free/",
+      "github": null,
+      "input": "Your bank balance, your next payday, a small cushion, and up to 8 bills with due dates.",
+      "output": "One number: what you can spend today, this week, and until payday, also said in a plain sentence.",
+      "translations": {}
+    },
+    {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
       "description": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",

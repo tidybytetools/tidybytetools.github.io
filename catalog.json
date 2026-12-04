@@ -2,7 +2,7 @@
  "name": "Tidy Byte Tools catalog",
  "url": "https://tidybytetools.com/catalog.json",
  "updated": "2026-12-02",
- "count": 64,
+ "count": 65,
  "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
  "items": [
   {
@@ -2264,6 +2264,31 @@
      "label": "Free sales and fees tracker",
      "price": "Free",
      "url": "https://tidybyte.gumroad.com/l/seller-income-log-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "safe-to-spend-today-free",
+   "name": "Safe-to-Spend Today",
+   "what": "A free one-tab sheet. Money in, bills out, one number for today.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.com/tools/safe-to-spend-today-free/",
+   "path": "/tools/safe-to-spend-today-free/",
+   "free": true,
+   "paid": false,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "Free one-number budget sheet",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/safe-to-spend-today-free"
     }
    ],
    "places": [
