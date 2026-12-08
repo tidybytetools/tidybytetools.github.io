@@ -341,6 +341,7 @@ def live_tools() -> list[dict]:
         # apify.com/username/name HTML page still 404s. Link the working Console URL.
         if not console:
             print(f"skipping optional {item['slug']} (no store page, no console URL)")
+            HIDDEN_SLUGS.add(item["slug"])
             continue
         print(f"including optional {item['slug']} via Console (store HTML still 404)")
         versions = []
@@ -1143,6 +1144,35 @@ def offer_from_version(ver: dict) -> dict | None:
     return offer
 
 
+# Countries we sell to (one worldwide price). Used for the digital-delivery shipping and return-policy data.
+SELL_COUNTRIES = ["US", "CA", "GB", "AU", "NZ", "IE", "IN", "DE", "FR", "ES", "IT", "NL", "MX", "BR", "JP", "CN"]
+REFUND_LINE = "If something you bought does not work, email us and we will help."
+
+
+def with_digital_merchant_data(offer: dict) -> dict:
+    """Add honest merchant-listing data for a digital download: no shipping (instant download, $0)
+    and our real refund page. Never adds reviews or ratings."""
+    offer = dict(offer)
+    offer["shippingDetails"] = {
+        "@type": "OfferShippingDetails",
+        "description": "Digital download. Nothing is shipped.",
+        "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "USD"},
+        "shippingDestination": {"@type": "DefinedRegion", "addressCountry": SELL_COUNTRIES},
+        "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+            "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+        },
+    }
+    offer["hasMerchantReturnPolicy"] = {
+        "@type": "MerchantReturnPolicy",
+        "description": REFUND_LINE,
+        "applicableCountry": SELL_COUNTRIES,
+        "merchantReturnLink": BASE + "/refunds/",
+    }
+    return offer
+
+
 def faq_page_ld(faqs: list[tuple[str, str]], page_url: str | None = None) -> dict:
     data = {
         "@type": "FAQPage",
@@ -1605,7 +1635,8 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
             "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
         }
         if offers:
-            ld_app["offers"] = offers if len(offers) > 1 else offers[0]
+            p_offers = [with_digital_merchant_data(o) for o in offers]
+            ld_app["offers"] = p_offers if len(p_offers) > 1 else p_offers[0]
     elif offers:
         ld_app["offers"] = offers if len(offers) > 1 else offers[0]
     graph: list[dict] = [
@@ -2480,6 +2511,8 @@ def guide_jsonld(guide: dict, tools: list[dict], page_url: str, image_url: str, 
             product["applicationCategory"] = "DeveloperApplication"
             product["operatingSystem"] = "Windows, macOS, Linux"
         offers = guide_offers(guide, tools)
+        if schema == "Product":
+            offers = [with_digital_merchant_data(o) for o in offers]
         if offers:
             product["offers"] = offers if len(offers) > 1 else offers[0]
         graph.insert(1, product)
@@ -2756,12 +2789,29 @@ def pack_snowrsps() -> None:
 
 
 def remove_hidden_tool_pages() -> None:
-    """Delete old pages for tools we hid (no live link). They come back once the link is live."""
-    for slug in HIDDEN_SLUGS:
+    """Tools we hid (no live link yet) get a small noindex page that sends people to /tools/,
+    instead of a 404 for old links and search results. The full page comes back once the link is live."""
+    dest = "/tools/"
+    for slug in sorted(HIDDEN_SLUGS):
+        if slug in ALIASES:
+            continue
         d = OUT / "tools" / slug
-        if d.is_dir() and slug not in ALIASES:
+        if d.is_dir():
             shutil.rmtree(d)
-            print("removed hidden tool page", slug)
+        html_text = (
+            "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
+            "  <meta charset=\"utf-8\">\n"
+            "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            "  <title>This tool is not listed right now \u2014 Tidy Byte Tools</title>\n"
+            "  <link rel=\"canonical\" href=\"%s\">\n"
+            "  <meta http-equiv=\"refresh\" content=\"0; url=%s\">\n"
+            "  <meta name=\"robots\" content=\"noindex\">\n"
+            "</head>\n<body>\n"
+            "  <p>This tool is not listed right now. See all tools at <a href=\"%s\">%s</a>.</p>\n"
+            "</body>\n</html>\n"
+        ) % (e(BASE + dest), e(P(dest)), e(P(dest)), e(BASE + dest))
+        write_page("tools/%s/index.html" % slug, html_text)
+        print("hidden tool page stub", slug)
 
 
 def build_site() -> list[dict]:
