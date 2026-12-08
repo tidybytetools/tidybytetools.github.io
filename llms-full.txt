@@ -996,7 +996,7 @@ Give it example data: an API reply, a scraper output or a CSV. It works out the 
 - Marks a field optional when some records leave it out, and nullable when some records have null.
 - Writes a JSON Schema, Pydantic v2 classes and TypedDict classes.
 - The free lite tool is a CLI and an MCP server you run on your computer. It reads the first 50 records.
-- A pay-per-use version is coming to Apify for big files and datasets, with more outputs. Its price is shown here once it is live.
+- The Apify version handles big files and datasets and also writes a strict AI tool-call schema, TypeScript and Zod. $0.003 per schema.
 - Free lite (GitHub & PyPI, Free): First 50 records. JSON Schema, Pydantic and TypedDict only. CLI and MCP server. Install with pip install schema-guess-lite.
 
 ### Redirect Map Checker
@@ -1005,7 +1005,7 @@ Moving a website? Give it your old URL, new URL pairs. It visits every old URL, 
 - Gives one verdict per pair: ok, chain, temporary-redirect, wrong-target, no-redirect, not-redirected, target-broken, loop, busy (the site asked us to slow down) and more.
 - Warns about problems in the map itself, like the same old URL listed twice.
 - The free lite tool is a CLI and an MCP server you run on your computer. It checks the first 200 pairs and exits with code 2 when something fails.
-- A pay-per-use version is coming to Apify for big maps and API runs. Its price is shown here once it is live.
+- The Apify version handles big maps and API runs. $0.002 per pair; pairs we cannot reach, invalid pairs and duplicates are free.
 - Free lite (GitHub & PyPI, Free): First 200 pairs. CLI and MCP server. Install with pip install redirect-check-lite.
 
 ### HTML Table Extractor

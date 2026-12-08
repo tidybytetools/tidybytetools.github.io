@@ -1769,6 +1769,7 @@
       "input": "Sample JSON, JSON Lines or CSV, as a file or pasted text.",
       "output": "A JSON Schema, Pydantic classes and TypedDict classes.",
       "translations": {},
+      "actor": "tidybytetools/json-schema-generator",
       "local_mcp": "https://github.com/tidybytetools/schema-guess-lite"
     },
     {
@@ -1780,6 +1781,7 @@
       "input": "A map of old URL, new URL pairs (CSV, tab, pipe, or an arrow like old -> new). Paths work if you give the site address.",
       "output": "One row per pair with a verdict, the status chain, the final URL and a plain fix.",
       "translations": {},
+      "actor": "tidybytetools/redirect-map-checker",
       "local_mcp": "https://github.com/tidybytetools/redirect-check-lite"
     },
     {
