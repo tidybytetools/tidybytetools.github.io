@@ -116,6 +116,15 @@
       <media:content url="https://tidybytetools.com/assets/img/og/hash-lite.png" medium="image" />
     </item>
     <item>
+      <title>Email Verifier</title>
+      <link>https://tidybytetools.com/tools/email-verifier/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/tools/email-verifier/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Check email lists in bulk before you send.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/email-verifier.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/email-verifier.png" medium="image" />
+    </item>
+    <item>
       <title>JSON Schema Generator</title>
       <link>https://tidybytetools.com/tools/json-schema-generator/</link>
       <guid isPermaLink="true">https://tidybytetools.com/tools/json-schema-generator/</guid>

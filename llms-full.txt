@@ -382,6 +382,8 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
     - fr: Calculer des empreintes de texte ou de fichiers locaux avec SHA-256, SHA-1, MD5 et SHA-512 en option. | hash sha-256, somme de contrôle, md5, sha-1
     - ja: テキストや手元のファイルをSHA-256、SHA-1、MD5、必要ならSHA-512でハッシュします。 | SHA-256 ハッシュ, チェックサム, MD5, SHA-1
     - zh-CN: 用 SHA-256、SHA-1、MD5 以及可选的 SHA-512，给文本或本地文件做哈希。 | SHA-256 哈希, 校验和, MD5, SHA-1
+- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): Check email lists in bulk before you send.
+  - Pay per use (Apify, $0.002 per email): https://apify.com/tidybytetools/email-verifier
 - [Simple Monthly Budget](https://tidybytetools.com/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
   - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
   - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
@@ -411,9 +413,11 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
   - Printable PDF pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
   - Free: K–2 Math Sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
 - [JSON Schema Generator](https://tidybytetools.com/tools/json-schema-generator/): Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.
+  - Pay per use (Apify, $0.003 per schema): https://apify.com/tidybytetools/json-schema-generator
   - Free lite GitHub: https://github.com/tidybytetools/schema-guess-lite
   - Free lite PyPI: https://pypi.org/project/schema-guess-lite/
 - [Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/): Test a site-move redirect map: does every old URL end on the right page?
+  - Pay per use (Apify, $0.002 per pair): https://apify.com/tidybytetools/redirect-map-checker
   - Free lite GitHub: https://github.com/tidybytetools/redirect-check-lite
   - Free lite PyPI: https://pypi.org/project/redirect-check-lite/
 - [HTML Table Extractor](https://tidybytetools.com/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
@@ -909,6 +913,14 @@ Get hex and Base64 hashes for text or a local file. SHA-256, SHA-1, and MD5 are 
 - Free lite (GitHub, Free): CLI and MCP server. Install for now with: pip install git+https://github.com/tidybytetools/hash-lite. We will switch this to a PyPI install when the package is on PyPI.
 - Pay per use (Apify, $0.001 per unique input): All selected hashes are included. Repeats in the same run are free. The public store page goes live this week.
 
+### Email Verifier
+Paste a list or link a CSV. Each unique address gets valid, risky, invalid or unknown, with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com.
+- Checks syntax, including international addresses.
+- Looks up the domain's MX records and catches missing domains and null MX.
+- Flags disposable inboxes, role addresses like info@, and free webmail.
+- Suggests fixes for domain typos. No SMTP probing, so it never claims an inbox exists.
+- Pay per use (Apify, $0.002 per email): Repeats in the same run are free.
+
 ### Simple Monthly Budget
 A simple monthly budget for Excel or Google Sheets. Type income, bills, spending and saving. The sheet adds it up and shows what is left.
 - One page: plan and actual columns for income, bills, spending and saving.
@@ -1006,6 +1018,7 @@ Moving a website? Give it your old URL, new URL pairs. It visits every old URL, 
 - Warns about problems in the map itself, like the same old URL listed twice.
 - The free lite tool is a CLI and an MCP server you run on your computer. It checks the first 200 pairs and exits with code 2 when something fails.
 - The Apify version handles big maps and API runs. $0.002 per pair; pairs we cannot reach, invalid pairs and duplicates are free.
+- Pay per use (Apify, $0.002 per pair): Pairs we could not reach, invalid pairs and duplicates are free.
 - Free lite (GitHub & PyPI, Free): First 200 pairs. CLI and MCP server. Install with pip install redirect-check-lite.
 
 ### HTML Table Extractor

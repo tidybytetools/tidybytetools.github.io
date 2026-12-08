@@ -8,6 +8,60 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Apify Actor or a free tool for data cleanup? How to choose</title>
+      <link>https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>When a free tool like csvkit, jq or OpenRefine is enough, and when a pay-per-use Apify Actor saves time. Real tasks, plain advice, and the prices of our Actors.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Best free budget spreadsheets for 2027 (and when to pay)</title>
+      <link>https://tidybytetools.com/guides/best-free-budget-spreadsheets-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-free-budget-spreadsheets-2027/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>An honest look at free budget spreadsheets: Microsoft's templates, Vertex42, Tiller, and our free Simple Monthly Budget. What each one is good at, and where each one falls short.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Best free invoice tools for freelancers: apps and spreadsheets</title>
+      <link>https://tidybytetools.com/guides/best-free-invoice-tools-for-freelancers/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-free-invoice-tools-for-freelancers/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Free invoice apps (Wave, Invoice Ninja, Zoho Invoice) next to a free invoice spreadsheet. What each free plan covers, where the limits are, and which one fits a small freelance job.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Best free MCP servers for PDFs and documents (2026)</title>
+      <link>https://tidybytetools.com/guides/best-free-mcp-servers-for-pdfs-and-documents/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-free-mcp-servers-for-pdfs-and-documents/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Free MCP servers that turn PDFs and Word files into Markdown or tables for Claude, Cursor and other AI tools: MarkItDown, Docling and our doc2md-lite and pdf-table-pull-lite.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</title>
+      <link>https://tidybytetools.com/guides/free-broken-link-checkers-compared/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/free-broken-link-checkers-compared/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Three free ways to find broken links. Screaming Frog's free tier, the open source LinkChecker, and our link-check-lite for a list of URLs. What each one does and does not do.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</title>
+      <link>https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A plain comparison of three free tools that turn documents into Markdown: Microsoft MarkItDown, Docling, and our doc2md-lite. File types, install, and what each one cannot do.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>Free ATS resume template and job search tracker</title>
       <link>https://tidybytetools.com/guides/ats-resume-template/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/ats-resume-template/</guid>

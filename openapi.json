@@ -390,6 +390,132 @@
         }
       }
     },
+    "/acts/tidybytetools~email-verifier/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_email_verifier",
+        "summary": "Email Verifier",
+        "description": "Email Verifier: Check email lists in bulk before you send. Input: Email addresses (pasted, a list, or CSV/text file links). Output: One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags. Price: $0.002 per emails (Email checked). Start fee $5e-05.",
+        "tags": [
+          "Email Verifier"
+        ],
+        "security": [
+          {
+            "ApifyToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dataset items from a finished run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/tidybytetools~json-schema-generator/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_json_schema_generator",
+        "summary": "JSON Schema Generator",
+        "description": "JSON Schema Generator: Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict. Input: Sample JSON, JSON Lines or CSV, as a file or pasted text. Output: A JSON Schema, Pydantic classes and TypedDict classes. Price: $0.003 per schemas (Schema built). Start fee $5e-05.",
+        "tags": [
+          "JSON Schema Generator"
+        ],
+        "security": [
+          {
+            "ApifyToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dataset items from a finished run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/tidybytetools~redirect-map-checker/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_redirect_map_checker",
+        "summary": "Redirect Map Checker",
+        "description": "Redirect Map Checker: Test a site-move redirect map: does every old URL end on the right page? Input: A map of old URL, new URL pairs (CSV, tab, pipe, or an arrow like old -> new). Paths work if you give the site address. Output: One row per pair with a verdict, the status chain, the final URL and a plain fix. Price: $0.002 per pairs (Pair checked). Start fee $5e-05.",
+        "tags": [
+          "Redirect Map Checker"
+        ],
+        "security": [
+          {
+            "ApifyToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dataset items from a finished run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/acts/tidybytetools~html-table-extractor/run-sync-get-dataset-items": {
       "post": {
         "operationId": "run_html_table_extractor",

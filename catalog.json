@@ -2,7 +2,7 @@
  "name": "Tidy Byte Tools catalog",
  "url": "https://tidybytetools.com/catalog.json",
  "updated": "2026-12-02",
- "count": 65,
+ "count": 66,
  "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
  "items": [
   {
@@ -2057,6 +2057,31 @@
    ]
   },
   {
+   "slug": "email-verifier",
+   "name": "Email Verifier",
+   "what": "Check email lists in bulk before you send.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.com/tools/email-verifier/",
+   "path": "/tools/email-verifier/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.002 per email",
+     "url": "https://apify.com/tidybytetools/email-verifier"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
    "slug": "simple-budget-free",
    "name": "Simple Monthly Budget",
    "what": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",
@@ -2369,8 +2394,14 @@
    "url": "https://tidybytetools.com/tools/json-schema-generator/",
    "path": "/tools/json-schema-generator/",
    "free": true,
-   "paid": false,
+   "paid": true,
    "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.003 per schema",
+     "url": "https://apify.com/tidybytetools/json-schema-generator"
+    },
     {
      "place": "GitHub & PyPI",
      "label": "Free lite",
@@ -2379,6 +2410,7 @@
     }
    ],
    "places": [
+    "apify",
     "github",
     "pypi"
    ],
@@ -2395,8 +2427,14 @@
    "url": "https://tidybytetools.com/tools/redirect-map-checker/",
    "path": "/tools/redirect-map-checker/",
    "free": true,
-   "paid": false,
+   "paid": true,
    "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.002 per pair",
+     "url": "https://apify.com/tidybytetools/redirect-map-checker"
+    },
     {
      "place": "GitHub & PyPI",
      "label": "Free lite",
@@ -2405,6 +2443,7 @@
     }
    ],
    "places": [
+    "apify",
     "github",
     "pypi"
    ],

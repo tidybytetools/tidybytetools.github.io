@@ -1363,7 +1363,28 @@ def page_shell(title, description, path, body, nav_page, tools, extra_head="", l
 
 
 
+_UTM_HREF = re.compile(r'href="(https://(?:tidybyte\.gumroad\.com|apify\.com/tidybytetools)[^"#]*)(#[^"]*)?"')
+
+
+def add_utm(rel: str, html_text: str) -> str:
+    """Tag our own outbound Gumroad and Apify links so sales can be traced to a page.
+    Only anchors in rendered HTML change. tools.json, JSON-LD, feeds and agent files stay clean."""
+    camp = re.sub(r"(^|/)index\.html$", "", rel)
+    camp = re.sub(r"[^a-z0-9]+", "-", camp.lower()).strip("-") or "home"
+
+    def sub(m: re.Match) -> str:
+        url, frag = m.group(1), m.group(2) or ""
+        if "utm_" in url:
+            return m.group(0)
+        sep = "&amp;" if "?" in url else "?"
+        return f'href="{url}{sep}utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign={camp[:60]}{frag}"'
+
+    return _UTM_HREF.sub(sub, html_text)
+
+
 def write_page(rel: str, html_text: str) -> None:
+    if rel.endswith(".html"):
+        html_text = add_utm(rel, html_text)
     dest = OUT / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html_text)

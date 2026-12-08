@@ -2716,6 +2716,31 @@
       }
     },
     {
+      "name": "Email Verifier",
+      "slug": "email-verifier",
+      "url": "https://tidybytetools.com/tools/email-verifier/",
+      "what_it_does": "Check email lists in bulk before you send.",
+      "summary": "Paste a list or link a CSV. Each unique address gets valid, risky, invalid or unknown, with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com.",
+      "category": "data",
+      "price": [
+        {
+          "place": "Apify",
+          "label": "Pay per use",
+          "price": "$0.002 per email",
+          "url": "https://apify.com/tidybytetools/email-verifier"
+        }
+      ],
+      "apify": "https://apify.com/tidybytetools/email-verifier",
+      "apify_mcp": "https://mcp.apify.com/?tools=tidybytetools/email-verifier",
+      "mcp": "https://mcp.apify.com/?tools=tidybytetools/email-verifier",
+      "github": null,
+      "input": "Email addresses (pasted, a list, or CSV/text file links).",
+      "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
+      "try_in_browser": null,
+      "cli": null,
+      "translations": {}
+    },
+    {
       "name": "Simple Monthly Budget",
       "slug": "simple-budget-free",
       "url": "https://tidybytetools.com/tools/simple-budget-free/",
@@ -3022,14 +3047,20 @@
       "category": "data",
       "price": [
         {
+          "place": "Apify",
+          "label": "Pay per use",
+          "price": "$0.003 per schema",
+          "url": "https://apify.com/tidybytetools/json-schema-generator"
+        },
+        {
           "place": "GitHub & PyPI",
           "label": "Free lite",
           "price": "Free",
           "url": "https://github.com/tidybytetools/schema-guess-lite"
         }
       ],
-      "apify": null,
-      "apify_mcp": null,
+      "apify": "https://apify.com/tidybytetools/json-schema-generator",
+      "apify_mcp": "https://mcp.apify.com/?tools=tidybytetools/json-schema-generator",
       "mcp": "https://github.com/tidybytetools/schema-guess-lite",
       "github": "https://github.com/tidybytetools/schema-guess-lite",
       "input": "Sample JSON, JSON Lines or CSV, as a file or pasted text.",
@@ -3047,14 +3078,20 @@
       "category": "web",
       "price": [
         {
+          "place": "Apify",
+          "label": "Pay per use",
+          "price": "$0.002 per pair",
+          "url": "https://apify.com/tidybytetools/redirect-map-checker"
+        },
+        {
           "place": "GitHub & PyPI",
           "label": "Free lite",
           "price": "Free",
           "url": "https://github.com/tidybytetools/redirect-check-lite"
         }
       ],
-      "apify": null,
-      "apify_mcp": null,
+      "apify": "https://apify.com/tidybytetools/redirect-map-checker",
+      "apify_mcp": "https://mcp.apify.com/?tools=tidybytetools/redirect-map-checker",
       "mcp": "https://github.com/tidybytetools/redirect-check-lite",
       "github": "https://github.com/tidybytetools/redirect-check-lite",
       "input": "A map of old URL, new URL pairs (CSV, tab, pipe, or an arrow like old -> new). Paths work if you give the site address.",

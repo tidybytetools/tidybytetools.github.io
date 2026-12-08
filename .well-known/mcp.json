@@ -1661,6 +1661,26 @@
       "local_mcp": "https://github.com/tidybytetools/hash-lite"
     },
     {
+      "name": "Email Verifier",
+      "slug": "email-verifier",
+      "description": "Check email lists in bulk before you send.",
+      "url": "https://tidybytetools.com/tools/email-verifier/",
+      "github": null,
+      "input": "Email addresses (pasted, a list, or CSV/text file links).",
+      "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
+      "translations": {},
+      "actor": "tidybytetools/email-verifier",
+      "apify": "https://apify.com/tidybytetools/email-verifier",
+      "mcp": "https://mcp.apify.com/?tools=tidybytetools/email-verifier",
+      "price": {
+        "event": "email-checked",
+        "title": "Email checked",
+        "usd": 0.002,
+        "unit": "emails",
+        "start_fee_usd": 5e-05
+      }
+    },
+    {
       "name": "Simple Monthly Budget",
       "slug": "simple-budget-free",
       "description": "A free one-page budget. Type what you plan and what really happened. It shows what is left.",
@@ -1770,6 +1790,15 @@
       "output": "A JSON Schema, Pydantic classes and TypedDict classes.",
       "translations": {},
       "actor": "tidybytetools/json-schema-generator",
+      "apify": "https://apify.com/tidybytetools/json-schema-generator",
+      "mcp": "https://mcp.apify.com/?tools=tidybytetools/json-schema-generator",
+      "price": {
+        "event": "schema-built",
+        "title": "Schema built",
+        "usd": 0.003,
+        "unit": "schemas",
+        "start_fee_usd": 5e-05
+      },
       "local_mcp": "https://github.com/tidybytetools/schema-guess-lite"
     },
     {
@@ -1782,6 +1811,15 @@
       "output": "One row per pair with a verdict, the status chain, the final URL and a plain fix.",
       "translations": {},
       "actor": "tidybytetools/redirect-map-checker",
+      "apify": "https://apify.com/tidybytetools/redirect-map-checker",
+      "mcp": "https://mcp.apify.com/?tools=tidybytetools/redirect-map-checker",
+      "price": {
+        "event": "redirect-checked",
+        "title": "Pair checked",
+        "usd": 0.002,
+        "unit": "pairs",
+        "start_fee_usd": 5e-05
+      },
       "local_mcp": "https://github.com/tidybytetools/redirect-check-lite"
     },
     {

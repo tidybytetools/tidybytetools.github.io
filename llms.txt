@@ -382,6 +382,8 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
     - fr: Calculer des empreintes de texte ou de fichiers locaux avec SHA-256, SHA-1, MD5 et SHA-512 en option. | hash sha-256, somme de contrôle, md5, sha-1
     - ja: テキストや手元のファイルをSHA-256、SHA-1、MD5、必要ならSHA-512でハッシュします。 | SHA-256 ハッシュ, チェックサム, MD5, SHA-1
     - zh-CN: 用 SHA-256、SHA-1、MD5 以及可选的 SHA-512，给文本或本地文件做哈希。 | SHA-256 哈希, 校验和, MD5, SHA-1
+- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): Check email lists in bulk before you send.
+  - Pay per use (Apify, $0.002 per email): https://apify.com/tidybytetools/email-verifier
 - [Simple Monthly Budget](https://tidybytetools.com/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
   - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
   - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
@@ -411,9 +413,11 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
   - Printable PDF pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
   - Free: K–2 Math Sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
 - [JSON Schema Generator](https://tidybytetools.com/tools/json-schema-generator/): Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.
+  - Pay per use (Apify, $0.003 per schema): https://apify.com/tidybytetools/json-schema-generator
   - Free lite GitHub: https://github.com/tidybytetools/schema-guess-lite
   - Free lite PyPI: https://pypi.org/project/schema-guess-lite/
 - [Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/): Test a site-move redirect map: does every old URL end on the right page?
+  - Pay per use (Apify, $0.002 per pair): https://apify.com/tidybytetools/redirect-map-checker
   - Free lite GitHub: https://github.com/tidybytetools/redirect-check-lite
   - Free lite PyPI: https://pypi.org/project/redirect-check-lite/
 - [HTML Table Extractor](https://tidybytetools.com/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
