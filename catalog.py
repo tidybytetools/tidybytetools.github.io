@@ -3168,3 +3168,27 @@ HOME_FAQS = [
     ("Do the free tools work with AI apps?", "Yes. The free lite tools include a small MCP server you run on your computer. The Apify tools can also be called from Apify MCP. No API key is needed for the local tools."),
     ("How do I get help?", "Open an issue on the GitHub page for that tool. For a Gumroad or Apify purchase, you can also use the support option on that site."),
 ]
+
+
+# One-line install plus a plain "use it when you ask" phrase for each local MCP server.
+# Shown at the top of each repo README and its tool page. Keep the phrases true to what the tool does.
+def _mcpb_clone(repo):
+    return f'git clone https://github.com/tidybytetools/{repo} && claude mcp add {repo} -- python3 "$PWD/{repo}/mcp/server.py"'
+
+
+MCP_QUICKSTART = {
+    "base64-lite": ("claude mcp add base64-lite -- uvx base64-lite mcp", "Decode this base64 text and show me what it says."),
+    "doc2md-lite": ("claude mcp add doc2md-lite -- uvx doc2md-lite mcp", "Turn this PDF or saved web page into Markdown."),
+    "hash-lite": ("claude mcp add hash-lite -- uvx --from tidy-hash-lite hash-lite mcp", "What is the SHA-256 of this file?"),
+    "json-repair-lite": ("claude mcp add json-repair-lite -- uvx json-repair-lite mcp", "Fix this broken JSON."),
+    "json-shaper-lite": ("claude mcp add json-shaper-lite -- uvx json-shaper-lite mcp", "Turn these key: value notes into JSON."),
+    "link-check-lite": ("claude mcp add link-check-lite -- uvx link-check-lite mcp", "Check this site for broken links."),
+    "md-chunk-lite": ("claude mcp add md-chunk-lite -- uvx md-chunk-lite mcp", "Split this Markdown file into chunks by heading."),
+    "pdf-table-pull-lite": ("claude mcp add pdf-table-pull-lite -- uvx pdf-table-pull-lite mcp", "Pull the tables out of this PDF as CSV."),
+    "schema-guess-lite": ("claude mcp add schema-guess-lite -- uvx schema-guess-lite mcp", "Make a JSON Schema from this sample JSON."),
+    "redirect-check-lite": ("claude mcp add redirect-check-lite -- uvx redirect-check-lite mcp", "Check my redirect map after the site move."),
+    "tidy-byte-tools": ("claude mcp add tidy-byte-tools -- uvx --from tidy-byte-tools tidy-byte-tools-mcp", "Fix this JSON, or pull the tables out of this PDF."),
+    "n8n-lint": (_mcpb_clone("n8n-lint"), "Check this n8n workflow for wrong node types."),
+    "agent-safety-lite": (_mcpb_clone("agent-safety-lite"), "Scan my Claude Code setup for leaked keys."),
+    "production-readiness-lite": (_mcpb_clone("production-readiness-lite"), "Is this repo ready to ship?"),
+}

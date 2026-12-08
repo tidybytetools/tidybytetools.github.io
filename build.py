@@ -23,7 +23,7 @@ from guide_build import (
 )
 from catalog import (
     TOOLS, OPTIONAL_APIFY, CATEGORIES, GALLERIES, ALIASES, HOME_FAQS,
-    PRODUCTS_DIR as CATALOG_PRODUCTS, ACTOR_START_USD,
+    PRODUCTS_DIR as CATALOG_PRODUCTS, ACTOR_START_USD, MCP_QUICKSTART,
 )
 import i18n as I18N
 import tryit
@@ -1579,6 +1579,16 @@ def tools_index(tools: list[dict]) -> None:
     write_page("tools/index.html", html_text)
 
 
+def mcp_quickstart_html(tool: dict) -> str:
+    """One-line Claude Code install plus a plain 'use it when you ask' phrase, for tools with a free local MCP server."""
+    for repo in tool.get("repos") or []:
+        if repo in MCP_QUICKSTART:
+            cmd, ask = MCP_QUICKSTART[repo]
+            return (f'<p class="quickstart"><strong>Install in Claude Code:</strong> <code>{e(cmd)}</code><br>'
+                    f'<strong>Use it when you ask:</strong> \u201c{e(ask)}\u201d</p>')
+    return ""
+
+
 def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -> None:
     guides = guides or []
     tfacts = trust.tool_facts(tool)
@@ -1694,6 +1704,7 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
         <p class="cat-label">{e(cat)}</p>
         <h1>{e(tool["name"])}</h1>
         <p class="lede">{e(tool["tagline"])}</p>
+        {mcp_quickstart_html(tool)}
         {llms_note_html()}
         {price_html}
         {top_cta_html}

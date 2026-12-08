@@ -5,6 +5,13 @@
   "feed_url": "https://tidybytetools.com/changelog/feed.json",
   "items": [
     {
+      "id": "tbt-changelog-2026-12-08",
+      "url": "https://tidybytetools.com/changelog/",
+      "title": "Changes on 2026-12-08",
+      "content_html": "<ul><li>Search Console: digital-delivery shippingDetails and refund-page return policy on Product offers; hidden tools get a noindex stub to /tools/ instead of a 404 (no review or rating data added)</li></ul>",
+      "date_published": "2026-12-08T12:00:00-06:00"
+    },
+    {
       "id": "tbt-changelog-2026-12-03",
       "url": "https://tidybytetools.com/changelog/",
       "title": "Changes on 2026-12-03",
