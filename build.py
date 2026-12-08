@@ -2334,6 +2334,8 @@ def write_readme() -> None:
     (ROOT / "README.md").write_text(
         f"""# Tidy Byte Tools website
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/tidybytetools.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/tidybytetools.github.io)
+
 This is the public homepage for [Tidy Byte Tools]({BASE}).
 
 Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [{BASE}/try/]({BASE}/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [{BASE}/find/]({BASE}/find/).

@@ -1,10 +1,10 @@
 # SHA-256 checksums for Tidy Byte Tools agent files. Built 2026-12-02.
 # Check one: curl -s https://tidybytetools.com/tools.json | sha256sum
 # History of every change: https://github.com/tidybytetools/tidybytetools.github.io/commits/main
-26a2be6a32137f70fc3589a2b9146d6054bb25dcd256a0b01200b59ffa7f297d  llms.txt
-c49948dd5d48fd6095e609d489866f5b5e8b8c7f7df9aa91ae3c4522a328a073  llms-full.txt
-7e7ae3bdb2354cb81d98b5f623f4ae2aaad34a7eb0ccd43ce0ef617b440cb5b2  tools.json
-ae415ed961e68df482009737e5fa6cc2bef82f9ab329a4f79a4be80e46dd5624  catalog.json
+4398f609257270eb3444b8445c6f70d1362c509e203e0ae75b64b4eba35d513d  llms.txt
+8934ab8b0ba518cb1d21523bd5c94e5b66324cf5257d4e8f587cea6668023bb4  llms-full.txt
+6d5236336836eae76096ec61c46bcdf94734c9e7a631fe62b74bdfa39d9ffd69  tools.json
+af3e54e04d0a8f324a15d15301c076dccabe73fe2c7a3918b6cbad6266111bd1  catalog.json
 0236ada74fe2764de7d25cff2beb94d954119c5b26e041c69a50305b5e3fe722  openapi.json
 a04735e4ca6b79a60e44cec4cc447e306527da2625dca2ab48e952e7ca633d1d  .well-known/mcp.json
 8426cddd0f6f7e90d80124be421c5c27ee3c158511a0856297345d00240eaf90  .well-known/api-catalog

@@ -2372,14 +2372,15 @@
    "paid": false,
    "prices": [
     {
-     "place": "GitHub",
+     "place": "GitHub & PyPI",
      "label": "Free lite",
      "price": "Free",
      "url": "https://github.com/tidybytetools/schema-guess-lite"
     }
    ],
    "places": [
-    "github"
+    "github",
+    "pypi"
    ],
    "try_in_browser": null,
    "cli": null,
@@ -2397,14 +2398,15 @@
    "paid": false,
    "prices": [
     {
-     "place": "GitHub",
+     "place": "GitHub & PyPI",
      "label": "Free lite",
      "price": "Free",
      "url": "https://github.com/tidybytetools/redirect-check-lite"
     }
    ],
    "places": [
-    "github"
+    "github",
+    "pypi"
    ],
    "try_in_browser": null,
    "cli": null,

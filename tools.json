@@ -3022,7 +3022,7 @@
       "category": "data",
       "price": [
         {
-          "place": "GitHub",
+          "place": "GitHub & PyPI",
           "label": "Free lite",
           "price": "Free",
           "url": "https://github.com/tidybytetools/schema-guess-lite"
@@ -3047,7 +3047,7 @@
       "category": "web",
       "price": [
         {
-          "place": "GitHub",
+          "place": "GitHub & PyPI",
           "label": "Free lite",
           "price": "Free",
           "url": "https://github.com/tidybytetools/redirect-check-lite"
