@@ -2302,6 +2302,8 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         f"- [Freelance income and expense tracker 2027]({BASE}/guides/freelance-income-and-expense-tracker/)",
         f"- [Free ATS resume template and job search tracker]({BASE}/guides/ats-resume-template/)",
         f"- [n8n workflow linter]({BASE}/guides/n8n-workflow-linter/)",
+        f"- [Pull tables out of a text PDF into CSV with one command]({BASE}/guides/pull-tables-out-of-a-text-pdf/)",
+        f"- [Split Markdown by heading for RAG and keep the line numbers]({BASE}/guides/split-markdown-by-heading-for-rag/)",
         f"- [RSS feeds]({BASE}/feeds/): all updates at {BASE}/feed.xml, plus one feed per product family",
         f"- [How to connect]({BASE}/connect/): Apify actor URLs, MCP endpoints, prices, and input/output",
         f"- [API]({BASE}/api/): public JSON API and remote MCP (landing, /mcp, and Worker OpenAPI)",

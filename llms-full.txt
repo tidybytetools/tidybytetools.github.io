@@ -33,6 +33,8 @@ We publish no reviews, star ratings, user counts, or testimonials. The brand nam
 - [Freelance income and expense tracker 2027](https://tidybytetools.com/guides/freelance-income-and-expense-tracker/)
 - [Free ATS resume template and job search tracker](https://tidybytetools.com/guides/ats-resume-template/)
 - [n8n workflow linter](https://tidybytetools.com/guides/n8n-workflow-linter/)
+- [Pull tables out of a text PDF into CSV with one command](https://tidybytetools.com/guides/pull-tables-out-of-a-text-pdf/)
+- [Split Markdown by heading for RAG and keep the line numbers](https://tidybytetools.com/guides/split-markdown-by-heading-for-rag/)
 - [RSS feeds](https://tidybytetools.com/feeds/): all updates at https://tidybytetools.com/feed.xml, plus one feed per product family
 - [How to connect](https://tidybytetools.com/connect/): Apify actor URLs, MCP endpoints, prices, and input/output
 - [API](https://tidybytetools.com/api/): public JSON API and remote MCP (landing, /mcp, and Worker OpenAPI)
