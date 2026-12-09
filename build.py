@@ -1382,9 +1382,24 @@ def add_utm(rel: str, html_text: str) -> str:
     return _UTM_HREF.sub(sub, html_text)
 
 
+CF_BEACON = (
+    '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+    'data-cf-beacon=\'{"token": "351fa89b4e5743baaabb23a02aa6e990"}\'></script>'
+)
+
+
+def add_beacon(html_text: str) -> str:
+    """Cloudflare Web Analytics (free, no cookies). Only on the real tidybytetools.com build."""
+    if "tidybytetools.com" not in BASE or "cloudflareinsights" in html_text or "</body>" not in html_text:
+        return html_text
+    i = html_text.rfind("</body>")
+    return html_text[:i] + CF_BEACON + "\n" + html_text[i:]
+
+
 def write_page(rel: str, html_text: str) -> None:
     if rel.endswith(".html"):
         html_text = add_utm(rel, html_text)
+        html_text = add_beacon(html_text)
     dest = OUT / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html_text)
@@ -1770,7 +1785,7 @@ def privacy_page(tools: list[dict]) -> None:
       <div class="wrap prose">
         <p class="crumb"><a href="{P('/')}">Home</a> / Privacy</p>
         <h1>Privacy</h1>
-        <p>This is a static website. It has no accounts, no contact forms, and no tracking cookies. We do not run analytics on this site, and we do not set tracking cookies.</p>
+        <p>This is a static website. It has no accounts, no contact forms, and no tracking cookies. We use Cloudflare Web Analytics to count page views. It sets no cookies, does not follow you across other sites, and does not collect personal details. We do not set tracking cookies.</p>
         <p>The free lite tools run on your own computer. They read the files you give them and write the result back to you. Those tools do not send your files to us.</p>
         <p>Paid downloads sold on Gumroad and Payhip also run or open on your own computer. They do not send your files to us. Gumroad and Payhip handle checkout and payment, so we never see your card number.</p>
         <p>The “Try it” demos on tool pages run inside your browser. What you paste or open stays in that browser tab and is not sent to us or anyone else. The Python demos download the Pyodide runtime (Python for the browser) from the jsDelivr CDN the first time you press Run, and our tool code from this site. jsDelivr sees that download request, like any website file, but not your text or files.</p>
