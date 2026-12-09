@@ -241,6 +241,18 @@ def highlight(text: str, lang: str) -> str:
     return esc
 
 
+TOOL_PAGES_I18N = json.loads((ROOT / "i18n" / "tool_pages.json").read_text()) if (ROOT / "i18n" / "tool_pages.json").exists() else {"langs": [], "ui": {}, "tools": {}}
+TOOL_PAGE_LANGS = list(TOOL_PAGES_I18N.get("langs") or [])
+
+
+def translated_tool_slug(en_path: str) -> str | None:
+    """Slug when en_path is a tool page that has translated copies, else None."""
+    parts = [x for x in (en_path or "").split("/") if x]
+    if len(parts) == 2 and parts[0] == "tools" and parts[1] in TOOL_PAGES_I18N.get("tools", {}):
+        return parts[1]
+    return None
+
+
 def hreflang_tags(en_path: str, current_lang: str) -> str:
     """Alternate language tags. Only homepages are translated so far."""
     tags = []
@@ -250,6 +262,12 @@ def hreflang_tags(en_path: str, current_lang: str) -> str:
             href = BASE + (f"/{lang['prefix']}/" if lang["prefix"] else "/")
             tags.append(f'<link rel="alternate" hreflang="{e(lang["hreflang"])}" href="{e(href)}">')
         tags.append(f'<link rel="alternate" hreflang="x-default" href="{e(BASE + "/")}">')
+    elif translated_tool_slug(en_path):
+        for lang in I18N.LANGS:
+            if lang["code"] == "en" or lang["code"] in TOOL_PAGE_LANGS:
+                href = BASE + (f"/{lang['prefix']}{en_path}" if lang["prefix"] else en_path)
+                tags.append(f'<link rel="alternate" hreflang="{e(lang["hreflang"])}" href="{e(href)}">')
+        tags.append(f'<link rel="alternate" hreflang="x-default" href="{e(BASE + en_path)}">')
     return "\n  ".join(tags)
 
 
@@ -261,6 +279,8 @@ def lang_switcher(current_lang: str, en_path: str = "/") -> str:
             href = lang_href(lang["code"], en_path if lang["code"] == "en" or en_path == "/" else "/")
             if lang["code"] != "en" and en_path != "/":
                 href = lang_href(lang["code"], "/")
+        elif translated_tool_slug(en_path) and lang["code"] in TOOL_PAGE_LANGS:
+            href = lang_href(lang["code"], en_path)
         else:
             href = lang_href(lang["code"], "/")
         cur = ' aria-current="true"' if lang["code"] == current_lang else ""
@@ -1615,6 +1635,67 @@ def tools_index(tools: list[dict]) -> None:
     write_page("tools/index.html", html_text)
 
 
+def tool_page_localized(tool: dict, tools: list[dict], lang: str) -> str | None:
+    """Short translated tool page (es, pt-BR, ja, zh-CN) for the top tools. Facts and prices come
+    from the same TOOLS entry as the English page; only the plain-words copy is translated."""
+    data = (TOOL_PAGES_I18N.get("tools") or {}).get(tool["slug"]) or {}
+    copy = data.get(lang)
+    u = (TOOL_PAGES_I18N.get("ui") or {}).get(lang)
+    if not copy or not u:
+        return None
+    info = I18N.LANG_BY_CODE[lang]
+    en_path = f"/tools/{tool['slug']}/"
+    path = f"/{info['prefix']}{en_path}"
+    does = "".join(f"<li>{e(x)}</li>" for x in copy["does"])
+    rows = []
+    for ver in tool["versions"]:
+        place, price = ver.get("place") or "", ver.get("price") or ""
+        links = []
+        if ver.get("url"):
+            label = u["apify"] if place == "Apify" else (u["gumroad"] if place == "Gumroad" else place)
+            links.append((label, ver["url"], "btn btn-primary btn-sm" if place == "Apify" else "btn btn-secondary btn-sm"))
+        for lbl, url in ver.get("urls") or []:
+            links.append((lbl, url, "btn btn-secondary btn-sm"))
+        if not links:
+            continue
+        name = u["free"] if price.lower() == "free" else place
+        btns = "".join(f'<a class="{c}" href="{e(url)}">{e(l)}</a>' for l, url, c in links)
+        rows.append(f'<div class="version-block"><h3>{e(name)} · {e(price)}</h3><div class="btn-row">{btns}</div></div>')
+    body = f'''
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow"><a href="{lang_href(lang, "/")}">{e(u["home"])}</a></p>
+        <h1>{e(copy["title"])}</h1>
+        <p class="lede">{e(copy["intro"])}</p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <h2>{e(u["what"])}</h2>
+        <ul>{does}</ul>
+        <h2>{e(u["free_try"])}</h2>
+        <pre><code>pip install {e(data["pip"])}
+{e(data["cmd"])}</code></pre>
+        <h2>{e(u["ways"])}</h2>
+        {"".join(rows)}
+        <p><a href="{P(en_path)}" hreflang="en" lang="en">{e(u["en_link"])}</a></p>
+      </div>
+    </section>
+    '''
+    html_text = page_shell(
+        f"{copy['title']} · Tidy Byte Tools",
+        copy["intro"],
+        path,
+        body,
+        "tools",
+        tools,
+        lang=lang,
+        en_path=en_path,
+    )
+    write_page(path.strip("/") + "/index.html", html_text)
+    return path
+
+
 def mcp_quickstart_html(tool: dict) -> str:
     """One-line Claude Code install plus a plain 'use it when you ask' phrase, for tools with a free local MCP server."""
     for repo in tool.get("repos") or []:
@@ -2256,6 +2337,10 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
             lastmods[f"/{lang['prefix']}/"] = BUILD_DATE
     for t in tools:
         lastmods[f"/tools/{t['slug']}/"] = BUILD_DATE
+        if t["slug"] in (TOOL_PAGES_I18N.get("tools") or {}):
+            for lang in I18N.LANGS:
+                if lang["code"] in TOOL_PAGE_LANGS:
+                    lastmods[f"/{lang['prefix']}/tools/{t['slug']}/"] = BUILD_DATE
     for g in guides:
         lastmods[f"/guides/{g['slug']}/"] = iso_date(g.get("updated") or g.get("date"))
     for path in extra_paths:
@@ -2276,6 +2361,15 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
                     f'    <xhtml:link rel="alternate" hreflang="{e(lang["hreflang"])}" href="{e(href)}"/>'
                 )
             extras.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{e(BASE + "/")}"/>')
+        else:
+            parts_p = [x for x in path.split("/") if x]
+            en_tool = "/" + "/".join(parts_p[-2:]) + "/" if len(parts_p) >= 2 and parts_p[-2] == "tools" else ""
+            if en_tool and translated_tool_slug(en_tool):
+                for lang in I18N.LANGS:
+                    if lang["code"] == "en" or lang["code"] in TOOL_PAGE_LANGS:
+                        href = BASE + (f"/{lang['prefix']}{en_tool}" if lang["prefix"] else en_tool)
+                        extras.append(f'    <xhtml:link rel="alternate" hreflang="{e(lang["hreflang"])}" href="{e(href)}"/>')
+                extras.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{e(BASE + en_tool)}"/>')
         parts.append(sitemap_url_block(path, lastmod, extras or None))
     parts.append("</urlset>\n")
     (OUT / "sitemap.xml").write_text("\n".join(parts))
@@ -2883,6 +2977,14 @@ def build_site() -> list[dict]:
     tools_index(tools)
     for tool in tools:
         tool_page(tool, tools, guides)
+    localized_tool_paths = []
+    for tool in tools:
+        if tool["slug"] in (TOOL_PAGES_I18N.get("tools") or {}):
+            for lang_code in TOOL_PAGE_LANGS:
+                lp = tool_page_localized(tool, tools, lang_code)
+                if lp:
+                    localized_tool_paths.append(lp)
+                    print("wrote", lp)
     write_aliases(tools)
     privacy_page(tools)
     terms_page(tools)

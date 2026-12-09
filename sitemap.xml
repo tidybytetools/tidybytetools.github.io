@@ -164,10 +164,102 @@
   <url>
     <loc>https://tidybytetools.com/tools/pdf-table-pull/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/es/tools/pdf-table-pull/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/pt/tools/pdf-table-pull/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/ja/tools/pdf-table-pull/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/zh/tools/pdf-table-pull/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/pdf-table-pull/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/doc2md/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/doc2md/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/es/tools/doc2md/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/doc2md/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/pt/tools/doc2md/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/doc2md/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/ja/tools/doc2md/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/doc2md/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/zh/tools/doc2md/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/doc2md/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/doc2md/"/>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/sheet-scrub/</loc>
@@ -200,6 +292,52 @@
   <url>
     <loc>https://tidybytetools.com/tools/markdown-chunker/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/es/tools/markdown-chunker/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/pt/tools/markdown-chunker/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/ja/tools/markdown-chunker/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/zh/tools/markdown-chunker/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tidybytetools.com/ja/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tidybytetools.com/zh/tools/markdown-chunker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tidybytetools.com/tools/markdown-chunker/"/>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/gif-forge/</loc>

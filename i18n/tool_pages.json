@@ -1,0 +1,184 @@
+{
+ "langs": [
+  "es",
+  "pt-BR",
+  "ja",
+  "zh-CN"
+ ],
+ "ui": {
+  "es": {
+   "what": "Qué hace",
+   "ways": "Formas de usarla",
+   "free_try": "Prueba gratis en tu computadora",
+   "en_link": "Detalles completos, precios y preguntas frecuentes (en inglés)",
+   "apify": "Probar en Apify (pago por uso)",
+   "gumroad": "Comprar en Gumroad",
+   "free": "Versión gratis",
+   "home": "Inicio"
+  },
+  "pt-BR": {
+   "what": "O que faz",
+   "ways": "Formas de usar",
+   "free_try": "Teste grátis no seu computador",
+   "en_link": "Detalhes completos, preços e perguntas frequentes (em inglês)",
+   "apify": "Testar no Apify (pague pelo uso)",
+   "gumroad": "Comprar no Gumroad",
+   "free": "Versão grátis",
+   "home": "Início"
+  },
+  "ja": {
+   "what": "できること",
+   "ways": "使い方の選択肢",
+   "free_try": "自分のパソコンで無料で試す",
+   "en_link": "詳しい説明・料金・よくある質問（英語）",
+   "apify": "Apifyで試す（従量課金）",
+   "gumroad": "Gumroadで購入",
+   "free": "無料版",
+   "home": "ホーム"
+  },
+  "zh-CN": {
+   "what": "功能",
+   "ways": "使用方式",
+   "free_try": "在你的电脑上免费试用",
+   "en_link": "完整说明、价格和常见问题（英文）",
+   "apify": "在 Apify 上试用（按用量付费）",
+   "gumroad": "在 Gumroad 购买",
+   "free": "免费版",
+   "home": "首页"
+  }
+ },
+ "tools": {
+  "pdf-table-pull": {
+   "pip": "pdf-table-pull-lite",
+   "cmd": "pdf-table-pull-lite statement.pdf",
+   "es": {
+    "title": "Extraer tablas de PDF a Excel, CSV o JSON",
+    "intro": "PDF Table Pull saca las tablas de tus PDF y las guarda en Excel, CSV o JSON, sin copiar y pegar.",
+    "does": [
+     "Encuentra todas las tablas de un PDF, con o sin líneas de borde.",
+     "Lee PDF escaneados con OCR (versión de pago y Apify).",
+     "Une las tablas que siguen en la página siguiente (versión de pago y Apify).",
+     "Los CSV se abren bien en Excel, con acentos correctos."
+    ]
+   },
+   "pt-BR": {
+    "title": "Extrair tabelas de PDF para Excel, CSV ou JSON",
+    "intro": "O PDF Table Pull tira as tabelas dos seus PDFs e salva em Excel, CSV ou JSON, sem copiar e colar.",
+    "does": [
+     "Encontra todas as tabelas de um PDF, com ou sem linhas de borda.",
+     "Lê PDFs escaneados com OCR (versão paga e Apify).",
+     "Junta tabelas que continuam na página seguinte (versão paga e Apify).",
+     "Os CSV abrem certinho no Excel, com acentos corretos."
+    ]
+   },
+   "ja": {
+    "title": "PDFの表をExcel・CSV・JSONに抽出",
+    "intro": "PDF Table Pull は、PDFの中の表をコピペせずにExcel・CSV・JSONとして保存するツールです。",
+    "does": [
+     "PDF内の表をすべて見つけます（罫線あり・なしの両方）。",
+     "スキャンしたPDFもOCRで読み取れます（有料版・Apify版）。",
+     "ページをまたぐ表を1つに結合します（有料版・Apify版）。",
+     "CSVはBOM付きUTF-8なので、日本語もExcelで文字化けしません。"
+    ]
+   },
+   "zh-CN": {
+    "title": "从 PDF 提取表格到 Excel、CSV 或 JSON",
+    "intro": "PDF Table Pull 把 PDF 里的表格直接保存为 Excel、CSV 或 JSON，不用复制粘贴。",
+    "does": [
+     "找出 PDF 中的所有表格，有边框线和没有边框线的都可以。",
+     "可用 OCR 读取扫描版 PDF（付费版和 Apify 版）。",
+     "自动合并跨页的表格（付费版和 Apify 版）。",
+     "CSV 为带 BOM 的 UTF-8，用 Excel 打开中文不会乱码。"
+    ]
+   }
+  },
+  "doc2md": {
+   "pip": "doc2md-lite",
+   "cmd": "doc2md-lite report.pdf",
+   "es": {
+    "title": "Convertir PDF, Word y páginas web a Markdown",
+    "intro": "Doc to Markdown convierte PDF, archivos Word y páginas web en Markdown limpio, con las tablas como tablas reales. Ideal para preparar documentos para IA y RAG.",
+    "does": [
+     "PDF con texto, Word (.docx) y HTML a Markdown limpio.",
+     "Las tablas quedan como tablas Markdown.",
+     "Fragmentos para RAG con ruta de títulos y número de página (versión de pago y Apify).",
+     "PDF escaneados con OCR en Apify."
+    ]
+   },
+   "pt-BR": {
+    "title": "Converter PDF, Word e páginas web para Markdown",
+    "intro": "O Doc to Markdown converte PDFs, arquivos Word e páginas web em Markdown limpo, com tabelas de verdade. Ótimo para preparar documentos para IA e RAG.",
+    "does": [
+     "PDF com texto, Word (.docx) e HTML para Markdown limpo.",
+     "As tabelas continuam como tabelas Markdown.",
+     "Chunks para RAG com caminho de títulos e número da página (versão paga e Apify).",
+     "PDFs escaneados com OCR no Apify."
+    ]
+   },
+   "ja": {
+    "title": "PDF・Word・WebページをMarkdownに変換",
+    "intro": "Doc to Markdown は、PDF・Wordファイル・Webページを、表を保ったままきれいなMarkdownに変換します。AIやRAG用の文書準備に便利です。",
+    "does": [
+     "テキストPDF・Word(.docx)・HTMLをきれいなMarkdownに。",
+     "表はMarkdownの表として残ります。",
+     "見出しパスとページ番号付きのRAG用チャンク（有料版・Apify版）。",
+     "スキャンPDFはApify版でOCR対応。"
+    ]
+   },
+   "zh-CN": {
+    "title": "把 PDF、Word 和网页转换为 Markdown",
+    "intro": "Doc to Markdown 把 PDF、Word 文件和网页转换成干净的 Markdown，表格保留为真正的表格，适合为 AI 和 RAG 准备文档。",
+    "does": [
+     "文字型 PDF、Word（.docx）和 HTML 转为干净的 Markdown。",
+     "表格保留为 Markdown 表格。",
+     "带标题路径和页码的 RAG 分块（付费版和 Apify 版）。",
+     "Apify 版支持用 OCR 读取扫描版 PDF。"
+    ]
+   }
+  },
+  "markdown-chunker": {
+   "pip": "md-chunk-lite",
+   "cmd": "md-chunk-lite guide.md",
+   "es": {
+    "title": "Dividir Markdown en fragmentos para RAG",
+    "intro": "Markdown Chunker divide tus documentos Markdown por títulos en fragmentos listos para búsqueda con IA (RAG). Cada fragmento guarda su ruta de títulos.",
+    "does": [
+     "Corta por títulos, sin romper bloques de código ni tablas.",
+     "Cada fragmento lleva heading_path, ancla y números de línea.",
+     "Tamaño máximo y solapamiento ajustables.",
+     "Salida JSONL lista para tu base vectorial."
+    ]
+   },
+   "pt-BR": {
+    "title": "Dividir Markdown em chunks para RAG",
+    "intro": "O Markdown Chunker divide seus documentos Markdown por títulos em chunks prontos para busca com IA (RAG). Cada chunk guarda o caminho de títulos.",
+    "does": [
+     "Corta por títulos, sem quebrar blocos de código nem tabelas.",
+     "Cada chunk tem heading_path, âncora e números de linha.",
+     "Tamanho máximo e sobreposição ajustáveis.",
+     "Saída JSONL pronta para seu banco vetorial."
+    ]
+   },
+   "ja": {
+    "title": "MarkdownをRAG用チャンクに分割",
+    "intro": "Markdown Chunker は、Markdown文書を見出しごとにAI検索（RAG）向けのチャンクへ分割します。各チャンクに見出しの階層が残ります。",
+    "does": [
+     "見出し単位で分割し、コードブロックや表を壊しません。",
+     "各チャンクに heading_path・アンカー・行番号が付きます。",
+     "最大文字数と重なりを調整できます。",
+     "ベクトルDBにそのまま入れられるJSONLで出力。"
+    ]
+   },
+   "zh-CN": {
+    "title": "把 Markdown 切分成 RAG 分块",
+    "intro": "Markdown Chunker 按标题把 Markdown 文档切分成适合 AI 检索（RAG）的分块，每个分块都保留标题层级。",
+    "does": [
+     "按标题切分，不会切断代码块和表格。",
+     "每个分块带有 heading_path、锚点和行号。",
+     "可调整最大长度和重叠。",
+     "输出 JSONL，可直接导入向量数据库。"
+    ]
+   }
+  }
+ }
+}
