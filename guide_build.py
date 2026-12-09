@@ -38,6 +38,8 @@ def parse_guide(path: Path) -> dict:
         "paid_slug": meta.get("paid_slug") or "",
         "og_slug": meta.get("og_slug") or "",
         "section": meta.get("section") or "",
+        "seo_title": meta.get("seo_title") or "",
+        "seo_description": meta.get("seo_description") or "",
     }
 
 

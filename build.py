@@ -38,6 +38,13 @@ PRODUCTS_DIR = Path("/workspace/products")
 GUIDES_DIR = PRODUCTS_DIR / "guides"
 SEARCH_PAGES_DIR = PRODUCTS_DIR / "search-pages"
 BUILD_DATE = "2026-12-02"
+SEO_PAGE_LASTMOD = {
+    "/": "2026-12-08",
+    "/tools/link-check/": "2026-12-08",
+    "/tools/dev-cheat-sheets/": "2026-12-08",
+    "/tools/base64-lite/": "2026-12-08",
+    "/guides/check-a-website-for-broken-links/": "2026-12-08",
+}
 import os
 PATH_PREFIX = os.environ.get("PATH_PREFIX", "").rstrip("/")  # e.g. "/tidybytetools" for snowrsps.com
 DEFAULT_BASE = "https://tidybytetools.com"  # custom domain; GitHub Pages serves it from CNAME
@@ -1244,6 +1251,7 @@ def tool_faqs(tool: dict) -> list[tuple[str, str]]:
             "Yes. The free lite version includes a small MCP server. You can use it from "
             "Cursor, Claude Desktop, and other apps that support MCP. No API key is needed.",
         ))
+    faqs.extend(tuple(x) for x in tool.get("extra_faqs") or [])
     return faqs
 
 
@@ -1426,6 +1434,98 @@ def write_page(rel: str, html_text: str) -> None:
     print("wrote", dest.relative_to(OUT))
 
 
+
+APIFY_BLC = "https://apify.com/tidybytetools/broken-link-checker"
+GH_LCL = "https://github.com/tidybytetools/link-check-lite"
+GH_ACTION = "https://github.com/marketplace/actions/link-check-lite"
+PYPI_LCL = "https://pypi.org/project/link-check-lite/"
+
+
+def _code(text: str) -> str:
+    return f"<pre><code>{e(text.strip(chr(10)))}</code></pre>"
+
+
+def link_check_sections_html() -> str:
+    """Search-intent sections for /tools/link-check/: quick starts by angle, npm comparison, CTA."""
+    action_yml = """- uses: actions/checkout@v7
+- uses: tidybytetools/link-check-lite@v1
+  with:
+    file: links.txt          # one link per line
+    # fail-on-broken: "false"  # pass even if some links are broken"""
+    py_cli = """pip install link-check-lite
+link-check-lite links.txt"""
+    py_lib = """from link_check_lite import check_links
+
+for r in check_links(["https://example.com/", "https://example.com/nope"]):
+    print(r["status"], r["url"], "->", r["final_url"])"""
+    curl = """curl -X POST "https://api.apify.com/v2/acts/tidybytetools~broken-link-checker/run-sync-get-dataset-items" \\
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \\
+  -d '{"urls": [{"url": "https://example.com/"}]}'"""
+    return f'''
+        <div class="prose guide-body" id="quick-start">
+          <h2>Quick start: GitHub, Python and the API</h2>
+          <p>There are three ways to use this broken link checker. Pick the one that fits where you work.</p>
+
+          <h3 id="github-action">Use it in GitHub Actions</h3>
+          <p>The free lite tool is on GitHub, and it is also a <a href="{GH_ACTION}">GitHub Action</a>. Put your links in a text file in your repo, one per line. Then add this step to a workflow. The step fails if any link is broken, and it writes a short report to the run summary.</p>
+          {_code(action_yml)}
+          <p>Source code: <a href="{GH_LCL}">link-check-lite on GitHub</a> (MIT license).</p>
+
+          <h3 id="python">Python: install with pip</h3>
+          <p>The free lite tool is a Python package on <a href="{PYPI_LCL}">PyPI</a>. It needs Python 3.10 or newer.</p>
+          {_code(py_cli)}
+          <p>You can also call it from your own Python code:</p>
+          {_code(py_lib)}
+          <p>Each result has the status code, the final URL after redirects, and the response time in milliseconds.</p>
+
+          <h3 id="api">Broken link checker API (hosted on Apify)</h3>
+          <p>If you want an API with no install, use the <a href="{APIFY_BLC}">Broken Link Checker on Apify</a>. You call it with your Apify token. It can take a list of links, a sitemap, or pages to scan for links. It returns one row per link with the status code, redirect chain and final URL. It costs $0.001 per link checked and $0.002 per page scanned.</p>
+          {_code(curl)}
+
+          <h3 id="npm">Coming from the npm broken-link-checker?</h3>
+          <p>The npm package <a href="https://www.npmjs.com/package/broken-link-checker">broken-link-checker</a> is a Node.js tool. It opens a web page, finds the links in the HTML, and can crawl a whole site with <code>blc -ro</code>. Our free lite tool is different: it is written in Python and checks a list of links you give it. It does not crawl a site or pull links out of a page. The hosted Apify version can open the pages you name and check the links on them.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>npm broken-link-checker</th><th>link-check-lite (free)</th><th>Broken Link Checker on Apify</th></tr></thead>
+            <tbody>
+              <tr><td>Language</td><td>Node.js</td><td>Python</td><td>Hosted, call it by API</td></tr>
+              <tr><td>Finds links on a page</td><td>Yes</td><td>No</td><td>Yes, on pages you give it</td></tr>
+              <tr><td>Crawls a whole site</td><td>Yes, with <code>-ro</code></td><td>No</td><td>No</td></tr>
+              <tr><td>Checks a plain list of links</td><td>Yes</td><td>Yes</td><td>Yes, and sitemaps</td></tr>
+              <tr><td>GitHub Action</td><td>Community actions wrap it</td><td>Yes, built in</td><td>Can be called from CI</td></tr>
+              <tr><td>MCP server for AI apps</td><td>Not built in</td><td>Yes</td><td>Through Apify MCP</td></tr>
+            </tbody>
+          </table></div>
+          <p>From the npm and GitHub pages, read December 8, 2026. If you want a Node.js crawler that is kept up to date, <a href="https://www.npmjs.com/package/linkinator">linkinator</a> is a popular choice.</p>
+
+          <h3 id="get-started">Start free, or use the hosted version</h3>
+          <p>Start with the free lite tool on GitHub or PyPI. Use the hosted Apify version when you want sitemaps, pages scanned for links, CSV reports, or a run on a schedule.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="{GH_LCL}">Free lite on GitHub</a>
+            <a class="btn btn-secondary" href="{PYPI_LCL}">Free lite on PyPI</a>
+            <a class="btn btn-secondary" href="{APIFY_BLC}">Hosted API on Apify</a>
+          </div>
+          <p>Step-by-step help: <a href="{P('/guides/check-a-website-for-broken-links/')}">How to check a website for broken links</a>. Or see <a href="{P('/guides/free-broken-link-checkers-compared/')}">free broken link checkers compared</a>.</p>
+        </div>
+    '''
+
+
+def seo_sections_html(tool: dict) -> str:
+    if tool.get("slug") == "link-check":
+        return link_check_sections_html()
+    return ""
+
+
+def home_links_html() -> str:
+    return f'''
+    <section id="broken-links">
+      <div class="wrap prose">
+        <h2>Broken link checker</h2>
+        <p>Looking for a broken link checker? The free <a href="{P('/tools/link-check/')}">Broken Link Checker</a> is a Python tool on GitHub. Install it with pip, run it as a GitHub Action, or call the hosted version on Apify as an API. New to this? Read <a href="{P('/guides/check-a-website-for-broken-links/')}">how to check a website for broken links</a>.</p>
+      </div>
+    </section>
+    '''
+
+
 def example_html(tool: dict) -> str:
     ex = tool.get("example")
     if not ex or not ex.get("before") or not ex.get("after"):
@@ -1560,7 +1660,7 @@ def home_page(tools: list[dict], lang: str = "en") -> None:
         </div>
         <p class="section-intro" style="margin-top:28px">{e(u("how_mcp"))}</p>
       </div>
-    </section>
+    </section>{home_links_html() if lang == "en" else ""}
     <section id="faq">
       <div class="wrap">
         <h2>{e(u("faq_title"))}</h2>
@@ -1833,7 +1933,7 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
           <h2>What it does</h2>
           <ul>{bullets}</ul>
         </div>
-        {example_html(tool)}
+        {example_html(tool)}{seo_sections_html(tool)}
         <div class="prose">
           <h2>Get it</h2>
         </div>
@@ -1847,8 +1947,8 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
     '''
     og_path = tool.get("og_path") or "/assets/img/og.png"
     html_text = page_shell(
-        f"{tool['name']} — Tidy Byte Tools",
-        tool["tagline"],
+        tool.get("seo_title") or f"{tool['name']} — Tidy Byte Tools",
+        tool.get("seo_description") or tool["tagline"],
         f"/tools/{tool['slug']}/",
         body,
         "tools",
@@ -2345,6 +2445,10 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         lastmods[f"/guides/{g['slug']}/"] = iso_date(g.get("updated") or g.get("date"))
     for path in extra_paths:
         lastmods.setdefault(path, BUILD_DATE)
+    # Pages we rewrote for search on 2026-12-08 get that date; other pages keep theirs.
+    for path, day in SEO_PAGE_LASTMOD.items():
+        if path in lastmods:
+            lastmods[path] = day
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -2659,6 +2763,22 @@ def guide_jsonld(guide: dict, tools: list[dict], page_url: str, image_url: str, 
         if offers:
             product["offers"] = offers if len(offers) > 1 else offers[0]
         graph.insert(1, product)
+    if guide.get("slug") == "check-a-website-for-broken-links":
+        # The free checker this guide walks through. No ratings or reviews are invented.
+        graph.insert(1, {
+            "@type": "SoftwareApplication",
+            "@id": BASE + "/tools/link-check/#app",
+            "name": "link-check-lite (Broken Link Checker)",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "description": "Free Python broken link checker. Checks a text file of links for status codes and redirects. CLI, GitHub Action and MCP server.",
+            "url": BASE + "/tools/link-check/",
+            "downloadUrl": "https://pypi.org/project/link-check-lite/",
+            "codeRepository": "https://github.com/tidybytetools/link-check-lite",
+            "license": "https://opensource.org/licenses/MIT",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "author": org_ref(),
+        })
     if faqs:
         graph.append(faq_page_ld(faqs, page_url))
     return ld_script({"@context": "https://schema.org", "@graph": graph})
@@ -2739,8 +2859,8 @@ def guide_page(guide: dict, tools: list[dict], guides: list[dict]) -> None:
     </section>
     """
     html_text = page_shell(
-        f'{guide["title"]} · Tidy Byte Tools',
-        guide["description"],
+        guide.get("seo_title") or f'{guide["title"]} · Tidy Byte Tools',
+        guide.get("seo_description") or guide["description"],
         f'/guides/{guide["slug"]}/',
         body,
         "guides",

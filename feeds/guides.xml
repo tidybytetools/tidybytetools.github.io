@@ -44,6 +44,15 @@
       <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
     </item>
     <item>
+      <title>How to check a website for broken links</title>
+      <link>https://tidybytetools.com/guides/check-a-website-for-broken-links/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/check-a-website-for-broken-links/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Find broken links, redirects, and slow pages on a site or sitemap. Start with a free local checker. Use the Apify Actor when you want a scheduled cloud run and a ready-made report.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</title>
       <link>https://tidybytetools.com/guides/free-broken-link-checkers-compared/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/free-broken-link-checkers-compared/</guid>
@@ -193,15 +202,6 @@
       <guid isPermaLink="true">https://tidybytetools.com/guides/encode-or-decode-base64/</guid>
       <pubDate>Tue, 10 Nov 2026 12:00:00 -0600</pubDate>
       <description>Encode or decode Base64 for text and files. Start with built-in commands or a free local tool. Use the cloud Actor when you have many items or file links.</description>
-      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
-      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
-    </item>
-    <item>
-      <title>How to check a website for broken links</title>
-      <link>https://tidybytetools.com/guides/check-a-website-for-broken-links/</link>
-      <guid isPermaLink="true">https://tidybytetools.com/guides/check-a-website-for-broken-links/</guid>
-      <pubDate>Mon, 09 Nov 2026 12:00:00 -0600</pubDate>
-      <description>Find broken links, redirects, and slow pages on a site or sitemap. Start with a free local checker. Use the Apify Actor when you want a scheduled cloud run and a ready-made report.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
     </item>

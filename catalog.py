@@ -393,6 +393,32 @@ Ada Lovelace,(512) 555-0100,2026-03-04""",
     {
         "slug": "link-check",
         "name": "Broken Link Checker",
+        "seo_title": "Broken Link Checker for Python, GitHub Actions and API",
+        "seo_description": (
+            "Free Python broken link checker on GitHub. Install with pip, run it as a "
+            "GitHub Action, or use the hosted API on Apify. See status codes and redirects."
+        ),
+        "extra_faqs": [
+            ("Is there a broken link checker on GitHub?",
+             "Yes. The free lite tool, link-check-lite, is on GitHub with an MIT license. "
+             "It is also a GitHub Action, so you can check a list of links every time you push."),
+            ("Is there a Python broken link checker?",
+             "Yes. link-check-lite is written in Python. Install it with pip install link-check-lite, "
+             "then run link-check-lite links.txt on a text file with one link per line. You can also "
+             "call check_links() from your own Python code."),
+            ("Is there a broken link checker API?",
+             "Yes. The hosted Broken Link Checker on Apify works as an API. Send it a list of links, "
+             "a sitemap, or pages to scan, and it returns the status code, redirect chain and final URL "
+             "for each link. It costs $0.001 per link checked."),
+            ("Is this the npm broken-link-checker package?",
+             "No. The npm broken-link-checker is a Node.js crawler that finds links in web pages. "
+             "Our free lite tool is a Python tool that checks a list of links you give it. "
+             "If you want to crawl a whole site, the npm package or linkinator fits better. "
+             "If you already have a list of links, ours is a quick option."),
+            ("Does it crawl my whole website?",
+             "No. The free lite tool only checks the links you give it. The Apify version can open "
+             "the pages you name and check the links on them, and it can read a sitemap."),
+        ],
         "category": "web",
         "icon": "link",
         "tagline": "Check a list of links for status codes, redirects, and broken pages.",
@@ -874,6 +900,11 @@ Smith, Jane             Jane Smith
     {
         "slug": "dev-cheat-sheets",
         "name": "Dev Cheat Sheets",
+        "seo_title": "Dev Cheat Sheets PDF: Git, curl and jq, SQL, cron, Docker",
+        "seo_description": (
+            "8 printable one-page PDF cheat sheets for git, curl and jq, SQL, cron, Docker, "
+            "grep, sed, awk, ssh and Python CSV. Searchable Markdown copies too. $3 on Gumroad."
+        ),
         "category": "data",
         "icon": "doc",
         "tagline": "8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.",
@@ -1977,6 +2008,11 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
 
     {
         "slug": "base64-lite",
+        "seo_title": "Base64 Encode and Decode Online, Free in Your Browser",
+        "seo_description": (
+            "Encode or decode Base64 online in your browser, or use the free Python tool. "
+            "Works with text and local files, URL-safe Base64 and data URIs. Nothing is uploaded."
+        ),
         "name": "Base64 Encode & Decode",
         "category": "data",
         "icon": "base64",
