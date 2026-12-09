@@ -15,19 +15,19 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools.json</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/privacy/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/terms/</loc>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/connect/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/api/</loc>
@@ -43,27 +43,27 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/llms.txt</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/llms-full.txt</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/openapi.json</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/.well-known/mcp.json</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/catalog.json</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/about/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/contact/</loc>
@@ -83,15 +83,15 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/changelog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/agents/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/es/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/"/>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/pt/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/"/>
@@ -115,7 +115,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/de/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/"/>
@@ -127,7 +127,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/fr/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/"/>
@@ -139,7 +139,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/ja/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/"/>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/zh/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/"/>
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/pdf-table-pull/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/es/tools/pdf-table-pull/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
@@ -183,7 +183,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/pt/tools/pdf-table-pull/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
@@ -193,7 +193,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/ja/tools/pdf-table-pull/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
@@ -203,7 +203,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/zh/tools/pdf-table-pull/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
@@ -213,7 +213,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/doc2md/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/es/tools/doc2md/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/pt/tools/doc2md/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
@@ -243,7 +243,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/ja/tools/doc2md/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
@@ -253,7 +253,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/zh/tools/doc2md/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/doc2md/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/doc2md/"/>
@@ -263,11 +263,11 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/sheet-scrub/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/json-shaper/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/lead-sheet-fixer/</loc>
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/phone-validator/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/data-cleanup-bundle/</loc>
@@ -291,7 +291,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/markdown-chunker/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
@@ -301,7 +301,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/es/tools/markdown-chunker/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
@@ -311,7 +311,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/pt/tools/markdown-chunker/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
@@ -321,7 +321,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/ja/tools/markdown-chunker/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
@@ -331,7 +331,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/zh/tools/markdown-chunker/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/markdown-chunker/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/markdown-chunker/"/>
@@ -369,7 +369,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/dev-cheat-sheets/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/claude-data-skills/</loc>
@@ -413,7 +413,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/n8n-lint-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/n8n-builder-kit-claude-code/</loc>
@@ -421,7 +421,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/production-readiness-lite-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/production-readiness-kit/</loc>
@@ -445,7 +445,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/agent-safety-lite-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/agent-safety-kit/</loc>
@@ -473,31 +473,31 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/json-repair-lite/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/hash-lite/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/email-verifier/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/simple-budget-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/paycheck-budget-planner/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/simple-invoice-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/freelancer-money-kit/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/ats-resume-free/</loc>
@@ -509,11 +509,11 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/seller-income-log-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/safe-to-spend-today-free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/k-math-sample-free/</loc>
@@ -525,31 +525,31 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/json-schema-generator/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/redirect-map-checker/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/html-table-extractor/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/llm-token-counter/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/json-to-csv/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/csv-encoding-fixer/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/json-schema-validator/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/link-preview/</loc>
@@ -561,31 +561,31 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/tools/date-timezone/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/ats-resume-template/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/free-invoice-template-for-freelancers/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/free-monthly-budget-template-2027/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/freelance-income-and-expense-tracker/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/n8n-workflow-linter/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/paycheck-budget-spreadsheet-2027/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/</loc>
@@ -609,27 +609,27 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/anti-slop-skills-compared/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/claude-md-vs-agents-md-vs-cursor-rules/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/count-llm-tokens-and-estimate-cost/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/encode-or-decode-base64/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/extract-pdf-tables-to-excel-or-csv/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/flatten-nested-json-into-csv/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/free-broken-link-checkers-compared/</loc>
@@ -637,7 +637,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/install-a-claude-code-skill/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/</loc>
@@ -653,31 +653,31 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/ai-slop-in-a-readme/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/test-a-claude-code-skill-pack-before-installing/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/turn-pdf-or-word-into-markdown-for-ai/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/write-cursor-rules/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/feed.xml</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/guides.xml</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/pdf.xml</loc>
@@ -685,7 +685,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/data.xml</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/web.xml</loc>
@@ -709,7 +709,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/money.xml</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/feeds/school.xml</loc>
@@ -717,7 +717,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/free/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/try/</loc>
@@ -725,6 +725,6 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/find/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>
