@@ -393,10 +393,11 @@ Ada Lovelace,(512) 555-0100,2026-03-04""",
     {
         "slug": "link-check",
         "name": "Broken Link Checker",
-        "seo_title": "Broken Link Checker for Python, GitHub Actions and API",
+        "seo_title": "Broken Link Checker for Python, GitHub, API and Download",
+        "seo_h1": "Broken Link Checker for Python, GitHub and API",
         "seo_description": (
-            "Free Python broken link checker on GitHub. Install with pip, run it as a "
-            "GitHub Action, or use the hosted API on Apify. See status codes and redirects."
+            "Free Python broken link checker on GitHub (link-check-lite). Download and install with pip, "
+            "run it as a GitHub Action, or call the hosted broken link checker API on Apify."
         ),
         "extra_faqs": [
             ("Is there a broken link checker on GitHub?",
@@ -2725,6 +2726,12 @@ class Customers(BaseModel):
     {
         "slug": "redirect-map-checker",
         "name": "Redirect Map Checker",
+        "seo_title": "Redirect Map Tool: Check 301 Redirects After a Site Move",
+        "seo_h1": "Redirect Map Tool: Redirect Map Checker",
+        "seo_description": (
+            "A redirect map tool for site moves. Give it old and new URL pairs; it follows every redirect "
+            "and says pass, warn or fail for each one. Free Python version on GitHub, or API on Apify."
+        ),
         "category": "web",
         "icon": "link",
         "tagline": "Test a site-move redirect map: does every old URL end on the right page?",

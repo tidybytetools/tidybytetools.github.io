@@ -8,6 +8,24 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>A broken link checker API: check links with one HTTP call</title>
+      <link>https://tidybytetools.com/guides/broken-link-checker-api/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/broken-link-checker-api/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Send a list of links to a hosted broken link checker API and get back the status, redirect chain and final URL for each one. Real request and response, in curl and Python.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/link-check.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/link-check.png" medium="image" />
+    </item>
+    <item>
+      <title>Check a website for broken links in Python</title>
+      <link>https://tidybytetools.com/guides/check-broken-links-in-python/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/check-broken-links-in-python/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Find 404s and redirects with a few lines of Python. Real output from link-check-lite, both from the command line and from your own script, plus how to check every page in a sitemap.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/link-check.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/link-check.png" medium="image" />
+    </item>
+    <item>
       <title>Check if an email domain can receive mail (MX lookup in Python)</title>
       <link>https://tidybytetools.com/guides/check-if-an-email-domain-can-receive-mail/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/check-if-an-email-domain-can-receive-mail/</guid>
@@ -78,6 +96,15 @@
       <description>One bad line can stop a whole JSONL import. How to find and fix the broken lines, keep the good ones as they are, and get a report of what changed.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" medium="image" />
+    </item>
+    <item>
+      <title>Screaming Frog alternative for broken links: an honest comparison</title>
+      <link>https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>When Screaming Frog is the right tool for broken links, and when a small command line checker or a hosted checker is enough. Free limits, what each one finds, and what each one misses.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/link-check.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/link-check.png" medium="image" />
     </item>
     <item>
       <title>Split Markdown tables for RAG without losing the header row</title>

@@ -75,6 +75,24 @@
 pdf-table-pull-lite statement.pdf</code></pre>
         <h2>Formas de usar</h2>
         <div class="version-block"><h3>Apify · $0.003 per page with a table</h3><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/pdf-table-pull?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt-tools-pdf-table-pull">Testar no Apify (pague pelo uso)</a></div></div><div class="version-block"><h3>Gumroad · $12</h3><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/hkxqxh?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt-tools-pdf-table-pull">Comprar no Gumroad</a></div></div><div class="version-block"><h3>Versão grátis · Free</h3><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://github.com/tidybytetools/pdf-table-pull-lite">GitHub</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/pdf-table-pull-lite/">PyPI</a><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/qrbzvo?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt-tools-pdf-table-pull">Gumroad</a></div></div>
+        <h2>Como funciona</h2>
+        <p>Um PDF não guarda &quot;uma tabela&quot;. Ele guarda pedaços de texto em posições x e y da página. A ferramenta procura as linhas de borda e, quando não há linhas, usa o alinhamento do texto para descobrir as colunas. Depois salva cada tabela encontrada como um arquivo separado.</p>
+        <p>Como o texto já está no arquivo, um PDF com texto de verdade não precisa de OCR. Páginas escaneadas são fotos da página e não têm texto; só a versão paga e a do Apify leem essas páginas com OCR.</p>
+        <h2>Exemplo: tabela no PDF e CSV de saída</h2>
+        <p>Este é o resultado do arquivo de exemplo quarterly-report, o mesmo mostrado na página em inglês:</p>
+        <pre><code>Tabela no PDF            CSV de saída
+Region Q1 Q2             Region,Q1,Q2
+North 1200 1350          North,1200,1350
+South 980 (40)           South,980,-40</code></pre>
+        <h2>Onde a ferramenta pode errar</h2>
+        <ul><li>Tabelas sem borda que ficam muito perto umas das outras podem sair juntas em um só arquivo. Confira o resultado.</li><li>Uma célula que ocupa duas linhas pode virar duas linhas no CSV.</li><li>Números ficam como texto: &quot;$4,800&quot; não vira 4800.</li><li>A versão grátis salva só CSV. Excel e JSON são da versão paga e do Apify.</li></ul>
+        <h2>Versão grátis ou paga</h2>
+        <ul><li>pdf-table-pull-lite (grátis, licença MIT): PDFs com texto para CSV. Funciona na linha de comando e como servidor MCP para apps de IA.</li><li>Versão para o computador no Gumroad ($12): saída em Excel, CSV e JSON, PDFs escaneados e tabelas que continuam na página seguinte.</li><li>Apify (US$ 0,003 por página com tabela): uso pela internet, sem instalar nada. Páginas sem tabela não custam nada.</li></ul>
+        <h2>FAQ</h2>
+        <h3>Consigo extrair tabelas de um PDF escaneado?</h3><p>Com a versão grátis, não: páginas escaneadas são puladas e listadas. A versão paga e a do Apify leem páginas escaneadas com OCR.</p>
+        <h3>A ferramenta funciona com tabelas sem linhas de borda?</h3><p>Sim, ela também procura tabelas alinhadas por espaços. Em arquivos difíceis, confira o resultado, porque duas tabelas próximas podem sair juntas.</p>
+        <h3>Os acentos saem certos no Excel?</h3><p>Sim. Os arquivos CSV são salvos em UTF-8 com BOM, então o Excel mostra os acentos corretamente.</p>
+        <h3>Meus arquivos são enviados para algum lugar?</h3><p>A versão grátis e a versão do Gumroad rodam no seu computador. No Apify, o arquivo fica na sua própria conta do Apify. Este site não recebe uploads.</p>
         <p><a href="/tools/pdf-table-pull/" hreflang="en" lang="en">Detalhes completos, preços e perguntas frequentes (em inglês)</a></p>
       </div>
     </section>

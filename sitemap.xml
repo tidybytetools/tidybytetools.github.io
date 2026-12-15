@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/pt/tools/pdf-table-pull/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tidybytetools.com/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://tidybytetools.com/es/tools/pdf-table-pull/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://tidybytetools.com/pt/tools/pdf-table-pull/"/>
@@ -588,7 +588,15 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.com/guides/broken-link-checker-api/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.com/guides/check-a-website-for-broken-links/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/check-broken-links-in-python/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -661,6 +669,10 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/repair-a-jsonl-file-line-by-line/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>

@@ -703,6 +703,14 @@ def versions_list(tool: dict, compact: bool = True) -> str:
     return '<ul class="versions">' + "".join(rows) + "</ul>"
 
 
+def card_tool_href(tool: dict, lang: str) -> str:
+    """On a translated home page, link a tool card to its translated page when one exists."""
+    if lang in TOOL_PAGE_LANGS and tool["slug"] in (TOOL_PAGES_I18N.get("tools") or {}):
+        prefix = I18N.LANG_BY_CODE[lang]["prefix"]
+        return f"/{prefix}/tools/{tool['slug']}/"
+    return f"/tools/{tool['slug']}/"
+
+
 def card(tool: dict, lang: str = "en") -> str:
     price = about_price_line(tool, lang)
     price_html = f'<p class="price-line">{e(price)}</p>' if price else ""
@@ -718,7 +726,7 @@ def card(tool: dict, lang: str = "en") -> str:
     <div class="card-icon" aria-hidden="true">{icon_svg(tool.get("icon") or "doc")}</div>
     <div>
       <p class="cat-label">{e(cat)}</p>
-      <h3><a href="{P("/tools/")}{e(tool["slug"])}/">{e(tool["name"])}</a></h3>
+      <h3><a href="{P(card_tool_href(tool, lang))}">{e(tool["name"])}</a></h3>
       <p class="tagline">{e(tagline)}</p>
       {price_html}
     </div>
@@ -1735,6 +1743,24 @@ def tools_index(tools: list[dict]) -> None:
     write_page("tools/index.html", html_text)
 
 
+def localized_extra_html(copy: dict, u: dict) -> str:
+    """Optional extra sections and FAQ on a translated tool page (only if the translation has them)."""
+    out = []
+    for sec in copy.get("sections") or []:
+        out.append(f"<h2>{e(sec['h'])}</h2>")
+        for para in sec.get("p") or []:
+            out.append(f"<p>{e(para)}</p>")
+        if sec.get("code"):
+            out.append("<pre><code>" + e(sec["code"]) + "</code></pre>")
+        if sec.get("list"):
+            out.append("<ul>" + "".join(f"<li>{e(x)}</li>" for x in sec["list"]) + "</ul>")
+    if copy.get("faq"):
+        out.append(f"<h2>{e(u.get('faq') or 'FAQ')}</h2>")
+        for q, a in copy["faq"]:
+            out.append(f"<h3>{e(q)}</h3><p>{e(a)}</p>")
+    return "\n        ".join(out)
+
+
 def tool_page_localized(tool: dict, tools: list[dict], lang: str) -> str | None:
     """Short translated tool page (es, pt-BR, ja, zh-CN) for the top tools. Facts and prices come
     from the same TOOLS entry as the English page; only the plain-words copy is translated."""
@@ -1778,6 +1804,7 @@ def tool_page_localized(tool: dict, tools: list[dict], lang: str) -> str | None:
 {e(data["cmd"])}</code></pre>
         <h2>{e(u["ways"])}</h2>
         {"".join(rows)}
+        {localized_extra_html(copy, u)}
         <p><a href="{P(en_path)}" hreflang="en" lang="en">{e(u["en_link"])}</a></p>
       </div>
     </section>
@@ -1919,7 +1946,7 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
       <div class="wrap">
         <p class="crumb"><a href="{P('/')}">Home</a> / <a href="{P('/tools/')}">Tools</a> / {e(tool["name"])}</p>
         <p class="cat-label">{e(cat)}</p>
-        <h1>{e(tool["name"])}</h1>
+        <h1>{e(tool.get("seo_h1") or tool["name"])}</h1>
         <p class="lede">{e(tool["tagline"])}</p>
         {mcp_quickstart_html(tool)}
         {llms_note_html()}
