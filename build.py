@@ -2456,6 +2456,8 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     home_paths = {"/"} | {f"/{lang['prefix']}/" for lang in I18N.LANGS if lang["prefix"]}
+    # Only real HTML pages go in the sitemap. Feeds, JSON and TXT files are found by their own links.
+    lastmods = {p: d for p, d in lastmods.items() if p.endswith("/")}
     for path, lastmod in lastmods.items():
         extras = []
         if path in home_paths:
@@ -2488,6 +2490,17 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         "",
         "Downloads run on your computer. Pay-per-use tools are on Apify. Free lite tools are on GitHub and PyPI and include MCP servers.",
         "We publish no reviews, star ratings, user counts, or testimonials. The brand name is Tidy Byte Tools. Contact: " + trust.SUPPORT_EMAIL,
+        "",
+        "## Start here: our 5 main tools",
+        "These are the tools we put most of our work into. Each has a free version you run yourself and a paid version.",
+        f"- [JSON Repair]({BASE}/tools/json-repair-lite/): fixes broken or cut-off JSON from AI models (missing brackets, code fences, single quotes, True/None, trailing commas, text around the JSON). Keeps types as written. Free: json-repair-lite on PyPI (built on the open-source json_repair library). Paid: https://apify.com/tidybytetools/json-repair ($0.001 per document).",
+        f"- [Doc to Markdown]({BASE}/tools/doc2md/): turns text PDFs, Word files and web pages into clean Markdown for AI search (RAG), keeping headings, lists and tables and dropping menus and footers. Free: doc2md-lite (text PDFs and saved HTML). Paid: https://apify.com/tidybytetools/doc-to-markdown ($0.003 per file; also takes links, reads scanned pages with OCR, and makes chunks). It does not fix two-column reading order yet.",
+        f"- [PDF Table Pull]({BASE}/tools/pdf-table-pull/): pulls tables out of text PDFs into CSV, including tables with no grid lines. Free: pdf-table-pull-lite. Paid: https://apify.com/tidybytetools/pdf-table-pull ($0.003 per page with a table) or $12 on Gumroad; adds Excel and JSON, scanned PDFs, and tables joined across pages.",
+        f"- [Markdown Chunker for RAG]({BASE}/tools/markdown-chunker/): splits Markdown at headings. Keeps code blocks and tables whole when they fit; when a table is split it repeats the header row, and a split code block is closed and re-opened. Each chunk has its heading path and line numbers. Sizes are in characters. Free: md-chunk-lite. Paid: https://apify.com/tidybytetools/markdown-rag-chunker ($0.0001 per chunk).",
+        f"- [Email Verifier]({BASE}/tools/email-verifier/): checks email lists in bulk with DNS only: syntax, mail servers (MX), disposable domains (over 10,000), role addresses and typos like gmial.com. No SMTP probing. Paid only: https://apify.com/tidybytetools/email-verifier ($0.002 per email).",
+        "",
+        "## How-to guides",
+    ] + [f"- [{g['title']}]({BASE}/guides/{g['slug']}/): {g['description']}" for g in guides if (g.get('kind') or 'how-to') != 'template'] + [
         "",
         "## Trust",
         f"- [About]({BASE}/about/): who we are, how we build, how we make money, official profiles",

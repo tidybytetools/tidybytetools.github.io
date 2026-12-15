@@ -8,6 +8,96 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Check if an email domain can receive mail (MX lookup in Python)</title>
+      <link>https://tidybytetools.com/guides/check-if-an-email-domain-can-receive-mail/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/check-if-an-email-domain-can-receive-mail/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Before you send, check that each address's domain exists and has mail servers. A short dnspython script with the edge cases most snippets miss: no MX, null MX and timeouts.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/email-verifier.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/email-verifier.png" medium="image" />
+    </item>
+    <item>
+      <title>Detect disposable email domains in Python (throwaway inbox check)</title>
+      <link>https://tidybytetools.com/guides/detect-disposable-email-domains-in-python/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/detect-disposable-email-domains-in-python/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>How to flag sign-ups from throwaway inboxes like Mailinator with a free open list, what a list check misses, and a real bulk check that also catches typos and role addresses.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/email-verifier.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/email-verifier.png" medium="image" />
+    </item>
+    <item>
+      <title>Extract a borderless table from a PDF in Python (no grid lines)</title>
+      <link>https://tidybytetools.com/guides/extract-a-borderless-table-from-a-pdf-in-python/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/extract-a-borderless-table-from-a-pdf-in-python/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Tables lined up by spacing, with no lines around the cells, trip up most PDF tools. A real test with pdf-table-pull-lite, the setting that matters, and where it still goes wrong.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</title>
+      <link>https://tidybytetools.com/guides/fix-json-loads-errors-from-llm-output/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-json-loads-errors-from-llm-output/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Models often return almost-JSON: wrapped in a code fence, with Python True and None, single quotes, comments or a trailing comma. Real examples of each and a one-line fix.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix truncated JSON from an LLM (when the output got cut off)</title>
+      <link>https://tidybytetools.com/guides/fix-truncated-json-from-an-llm/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-truncated-json-from-an-llm/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Your model hit its token limit and the JSON stops in the middle of a string. Here is why json.loads fails, how to close it safely in Python, and what you can and cannot get back.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" medium="image" />
+    </item>
+    <item>
+      <title>Keep code blocks whole when chunking Markdown for RAG</title>
+      <link>https://tidybytetools.com/guides/keep-code-blocks-whole-when-chunking-markdown/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/keep-code-blocks-whole-when-chunking-markdown/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>A splitter that cuts a code block in half leaves a chunk with an open fence and broken code. How to keep code blocks whole, and what to do when one is too big.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/markdown-chunker.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/markdown-chunker.png" medium="image" />
+    </item>
+    <item>
+      <title>Read a two-column PDF in the right order in Python</title>
+      <link>https://tidybytetools.com/guides/read-a-two-column-pdf-in-the-right-order-in-python/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/read-a-two-column-pdf-in-the-right-order-in-python/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Simple PDF text extraction reads straight across both columns and mixes the sentences. A real example of the problem, and a short pdfplumber script that reads the left column first.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>Repair a broken JSONL file line by line (batch LLM output)</title>
+      <link>https://tidybytetools.com/guides/repair-a-jsonl-file-line-by-line/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/repair-a-jsonl-file-line-by-line/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>One bad line can stop a whole JSONL import. How to find and fix the broken lines, keep the good ones as they are, and get a report of what changed.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/json-repair-lite.png" medium="image" />
+    </item>
+    <item>
+      <title>Split Markdown tables for RAG without losing the header row</title>
+      <link>https://tidybytetools.com/guides/split-markdown-tables-for-rag-without-losing-the-header/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/split-markdown-tables-for-rag-without-losing-the-header/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>When a big table is cut into chunks, every chunk after the first loses its column names. A real example of a chunker that repeats the header row and heading path on every part.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/markdown-chunker.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/markdown-chunker.png" medium="image" />
+    </item>
+    <item>
+      <title>Turn a web page into clean Markdown for RAG (without the menus and footer)</title>
+      <link>https://tidybytetools.com/guides/turn-a-web-page-into-clean-markdown-for-rag/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/turn-a-web-page-into-clean-markdown-for-rag/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Saved web pages are full of menus, cookie banners and footers that waste tokens and confuse search. A real example of cleaning one into Markdown with doc2md-lite.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
       <title>Apify Actor or a free tool for data cleanup? How to choose</title>
       <link>https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/</guid>

@@ -2,7 +2,7 @@
  "name": "Tidy Byte Tools catalog",
  "url": "https://tidybytetools.com/catalog.json",
  "updated": "2026-12-02",
- "count": 66,
+ "count": 68,
  "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
  "items": [
   {
@@ -2072,6 +2072,56 @@
      "label": "Pay per use",
      "price": "$0.002 per email",
      "url": "https://apify.com/tidybytetools/email-verifier"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "website-contact-finder",
+   "name": "Website Contact Finder",
+   "what": "Find public emails, phones and social links on company websites.",
+   "category": "web",
+   "category_label": "Links & web",
+   "url": "https://tidybytetools.com/tools/website-contact-finder/",
+   "path": "/tools/website-contact-finder/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.004 per website",
+     "url": "https://apify.com/tidybytetools/website-contact-finder"
+    }
+   ],
+   "places": [
+    "apify"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "dataset-merge-dedupe",
+   "name": "Dataset Merge & Dedupe",
+   "what": "Combine datasets, CSV and JSON into one list without duplicates.",
+   "category": "data",
+   "category_label": "CSV & data",
+   "url": "https://tidybytetools.com/tools/dataset-merge-dedupe/",
+   "path": "/tools/dataset-merge-dedupe/",
+   "free": false,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Apify",
+     "label": "Pay per use",
+     "price": "$0.0002 per row kept",
+     "url": "https://apify.com/tidybytetools/dataset-merge-dedupe"
     }
    ],
    "places": [

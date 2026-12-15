@@ -432,6 +432,90 @@
         }
       }
     },
+    "/acts/tidybytetools~website-contact-finder/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_website_contact_finder",
+        "summary": "Website Contact Finder",
+        "description": "Website Contact Finder: Find public emails, phones and social links on company websites. Input: Websites (domains or links). Output: One row per site: emails, phones, social links, title, and pages visited. Price: $0.004 per sites (Website scanned). Start fee $5e-05.",
+        "tags": [
+          "Website Contact Finder"
+        ],
+        "security": [
+          {
+            "ApifyToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dataset items from a finished run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acts/tidybytetools~dataset-merge-dedupe/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_dataset_merge_dedupe",
+        "summary": "Dataset Merge & Dedupe",
+        "description": "Dataset Merge & Dedupe: Combine datasets, CSV and JSON into one list without duplicates. Input: Apify dataset IDs, file links, or pasted JSON / CSV, plus the fields to match on. Output: One row per unique record, with _source and _copies. Price: $0.0002 per rows kept (Row kept). Start fee $5e-05.",
+        "tags": [
+          "Dataset Merge & Dedupe"
+        ],
+        "security": [
+          {
+            "ApifyToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dataset items from a finished run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/acts/tidybytetools~json-schema-generator/run-sync-get-dataset-items": {
       "post": {
         "operationId": "run_json_schema_generator",
