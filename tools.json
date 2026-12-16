@@ -3036,6 +3036,37 @@
       "translations": {}
     },
     {
+      "name": "Safe-to-Spend Budget",
+      "slug": "safe-to-spend-budget",
+      "url": "https://tidybytetools.com/tools/safe-to-spend-budget/",
+      "what_it_does": "One number tells you what you can spend today and still pay your bills. Big text, few choices, no shame.",
+      "summary": "A simple budget spreadsheet for Excel or Google Sheets. Type what is in your bank account. The file takes out the bills due before your next payday, the money you are saving for jars, and a little cushion. What is left is split across the days until payday. That is your number for today.",
+      "category": "money",
+      "price": [
+        {
+          "place": "Gumroad",
+          "label": "For Excel or Google Sheets",
+          "price": "$9",
+          "url": "https://tidybyte.gumroad.com/l/safe-to-spend-budget"
+        },
+        {
+          "place": "Gumroad",
+          "label": "Free: Safe-to-Spend Today",
+          "price": "Free",
+          "url": "https://tidybyte.gumroad.com/l/safe-to-spend-today-free"
+        }
+      ],
+      "apify": null,
+      "apify_mcp": null,
+      "mcp": null,
+      "github": null,
+      "input": "Bank balance, cushion, pay schedule, one real payday, bills, jars and spending.",
+      "output": "One number: what you can spend today, this week, and until payday.",
+      "try_in_browser": null,
+      "cli": null,
+      "translations": {}
+    },
+    {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
       "url": "https://tidybytetools.com/tools/k-math-sample-free/",

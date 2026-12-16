@@ -458,6 +458,9 @@ These are the tools we put most of our work into. Each has a free version you ru
   - Free sales and fees tracker (Gumroad, Free): https://tidybyte.gumroad.com/l/seller-income-log-free
 - [Safe-to-Spend Today](https://tidybytetools.com/tools/safe-to-spend-today-free/): A free one-tab sheet. Money in, bills out, one number for today.
   - Free one-number budget sheet (Gumroad, Free): https://tidybyte.gumroad.com/l/safe-to-spend-today-free
+- [Safe-to-Spend Budget](https://tidybytetools.com/tools/safe-to-spend-budget/): One number tells you what you can spend today and still pay your bills. Big text, few choices, no shame.
+  - For Excel or Google Sheets (Gumroad, $9): https://tidybyte.gumroad.com/l/safe-to-spend-budget
+  - Free: Safe-to-Spend Today (Gumroad, Free): https://tidybyte.gumroad.com/l/safe-to-spend-today-free
 - [K–2 Math Sample](https://tidybytetools.com/tools/k-math-sample-free/): Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.
   - Free 10-page sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
   - K–2 Math Practice Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
@@ -1053,6 +1056,16 @@ A free one-tab budget sheet for Excel or Google Sheets. Type your bank balance, 
 - If nothing is safe to spend, it says so kindly. Bills come first. Tomorrow is a fresh day.
 - A blank file, an EXAMPLE file with made-up numbers, a one-page paper version (PDF) and a Google Sheets copy guide (PDF).
 - Free one-number budget sheet (Gumroad, Free): Excel or Google Sheets. Pay what you want, minimum $0. Planning sheet, not financial advice. Tested in LibreOffice Calc.
+
+### Safe-to-Spend Budget
+A simple budget spreadsheet for Excel or Google Sheets. Type what is in your bank account. The file takes out the bills due before your next payday, the money you are saving for jars, and a little cushion. What is left is split across the days until payday. That is your number for today.
+- Today: the big number, what you can spend this week, and what you can spend until payday. A plain sentence says it in words.
+- Setup finds your next payday by itself, including month-ends, for weekly, every 2 weeks, twice a month or once a month pay.
+- Bills: up to 20 bills. It only counts bills due before your next payday. Mark a bill Paid, or Late if you missed it.
+- Jars: up to 5 goals, each showing how much to set aside from this paycheck to hit the goal by your date.
+- Spending Log, Where It Went, a Bad Week reset, and a Start Here page.
+- For Excel or Google Sheets (Gumroad, $9): Fixed $9. Planning tool, not financial advice. Bill due days must be 1 to 28. Tested in LibreOffice Calc, not inside Excel or Google Sheets.
+- Free: Safe-to-Spend Today (Gumroad, Free): A free one-tab sheet. Money in, bills out, one number for today.
 
 ### K–2 Math Sample
 10 printable kindergarten math pages, plus an answer key for the same 10 pages. A free sample of the K–2 Math Practice Pack.

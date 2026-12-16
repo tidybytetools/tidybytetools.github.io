@@ -2,7 +2,7 @@
  "name": "Tidy Byte Tools catalog",
  "url": "https://tidybytetools.com/catalog.json",
  "updated": "2026-12-02",
- "count": 68,
+ "count": 69,
  "note": "Every live product, free and paid, from our product folders. Prices are the real list prices. No ratings or counts are included because we do not show any.",
  "items": [
   {
@@ -2368,6 +2368,37 @@
     {
      "place": "Gumroad",
      "label": "Free one-number budget sheet",
+     "price": "Free",
+     "url": "https://tidybyte.gumroad.com/l/safe-to-spend-today-free"
+    }
+   ],
+   "places": [
+    "gumroad"
+   ],
+   "try_in_browser": null,
+   "cli": null,
+   "keywords": []
+  },
+  {
+   "slug": "safe-to-spend-budget",
+   "name": "Safe-to-Spend Budget",
+   "what": "One number tells you what you can spend today and still pay your bills. Big text, few choices, no shame.",
+   "category": "money",
+   "category_label": "Money & career",
+   "url": "https://tidybytetools.com/tools/safe-to-spend-budget/",
+   "path": "/tools/safe-to-spend-budget/",
+   "free": true,
+   "paid": true,
+   "prices": [
+    {
+     "place": "Gumroad",
+     "label": "For Excel or Google Sheets",
+     "price": "$9",
+     "url": "https://tidybyte.gumroad.com/l/safe-to-spend-budget"
+    },
+    {
+     "place": "Gumroad",
+     "label": "Free: Safe-to-Spend Today",
      "price": "Free",
      "url": "https://tidybyte.gumroad.com/l/safe-to-spend-today-free"
     }

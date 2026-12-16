@@ -5,10 +5,24 @@
   "feed_url": "https://tidybytetools.com/changelog/feed.json",
   "items": [
     {
+      "id": "tbt-changelog-2026-12-15",
+      "url": "https://tidybytetools.com/changelog/",
+      "title": "Changes on 2026-12-15",
+      "content_html": "<ul><li>Review fixes for link checker pages: Claude Code install command now includes the mcp extra (old command failed since v1.3.0), meta description cut to 147 chars, guide says Python 3.10 or newer</li><li>Privacy: add retention, recipients, and user choices for the API; note AI apps send text the same way</li><li>Llms.txt: short index for coding agents (about 9 KB) with use-when and do-not-use-when lines for the 5 main tools; full catalog stays in llms-full.txt</li><li>Free in-browser tools: PDF table preview (pdf-table-pull-lite in Pyodide), HTML/PDF to Markdown with optional link fetch (doc2md-lite), single email check (email-check-lite logic, DNS over HTTPS); per-tab rate limits, 2-minute timeout, nothing uploaded; keep Glama link in the API page source</li><li>Link checker search match: title names GitHub Action, top paragraph covers Python, CLI, GitHub Actions, API download and honest npm note; download FAQ; short vs Screaming Frog section; broken-links guide intro names Python, GitHub, API</li><li>Add /.well-known/glama.json with the Glama domain claim</li><li>Search: broken link checker and redirect map titles, H1s and descriptions matched to top queries; 3 broken-link guides; fuller Portuguese PDF Table Pull page linked from the pt home; translated home cards link to translated tool pages</li><li>Indexing: 10 new how-to guides for the 5 main tools; sitemap lists only web pages; llms.txt starts with the 5 main tools and lists all guides; add the live Website Contact Finder and Dataset Merge &amp; Dedupe pages</li></ul>",
+      "date_published": "2026-12-15T12:00:00-06:00"
+    },
+    {
+      "id": "tbt-changelog-2026-12-09",
+      "url": "https://tidybytetools.com/changelog/",
+      "title": "Changes on 2026-12-09",
+      "content_html": "<ul><li>Sitemap: lastmod from real content changes</li></ul>",
+      "date_published": "2026-12-09T12:00:00-06:00"
+    },
+    {
       "id": "tbt-changelog-2026-12-08",
       "url": "https://tidybytetools.com/changelog/",
       "title": "Changes on 2026-12-08",
-      "content_html": "<ul><li>Search Console: digital-delivery shippingDetails and refund-page return policy on Product offers; hidden tools get a noindex stub to /tools/ instead of a 404 (no review or rating data added)</li></ul>",
+      "content_html": "<ul><li>Ci: fix freshness workflow yaml</li><li>Ci: weekly honest sitemap lastmod (from real content changes)</li><li>SEO: search-matched titles and descriptions for link-check, broken-links guide, home, cheat sheets and base64; link-check quick starts (GitHub Action, pip/Python, Apify API) and honest npm comparison; FAQ + SoftwareApplication JSON-LD; home and guide internal links; sitemap lastmod 2026-12-08; keep broken-links guide source in content/guides/</li><li>Translated tool pages (es, pt-BR, ja, zh-CN) for PDF Table Pull, Doc to Markdown and Markdown Chunker, with hreflang and sitemap alternates</li><li>Add Cloudflare Web Analytics beacon (free, no cookies) to all pages; update privacy note to say so</li><li>Add 2 how-to guides (PDF tables to CSV, Markdown chunks for RAG) for dev.to canonical links; list them in llms.txt</li><li>Add 6 honest comparison and best-free guides; UTM tags on our outbound Gumroad and Apify links (HTML only, not tools.json or feeds); catch up Email Verifier page</li><li>Mark json-schema-generator and redirect-map-checker live on Apify (remove apify_coming)</li><li>Tool pages: one-line Claude Code install and a &#x27;use it when you ask&#x27; phrase for each free MCP server</li><li>Search Console: digital-delivery shippingDetails and refund-page return policy on Product offers; hidden tools get a noindex stub to /tools/ instead of a 404 (no review or rating data added)</li></ul>",
       "date_published": "2026-12-08T12:00:00-06:00"
     },
     {

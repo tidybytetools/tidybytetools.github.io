@@ -1801,6 +1801,16 @@
       "translations": {}
     },
     {
+      "name": "Safe-to-Spend Budget",
+      "slug": "safe-to-spend-budget",
+      "description": "One number tells you what you can spend today and still pay your bills. Big text, few choices, no shame.",
+      "url": "https://tidybytetools.com/tools/safe-to-spend-budget/",
+      "github": null,
+      "input": "Bank balance, cushion, pay schedule, one real payday, bills, jars and spending.",
+      "output": "One number: what you can spend today, this week, and until payday.",
+      "translations": {}
+    },
+    {
       "name": "K–2 Math Sample",
       "slug": "k-math-sample-free",
       "description": "Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.",

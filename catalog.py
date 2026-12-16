@@ -2599,6 +2599,48 @@ Globex    https://globex.io             _copies: 1""",
         "repos": [],
     },
     {
+        "slug": "safe-to-spend-budget",
+        "name": "Safe-to-Spend Budget",
+        "category": "money",
+        "icon": "sheet",
+        "tagline": "One number tells you what you can spend today and still pay your bills. Big text, few choices, no shame.",
+        "summary": (
+            "A simple budget spreadsheet for Excel or Google Sheets. Type what is in your bank account. "
+            "The file takes out the bills due before your next payday, the money you are saving for jars, and a little cushion. "
+            "What is left is split across the days until payday. That is your number for today."
+        ),
+        "does": [
+            "Today: the big number, what you can spend this week, and what you can spend until payday. A plain sentence says it in words.",
+            "Setup finds your next payday by itself, including month-ends, for weekly, every 2 weeks, twice a month or once a month pay.",
+            "Bills: up to 20 bills. It only counts bills due before your next payday. Mark a bill Paid, or Late if you missed it.",
+            "Jars: up to 5 goals, each showing how much to set aside from this paycheck to hit the goal by your date.",
+            "Spending Log, Where It Went, a Bad Week reset, and a Start Here page.",
+        ],
+        "thumb": PRODUCTS_DIR / "drafts" / "nontool-2026-12" / "safe-to-spend-budget" / "covers" / "safe-to-spend-budget-thumb.png",
+        "cover": PRODUCTS_DIR / "drafts" / "nontool-2026-12" / "safe-to-spend-budget" / "covers" / "safe-to-spend-budget-cover.png",
+        "input": "Bank balance, cushion, pay schedule, one real payday, bills, jars and spending.",
+        "output": "One number: what you can spend today, this week, and until payday.",
+        "example": E(
+            "Money is in the bank, bills are still due before payday, and you want one number for today.",
+            "Type the balance, bills, jars and cushion. The Today tab shows what is safe to spend today and still pay your bills.",
+            "Bank balance and bills",
+            "Safe to spend today",
+            "text",
+            "From the Safe-to-Spend Budget EXAMPLE file. Planning tool, not financial advice. Your bank balance is the real number.",
+        ),
+        "versions": [
+            V("Gumroad", "For Excel or Google Sheets", "$9",
+              "https://tidybyte.gumroad.com/l/safe-to-spend-budget",
+              cta="Buy on Gumroad",
+              note="Fixed $9. Planning tool, not financial advice. Bill due days must be 1 to 28. Tested in LibreOffice Calc, not inside Excel or Google Sheets."),
+            V("Gumroad", "Free: Safe-to-Spend Today", "Free",
+              "https://tidybyte.gumroad.com/l/safe-to-spend-today-free",
+              cta="Get free on Gumroad",
+              note="A free one-tab sheet. Money in, bills out, one number for today."),
+        ],
+        "repos": [],
+    },
+    {
         "slug": "k-math-sample-free",
         "name": "K–2 Math Sample",
         "category": "school",
