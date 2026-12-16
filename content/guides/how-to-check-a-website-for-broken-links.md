@@ -43,7 +43,7 @@ No checker is perfect. Some sites block automated requests and return 403 even t
 
 ### Install and run
 
-You need Python 3.
+You need Python 3.10 or newer.
 
 ```bash
 pip install link-check-lite

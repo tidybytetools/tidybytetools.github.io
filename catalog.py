@@ -402,7 +402,7 @@ Ada Lovelace,(512) 555-0100,2026-03-04""",
             "broken link checker API on Apify. It is not an npm package; it is written in Python."
         ),
         "seo_description": (
-            "Free Python broken link checker on GitHub. Download link-check-lite with pip for the command line, "
+            "Free Python broken link checker on GitHub. Download link-check-lite with pip, "
             "run it as a GitHub Action, or use the hosted broken link checker API."
         ),
         "extra_faqs": [
@@ -3233,7 +3233,7 @@ MCP_QUICKSTART = {
     "hash-lite": ("claude mcp add hash-lite -- uvx --from tidy-hash-lite hash-lite mcp", "What is the SHA-256 of this file?"),
     "json-repair-lite": ("claude mcp add json-repair-lite -- uvx json-repair-lite mcp", "Fix this broken JSON."),
     "json-shaper-lite": ("claude mcp add json-shaper-lite -- uvx json-shaper-lite mcp", "Turn these key: value notes into JSON."),
-    "link-check-lite": ("claude mcp add link-check-lite -- uvx link-check-lite mcp", "Check this site for broken links."),
+    "link-check-lite": ('claude mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp', "Check this site for broken links."),
     "md-chunk-lite": ("claude mcp add md-chunk-lite -- uvx md-chunk-lite mcp", "Split this Markdown file into chunks by heading."),
     "pdf-table-pull-lite": ("claude mcp add pdf-table-pull-lite -- uvx pdf-table-pull-lite mcp", "Pull the tables out of this PDF as CSV."),
     "schema-guess-lite": ("claude mcp add schema-guess-lite -- uvx schema-guess-lite mcp", "Make a JSON Schema from this sample JSON."),
