@@ -1,563 +1,76 @@
 # Tidy Byte Tools
 
-> Small tools that clean up messy data. Each one does one job and does it well.
+> Small tools that clean up messy data for developers and AI agents: fix broken JSON, turn documents into Markdown, pull PDF tables, chunk Markdown for RAG, verify email lists.
 
 Official homepage: https://tidybytetools.com
 
-Downloads run on your computer. Pay-per-use tools are on Apify. Free lite tools are on GitHub and PyPI and include MCP servers.
-We publish no reviews, star ratings, user counts, or testimonials. The brand name is Tidy Byte Tools. Contact: support@tidybytetools.com
+Every main tool has a free version you run on your own computer (PyPI, GitHub, MCP) and a pay-per-use version on Apify. We publish no reviews, star ratings, user counts, or testimonials. Contact: support@tidybytetools.com
 
-## Start here: our 5 main tools
-These are the tools we put most of our work into. Each has a free version you run yourself and a paid version.
-- [JSON Repair](https://tidybytetools.com/tools/json-repair-lite/): fixes broken or cut-off JSON from AI models (missing brackets, code fences, single quotes, True/None, trailing commas, text around the JSON). Keeps types as written. Free: json-repair-lite on PyPI (built on the open-source json_repair library). Paid: https://apify.com/tidybytetools/json-repair ($0.001 per document).
-- [Doc to Markdown](https://tidybytetools.com/tools/doc2md/): turns text PDFs, Word files and web pages into clean Markdown for AI search (RAG), keeping headings, lists and tables and dropping menus and footers. Free: doc2md-lite (text PDFs and saved HTML). Paid: https://apify.com/tidybytetools/doc-to-markdown ($0.003 per file; also takes links, reads scanned pages with OCR, and makes chunks). It does not fix two-column reading order yet.
-- [PDF Table Pull](https://tidybytetools.com/tools/pdf-table-pull/): pulls tables out of text PDFs into CSV, including tables with no grid lines. Free: pdf-table-pull-lite. Paid: https://apify.com/tidybytetools/pdf-table-pull ($0.003 per page with a table) or $12 on Gumroad; adds Excel and JSON, scanned PDFs, and tables joined across pages.
-- [Markdown Chunker for RAG](https://tidybytetools.com/tools/markdown-chunker/): splits Markdown at headings. Keeps code blocks and tables whole when they fit; when a table is split it repeats the header row, and a split code block is closed and re-opened. Each chunk has its heading path and line numbers. Sizes are in characters. Free: md-chunk-lite. Paid: https://apify.com/tidybytetools/markdown-rag-chunker ($0.0001 per chunk).
-- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): checks email lists in bulk with DNS only: syntax, mail servers (MX), disposable domains (over 10,000), role addresses and typos like gmial.com. No SMTP probing. Paid only: https://apify.com/tidybytetools/email-verifier ($0.002 per email).
+## Our 5 main tools
+- [JSON Repair](https://tidybytetools.com/tools/json-repair-lite/): Fixes broken or cut-off JSON from AI models and logs.
+  - Use when: JSON from a model or a log will not parse: missing brackets, code fences, single quotes, True/None, trailing commas, text around it, or one bad line in a JSONL file.
+  - Do not use when: You need to check JSON against a schema (use JSON Schema Validator), or the text is not JSON-like at all. It repairs the shape; check the facts yourself.
+  - Free: json-repair-lite (PyPI, MCP com.tidybytetools/json-repair-lite). Paid: https://apify.com/tidybytetools/json-repair
+- [Doc to Markdown](https://tidybytetools.com/tools/doc2md/): Turns text PDFs, Word files and web pages into clean Markdown for AI search (RAG).
+  - Use when: You feed documents to an LLM or a search index and want headings, lists and tables kept and menus and footers dropped.
+  - Do not use when: You need exact page layout, or the PDF is only scanned images and you use the free version (the paid actor reads scans with OCR).
+  - Free: doc2md-lite (PyPI, MCP com.tidybytetools/doc2md-lite). Paid: https://apify.com/tidybytetools/doc-to-markdown
+- [PDF Table Pull](https://tidybytetools.com/tools/pdf-table-pull/): Pulls tables out of text PDFs into CSV, including tables with no grid lines.
+  - Use when: A text PDF holds tables (invoices, reports, statements) and you want CSV, or Excel and JSON in the paid version.
+  - Do not use when: You want the running text of a PDF (use Doc to Markdown), or the PDF has no tables, or it is a scan and you use the free version.
+  - Free: pdf-table-pull-lite (PyPI, MCP com.tidybytetools/pdf-table-pull-lite). Paid: https://apify.com/tidybytetools/pdf-table-pull
+- [Markdown Chunker for RAG](https://tidybytetools.com/tools/markdown-chunker/): Splits Markdown at headings. Each chunk keeps its heading path and line numbers.
+  - Use when: You prepare Markdown for a vector store and want code blocks and tables kept whole, with a size limit per chunk.
+  - Do not use when: The input is not Markdown (convert PDFs and web pages first with Doc to Markdown), or you want splits by meaning instead of by headings.
+  - Free: md-chunk-lite (PyPI, MCP com.tidybytetools/md-chunk-lite). Paid: https://apify.com/tidybytetools/markdown-rag-chunker
+- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): Checks email lists in bulk with DNS only: syntax, mail servers (MX), disposable domains, role addresses, typos.
+  - Use when: You clean a list before a send and want to drop bad syntax, dead domains, throwaway domains and typos like gmial.com.
+  - Do not use when: You need proof that one mailbox exists. It does no SMTP probing, so it cannot confirm a single inbox.
+  - Paid only: https://apify.com/tidybytetools/email-verifier
 
-## How-to guides
-- [Apify Actor or a free tool for data cleanup? How to choose](https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/): When a free tool like csvkit, jq or OpenRefine is enough, and when a pay-per-use Apify Actor saves time. Real tasks, plain advice, and the prices of our Actors.
-- [Best free budget spreadsheets for 2027 (and when to pay)](https://tidybytetools.com/guides/best-free-budget-spreadsheets-2027/): An honest look at free budget spreadsheets: Microsoft's templates, Vertex42, Tiller, and our free Simple Monthly Budget. What each one is good at, and where each one falls short.
-- [Best free invoice tools for freelancers: apps and spreadsheets](https://tidybytetools.com/guides/best-free-invoice-tools-for-freelancers/): Free invoice apps (Wave, Invoice Ninja, Zoho Invoice) next to a free invoice spreadsheet. What each free plan covers, where the limits are, and which one fits a small freelance job.
-- [Best free MCP servers for PDFs and documents (2026)](https://tidybytetools.com/guides/best-free-mcp-servers-for-pdfs-and-documents/): Free MCP servers that turn PDFs and Word files into Markdown or tables for Claude, Cursor and other AI tools: MarkItDown, Docling and our doc2md-lite and pdf-table-pull-lite.
-- [A broken link checker API: check links with one HTTP call](https://tidybytetools.com/guides/broken-link-checker-api/): Send a list of links to a hosted broken link checker API and get back the status, redirect chain and final URL for each one. Real request and response, in curl and Python.
-- [How to check a website for broken links](https://tidybytetools.com/guides/check-a-website-for-broken-links/): Find broken links, redirects, and slow pages on a site or sitemap. Start with a free local checker. Use the Apify Actor when you want a scheduled cloud run and a ready-made report.
-- [Check a website for broken links in Python](https://tidybytetools.com/guides/check-broken-links-in-python/): Find 404s and redirects with a few lines of Python. Real output from link-check-lite, both from the command line and from your own script, plus how to check every page in a sitemap.
-- [Check if an email domain can receive mail (MX lookup in Python)](https://tidybytetools.com/guides/check-if-an-email-domain-can-receive-mail/): Before you send, check that each address's domain exists and has mail servers. A short dnspython script with the edge cases most snippets miss: no MX, null MX and timeouts.
-- [Anti-slop skills compared: free prompts, a rewriter, or a checker](https://tidybytetools.com/guides/anti-slop-skills-compared/): Three honest ways to stop AI-written READMEs and commits from sounding generic. What each one does well, where it falls short, and which to pick.
-- [CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?](https://tidybytetools.com/guides/claude-md-vs-agents-md-vs-cursor-rules/): Which instruction file each coding agent reads, how to avoid writing the same rules twice, and how long each file should be.
-- [How to count LLM tokens and estimate cost](https://tidybytetools.com/guides/count-llm-tokens-and-estimate-cost/): Count tokens for OpenAI, Claude, and Gemini models offline, then estimate what a batch of texts will cost before you send them to an API.
-- [Detect disposable email domains in Python (throwaway inbox check)](https://tidybytetools.com/guides/detect-disposable-email-domains-in-python/): How to flag sign-ups from throwaway inboxes like Mailinator with a free open list, what a list check misses, and a real bulk check that also catches typos and role addresses.
-- [How to encode or decode Base64 for text and files](https://tidybytetools.com/guides/encode-or-decode-base64/): Encode or decode Base64 for text and files. Start with built-in commands or a free local tool. Use the cloud Actor when you have many items or file links.
-- [Extract a borderless table from a PDF in Python (no grid lines)](https://tidybytetools.com/guides/extract-a-borderless-table-from-a-pdf-in-python/): Tables lined up by spacing, with no lines around the cells, trip up most PDF tools. A real test with pdf-table-pull-lite, the setting that matters, and where it still goes wrong.
-- [How to extract tables from a PDF into Excel or CSV](https://tidybytetools.com/guides/extract-pdf-tables-to-excel-or-csv/): Pull tables out of a PDF into a spreadsheet. Start with a free local tool that writes CSV. Use the Apify Actor when you need Excel, tables that run across pages, or scanned pages.
-- [Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas](https://tidybytetools.com/guides/fix-json-loads-errors-from-llm-output/): Models often return almost-JSON: wrapped in a code fence, with Python True and None, single quotes, comments or a trailing comma. Real examples of each and a one-line fix.
-- [Fix truncated JSON from an LLM (when the output got cut off)](https://tidybytetools.com/guides/fix-truncated-json-from-an-llm/): Your model hit its token limit and the JSON stops in the middle of a string. Here is why json.loads fails, how to close it safely in Python, and what you can and cannot get back.
-- [How to flatten nested JSON into CSV](https://tidybytetools.com/guides/flatten-nested-json-into-csv/): Turn nested JSON or JSON Lines into flat rows you can open in Excel or Google Sheets. Start with a free local idea, then use a pay-per-use cloud tool for larger files.
-- [Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite](https://tidybytetools.com/guides/free-broken-link-checkers-compared/): Three free ways to find broken links. Screaming Frog's free tier, the open source LinkChecker, and our link-check-lite for a list of URLs. What each one does and does not do.
-- [How to install a Claude Code skill: three ways, and what to check first](https://tidybytetools.com/guides/install-a-claude-code-skill/): Install a Claude Code skill with the skills CLI, with a plugin marketplace, or by hand. Where the folders go, how to list a repo without installing, and what to read first.
-- [Keep code blocks whole when chunking Markdown for RAG](https://tidybytetools.com/guides/keep-code-blocks-whole-when-chunking-markdown/): A splitter that cuts a code block in half leaves a chunk with an open fence and broken code. How to keep code blocks whole, and what to do when one is too big.
-- [MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown](https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/): A plain comparison of three free tools that turn documents into Markdown: Microsoft MarkItDown, Docling, and our doc2md-lite. File types, install, and what each one cannot do.
-- [Pull tables out of a text PDF into CSV with one command (and where it goes wrong)](https://tidybytetools.com/guides/pull-tables-out-of-a-text-pdf/): A small free tool, pdf-table-pull-lite, run on two test PDFs. What it got right, what it got wrong, and when to use something else.
-- [Read a two-column PDF in the right order in Python](https://tidybytetools.com/guides/read-a-two-column-pdf-in-the-right-order-in-python/): Simple PDF text extraction reads straight across both columns and mixes the sentences. A real example of the problem, and a short pdfplumber script that reads the left column first.
-- [Repair a broken JSONL file line by line (batch LLM output)](https://tidybytetools.com/guides/repair-a-jsonl-file-line-by-line/): One bad line can stop a whole JSONL import. How to find and fix the broken lines, keep the good ones as they are, and get a report of what changed.
-- [Screaming Frog alternative for broken links: an honest comparison](https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/): When Screaming Frog is the right tool for broken links, and when a small command line checker or a hosted checker is enough. Free limits, what each one finds, and what each one misses.
-- [Split Markdown by heading for RAG and keep the line numbers](https://tidybytetools.com/guides/split-markdown-by-heading-for-rag/): md-chunk-lite splits a Markdown file at its headings and keeps each chunk's heading path and line numbers, so an answer can point back to the exact spot.
-- [Split Markdown tables for RAG without losing the header row](https://tidybytetools.com/guides/split-markdown-tables-for-rag-without-losing-the-header/): When a big table is cut into chunks, every chunk after the first loses its column names. A real example of a chunker that repeats the header row and heading path on every part.
-- [AI slop in a README: the words and patterns to cut, with plain swaps](https://tidybytetools.com/guides/ai-slop-in-a-readme/): A short list of the phrases that make AI-written READMEs and docs sound generic, what to write instead, and the free tools that check for them.
-- [How to test a Claude Code skill pack before you install it](https://tidybytetools.com/guides/test-a-claude-code-skill-pack-before-installing/): Skill packs can cost context and tokens, and some do little. Here is a plain 4-step test with a filler-text control, and what to read first.
-- [How to turn a PDF or Word file into Markdown for AI and notes](https://tidybytetools.com/guides/turn-pdf-or-word-into-markdown-for-ai/): Convert a PDF, Word file, or web page into clean Markdown you can paste into a notes app or a RAG pipeline. A free local tool handles many text files. The Apify Actor adds Word, OCR, and ready-made chunks.
-- [Turn a web page into clean Markdown for RAG (without the menus and footer)](https://tidybytetools.com/guides/turn-a-web-page-into-clean-markdown-for-rag/): Saved web pages are full of menus, cookie banners and footers that waste tokens and confuse search. A real example of cleaning one into Markdown with doc2md-lite.
-- [How to write Cursor rules (.mdc): where they go and what to put in them](https://tidybytetools.com/guides/write-cursor-rules/): Where Cursor project rules live, the four rule types, the frontmatter fields, and plain tips for short rules that the agent follows. Includes a copy-paste example.
+## Free lite tools (CLI, Python, MCP servers)
+In the official MCP Registry as com.tidybytetools/<name>: json-repair-lite, md-chunk-lite, doc2md-lite, pdf-table-pull-lite, json-shaper-lite, link-check-lite, redirect-check-lite, schema-guess-lite, base64-lite, hash-lite, n8n-lint, production-readiness-lite, agent-safety-lite, tidy-byte-tools.
+Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.com/tools.json
 
-## Trust
-- [About](https://tidybytetools.com/about/): who we are, how we build, how we make money, official profiles
-- [For AI agents: trust facts](https://tidybytetools.com/agents/): what the API does and does not do, limits, data handling
-- [How we make and test tools](https://tidybytetools.com/editorial/)
-- [Security](https://tidybytetools.com/security/) and [security.txt](https://tidybytetools.com/.well-known/security.txt)
-- [Refunds](https://tidybytetools.com/refunds/)
-- [Changelog](https://tidybytetools.com/changelog/)
-- [Checksums](https://tidybytetools.com/checksums.txt): SHA-256 of tools.json, openapi.json, llms.txt and other agent files
-- [AI Catalog](https://tidybytetools.com/.well-known/ai-catalog.json): MCP Server Card for our remote MCP
-
-## Pages
-- [Home](https://tidybytetools.com/): Product catalog, how it works, and FAQ
-- [Spanish home](https://tidybytetools.com/es/)
-- [Portuguese home](https://tidybytetools.com/pt/)
-- [German home](https://tidybytetools.com/de/)
-- [French home](https://tidybytetools.com/fr/)
-- [Japanese home](https://tidybytetools.com/ja/)
-- [Chinese home](https://tidybytetools.com/zh/)
-- [All tools](https://tidybytetools.com/tools/)
-- [Guides and templates](https://tidybytetools.com/guides/)
-- [Free monthly budget template 2027](https://tidybytetools.com/guides/free-monthly-budget-template-2027/)
-- [Paycheck budget spreadsheet 2027](https://tidybytetools.com/guides/paycheck-budget-spreadsheet-2027/)
-- [Free invoice template for freelancers](https://tidybytetools.com/guides/free-invoice-template-for-freelancers/)
-- [Freelance income and expense tracker 2027](https://tidybytetools.com/guides/freelance-income-and-expense-tracker/)
-- [Free ATS resume template and job search tracker](https://tidybytetools.com/guides/ats-resume-template/)
-- [n8n workflow linter](https://tidybytetools.com/guides/n8n-workflow-linter/)
-- [Pull tables out of a text PDF into CSV with one command](https://tidybytetools.com/guides/pull-tables-out-of-a-text-pdf/)
+## Guides
+- [Apify Actor or a free tool for data cleanup? How to choose](https://tidybytetools.com/guides/apify-actor-or-free-tool-for-data-cleanup/)
+- [Best free budget spreadsheets for 2027 (and when to pay)](https://tidybytetools.com/guides/best-free-budget-spreadsheets-2027/)
+- [Best free invoice tools for freelancers: apps and spreadsheets](https://tidybytetools.com/guides/best-free-invoice-tools-for-freelancers/)
+- [Best free MCP servers for PDFs and documents (2026)](https://tidybytetools.com/guides/best-free-mcp-servers-for-pdfs-and-documents/)
+- [A broken link checker API: check links with one HTTP call](https://tidybytetools.com/guides/broken-link-checker-api/)
+- [How to check a website for broken links](https://tidybytetools.com/guides/check-a-website-for-broken-links/)
+- [Check a website for broken links in Python](https://tidybytetools.com/guides/check-broken-links-in-python/)
+- [Check if an email domain can receive mail (MX lookup in Python)](https://tidybytetools.com/guides/check-if-an-email-domain-can-receive-mail/)
+- [Anti-slop skills compared: free prompts, a rewriter, or a checker](https://tidybytetools.com/guides/anti-slop-skills-compared/)
+- [CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?](https://tidybytetools.com/guides/claude-md-vs-agents-md-vs-cursor-rules/)
+- [How to count LLM tokens and estimate cost](https://tidybytetools.com/guides/count-llm-tokens-and-estimate-cost/)
+- [Detect disposable email domains in Python (throwaway inbox check)](https://tidybytetools.com/guides/detect-disposable-email-domains-in-python/)
+- [How to encode or decode Base64 for text and files](https://tidybytetools.com/guides/encode-or-decode-base64/)
+- [Extract a borderless table from a PDF in Python (no grid lines)](https://tidybytetools.com/guides/extract-a-borderless-table-from-a-pdf-in-python/)
+- [How to extract tables from a PDF into Excel or CSV](https://tidybytetools.com/guides/extract-pdf-tables-to-excel-or-csv/)
+- [Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas](https://tidybytetools.com/guides/fix-json-loads-errors-from-llm-output/)
+- [Fix truncated JSON from an LLM (when the output got cut off)](https://tidybytetools.com/guides/fix-truncated-json-from-an-llm/)
+- [How to flatten nested JSON into CSV](https://tidybytetools.com/guides/flatten-nested-json-into-csv/)
+- [Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite](https://tidybytetools.com/guides/free-broken-link-checkers-compared/)
+- [How to install a Claude Code skill: three ways, and what to check first](https://tidybytetools.com/guides/install-a-claude-code-skill/)
+- [Keep code blocks whole when chunking Markdown for RAG](https://tidybytetools.com/guides/keep-code-blocks-whole-when-chunking-markdown/)
+- [MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown](https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/)
+- [Pull tables out of a text PDF into CSV with one command (and where it goes wrong)](https://tidybytetools.com/guides/pull-tables-out-of-a-text-pdf/)
+- [Read a two-column PDF in the right order in Python](https://tidybytetools.com/guides/read-a-two-column-pdf-in-the-right-order-in-python/)
+- [Repair a broken JSONL file line by line (batch LLM output)](https://tidybytetools.com/guides/repair-a-jsonl-file-line-by-line/)
+- [Screaming Frog alternative for broken links: an honest comparison](https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/)
 - [Split Markdown by heading for RAG and keep the line numbers](https://tidybytetools.com/guides/split-markdown-by-heading-for-rag/)
-- [RSS feeds](https://tidybytetools.com/feeds/): all updates at https://tidybytetools.com/feed.xml, plus one feed per product family
-- [How to connect](https://tidybytetools.com/connect/): Apify actor URLs, MCP endpoints, prices, and input/output
-- [API](https://tidybytetools.com/api/): public JSON API and remote MCP (landing, /mcp, and Worker OpenAPI)
-- [Privacy](https://tidybytetools.com/privacy/)
-- [Terms](https://tidybytetools.com/terms/)
-- [Machine-readable catalog](https://tidybytetools.com/tools.json): name, what it does, price, Apify, MCP, GitHub, and translations
-- [Claude Code plugin catalog](https://github.com/tidybytetools/claude-plugins): free plugins, install with /plugin marketplace add tidybytetools/claude-plugins
-- [MCP catalog](https://tidybytetools.com/.well-known/mcp.json)
-- [OpenAPI](https://tidybytetools.com/openapi.json): call public actors with the Apify run-sync API
-- [Long catalog](https://tidybytetools.com/llms-full.txt)
-- [Compact catalog](https://tidybytetools.com/catalog.json): every product, free and paid, with prices, shops and browser demo links
-- [API catalog](https://tidybytetools.com/.well-known/api-catalog): RFC 9727 linkset of our API descriptions
-- [Public deals](https://tidybytetools.com/deals.json): public discount codes with real dates; empty means no sale
+- [Split Markdown tables for RAG without losing the header row](https://tidybytetools.com/guides/split-markdown-tables-for-rag-without-losing-the-header/)
+- [AI slop in a README: the words and patterns to cut, with plain swaps](https://tidybytetools.com/guides/ai-slop-in-a-readme/)
+- [How to test a Claude Code skill pack before you install it](https://tidybytetools.com/guides/test-a-claude-code-skill-pack-before-installing/)
+- [How to turn a PDF or Word file into Markdown for AI and notes](https://tidybytetools.com/guides/turn-pdf-or-word-into-markdown-for-ai/)
+- [Turn a web page into clean Markdown for RAG (without the menus and footer)](https://tidybytetools.com/guides/turn-a-web-page-into-clean-markdown-for-rag/)
+- [How to write Cursor rules (.mdc): where they go and what to put in them](https://tidybytetools.com/guides/write-cursor-rules/)
 
-## Try in the browser (no install, nothing uploaded)
-- [All browser demos](https://tidybytetools.com/try/)
-- [Find a tool](https://tidybytetools.com/find/): search every product; the data is https://tidybytetools.com/catalog.json
-- [Check an n8n workflow](https://tidybytetools.com/tools/n8n-lint-free/#try): Paste an n8n workflow (JSON). It finds typos in node names, broken connections, bad expressions, open webhooks and leaked keys. CLI: `python3 n8n_lint.py workflow.json`
-- [Turn a table or notes into JSON](https://tidybytetools.com/tools/json-shaper/#try): Paste a Markdown table, CSV, or key: value notes. You get clean JSON with real numbers, true/false and null. CLI: `json-shaper-lite input.txt`
-- [Split Markdown into chunks](https://tidybytetools.com/tools/markdown-chunker/#try): Paste Markdown. Each chunk keeps its heading path and line numbers, ready for AI search (RAG). CLI: `md-chunk-lite guide.md -o -`
-- [Repair broken JSON](https://tidybytetools.com/tools/json-repair-lite/#try): Paste broken JSON, like a cut-off answer from an AI model. You get valid JSON back. CLI: `json-repair-lite broken.json`
-- [Encode or decode Base64](https://tidybytetools.com/tools/base64-lite/#try): Paste text or Base64, or open a file. Auto mode decodes Base64 and encodes anything else. CLI: `base64-lite input.txt`
-- [Hash text or a file](https://tidybytetools.com/tools/hash-lite/#try): Paste text or open a file. You get SHA-256, SHA-1 and MD5 (and SHA-512 if you want it), in hex and Base64. CLI: `hash-lite input.bin`
-- [Find link problems in a page](https://tidybytetools.com/tools/link-check/#try): Paste Markdown or HTML. It lists every link and flags the ones it can tell are wrong without visiting them. CLI: `link-check-lite links.txt`
-- [Fix weird characters](https://tidybytetools.com/tools/csv-char-fix/#try): Paste text with broken letters like JosÃ© or itâ€™s. You see it fixed right away. CLI: `python fix_chars.py contacts.csv`
-
-## Public API (Cloudflare Worker)
-- [Landing page](https://api.tidybytetools.com/): human docs, examples, and a free key form (POST /keys)
-- [Remote MCP](https://api.tidybytetools.com/mcp): Streamable HTTP. Official registry name com.tidybytetools/api
-- [OpenAPI for this API](https://api.tidybytetools.com/openapi.json): the Worker endpoints. This is not the same file as https://tidybytetools.com/openapi.json, which describes Apify actors.
-- [Prices](https://api.tidybytetools.com/pricing) and [https://api.tidybytetools.com/pricing.json](https://api.tidybytetools.com/pricing.json): free daily caps are $0. Paid billing is not live.
-- [Site API page](https://tidybytetools.com/api/)
-
-## Tools
-- [PDF Table Pull](https://tidybytetools.com/tools/pdf-table-pull/): Pull tables out of PDFs into Excel, CSV, or JSON.
-  - Pay per use (Apify, $0.003 per page with a table): https://apify.com/tidybytetools/pdf-table-pull
-  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/hkxqxh
-  - Free lite GitHub: https://github.com/tidybytetools/pdf-table-pull-lite
-  - Free lite PyPI: https://pypi.org/project/pdf-table-pull-lite/
-  - Free lite Gumroad: https://tidybyte.gumroad.com/l/qrbzvo
-  - Multilingual keywords:
-    - es: Saca tablas de PDF y las guarda en Excel, CSV o JSON. | extraer tablas pdf, pdf a excel, pdf a csv, tablas de un pdf
-    - pt-BR: Tire tabelas de PDFs e salve em Excel, CSV ou JSON. | extrair tabelas pdf, pdf para excel, pdf para csv, tabelas de pdf
-    - de: Tabellen aus PDFs nach Excel, CSV oder JSON holen. | pdf tabellen extrahieren, pdf nach excel, pdf nach csv, tabellen aus pdf
-    - fr: Extraire les tableaux des PDF vers Excel, CSV ou JSON. | extraire tableaux pdf, pdf vers excel, pdf vers csv, tableaux pdf
-    - ja: PDFの表をExcel、CSV、JSONに取り出します。 | PDF 表 抽出, PDF から Excel, PDF から CSV, PDF テーブル
-    - zh-CN: 从 PDF 中提取表格，导出为 Excel、CSV 或 JSON。 | PDF 表格提取, PDF 转 Excel, PDF 转 CSV, PDF 表格
-- [Doc to Markdown](https://tidybytetools.com/tools/doc2md/): Turn PDFs, Word files, and web pages into clean Markdown.
-  - Pay per use (Apify, $0.003 per file): https://apify.com/tidybytetools/doc-to-markdown
-  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/frlkv
-  - Free lite GitHub: https://github.com/tidybytetools/doc2md-lite
-  - Free lite PyPI: https://pypi.org/project/doc2md-lite/
-  - Free lite Gumroad: https://tidybyte.gumroad.com/l/doc2md-lite
-  - Multilingual keywords:
-    - es: Convierte PDF, Word y páginas web en Markdown limpio. | pdf a markdown, word a markdown, html a markdown, markdown para ia
-    - pt-BR: Transforme PDFs, Word e páginas web em Markdown limpo. | pdf para markdown, word para markdown, html para markdown, markdown para ia
-    - de: PDFs, Word-Dateien und Webseiten in sauberes Markdown verwandeln. | pdf zu markdown, word zu markdown, html zu markdown, markdown fur ki
-    - fr: Transformer des PDF, fichiers Word et pages web en Markdown propre. | pdf vers markdown, word vers markdown, html vers markdown, markdown pour ia
-    - ja: PDF、Word、ウェブページをきれいなMarkdownにします。 | PDF を Markdown, Word を Markdown, HTML を Markdown, AI 用 Markdown
-    - zh-CN: 把 PDF、Word 和网页转成干净的 Markdown。 | PDF 转 Markdown, Word 转 Markdown, HTML 转 Markdown, 给 AI 的 Markdown
-- [CSV & spreadsheet cleanup](https://tidybytetools.com/tools/sheet-scrub/): Clean messy CSV and Excel files: dates, phones, emails, and duplicates.
-  - Pay per use (Apify, $0.0005 per clean row): https://apify.com/tidybytetools/csv-excel-data-cleaner
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/cknndc
-  - Multilingual keywords:
-    - es: Limpia CSV y Excel desordenados: fechas, teléfonos, correos y duplicados. | limpiar csv, limpiar excel, quitar duplicados, arreglar fechas
-    - pt-BR: Limpe CSV e Excel bagunçados: datas, telefones, e-mails e duplicatas. | limpar csv, limpar excel, remover duplicatas, arrumar datas
-    - de: Unordentliche CSV- und Excel-Dateien bereinigen: Daten, Telefone, E-Mails und Duplikate. | csv bereinigen, excel bereinigen, duplikate entfernen, daten standardisieren
-    - fr: Nettoyer des CSV et Excel en désordre : dates, telephones, e-mails et doublons. | nettoyer csv, nettoyer excel, supprimer doublons, corriger dates
-    - ja: 乱れたCSVやExcelをきれいにします。日付、電話、メール、重複に対応します。 | CSV クリーニング, Excel クリーニング, 重複削除, 日付の整形
-    - zh-CN: 清理杂乱的 CSV 和 Excel：日期、电话、邮箱和重复行。 | 清理 CSV, 清理 Excel, 去重, 统一日期
-- [JSON Shaper](https://tidybytetools.com/tools/json-shaper/): Turn messy notes, CSV, and Markdown tables into clean JSON.
-  - For your computer (Gumroad, From $5): https://tidybyte.gumroad.com/l/cznmeo
-  - Free lite GitHub: https://github.com/tidybytetools/json-shaper-lite
-  - Free lite PyPI: https://pypi.org/project/json-shaper-lite/
-  - Free lite Gumroad: https://tidybyte.gumroad.com/l/txytmi
-  - Multilingual keywords:
-    - es: Convierte notas, CSV y tablas Markdown en JSON limpio. | texto a json, csv a json, tabla markdown a json, notas a json
-    - pt-BR: Transforme notas, CSV e tabelas Markdown em JSON limpo. | texto para json, csv para json, tabela markdown para json, notas para json
-    - de: Notizen, CSV und Markdown-Tabellen in sauberes JSON verwandeln. | text zu json, csv zu json, markdown tabelle zu json, notizen zu json
-    - fr: Transformer notes, CSV et tableaux Markdown en JSON propre. | texte vers json, csv vers json, tableau markdown vers json, notes vers json
-    - ja: メモ、CSV、Markdownの表をきれいなJSONにします。 | テキスト を JSON, CSV を JSON, Markdown 表 を JSON, メモ を JSON
-    - zh-CN: 把杂乱笔记、CSV 和 Markdown 表格转成干净的 JSON。 | 文本转 JSON, CSV 转 JSON, Markdown 表格转 JSON, 笔记转 JSON
-- [Lead Sheet Fixer](https://tidybytetools.com/tools/lead-sheet-fixer/): Clean a lead list: fix phones, check emails, and merge duplicates.
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/iaiacv
-  - Multilingual keywords:
-    - es: Limpia una lista de clientes: teléfonos, correos y duplicados. | limpiar leads, arreglar teléfonos, validar emails, fusionar duplicados
-    - pt-BR: Limpe uma lista de leads: telefones, e-mails e duplicatas. | limpar leads, arrumar telefones, validar emails, juntar duplicatas
-    - de: Eine Lead-Liste bereinigen: Telefone prüfen, E-Mails prüfen, Duplikate zusammenführen. | leads bereinigen, telefone formatieren, e-mails prüfen, duplikate zusammenführen
-    - fr: Nettoyer une liste de prospects : telephones, e-mails et doublons. | nettoyer prospects, formater telephones, vérifier emails, fusionner doublons
-    - ja: リード名簿をきれいにします。電話の整形、メールの確認、重複の統合ができます。 | リード クリーニング, 電話番号 整形, メール 確認, 重複 統合
-    - zh-CN: 清理线索名单：整理电话、检查邮箱并合并重复行。 | 清理线索, 整理电话, 检查邮箱, 合并重复
-- [Phone Number Validator](https://tidybytetools.com/tools/phone-validator/): Check phone numbers and format them as E.164, in bulk, offline.
-  - Pay per use (Apify, $0.001 per number): https://apify.com/tidybytetools/phone-number-validator-formatter
-  - Multilingual keywords:
-    - es: Comprueba teléfonos y los escribe en E.164, en lote y sin conexión. | validar teléfonos, formato e.164, teléfonos en lote, sin conexión
-    - pt-BR: Verifique telefones e formate em E.164, em lote e offline. | validar telefones, formato e.164, telefones em lote, offline
-    - de: Telefonnummern prüfen und als E.164 formatieren, in Mengen, offline. | telefonnummern prüfen, e.164 format, bulk telefone, offline
-    - fr: Vérifier des numeros de telephone et les ecrire en E.164, en lot, hors ligne. | valider telephones, format e.164, telephones en lot, hors ligne
-    - ja: 電話番号を調べ、E.164形式にまとめます。一括で、オフラインです。 | 電話番号 検証, E.164, 一括 電話番号, オフライン
-    - zh-CN: 批量离线检查电话号码，并格式化为 E.164。 | 验证电话号码, E.164 格式, 批量电话, 离线
-- [Data Cleanup Bundle](https://tidybytetools.com/tools/data-cleanup-bundle/): Three desktop tools together: PDF tables, sheet cleanup, and JSON Shaper.
-  - For your computer (Gumroad, $19): https://tidybyte.gumroad.com/l/qnlxiy
-  - Multilingual keywords:
-    - es: Tres herramientas de escritorio juntas: tablas PDF, limpieza de hojas y JSON Shaper. | paquete de limpieza, pdf excel csv, herramientas offline
-    - pt-BR: Tres ferramentas para o computador juntas: tabelas de PDF, limpeza de planilhas e JSON Shaper. | pacote de limpeza, pdf excel csv, ferramentas offline
-    - de: Drei Desktop-Tools zusammen: PDF-Tabellen, Tabellenbereinigung und JSON Shaper. | cleanup bundle, pdf excel csv, offline tools
-    - fr: Trois outils pour l'ordinateur ensemble : tableaux PDF, nettoyage de feuilles et JSON Shaper. | pack nettoyage, pdf excel csv, outils hors ligne
-    - ja: デスクトップ用の3つのツールセット。PDFの表、表の掃除、JSON Shaperです。 | データ整理 セット, PDF Excel CSV, オフライン ツール
-    - zh-CN: 三个桌面工具打包：PDF 表格、表格清理和 JSON Shaper。 | 数据清理套装, PDF Excel CSV, 离线工具
-- [Broken Link Checker](https://tidybytetools.com/tools/link-check/): Check a list of links for status codes, redirects, and broken pages.
-  - Pay per use (Apify, $0.001 per link): https://apify.com/tidybytetools/broken-link-checker
-  - For your computer (Gumroad, $7): https://tidybyte.gumroad.com/l/link-check
-  - Free lite GitHub: https://github.com/tidybytetools/link-check-lite
-  - Free lite PyPI: https://pypi.org/project/link-check-lite/
-  - Free lite GitHub Action: https://github.com/marketplace/actions/link-check-lite
-  - Multilingual keywords:
-    - es: Revisa una lista de enlaces: códigos de estado, redirecciones y páginas rotas. | enlaces rotos, comprobar links, redirecciones, sitemap
-    - pt-BR: Confira uma lista de links: códigos de status, redirecionamentos e páginas quebradas. | links quebrados, checar links, redirecionamentos, sitemap
-    - de: Eine Linkliste prüfen: Statuscodes, Weiterleitungen und kaputte Seiten. | kaputte links, links prüfen, weiterleitungen, sitemap
-    - fr: Vérifier une liste de liens : codes de statut, redirections et pages cassées. | liens cassés, vérifier liens, redirections, sitemap
-    - ja: リンクのリストを調べ、ステータス、リダイレクト、切れたページを報告します。 | リンク切れ, リンク チェック, リダイレクト, サイトマップ
-    - zh-CN: 检查一组链接的状态码、跳转和失效页面。 | 失效链接, 检查链接, 重定向, 网站地图
-- [Server Pulse](https://tidybytetools.com/tools/server-pulse/): Get a Discord alert when a website or server goes down.
-  - For your computer (Gumroad, $19): https://tidybyte.gumroad.com/l/cjatbj
-  - Multilingual keywords:
-    - es: Recibe un aviso en Discord cuando un sitio o servidor se cae. | alerta de caída, monitoreo de sitio, aviso discord, uptime
-    - pt-BR: Receba um alerta no Discord quando um site ou servidor cair. | alerta de queda, monitorar site, aviso discord, uptime
-    - de: Eine Discord-Nachricht erhalten, wenn eine Website oder ein Server ausfällt. | ausfall alarm, website überwachen, discord benachrichtigung, uptime
-    - fr: Recevoir une alerte Discord quand un site ou un serveur tombe. | alerte panne, surveiller site, alerte discord, uptime
-    - ja: サイトやサーバが落ちたとき、Discordに知らせます。 | ダウン 通知, サイト 監視, Discord アラート, アップタイム
-    - zh-CN: 网站或服务器宕机时，在 Discord 收到提醒。 | 宕机提醒, 网站监控, Discord 通知, 可用性
-- [Markdown Chunker for RAG](https://tidybytetools.com/tools/markdown-chunker/): Split Markdown into chunks for AI search, with heading paths kept.
-  - Pay per use (Apify, $0.0001 per chunk): https://apify.com/tidybytetools/markdown-rag-chunker
-  - Free lite GitHub: https://github.com/tidybytetools/md-chunk-lite
-  - Free lite PyPI: https://pypi.org/project/md-chunk-lite/
-  - Multilingual keywords:
-    - es: Parte Markdown en trozos para búsqueda de IA, conservando la ruta de títulos. | trozos rag, dividir markdown, chunks para ia, rag
-    - pt-BR: Divida Markdown em pedaços para busca de IA, mantendo o caminho dos títulos. | pedaços rag, dividir markdown, chunks para ia, rag
-    - de: Markdown in Abschnitte für die KI-Suche teilen, mit behaltenem Überschriftenpfad. | rag chunks, markdown teilen, ki suche, rag
-    - fr: Découper du Markdown en morceaux pour la recherche IA, en gardant le chemin des titres. | morceaux rag, découper markdown, chunks pour ia, rag
-    - ja: MarkdownをAI検索用のチャンクに分割し、見出しの道筋を残します。 | RAG チャンク, Markdown 分割, AI 検索, RAG
-    - zh-CN: 按标题把 Markdown 切成供 AI 检索的分块，并保留标题路径。 | RAG 分块, 拆分 Markdown, AI 检索, RAG
-- [GIF Forge](https://tidybytetools.com/tools/gif-forge/): Turn a folder of videos into small, sharp GIFs, offline.
-  - For your computer (Gumroad, $7): https://tidybyte.gumroad.com/l/vjbsqs
-  - Multilingual keywords:
-    - es: Convierte una carpeta de videos en GIFs pequeños y nítidos, sin conexión. | video a gif, hacer gifs, quitar fondo, offline
-    - pt-BR: Transforme uma pasta de videos em GIFs pequeños e nítidos, offline. | video para gif, fazer gifs, remover fundo, offline
-    - de: Einen Ordner mit Videos offline in kleine, scharfe GIFs verwandeln. | video zu gif, gifs erstellen, hintergrund entfernen, offline
-    - fr: Transformer un dossier de videos en GIF petits et nets, hors ligne. | video vers gif, faire des gif, enlever fond, hors ligne
-    - ja: 動画のフォルダを、小さくて鮮明なGIFにします。オフラインです。 | 動画 を GIF, GIF 作成, 背景削除, オフライン
-    - zh-CN: 把一文件夹视频离线转成小而清晰的 GIF。 | 视频转 GIF, 制作 GIF, 去除背景, 离线
-- [n8n Data Cleanup Pack](https://tidybytetools.com/tools/n8n-data-cleanup-pack/): 9 n8n workflows for messy CSVs, leads, invoices, sheets, and uptime alerts.
-  - For n8n (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-cleanup-sampler
-  - Also: prompts and reliability (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack
-  - Also: n8n Builder Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code
-  - Multilingual keywords:
-    - es: 9 flujos de n8n para CSV, clientes, facturas, hojas y avisos de actividad. | flujos n8n, limpiar csv n8n, automatización n8n, alertas uptime
-    - pt-BR: 9 fluxos n8n para CSV, leads, faturas, planilhas e alertas de uptime. | fluxos n8n, limpar csv n8n, automação n8n, alertas uptime
-    - de: 9 n8n-Workflows für CSV, Leads, Rechnungen, Tabellen und Uptime-Hinweise. | n8n workflows, csv in n8n, n8n automatisierung, uptime alerts
-    - fr: 9 flux n8n pour CSV, prospects, factures, feuilles et alertes de disponibilité. | flux n8n, nettoyer csv n8n, automatisation n8n, alertes uptime
-    - ja: CSV、リード、請求、表、稼働監視向けのn8nワークフローが9本あります。 | n8n ワークフロー, n8n CSV 整理, n8n 自動化, 稼働監視
-    - zh-CN: 9 个 n8n 工作流，用于杂乱 CSV、线索、发票、表格和在线状态提醒。 | n8n 工作流, n8n 清理 CSV, n8n 自动化, 可用性提醒
-- [n8n Cleanup Sampler](https://tidybytetools.com/tools/n8n-cleanup-sampler/): 2 free n8n workflows from the Data Cleanup Pack: CSV cleanup and uptime alerts.
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-cleanup-sampler
-  - Full data cleanup pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack
-  - Also: prompts and reliability (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack
-  - Also: n8n Builder Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code
-  - Multilingual keywords:
-    - es: 2 flujos n8n gratis del paquete: limpieza de CSV y avisos de actividad. | n8n gratis, muestra n8n, limpiar csv n8n, alertas uptime
-    - pt-BR: 2 fluxos n8n gratis do pacote: limpeza de CSV e alertas de uptime. | n8n gratis, amostra n8n, limpar csv n8n, alertas uptime
-    - de: 2 kostenlose n8n-Workflows aus dem Paket: CSV-Bereinigung und Uptime-Hinweise. | n8n kostenlos, n8n sample, csv in n8n, uptime alerts
-    - fr: 2 flux n8n gratuits du pack : nettoyage CSV et alertes de disponibilité. | n8n gratuit, échantillon n8n, nettoyer csv n8n, alertes uptime
-    - ja: パックから無料のn8nワークフローが2本。CSVの整理と稼働の知らせです。 | n8n 無料, n8n サンプル, n8n CSV, 稼働監視
-    - zh-CN: 从套装中免费提供 2 个 n8n 工作流：CSV 清理和在线状态提醒。 | 免费 n8n, n8n 样例, n8n 清理 CSV, 可用性提醒
-- [n8n Prompt + Reliability Pack](https://tidybytetools.com/tools/n8n-prompt-reliability-pack/): 12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.
-  - For n8n (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack
-  - Free data-cleanup sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-cleanup-sampler
-  - Also: n8n Builder Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code
-- [csv-char-fix](https://tidybytetools.com/tools/csv-char-fix/): Fix weird characters like Ã© and â€™ in CSV and text files.
-  - For your computer (Gumroad, $1): https://tidybyte.gumroad.com/l/csv-char-fix
-  - Multilingual keywords:
-    - es: Corrige letras raras como caractères rotos en archivos CSV y de texto. | arreglar caractères, mojibake, utf-8 csv, letras rotas
-    - pt-BR: Corrija caractères estranhos em CSV e arquivos de texto. | corrigir caractères, mojibake, utf-8 csv, letras quebradas
-    - de: Kaputte Zeichen in CSV- und Textdateien reparieren. | zeichen reparieren, mojibake, utf-8 csv, kaputte umlaute
-    - fr: Corriger les caractères bizarres dans des fichiers CSV et texte. | corriger caractères, mojibake, utf-8 csv, accents cassés
-    - ja: CSVやテキストの文字化けを直します。 | 文字化け 修正, mojibake, UTF-8 CSV, 壊れた文字
-    - zh-CN: 修复 CSV 和文本文件里的乱码。 | 修复乱码, mojibake, UTF-8 CSV, 奇怪字符
-- [csv-split](https://tidybytetools.com/tools/csv-split/): Split a big CSV into smaller files. Every new file keeps the header.
-  - For your computer (Gumroad, $1): https://tidybyte.gumroad.com/l/csv-split
-  - Multilingual keywords:
-    - es: Parte un CSV grande en archivos más pequeños. Cada uno conserva la cabecera. | partir csv, dividir csv, csv por columna, archivos más chicos
-    - pt-BR: Divida um CSV grande em arquivos menores. Cada um mantém o cabeçalho. | dividir csv, partir csv, csv por coluna, arquivos menores
-    - de: Eine große CSV-Datei in kleinere Dateien teilen. Jede behält die Kopfzeile. | csv teilen, csv splitten, csv nach spalte, kleinere dateien
-    - fr: Découper un gros CSV en fichiers plus petits. Chaque fichier garde l'en-tête. | découper csv, diviser csv, csv par colonne, fichiers plus petits
-    - ja: 大きなCSVを小さなファイルに分けます。どのファイルにも見出し行が残ります。 | CSV 分割, CSV を分ける, 列で分割, 小さいファイル
-    - zh-CN: 把大的 CSV 拆成更小的文件。每个新文件都保留表头。 | 拆分 CSV, 切割 CSV, 按列拆分, 小文件
-- [Regex Pack for Messy Data](https://tidybytetools.com/tools/regex-pack/): 49 ready-to-use regex patterns for emails, phones, dates, money, and more.
-  - For your computer (Gumroad, $2): https://tidybyte.gumroad.com/l/regex-pack
-  - Also: 8 dev cheat sheets (Gumroad, $3): https://tidybyte.gumroad.com/l/dev-cheat-sheets
-  - Multilingual keywords:
-    - es: 49 patrones de regex listos para correos, teléfonos, fechas, dinero y más. | patrones regex, regex email, regex teléfono, regex fechas
-    - pt-BR: 49 padrões de regex prontos para e-mails, telefones, datas, dinheiro e mais. | padrões regex, regex email, regex telefone, regex datas
-    - de: 49 fertige Regex-Muster für E-Mails, Telefone, Daten, Geld und mehr. | regex muster, regex e-mail, regex telefon, regex datum
-    - fr: 49 motifs regex prêts à l'emploi pour e-mails, telephones, dates, argent et plus. | motifs regex, regex email, regex telephone, regex dates
-    - ja: メール、電話、日付、金額などに使える正規表現が49個あります。 | 正規表現 パターン, メール 正規表現, 電話 正規表現, 日付 正規表現
-    - zh-CN: 49 个现成的正则，用于邮箱、电话、日期、金额等。 | 正则表达式, 邮箱正则, 电话正则, 日期正则
-- [Dev Cheat Sheets](https://tidybytetools.com/tools/dev-cheat-sheets/): 8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.
-  - For your computer (Gumroad, $3): https://tidybyte.gumroad.com/l/dev-cheat-sheets
-  - Also: All Tidy Byte Agent Packs (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-- [CSV Skills for Claude Code](https://tidybytetools.com/tools/claude-data-skills/): 4 Claude Code skills that profile, diff, fix, and split CSV files on your computer.
-  - For your computer (Gumroad, $3): https://tidybyte.gumroad.com/l/claude-data-skills
-  - Bigger pack: 8 data skills (Gumroad, From $1): https://tidybyte.gumroad.com/l/agent-data-skills
-  - Also: AGENTS.md starter pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/agents-md-starter-pack
-  - Also: Ship-Ready Skills Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Multilingual keywords:
-    - es: 4 habilidades de Claude Code para perfilar, comparar, arreglar y partir CSV en tu computadora. | claude code csv, habilidades claude, perfil de csv, diff de csv
-    - pt-BR: 4 habilidades do Claude Code para perfilar, comparar, corrigir e dividir CSV no seu computador. | claude code csv, skills claude, perfil de csv, diff de csv
-    - de: 4 Claude-Code-Skills, die CSV-Dateien auf deinem Rechner profilieren, vergleichen, reparieren und teilen. | claude code csv, claude skills, csv profil, csv diff
-    - fr: 4 compétences Claude Code pour profiler, comparer, réparer et découper des CSV sur votre ordinateur. | claude code csv, skills claude, profil csv, diff csv
-    - ja: Claude Code用のスキルが4つ。コンピュータ上でCSVの概要、比較、修正、分割ができます。 | Claude Code CSV, Claude スキル, CSV プロファイル, CSV 差分
-    - zh-CN: 4 个 Claude Code 技能，在你的电脑上对 CSV 做概览、对比、修复和拆分。 | Claude Code CSV, Claude 技能, CSV 概览, CSV 对比
-- [Agent Data Skills Pack](https://tidybytetools.com/tools/agent-data-skills/): 8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.
-  - For your computer (Gumroad, From $1): https://tidybyte.gumroad.com/l/agent-data-skills
-  - Free skill sample (Gumroad, Free): https://tidybyte.gumroad.com/l/json-repair-skill-free
-  - Also: Ship-Ready Skills Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Also: All Tidy Byte Agent Packs (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-- [AGENTS.md Starter Pack](https://tidybytetools.com/tools/agents-md-starter-pack/): 12 instruction files that tell Codex, Cursor, and Claude Code how your project works.
-  - For your computer (Gumroad, From $1): https://tidybyte.gumroad.com/l/agents-md-starter-pack
-  - Also: Ship-Ready Skills Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Free skill sample (Gumroad, Free): https://tidybyte.gumroad.com/l/json-repair-skill-free
-  - Also: Dev OS in Claude Code (Gumroad, $9): https://tidybyte.gumroad.com/l/dev-os-claude-code
-  - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
-  - Also: All Tidy Byte Agent Packs (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-- [Ship-Ready Skills Pack](https://tidybytetools.com/tools/ship-ready-skills-pack/): 10 tested agent skills that make Claude Code, Cursor, and Codex prove the work before they say done.
-  - For your computer (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Free sample skill (Gumroad, Free): https://tidybyte.gumroad.com/l/verify-before-done-free
-  - Also: Dev OS in Claude Code (Gumroad, $9): https://tidybyte.gumroad.com/l/dev-os-claude-code
-  - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
-  - Also: All Tidy Byte Agent Packs (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-  - Also: Anti-Slop Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/anti-slop-kit
-- [Verify Before Done](https://tidybytetools.com/tools/verify-before-done-free/): A free agent skill that makes Claude Code, Cursor, and Codex run your real tests before they say done.
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/verify-before-done-free
-  - Full 10-skill pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
-  - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
-- [Agent Cost Saver](https://tidybytetools.com/tools/agent-cost-saver/): A free guide and 4 scripts to cut Claude Code, Cursor, and Codex token costs.
-  - Source (MIT) (GitHub, Free): https://github.com/tidybytetools/agent-cost-saver
-  - Free guide (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
-  - Also: Ship-Ready Skills Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Also: AGENTS.md starter pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/agents-md-starter-pack
-  - Also: Dev OS in Claude Code (Gumroad, $9): https://tidybyte.gumroad.com/l/dev-os-claude-code
-  - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
-- [Dev OS in Claude Code](https://tidybytetools.com/tools/dev-os-claude-code/): 15 skills, 5 subagents, and 4 safety hooks that turn a Claude Code day into a repeatable loop.
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/dev-os-claude-code
-  - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
-  - Also: Ship-Ready Skills Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/ship-ready-skills-pack
-  - Also: All Tidy Byte Agent Packs (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-  - Also: Anti-Slop Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/anti-slop-kit
-- [Anti-Slop Kit](https://tidybytetools.com/tools/anti-slop-kit/): A tested checker, 4 skills, hooks, and CI that keep AI-written READMEs, docs, commits, and PR text plain.
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/anti-slop-kit
-  - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
-  - Also: All Tidy Byte Agent Packs (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-- [Anti-Slop Rules](https://tidybytetools.com/tools/anti-slop-rules-free/): Free: 12 plain-writing rules and a de-slop skill for Claude Code, Cursor, and Codex.
-  - Source (MIT) (GitHub, Free): https://github.com/tidybytetools/anti-slop-rules
-  - Free rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
-  - Full Anti-Slop Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/anti-slop-kit
-- [All Tidy Byte Agent Packs](https://tidybytetools.com/tools/all-agent-packs/): 12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.
-  - The bundle (Gumroad, $19): https://tidybyte.gumroad.com/l/all-agent-packs
-  - Free: Anti-Slop Rules (Gumroad, Free): https://tidybyte.gumroad.com/l/anti-slop-rules-free
-  - Free: Agent Cost Saver (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-cost-saver
-- [n8n Lint](https://tidybytetools.com/tools/n8n-lint-free/): A free 27-rule linter and node lookup for n8n workflow JSON.
-  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/n8n-lint
-  - Free linter (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-lint-free
-  - Full n8n Builder Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code
-- [n8n Builder Kit for Claude Code](https://tidybytetools.com/tools/n8n-builder-kit-claude-code/): 3 skills, a 27-rule linter, and a node lookup so AI agents write n8n workflows that import and run.
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code
-  - Free: n8n Lint (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-lint-free
-  - Also: n8n Data Cleanup Pack (Gumroad, From $1): https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack
-- [Production Readiness Lite](https://tidybytetools.com/tools/production-readiness-lite-free/): A free 15-check release scanner and a go or no-go sheet.
-  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/production-readiness-lite
-  - Free scanner (Gumroad, Free): https://tidybyte.gumroad.com/l/production-readiness-lite-free
-  - Full Production Readiness Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/production-readiness-kit
-- [Production Readiness Kit](https://tidybytetools.com/tools/production-readiness-kit/): A read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call.
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/production-readiness-kit
-  - Free: Production Readiness Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/production-readiness-lite-free
-- [n8n AI Workflows (free)](https://tidybytetools.com/tools/n8n-ai-workflows-free/): Three n8n AI workflows you can import and run now, with no accounts and demo mode on.
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-ai-workflows-free
-  - Full n8n AI Workflow Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack
-- [n8n AI Workflow Pack](https://tidybytetools.com/tools/n8n-ai-workflow-pack/): Eight n8n AI workflows you can import and run with no accounts, each run in a real n8n.
-  - For n8n (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack
-  - Free: n8n AI Workflows (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-ai-workflows-free
-- [Claude Code Commands (free)](https://tidybytetools.com/tools/claude-code-commands-free/): Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.
-  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/claude-code-commands
-  - Free commands (Gumroad, Free): https://tidybyte.gumroad.com/l/claude-code-commands-free
-  - Full Cookbook (Gumroad, $9): https://tidybyte.gumroad.com/l/claude-code-commands-cookbook
-- [Claude Code Commands Cookbook](https://tidybytetools.com/tools/claude-code-commands-cookbook/): Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.
-  - For your computer (Gumroad, $9): https://tidybyte.gumroad.com/l/claude-code-commands-cookbook
-  - Free: Claude Code Commands (Gumroad, Free): https://tidybyte.gumroad.com/l/claude-code-commands-free
-- [Agent Safety Lite (free)](https://tidybytetools.com/tools/agent-safety-lite-free/): A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.
-  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/agent-safety-lite
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
-  - Full Agent Safety Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
-- [Agent Safety Kit](https://tidybytetools.com/tools/agent-safety-kit/): A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.
-  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/agent-safety-kit
-  - Free: Agent Safety Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/agent-safety-lite-free
-- [Root Cause Lite (free)](https://tidybytetools.com/tools/root-cause-lite-free/): A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/root-cause-lite-free
-  - Full Root Cause Kit (Gumroad, $12): https://tidybyte.gumroad.com/l/root-cause-kit
-- [Root Cause Kit](https://tidybytetools.com/tools/root-cause-kit/): Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.
-  - For your computer (Gumroad, $12): https://tidybyte.gumroad.com/l/root-cause-kit
-  - Free: Root Cause Lite (Gumroad, Free): https://tidybyte.gumroad.com/l/root-cause-lite-free
-- [n8n Harden (free)](https://tidybytetools.com/tools/n8n-harden-free/): A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.
-  - Free source (MIT) (GitHub, Free): https://github.com/tidybytetools/n8n-harden-lite
-  - Free sample (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
-  - Full Hardening Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
-- [n8n Production Hardening Pack](https://tidybytetools.com/tools/n8n-harden-pack/): Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.
-  - For n8n (Gumroad, $9): https://tidybyte.gumroad.com/l/n8n-harden-pack
-  - Free: n8n Harden (Gumroad, Free): https://tidybyte.gumroad.com/l/n8n-harden-free
-- [Base64 Encode & Decode](https://tidybytetools.com/tools/base64-lite/): Encode or decode Base64 for text and local files, on your computer.
-  - Free lite GitHub: https://github.com/tidybytetools/base64-lite
-  - Pay per use (Apify, $0.001 per unique item): https://apify.com/tidybytetools/base64-encode-decode
-  - Multilingual keywords:
-    - es: Codifica o decodifica Base64 para texto y archivos locales, en tu computadora. | codificar base64, decodificar base64, base64, data uri
-    - pt-BR: Codifique ou decodifique Base64 para texto e arquivos locais, no seu computador. | codificar base64, decodificar base64, base64, data uri
-    - de: Base64 für Text und lokale Dateien auf deinem Rechner kodieren oder dekodieren. | base64 kodieren, base64 dekodieren, base64, data uri
-    - fr: Encoder ou décoder du Base64 pour du texte et des fichiers locaux, sur votre ordinateur. | encoder base64, décoder base64, base64, data uri
-    - ja: テキストや手元のファイルを、自分のコンピュータでBase64に変換、または元に戻します。 | Base64 エンコード, Base64 デコード, Base64, data URI
-    - zh-CN: 在自己的电脑上，对文本或本地文件做 Base64 编码或解码。 | Base64 编码, Base64 解码, Base64, data URI
-- [JSON Repair](https://tidybytetools.com/tools/json-repair-lite/): Repair broken or incomplete JSON, including output from language models.
-  - Free lite GitHub: https://github.com/tidybytetools/json-repair-lite
-  - Pay per use (Apify, $0.001 per document): https://apify.com/tidybytetools/json-repair
-  - Multilingual keywords:
-    - es: Repara JSON roto o incompleto, incluso la salida de modelos de lenguaje. | reparar json, json roto, arreglar json, json de un modelo
-    - pt-BR: Repare JSON quebrado ou incompleto, inclusive a saída de modelos de linguagem. | reparar json, json quebrado, consertar json, json de um modelo
-    - de: Kaputtes oder unvollständiges JSON reparieren, auch die Ausgabe von Sprachmodellen. | json reparieren, kaputtes json, json fixen, llm json
-    - fr: Réparer du JSON cassé ou incomplet, y compris la sortie des modèles de langue. | réparer json, json casse, corriger json, json d'un modèle
-    - ja: 壊れたJSONや途中までのJSONを直します。言語モデルの出力にも使えます。 | JSON 修復, 壊れた JSON, JSON 修正, LLM JSON
-    - zh-CN: 修复损坏或不完整的 JSON，包括语言模型的输出。 | 修复 JSON, 损坏的 JSON, 整理 JSON, 模型输出 JSON
-- [Hash & Checksum](https://tidybytetools.com/tools/hash-lite/): Hash text or local files with SHA-256, SHA-1, MD5, and optional SHA-512.
-  - Free lite GitHub: https://github.com/tidybytetools/hash-lite
-  - Pay per use (Apify, $0.001 per unique input): https://apify.com/tidybytetools/hash-checksum
-  - Multilingual keywords:
-    - es: Calcula hashes de texto o archivos locales con SHA-256, SHA-1, MD5 y SHA-512 opcional. | hash sha-256, checksum, md5, sha-1
-    - pt-BR: Calcule hashes de texto ou arquivos locais com SHA-256, SHA-1, MD5 e SHA-512 opcional. | hash sha-256, checksum, md5, sha-1
-    - de: Text oder lokale Dateien mit SHA-256, SHA-1, MD5 und optional SHA-512 hashen. | hash sha-256, checksum, md5, sha-1
-    - fr: Calculer des empreintes de texte ou de fichiers locaux avec SHA-256, SHA-1, MD5 et SHA-512 en option. | hash sha-256, somme de contrôle, md5, sha-1
-    - ja: テキストや手元のファイルをSHA-256、SHA-1、MD5、必要ならSHA-512でハッシュします。 | SHA-256 ハッシュ, チェックサム, MD5, SHA-1
-    - zh-CN: 用 SHA-256、SHA-1、MD5 以及可选的 SHA-512，给文本或本地文件做哈希。 | SHA-256 哈希, 校验和, MD5, SHA-1
-- [Email Verifier](https://tidybytetools.com/tools/email-verifier/): Check email lists in bulk before you send.
-  - Pay per use (Apify, $0.002 per email): https://apify.com/tidybytetools/email-verifier
-- [Website Contact Finder](https://tidybytetools.com/tools/website-contact-finder/): Find public emails, phones and social links on company websites.
-  - Pay per use (Apify, $0.004 per website): https://apify.com/tidybytetools/website-contact-finder
-- [Dataset Merge & Dedupe](https://tidybytetools.com/tools/dataset-merge-dedupe/): Combine datasets, CSV and JSON into one list without duplicates.
-  - Pay per use (Apify, $0.0002 per row kept): https://apify.com/tidybytetools/dataset-merge-dedupe
-- [Simple Monthly Budget](https://tidybytetools.com/tools/simple-budget-free/): A free one-page budget. Type what you plan and what really happened. It shows what is left.
-  - Free one-page budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
-  - Paycheck Budget Planner 2027 (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
-- [Paycheck Budget Planner 2027](https://tidybytetools.com/tools/paycheck-budget-planner/): Plan each paycheck, log what you spend, and see the month you will be debt-free.
-  - For Excel or Google Sheets (Gumroad, $7): https://tidybyte.gumroad.com/l/paycheck-budget-planner
-  - Free: Simple Monthly Budget (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-budget-free
-- [Simple Invoice Template](https://tidybytetools.com/tools/simple-invoice-free/): A free invoice that does the math, plus a small log that shows who still owes you.
-  - Free invoice (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-invoice-free
-  - Freelancer Money Kit 2027 (Gumroad, $9): https://tidybyte.gumroad.com/l/freelancer-money-kit
-- [Freelancer Money Kit 2027](https://tidybytetools.com/tools/freelancer-money-kit/): Invoices, late payments, expenses, miles and monthly profit in one file.
-  - For Excel or Google Sheets (Gumroad, $9): https://tidybyte.gumroad.com/l/freelancer-money-kit
-  - Free: Simple Invoice (Gumroad, Free): https://tidybyte.gumroad.com/l/simple-invoice-free
-- [ATS Resume Template](https://tidybytetools.com/tools/ats-resume-free/): A free one-column resume, a matching cover letter, and a 9-point checklist.
-  - Free resume + letter (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
-  - Job Search Kit (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
-- [Job Search Kit](https://tidybytetools.com/tools/job-search-kit/): 4 resume layouts, 3 cover letters, interview prep, and a job application tracker.
-  - For Word, Google Docs and Excel (Gumroad, $9): https://tidybyte.gumroad.com/l/job-search-kit
-  - Free: ATS Resume Template (Gumroad, Free): https://tidybyte.gumroad.com/l/ats-resume-free
-- [Seller Income Log](https://tidybytetools.com/tools/seller-income-log-free/): A free one-tab log. Paste your sales and see what the fees took each month.
-  - Free sales and fees tracker (Gumroad, Free): https://tidybyte.gumroad.com/l/seller-income-log-free
-- [Safe-to-Spend Today](https://tidybytetools.com/tools/safe-to-spend-today-free/): A free one-tab sheet. Money in, bills out, one number for today.
-  - Free one-number budget sheet (Gumroad, Free): https://tidybyte.gumroad.com/l/safe-to-spend-today-free
-- [K–2 Math Sample](https://tidybytetools.com/tools/k-math-sample-free/): Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.
-  - Free 10-page sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
-  - K–2 Math Practice Pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
-- [K–2 Math Practice Pack](https://tidybytetools.com/tools/k2-math-practice/): 120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.
-  - Printable PDF pack (Gumroad, $9): https://tidybyte.gumroad.com/l/k2-math-practice
-  - Free: K–2 Math Sample (Gumroad, Free): https://tidybyte.gumroad.com/l/k-math-sample-free
-- [JSON Schema Generator](https://tidybytetools.com/tools/json-schema-generator/): Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.
-  - Pay per use (Apify, $0.003 per schema): https://apify.com/tidybytetools/json-schema-generator
-  - Free lite GitHub: https://github.com/tidybytetools/schema-guess-lite
-  - Free lite PyPI: https://pypi.org/project/schema-guess-lite/
-- [Redirect Map Checker](https://tidybytetools.com/tools/redirect-map-checker/): Test a site-move redirect map: does every old URL end on the right page?
-  - Pay per use (Apify, $0.002 per pair): https://apify.com/tidybytetools/redirect-map-checker
-  - Free lite GitHub: https://github.com/tidybytetools/redirect-check-lite
-  - Free lite PyPI: https://pypi.org/project/redirect-check-lite/
-- [HTML Table Extractor](https://tidybytetools.com/tools/html-table-extractor/): Pull tables from web pages into CSV and JSON.
-  - Pay per use (Apify, $0.0005 per data row): https://apify.com/tidybytetools/html-table-extractor
-  - Multilingual keywords:
-    - es: Saca tablas de páginas web y las guarda en CSV y JSON. | extraer tablas html, tablas de una web, html a csv, html a json
-    - pt-BR: Tire tabelas de páginas web e salve em CSV e JSON. | extrair tabelas html, tabelas de uma página, html para csv, html para json
-    - de: Tabellen von Webseiten nach CSV und JSON holen. | html tabellen extrahieren, web tabellen, html nach csv, html nach json
-    - fr: Extraire les tableaux de pages web vers CSV et JSON. | extraire tableaux html, tableaux d'une page, html vers csv, html vers json
-    - ja: ウェブページの表をCSVとJSONに取り出します。 | HTML 表 抽出, ウェブ テーブル, HTML を CSV, HTML を JSON
-    - zh-CN: 从网页提取表格，导出为 CSV 和 JSON。 | 提取 HTML 表格, 网页表格, HTML 转 CSV, HTML 转 JSON
-- [LLM Token Counter](https://tidybytetools.com/tools/llm-token-counter/): Count tokens and estimate cost for GPT, Claude, and Gemini.
-  - Pay per use (Apify, $0.0005 per unique text): https://apify.com/tidybytetools/llm-token-counter
-  - Multilingual keywords:
-    - es: Cuenta tokens y estima el costo para GPT, Claude y Gemini. | contar tokens, costo de llm, tokens gpt, tokens claude
-    - pt-BR: Conte tokens e estime o custo para GPT, Claude e Gemini. | contar tokens, custo de llm, tokens gpt, tokens claude
-    - de: Tokens zählen und Kosten für GPT, Claude und Gemini schätzen. | tokens zählen, llm kosten, gpt tokens, claude tokens
-    - fr: Compter les jetons et estimer le coût pour GPT, Claude et Gemini. | compter tokens, coût llm, tokens gpt, tokens claude
-    - ja: GPT、Claude、Geminiのトークン数を数え、費用の目安を出します。 | トークン カウント, LLM 費用, GPT トークン, Claude トークン
-    - zh-CN: 统计 GPT、Claude 和 Gemini 的 token，并估算费用。 | 统计 token, LLM 费用, GPT token, Claude token
-- [JSON to CSV Converter](https://tidybytetools.com/tools/json-to-csv/): Flatten nested JSON or JSON Lines into a CSV table.
-  - Pay per use (Apify, $0.0001 per row): https://apify.com/tidybytetools/json-to-csv-flattener
-  - Multilingual keywords:
-    - es: Aplana JSON anidado o JSON Lines y lo convierte en una tabla CSV. | json a csv, aplanar json, json lines a csv, json anidado
-    - pt-BR: Achate JSON aninhado ou JSON Lines e transforme em uma tabela CSV. | json para csv, achatar json, json lines para csv, json aninhado
-    - de: Verschachteltes JSON oder JSON Lines in eine CSV-Tabelle flach machen. | json zu csv, json flach machen, json lines zu csv, verschachteltes json
-    - fr: Aplatir du JSON imbriqué ou du JSON Lines en un tableau CSV. | json vers csv, aplatir json, json lines vers csv, json imbriqué
-    - ja: 入れ子のJSONやJSON Linesを平坦にしてCSV表にします。 | JSON を CSV, JSON 平坦化, JSON Lines を CSV, 入れ子 JSON
-    - zh-CN: 把嵌套 JSON 或 JSON Lines 展平为 CSV 表。 | JSON 转 CSV, 展平 JSON, JSON Lines 转 CSV, 嵌套 JSON
-- [CSV Encoding Fixer](https://tidybytetools.com/tools/csv-encoding-fixer/): Fix broken characters in CSV files and split large files.
-  - Pay per use (Apify, $0.01 per file): https://apify.com/tidybytetools/csv-encoding-fixer-splitter
-  - Multilingual keywords:
-    - es: Corrige caractères rotos en CSV y puede partir archivos grandes. | arreglar encoding csv, mojibake csv, partir csv, utf-8 excel
-    - pt-BR: Corrija caractères quebrados em CSV e divida arquivos grandes. | corrigir encoding csv, mojibake csv, dividir csv, utf-8 excel
-    - de: Kaputte Zeichen in CSV-Dateien reparieren und große Dateien teilen. | csv encoding reparieren, mojibake csv, csv teilen, utf-8 excel
-    - fr: Corriger les caractères cassés dans des CSV et découper les gros fichiers. | corriger encodage csv, mojibake csv, découper csv, utf-8 excel
-    - ja: CSVの文字化けを直し、大きなファイルを分割することもできます。 | CSV 文字コード 修正, CSV 文字化け, CSV 分割, Excel UTF-8
-    - zh-CN: 修复 CSV 中的乱码，也可以拆分大文件。 | 修复 CSV 编码, CSV 乱码, 拆分 CSV, Excel UTF-8
-- [JSON Schema Validator](https://tidybytetools.com/tools/json-schema-validator/): Check JSON documents against a schema and see what failed.
-  - Pay per use (Apify, $0.001 per document): https://apify.com/tidybytetools/json-schema-validator
-  - Multilingual keywords:
-    - es: Comprueba documentos JSON contra un esquema y te dice qué falló. | validar json schema, esquema json, validar json, errores de schema
-    - pt-BR: Confira documentos JSON com um schema e veja o que falhou. | validar json schema, esquema json, validar json, erros de schema
-    - de: JSON-Dokumente gegen ein Schema prüfen und sehen, was fehlgeschlagen ist. | json schema prüfen, json schema, json validieren, schema fehler
-    - fr: Vérifier des documents JSON par rapport a un schema et voir ce qui a échoué. | valider json schema, schema json, valider json, erreurs de schema
-    - ja: JSON文書をスキーマと照らし、どこが失敗したかを示します。 | JSON Schema 検証, JSON スキーマ, JSON バリデーション, スキーマ エラー
-    - zh-CN: 按 JSON Schema 检查文档，并说明哪里未通过。 | 校验 JSON Schema, JSON 模式, 验证 JSON, Schema 错误
-- [Link Preview](https://tidybytetools.com/tools/link-preview/): Pull the title, description, and image from a web page.
-  - Pay per use (Apify, $0.002 per page): https://apify.com/tidybytetools/link-preview
-  - Multilingual keywords:
-    - es: Saca el título, la descripción y la imagen de una página web. | vista prévia de enlace, open graph, twitter card, meta tags
-    - pt-BR: Tire o título, a descrição e a imagem de uma página web. | prévia de link, open graph, twitter card, meta tags
-    - de: Titel, Beschreibung und Bild einer Webseite auslesen. | link vorschau, open graph, twitter card, meta tags
-    - fr: Récupérer le titre, la description et l'image d'une page web. | aperçu de lien, open graph, twitter card, balises meta
-    - ja: ウェブページからタイトル、説明、画像を取り出します。 | リンク プレビュー, Open Graph, Twitterカード, メタタグ
-    - zh-CN: 取出网页的标题、描述和图片。 | 链接预览, Open Graph, Twitter Card, meta 标签
-- [Language Detector](https://tidybytetools.com/tools/language-detector/): Detect the language of a text, offline, with a confidence score.
-  - Pay per use (Apify, $0.0008 per unique text): https://apify.com/tidybytetools/language-detector
-  - Multilingual keywords:
-    - es: Detecta el idioma de un texto, sin conexión, con un grado de certeza. | detectar idioma, código iso idioma, idioma de un texto, offline
-    - pt-BR: Detecte o idioma de um texto, offline, com um grau de confiança. | detectar idioma, código iso de idioma, idioma de um texto, offline
-    - de: Die Sprache eines Textes offline erkennen, mit einem Sicherheitswert. | sprache erkennen, iso sprachcode, textsprache, offline
-    - fr: Détecter la langue d'un texte, hors ligne, avec un score de confiance. | détecter la langue, code iso langue, langue d'un texte, hors ligne
-    - ja: テキストの言語をオフラインで判定し、確信度も出します。 | 言語判定, ISO 言語コード, テキストの言語, オフライン
-    - zh-CN: 离线检测文本的语言，并给出置信度。 | 语言检测, ISO 语言代码, 文本语言, 离线
-- [Date & Timezone Normalizer](https://tidybytetools.com/tools/date-timezone/): Turn messy dates into a timezone you choose, as ISO 8601.
-  - Pay per use (Apify, $0.001 per date): https://apify.com/tidybytetools/date-timezone-normalizer
-  - Multilingual keywords:
-    - es: Convierte fechas desordenadas a la zona horaria que elijas, en ISO 8601. | normalizar fechas, zona horaria, iso 8601, parsear fechas
-    - pt-BR: Transforme datas bagunçadas no fuso que você escolher, em ISO 8601. | normalizar datas, fuso horário, iso 8601, interpretar datas
-    - de: Unordentliche Daten in eine gewählte Zeitzone als ISO 8601 umwandeln. | daten normalisieren, zeitzone, iso 8601, daten parsen
-    - fr: Transformer des dates en désordre vers le fuseau que vous choisissez, en ISO 8601. | normaliser dates, fuseau horaire, iso 8601, analyser dates
-    - ja: 乱れた日付を、選んだタイムゾーンのISO 8601に整えます。 | 日付 正規化, タイムゾーン, ISO 8601, 日付 解析
-    - zh-CN: 把杂乱日期转到你选定的时区，并写成 ISO 8601。 | 规范化日期, 时区转换, ISO 8601, 解析日期
-
-## Shops
-- [Apify](https://apify.com/tidybytetools)
-- [Gumroad](https://tidybyte.gumroad.com)
-- [Payhip](https://payhip.com/TidyByteTools)
-- [GitHub](https://github.com/tidybytetools)
-
-## Free demos and guides elsewhere
-- [Fix Broken JSON](https://tidybytetools.com/tools/json-repair-lite/#try): paste broken JSON in your browser, nothing to install
-- [json-repair-skill](https://github.com/tidybytetools/json-repair-skill): free agent skill for Claude Code, Cursor, and Codex
-- [agent-cost-saver](https://github.com/tidybytetools/agent-cost-saver): free guide and scripts to cut Claude Code, Cursor, and Codex token costs
-- [anti-slop-rules](https://github.com/tidybytetools/anti-slop-rules): free plain-writing rules and a de-slop skill
-- Guides also on [dev.to/tidybytetools](https://dev.to/tidybytetools):
-  - [How to extract tables from a PDF into Excel or CSV](https://dev.to/tidybytetools/how-to-extract-tables-from-a-pdf-into-excel-or-csv-5ab9)
-  - [How to turn a PDF or Word file into Markdown for AI and notes](https://dev.to/tidybytetools/how-to-turn-a-pdf-or-word-file-into-markdown-for-ai-and-notes-5fp1)
-  - [How to encode or decode Base64 (the easy ways)](https://dev.to/tidybytetools/how-to-encode-or-decode-base64-the-easy-ways-i23)
-  - [How to convert nested JSON or JSON Lines into a flat CSV](https://dev.to/tidybytetools/how-to-convert-nested-json-or-json-lines-into-a-flat-csv-508n)
-
-
-Full catalog: https://tidybytetools.com/llms-full.txt
+## More
+- [All tools](https://tidybytetools.com/tools/), [Find a tool](https://tidybytetools.com/find/), [Guides and templates](https://tidybytetools.com/guides/)
+- [Full catalog, every product with prices](https://tidybytetools.com/llms-full.txt)
+- [tools.json](https://tidybytetools.com/tools.json), [catalog.json](https://tidybytetools.com/catalog.json), [openapi.json](https://tidybytetools.com/openapi.json)
+- [MCP catalog](https://tidybytetools.com/.well-known/mcp.json), [AI catalog](https://tidybytetools.com/.well-known/ai-catalog.json)
+- [Public API and remote MCP](https://api.tidybytetools.com/mcp): official registry name com.tidybytetools/api
+- [Trust facts for agents](https://tidybytetools.com/agents/), [About](https://tidybytetools.com/about/), [Security](https://tidybytetools.com/security/), [Refunds](https://tidybytetools.com/refunds/)
