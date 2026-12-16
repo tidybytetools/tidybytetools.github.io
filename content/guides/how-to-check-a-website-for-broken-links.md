@@ -4,7 +4,7 @@ description: Find broken links, redirects, and slow pages on a site or sitemap. 
 seo_title: How to Check a Website for Broken Links: Python, GitHub, API
 seo_description: Find broken links with a free Python checker on GitHub. Use pip, a GitHub Action, or the hosted API on Apify. Step-by-step, with an npm comparison.
 date: 2026-11-09
-updated: 2026-12-08
+updated: 2026-12-15
 slug: check-a-website-for-broken-links
 tags:
   - broken-links
@@ -14,7 +14,7 @@ tags:
 
 # How to check a website for broken links
 
-A page can look fine while a button, a citation, or an old blog post points at a URL that now returns 404. After a site move, some old addresses may also fail to redirect to the new ones. This page shows how to check a list of links, starting with a free local tool.
+A page can look fine while a button, a citation, or an old blog post points at a URL that now returns 404. After a site move, some old addresses may also fail to redirect to the new ones. This page shows how to check a list of links with a free Python broken link checker, link-check-lite, which is on GitHub. You can download it with pip and run it from the command line, use it as a GitHub Action, or call the hosted broken link checker API on Apify. We do not have an npm package; the free tool is written in Python.
 
 ## What you will get back
 

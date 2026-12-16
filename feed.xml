@@ -17,6 +17,15 @@
       <media:content url="https://tidybytetools.com/assets/img/og/link-check.png" medium="image" />
     </item>
     <item>
+      <title>How to check a website for broken links</title>
+      <link>https://tidybytetools.com/guides/check-a-website-for-broken-links/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/check-a-website-for-broken-links/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Find broken links, redirects, and slow pages on a site or sitemap. Start with a free local checker. Use the Apify Actor when you want a scheduled cloud run and a ready-made report.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>Check a website for broken links in Python</title>
       <link>https://tidybytetools.com/guides/check-broken-links-in-python/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/check-broken-links-in-python/</guid>
@@ -157,15 +166,6 @@
       <guid isPermaLink="true">https://tidybytetools.com/guides/best-free-mcp-servers-for-pdfs-and-documents/</guid>
       <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
       <description>Free MCP servers that turn PDFs and Word files into Markdown or tables for Claude, Cursor and other AI tools: MarkItDown, Docling and our doc2md-lite and pdf-table-pull-lite.</description>
-      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
-      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
-    </item>
-    <item>
-      <title>How to check a website for broken links</title>
-      <link>https://tidybytetools.com/guides/check-a-website-for-broken-links/</link>
-      <guid isPermaLink="true">https://tidybytetools.com/guides/check-a-website-for-broken-links/</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 -0600</pubDate>
-      <description>Find broken links, redirects, and slow pages on a site or sitemap. Start with a free local checker. Use the Apify Actor when you want a scheduled cloud run and a ready-made report.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
     </item>

@@ -1505,6 +1505,11 @@ for r in check_links(["https://example.com/", "https://example.com/nope"]):
           </table></div>
           <p>From the npm and GitHub pages, read December 8, 2026. If you want a Node.js crawler that is kept up to date, <a href="https://www.npmjs.com/package/linkinator">linkinator</a> is a popular choice.</p>
 
+          <h3 id="screaming-frog">Broken link checker vs Screaming Frog</h3>
+          <p>Screaming Frog SEO Spider is a desktop app. You type in your site, it follows the links from page to page, and it lists every URL with its status code. It also checks titles, meta descriptions and other SEO details. The free version stops at 500 URLs, and a paid license is billed each year.</p>
+          <p>Our free lite tool is smaller. It does not crawl a site. It checks a list of links you give it, from the command line, from Python, or as a GitHub Action. The hosted Apify version can read a sitemap or scan the pages you name for links.</p>
+          <p>Pick Screaming Frog if you want a full crawl of a site and a screen to click through. Pick this tool if you already have a list of links, like a sitemap or the links in a README, or if you want the check to run on every push. Screaming Frog details are from its own site, read December 8, 2026. More detail: <a href="{P('/guides/screaming-frog-alternative-broken-links/')}">Screaming Frog alternative for broken links</a>.</p>
+
           <h3 id="get-started">Start free, or use the hosted version</h3>
           <p>Start with the free lite tool on GitHub or PyPI. Use the hosted Apify version when you want sitemaps, pages scanned for links, CSV reports, or a run on a schedule.</p>
           <div class="btn-row">
@@ -1947,7 +1952,7 @@ def tool_page(tool: dict, tools: list[dict], guides: list[dict] | None = None) -
         <p class="crumb"><a href="{P('/')}">Home</a> / <a href="{P('/tools/')}">Tools</a> / {e(tool["name"])}</p>
         <p class="cat-label">{e(cat)}</p>
         <h1>{e(tool.get("seo_h1") or tool["name"])}</h1>
-        <p class="lede">{e(tool["tagline"])}</p>
+        <p class="lede">{e(tool.get("seo_lede") or tool["tagline"])}</p>
         {mcp_quickstart_html(tool)}
         {llms_note_html()}
         {price_html}

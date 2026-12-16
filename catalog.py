@@ -393,11 +393,17 @@ Ada Lovelace,(512) 555-0100,2026-03-04""",
     {
         "slug": "link-check",
         "name": "Broken Link Checker",
-        "seo_title": "Broken Link Checker for Python, GitHub, API and Download",
-        "seo_h1": "Broken Link Checker for Python, GitHub and API",
+        "seo_title": "Broken Link Checker: Python, GitHub Action, API and Download",
+        "seo_h1": "Broken Link Checker for Python, GitHub Actions and API",
+        "seo_lede": (
+            "A free broken link checker for Python, the command line and GitHub Actions. "
+            "Download link-check-lite from GitHub or install it with pip, check a text file of links, "
+            "and see which ones are broken and where redirects end up. No install? Call the hosted "
+            "broken link checker API on Apify. It is not an npm package; it is written in Python."
+        ),
         "seo_description": (
-            "Free Python broken link checker on GitHub (link-check-lite). Download and install with pip, "
-            "run it as a GitHub Action, or call the hosted broken link checker API on Apify."
+            "Free Python broken link checker on GitHub. Download link-check-lite with pip for the command line, "
+            "run it as a GitHub Action, or use the hosted broken link checker API."
         ),
         "extra_faqs": [
             ("Is there a broken link checker on GitHub?",
@@ -416,6 +422,10 @@ Ada Lovelace,(512) 555-0100,2026-03-04""",
              "Our free lite tool is a Python tool that checks a list of links you give it. "
              "If you want to crawl a whole site, the npm package or linkinator fits better. "
              "If you already have a list of links, ours is a quick option."),
+            ("Where can I download this broken link checker?",
+             "The free lite tool is on GitHub and PyPI. Run pip install link-check-lite to download it, "
+             "or get the source from github.com/tidybytetools/link-check-lite. If you use the hosted API "
+             "on Apify, there is nothing to download."),
             ("Does it crawl my whole website?",
              "No. The free lite tool only checks the links you give it. The Apify version can open "
              "the pages you name and check the links on them, and it can read a sitemap."),
