@@ -68,7 +68,7 @@
         <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/base64-lite">Free download</a></div><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/base64-encode-decode?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-base64-lite">Try it on Apify</a></div>
         
     <section class="tryit" id="try" aria-labelledby="try-base64-h" data-tryit>
-      <script type="application/json" data-config>{"id": "base64", "engine": "py", "module": "base64_lite", "files": ["/assets/py/base64_lite.py"], "argv": ["input.txt", "-q"], "inputName": "input.txt", "binaryOk": true, "maxLines": null, "outName": "output.txt", "worker": "/assets/js/py-worker.js"}</script>
+      <script type="application/json" data-config>{"id": "base64", "engine": "py", "module": "base64_lite", "files": ["/assets/py/base64_lite.py"], "argv": ["input.txt", "-q"], "inputName": "input.txt", "binaryOk": true, "maxLines": null, "outName": "output.txt", "worker": "/assets/js/py-worker.js", "packages": [], "binaryOnly": false, "pdfInput": false, "maxMB": 5, "rate": null, "urlFetch": false, "sampleFile": null}</script>
       <div class="tryit-head">
         <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs the real Python tool in your browser</p>
         <h2 id="try-base64-h">Try it here: encode or decode Base64</h2>
@@ -78,6 +78,7 @@
         <div class="tryit-in">
           <label class="tryit-label" for="base64-input">Text or Base64</label>
           <textarea id="base64-input" data-input spellcheck="false" autocomplete="off" autocapitalize="off" rows="12">Hello from Tidy Byte Tools!</textarea>
+          
           <textarea hidden data-sample>Hello from Tidy Byte Tools!</textarea>
           <div class="tryit-opts"><label class="opt" for="base64-opt0"><span>Action</span><select id="base64-opt0" data-opt="select" data-flag="--action"><option value="auto" selected>Auto</option><option value="encode">Encode</option><option value="decode">Decode</option></select></label><label class="opt opt-check" for="base64-opt1"><input id="base64-opt1" type="checkbox" data-opt="check" data-flag="--url-safe"> <span>URL-safe letters (- and _)</span></label><label class="opt opt-check" for="base64-opt2"><input id="base64-opt2" type="checkbox" data-opt="check" data-flag="--data-uri"> <span>Make a data: URI</span></label></div>
           <div class="btn-row">

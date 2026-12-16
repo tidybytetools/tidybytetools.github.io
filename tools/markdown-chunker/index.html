@@ -73,7 +73,7 @@
         <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/markdown-rag-chunker?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-markdown-chunker">Try it on Apify</a></div><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/md-chunk-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/md-chunk-lite/">PyPI</a></div>
         
     <section class="tryit" id="try" aria-labelledby="try-md-chunk-h" data-tryit>
-      <script type="application/json" data-config>{"id": "md-chunk", "engine": "py", "module": "md_chunk_lite", "files": ["/assets/py/md_chunk_lite.py"], "argv": ["guide.md", "-o", "-"], "inputName": "guide.md", "binaryOk": false, "maxLines": null, "outName": "chunks.jsonl", "worker": "/assets/js/py-worker.js"}</script>
+      <script type="application/json" data-config>{"id": "md-chunk", "engine": "py", "module": "md_chunk_lite", "files": ["/assets/py/md_chunk_lite.py"], "argv": ["guide.md", "-o", "-"], "inputName": "guide.md", "binaryOk": false, "maxLines": null, "outName": "chunks.jsonl", "worker": "/assets/js/py-worker.js", "packages": [], "binaryOnly": false, "pdfInput": false, "maxMB": 5, "rate": null, "urlFetch": false, "sampleFile": null}</script>
       <div class="tryit-head">
         <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs the real Python tool in your browser</p>
         <h2 id="try-md-chunk-h">Try it here: split Markdown into chunks</h2>
@@ -105,6 +105,7 @@ def water(plant):
 ### Beans
 Beans grow fast. Water them in the morning, and pick them when they are long and firm.
 </textarea>
+          
           <textarea hidden data-sample># Garden Guide
 
 Welcome! This guide helps you start a small garden.

@@ -2209,6 +2209,7 @@ def api_page(tools: list[dict]) -> None:
         <h2>For AI agents</h2>
         <p>Point an MCP client at <code>{e(mcp)}</code> (Streamable HTTP). An API key is optional. A bad key is rejected with HTTP 401; it does not fall back to the anonymous cap.</p>
         <p>Official MCP Registry name: <code>com.tidybytetools/api</code>. Record: <a href="{e(registry)}">{e(registry)}</a>.</p>
+        <p>Glama connector page (tool scores and uptime checks): <a href="https://glama.ai/mcp/connectors/com.tidybytetools/api">glama.ai/mcp/connectors/com.tidybytetools/api</a>. <a href="https://glama.ai/mcp/connectors/com.tidybytetools/api"><img src="https://glama.ai/mcp/connectors/com.tidybytetools/api/badges/score.svg" alt="Tidy Byte Tools API MCP connector score on Glama" width="110" height="20" loading="lazy"></a></p>
         <p>Limits, data handling, and checksums are on the <a href="{P('/agents/')}">agents trust page</a>.</p>
         <p>This site also lists the API in <a href="{P('/tools.json')}">/tools.json</a>, <a href="{P('/llms.txt')}">/llms.txt</a>, and <a href="{P('/.well-known/mcp.json')}">/.well-known/mcp.json</a>.</p>
       </div>
@@ -2395,6 +2396,78 @@ def write_openapi(tools: list[dict]) -> None:
     }
     (OUT / "openapi.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     print("wrote openapi.json", "paths", len(paths))
+
+
+
+LLMS_FLAGSHIPS = [
+    ("JSON Repair", "tools/json-repair-lite", "Fixes broken or cut-off JSON from AI models and logs.",
+     "JSON from a model or a log will not parse: missing brackets, code fences, single quotes, True/None, trailing commas, text around it, or one bad line in a JSONL file.",
+     "You need to check JSON against a schema (use JSON Schema Validator), or the text is not JSON-like at all. It repairs the shape; check the facts yourself.",
+     "Free: json-repair-lite (PyPI, MCP com.tidybytetools/json-repair-lite). Paid: https://apify.com/tidybytetools/json-repair"),
+    ("Doc to Markdown", "tools/doc2md", "Turns text PDFs, Word files and web pages into clean Markdown for AI search (RAG).",
+     "You feed documents to an LLM or a search index and want headings, lists and tables kept and menus and footers dropped.",
+     "You need exact page layout, or the PDF is only scanned images and you use the free version (the paid actor reads scans with OCR).",
+     "Free: doc2md-lite (PyPI, MCP com.tidybytetools/doc2md-lite). Paid: https://apify.com/tidybytetools/doc-to-markdown"),
+    ("PDF Table Pull", "tools/pdf-table-pull", "Pulls tables out of text PDFs into CSV, including tables with no grid lines.",
+     "A text PDF holds tables (invoices, reports, statements) and you want CSV, or Excel and JSON in the paid version.",
+     "You want the running text of a PDF (use Doc to Markdown), or the PDF has no tables, or it is a scan and you use the free version.",
+     "Free: pdf-table-pull-lite (PyPI, MCP com.tidybytetools/pdf-table-pull-lite). Paid: https://apify.com/tidybytetools/pdf-table-pull"),
+    ("Markdown Chunker for RAG", "tools/markdown-chunker", "Splits Markdown at headings. Each chunk keeps its heading path and line numbers.",
+     "You prepare Markdown for a vector store and want code blocks and tables kept whole, with a size limit per chunk.",
+     "The input is not Markdown (convert PDFs and web pages first with Doc to Markdown), or you want splits by meaning instead of by headings.",
+     "Free: md-chunk-lite (PyPI, MCP com.tidybytetools/md-chunk-lite). Paid: https://apify.com/tidybytetools/markdown-rag-chunker"),
+    ("Email Verifier", "tools/email-verifier", "Checks email lists in bulk with DNS only: syntax, mail servers (MX), disposable domains, role addresses, typos.",
+     "You clean a list before a send and want to drop bad syntax, dead domains, throwaway domains and typos like gmial.com.",
+     "You need proof that one mailbox exists. It does no SMTP probing, so it cannot confirm a single inbox.",
+     "Paid only: https://apify.com/tidybytetools/email-verifier"),
+]
+LLMS_LITES = ("json-repair-lite, md-chunk-lite, doc2md-lite, pdf-table-pull-lite, json-shaper-lite, link-check-lite, "
+              "redirect-check-lite, schema-guess-lite, base64-lite, hash-lite, n8n-lint, production-readiness-lite, "
+              "agent-safety-lite, tidy-byte-tools")
+
+
+def llms_short(tools, guides) -> str:
+    """Short llms.txt for coding agents (under 10 KB). The long catalog stays in llms-full.txt."""
+    L = [
+        "# Tidy Byte Tools",
+        "",
+        "> Small tools that clean up messy data for developers and AI agents: fix broken JSON, turn documents into Markdown, pull PDF tables, chunk Markdown for RAG, verify email lists.",
+        "",
+        f"Official homepage: {BASE}",
+        "",
+        "Every main tool has a free version you run on your own computer (PyPI, GitHub, MCP) and a pay-per-use version on Apify. "
+        "We publish no reviews, star ratings, user counts, or testimonials. Contact: " + trust.SUPPORT_EMAIL,
+        "",
+        "## Our 5 main tools",
+    ]
+    for name, path, what, use, dont, where in LLMS_FLAGSHIPS:
+        L += [f"- [{name}]({BASE}/{path}/): {what}",
+              f"  - Use when: {use}",
+              f"  - Do not use when: {dont}",
+              f"  - {where}"]
+    L += [
+        "",
+        "## Free lite tools (CLI, Python, MCP servers)",
+        "In the official MCP Registry as com.tidybytetools/<name>: " + LLMS_LITES + ".",
+        f"Install and details: {BASE}/tools/ and {BASE}/tools.json",
+        "",
+        "## Guides",
+    ]
+    for g in guides:
+        if (g.get("kind") or "how-to") != "template":
+            L.append(f"- [{g['title']}]({BASE}/guides/{g['slug']}/)")
+    L += [
+        "",
+        "## More",
+        f"- [All tools]({BASE}/tools/), [Find a tool]({BASE}/find/), [Guides and templates]({BASE}/guides/)",
+        f"- [Full catalog, every product with prices]({BASE}/llms-full.txt)",
+        f"- [tools.json]({BASE}/tools.json), [catalog.json]({BASE}/catalog.json), [openapi.json]({BASE}/openapi.json)",
+        f"- [MCP catalog]({BASE}/.well-known/mcp.json), [AI catalog]({BASE}/.well-known/ai-catalog.json)",
+        f"- [Public API and remote MCP]({API_WORKER}/mcp): official registry name com.tidybytetools/api",
+        f"- [Trust facts for agents]({BASE}/agents/), [About]({BASE}/about/), [Security]({BASE}/security/), [Refunds]({BASE}/refunds/)",
+        "",
+    ]
+    return "\n".join(L)
 
 
 def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths: list[str] | None = None) -> None:
@@ -2619,7 +2692,8 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
     lines += [
         "",
     ]
-    (OUT / "llms.txt").write_text("\n".join(lines + ["", f"Full catalog: {BASE}/llms-full.txt", ""]))
+    short = llms_short(tools, guides)
+    (OUT / "llms.txt").write_text(short)
     full = list(lines)
     full.append("## Full product notes")
     full.append("")

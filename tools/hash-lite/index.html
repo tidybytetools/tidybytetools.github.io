@@ -68,7 +68,7 @@
         <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/hash-lite">Free download</a></div><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/hash-checksum?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-hash-lite">Try it on Apify</a></div>
         
     <section class="tryit" id="try" aria-labelledby="try-hash-h" data-tryit>
-      <script type="application/json" data-config>{"id": "hash", "engine": "py", "module": "hash_lite", "files": ["/assets/py/hash_lite.py"], "argv": ["input.bin", "-q"], "inputName": "input.bin", "binaryOk": true, "maxLines": null, "outName": "hashes.json", "worker": "/assets/js/py-worker.js"}</script>
+      <script type="application/json" data-config>{"id": "hash", "engine": "py", "module": "hash_lite", "files": ["/assets/py/hash_lite.py"], "argv": ["input.bin", "-q"], "inputName": "input.bin", "binaryOk": true, "maxLines": null, "outName": "hashes.json", "worker": "/assets/js/py-worker.js", "packages": [], "binaryOnly": false, "pdfInput": false, "maxMB": 5, "rate": null, "urlFetch": false, "sampleFile": null}</script>
       <div class="tryit-head">
         <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs the real Python tool in your browser</p>
         <h2 id="try-hash-h">Try it here: hash text or a file</h2>
@@ -78,6 +78,7 @@
         <div class="tryit-in">
           <label class="tryit-label" for="hash-input">Text to hash</label>
           <textarea id="hash-input" data-input spellcheck="false" autocomplete="off" autocapitalize="off" rows="12">hello world</textarea>
+          
           <textarea hidden data-sample>hello world</textarea>
           <div class="tryit-opts"><fieldset class="opt opt-multi" data-opt="multi" data-flag="--algorithms"><legend>Hashes</legend><label class="opt-check"><input type="checkbox" value="sha256" checked> SHA-256</label><label class="opt-check"><input type="checkbox" value="sha1" checked> SHA-1</label><label class="opt-check"><input type="checkbox" value="md5" checked> MD5</label><label class="opt-check"><input type="checkbox" value="sha512"> SHA-512</label></fieldset></div>
           <div class="btn-row">

@@ -41,8 +41,11 @@
     "github",
     "pypi"
    ],
-   "try_in_browser": null,
-   "cli": null,
+   "try_in_browser": "https://tidybytetools.com/tools/pdf-table-pull/#try",
+   "cli": [
+    "pipx install pdf-table-pull-lite",
+    "pdf-table-pull-lite input.pdf"
+   ],
    "keywords": [
     "PDF から CSV",
     "PDF から Excel",
@@ -106,8 +109,11 @@
     "github",
     "pypi"
    ],
-   "try_in_browser": null,
-   "cli": null,
+   "try_in_browser": "https://tidybytetools.com/tools/doc2md/#try",
+   "cli": [
+    "pipx install doc2md-lite",
+    "doc2md-lite input.html -o -"
+   ],
    "keywords": [
     "AI 用 Markdown",
     "HTML を Markdown",
@@ -2077,7 +2083,7 @@
    "places": [
     "apify"
    ],
-   "try_in_browser": null,
+   "try_in_browser": "https://tidybytetools.com/tools/email-verifier/#try",
    "cli": null,
    "keywords": []
   },

@@ -68,7 +68,7 @@
         <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/n8n-lint">View on GitHub</a></div><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-lint-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-n8n-lint-free">Get free on Gumroad</a></div><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-n8n-lint-free">Buy on Gumroad</a></div>
         
     <section class="tryit" id="try" aria-labelledby="try-n8n-lint-h" data-tryit>
-      <script type="application/json" data-config>{"id": "n8n-lint", "engine": "py", "module": "n8n_lint", "files": ["/assets/py/n8n_lint.py", "/assets/py/node_catalog.json"], "argv": ["workflow.json"], "inputName": "workflow.json", "binaryOk": false, "maxLines": null, "outName": "n8n-lint-report.txt", "worker": "/assets/js/py-worker.js"}</script>
+      <script type="application/json" data-config>{"id": "n8n-lint", "engine": "py", "module": "n8n_lint", "files": ["/assets/py/n8n_lint.py", "/assets/py/node_catalog.json"], "argv": ["workflow.json"], "inputName": "workflow.json", "binaryOk": false, "maxLines": null, "outName": "n8n-lint-report.txt", "worker": "/assets/js/py-worker.js", "packages": [], "binaryOnly": false, "pdfInput": false, "maxMB": 5, "rate": null, "urlFetch": false, "sampleFile": null}</script>
       <div class="tryit-head">
         <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs the real Python tool in your browser</p>
         <h2 id="try-n8n-lint-h">Try it here: check an n8n workflow</h2>
@@ -146,6 +146,7 @@
     }
   }
 }</textarea>
+          
           <textarea hidden data-sample>{
   &quot;name&quot;: &quot;New signup to Slack&quot;,
   &quot;nodes&quot;: [

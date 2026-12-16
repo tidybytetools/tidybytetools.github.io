@@ -63,6 +63,7 @@ self.onmessage = async function (ev) {
     var first = !ready;
     if (first) self.postMessage({ id: m.id, type: "status", text: "Loading Python for your browser (one time)..." });
     var py = await boot();
+    if ((m.packages || []).length) { self.postMessage({ id: m.id, type: "status", text: "Loading libraries (one time)..." }); await py.loadPackage(m.packages); }
     for (var i = 0; i < (m.files || []).length; i++) await addFile(py, m.files[i]);
     py.FS.writeFile("/work/" + m.inputName, m.input);
     self.postMessage({ id: m.id, type: "status", text: "Running..." });

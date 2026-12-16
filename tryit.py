@@ -18,6 +18,11 @@ PRODUCTS = Path("/workspace/products")
 PYODIDE_VERSION = "0.29.5"
 PYODIDE_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/"
 JSON_REPAIR_WHEEL = "json_repair-0.64.10-py3-none-any.whl"
+PDFMINER_WHEEL = "pdfminer_six-20260107-py3-none-any.whl"
+PDFPLUMBER_WHEEL = "pdfplumber-0.11.11-py3-none-any.whl"
+# Copied as-is from src/vendor into assets/py (code from our free MIT tools, plus two pure-Python wheels from PyPI).
+VENDOR_COPY = ["pdf_table_pull_lite.py", "pdf_table_preview.py", "doc2md_lite.py", "sample-table.pdf", PDFMINER_WHEEL, PDFPLUMBER_WHEEL]
+PDF_PACKAGES = ["pillow", "cryptography", "charset-normalizer"]
 
 # Source files for the Python demos: (source path, name inside the browser's /tbt folder).
 PY_SOURCES = {
@@ -134,6 +139,24 @@ CHARFIX_SAMPLE = "name,city,note\n" + _mojibake(
 # engine "py": run the free CLI's main(argv) in Pyodide. engine "js": built into tryit.js.
 # Option types: select (flag + value), check (flag), number (flag + value), multi (flag + comma list).
 
+
+EMAIL_SAMPLE = """ana@gmail.com
+bob@gmial.com
+info@example.org
+test@mailinator.com
+not-an-email
+"""
+
+DOC_SAMPLE = """<html><head><title>Garden guide</title></head><body>
+<nav>Home | Shop | Contact</nav>
+<h1>Start a small garden</h1>
+<p>Welcome! You need <b>three things</b>: a shovel, a rake and <a href="https://example.com/gloves">gloves</a>.</p>
+<h2>What to plant</h2>
+<table><tr><th>Plant</th><th>When</th></tr><tr><td>Tomatoes</td><td>After the last frost</td></tr><tr><td>Lettuce</td><td>Early spring</td></tr></table>
+<footer>Copyright</footer>
+</body></html>
+"""
+
 DEMOS = {
     "n8n-lint-free": {
         "id": "n8n-lint", "engine": "py", "title": "Check an n8n workflow",
@@ -231,6 +254,50 @@ DEMOS = {
         "limits": "This demo shows the first 200 lines on screen. The $1 tool fixes whole files of any size on your computer and saves them so Excel opens them right.",
         "max_lines": 200,
         "out_name": "fixed.csv",
+    },
+    "pdf-table-pull": {
+        "id": "pdf-tables", "engine": "py", "title": "Preview the tables in a PDF",
+        "what": "Open a PDF that has real text (not a scan). You see each table it finds in the first 3 pages as CSV, and a list of any scanned pages it skipped.",
+        "input_label": "Your PDF (it stays in this tab)", "input_name": "input.pdf", "sample": "",
+        "module": "pdf_table_preview",
+        "files": ["pdf_table_pull_lite.py", "pdf_table_preview.py", PDFMINER_WHEEL, PDFPLUMBER_WHEEL],
+        "packages": PDF_PACKAGES, "argv": ["input.pdf"], "binary_ok": True, "binary_only": True,
+        "accept": ".pdf,application/pdf", "max_mb": 3, "sample_file": "sample-table.pdf",
+        "rate": [8, 60], "download_note": "about 25 MB, once",
+        "options": [
+            {"type": "select", "flag": "--strategy", "label": "Table type", "default": "auto",
+             "choices": [["auto", "Find it for me"], ["lines", "Tables with lines"], ["text", "Tables without lines"]]},
+        ],
+        "same_as": "pdf-table-pull-lite input.pdf",
+        "cli": ["pipx install pdf-table-pull-lite", "pdf-table-pull-lite input.pdf"],
+        "limits": "This preview reads the first 3 pages, shows up to 12 rows per table, and takes files up to 3 MB. The free command line tool reads every page and saves each table as a CSV file. It cannot read scanned pages; the paid version can.",
+        "out_name": "tables-preview.csv",
+    },
+    "doc2md": {
+        "id": "to-markdown", "engine": "py", "title": "Turn a web page or PDF into Markdown",
+        "what": "Paste the HTML of a page, or open a saved .html file or a text PDF. You get clean Markdown with the tables kept. You can also try a link, but most sites do not let a browser read them (see the note below).",
+        "input_label": "HTML to convert (or open a .html or .pdf file)", "input_name": "input.html", "sample": DOC_SAMPLE,
+        "module": "doc2md_lite",
+        "files": ["doc2md_lite.py", PDFMINER_WHEEL, PDFPLUMBER_WHEEL],
+        "packages": PDF_PACKAGES + ["beautifulsoup4"], "argv": ["{input}", "-o", "-", "-q", "--ocr", "off"],
+        "binary_ok": True, "pdf_input": True, "url_fetch": True, "accept": ".html,.htm,.txt,.pdf,text/html,application/pdf",
+        "max_mb": 3, "rate": [8, 60], "download_note": "about 25 MB, once",
+        "options": [],
+        "same_as": "doc2md-lite input.html -o -",
+        "cli": ["pipx install doc2md-lite", "doc2md-lite input.html -o -"],
+        "limits": "A link only works here if that site allows browsers to read it, and most do not. If it fails, view the page source, copy it, and paste it above. The free command line tool does not download pages either, so save the page first. The paid actor on Apify takes page links directly.",
+        "out_name": "page.md",
+    },
+    "email-verifier": {
+        "id": "email-check", "engine": "js", "title": "Check an email address",
+        "what": "Type one or a few addresses (up to 20, one per line). It checks the shape, asks DNS if the domain takes email, and flags throwaway inboxes, shared inboxes like info@ and typos like gmial.com.",
+        "input_label": "Email addresses, one per line", "input_name": "list.txt", "sample": EMAIL_SAMPLE,
+        "max_lines": 20, "rate": [10, 60],
+        "options": [],
+        "same_as": "",
+        "cli": ["pipx install git+https://github.com/tidybytetools/email-check-lite", "email-check-lite --file list.txt --doh"],
+        "limits": "To look up the mail server, your browser asks the public DNS services of Cloudflare, then Google, for the domain only (for example gmail.com), never the part before the @. This page never sees your addresses or stores them. It does not contact the mailbox, so it cannot prove a mailbox exists. The throwaway list is short (20 domains); the paid actor on Apify has over 10,000.",
+        "out_name": "email-check.txt",
     },
 }
 
@@ -347,10 +414,19 @@ def try_section_html(tool) -> str:
         "argv": demo.get("argv", []), "inputName": demo["input_name"], "binaryOk": bool(demo.get("binary_ok")),
         "maxLines": demo.get("max_lines"), "outName": demo.get("out_name", "output.txt"),
         "worker": B.P("/assets/js/py-worker.js"),
+        "packages": demo.get("packages", []), "binaryOnly": bool(demo.get("binary_only")), "pdfInput": bool(demo.get("pdf_input")),
+        "maxMB": demo.get("max_mb", 5), "rate": demo.get("rate"), "urlFetch": bool(demo.get("url_fetch")),
+        "sampleFile": B.P("/assets/py/" + demo["sample_file"]) if demo.get("sample_file") else None,
     }
     same = (f'<p class="tryit-same">Same as running <code>{e(demo["same_as"])}</code></p>' if demo.get("same_as") else "")
-    file_btn = (f'<label class="btn btn-sm btn-secondary tryit-file">Open a file<input type="file" data-file class="sr-only"></label>')
-    first_note = ('<p class="tryit-note">The first run downloads Python for your browser (about 7 MB, once). '
+    accept = f' accept="{e(demo["accept"])}"' if demo.get("accept") else ""
+    file_btn = (f'<label class="btn btn-sm btn-secondary tryit-file">{"Open a PDF" if demo.get("binary_only") else "Open a file"}<input type="file" data-file{accept} class="sr-only"></label>')
+    url_row = ('<div class="tryit-url"><label class="tryit-label" for="' + did + '-url">Or try a page link (works only for sites that allow it)</label>'
+               '<div class="btn-row"><input id="' + did + '-url" type="url" inputmode="url" data-url placeholder="https://example.com/page" autocomplete="off" spellcheck="false">'
+               '<button type="button" class="btn btn-sm btn-secondary" data-fetch>Get page</button></div></div>') if demo.get("url_fetch") else ""
+    readonly = ' readonly placeholder="Press Open a PDF, or Use the example."' if demo.get("binary_only") else ""
+    rows = 4 if demo.get("binary_only") else 12
+    first_note = (f'<p class="tryit-note">The first run downloads Python for your browser ({e(demo.get("download_note", "about 7 MB, once"))}). '
                   'After that it is fast. Your text never leaves this page.</p>' if demo["engine"] == "py" else
                   '<p class="tryit-note">Your text never leaves this page.</p>')
     return f'''
@@ -364,7 +440,8 @@ def try_section_html(tool) -> str:
       <div class="tryit-grid">
         <div class="tryit-in">
           <label class="tryit-label" for="{did}-input">{e(demo["input_label"])}</label>
-          <textarea id="{did}-input" data-input spellcheck="false" autocomplete="off" autocapitalize="off" rows="12">{e(demo["sample"])}</textarea>
+          <textarea id="{did}-input" data-input spellcheck="false" autocomplete="off" autocapitalize="off" rows="{rows}"{readonly}>{e(demo["sample"])}</textarea>
+          {url_row}
           <textarea hidden data-sample>{e(demo["sample"])}</textarea>
           {_options_html(demo)}
           <div class="btn-row">
@@ -439,9 +516,12 @@ def write_assets(out: Path, src: Path) -> None:
     shutil.copyfile(wheel, py / JSON_REPAIR_WHEEL)
     with zipfile.ZipFile(wheel) as z:  # the wheel must be importable as a zip
         assert any(n.startswith("json_repair/") for n in z.namelist())
+    for name in VENDOR_COPY:
+        shutil.copyfile(src / "vendor" / name, py / name)
     (py / "README.txt").write_text(
         "These are copies of the free Tidy Byte Tools command line tools (MIT), used by the in-browser demos.\n"
         "json_repair wheel: https://pypi.org/project/json-repair/ (MIT).\n"
+        "pdfplumber and pdfminer.six wheels (MIT), unchanged: https://pypi.org/project/pdfplumber/ and https://pypi.org/project/pdfminer.six/\n"
         "Sources: https://github.com/tidybytetools\n")
     js = out / "assets" / "js"
     js.mkdir(parents=True, exist_ok=True)

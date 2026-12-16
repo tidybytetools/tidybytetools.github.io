@@ -156,9 +156,131 @@
   function runPy(cfg, argv, input, onStatus) {
     return new Promise(function (resolve, reject) {
       var id = nextId++;
-      jobs[id] = { resolve: resolve, reject: reject, status: onStatus };
-      getWorker(cfg.worker).postMessage({ id: id, module: cfg.module, files: cfg.files, argv: argv, inputName: cfg.inputName, input: input });
+      var w = getWorker(cfg.worker);
+      var timer = setTimeout(function () {
+        try { w.terminate(); } catch (e) {}
+        worker = null;
+        delete jobs[id];
+        reject(new Error("It took longer than 2 minutes, so it was stopped. Try a smaller file."));
+      }, 120000);
+      jobs[id] = { resolve: function (v) { clearTimeout(timer); resolve(v); }, reject: function (v) { clearTimeout(timer); reject(v); }, status: onStatus };
+      w.postMessage({ id: id, module: cfg.module, files: cfg.files, packages: cfg.packages || [], argv: argv, inputName: cfg.inputName, input: input });
     });
+  }
+
+
+  /* ---------- Email check (port of email-check-lite; MX lookups use public DNS over HTTPS) ---------- */
+  var E_ROLE = ["admin","billing","contact","enquiries","hello","help","hr","info","jobs","marketing","noreply","no-reply","office","orders","postmaster","press","sales","support","team","webmaster"];
+  var E_DISPOSABLE = ["mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org","yopmail.com","trashmail.com","sharklasers.com","getnada.com","dispostable.com","throwawaymail.com","maildrop.cc","fakeinbox.com","mintemail.com","mohmal.com","emailondeck.com","burnermail.io","spamgourmet.com","mailnesia.com","tempail.com"];
+  var E_COMMON = ["gmail.com","yahoo.com","outlook.com","hotmail.com","icloud.com","aol.com","live.com","protonmail.com","proton.me","gmx.com","mail.com","zoho.com","yandex.com","msn.com","comcast.net","att.net","verizon.net","me.com","googlemail.com","yahoo.co.uk","hotmail.co.uk"];
+  var E_LOCAL = /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*$/;
+  var E_LABEL = /^(?!-)[A-Za-z0-9-]{1,63}(?<!-)$/;
+
+  function emailShape(raw) {
+    var e = String(raw || "").trim().replace(/^<|>$/g, "").trim();
+    if (e.toLowerCase().indexOf("mailto:") === 0) e = e.slice(7);
+    if (!e) return { why: "empty" };
+    var at = e.split("@").length - 1;
+    if (e.length > 254 || at !== 1) return { why: at !== 1 ? "needs exactly one @" : "too long" };
+    var i = e.lastIndexOf("@"), local = e.slice(0, i), domain = e.slice(i + 1).toLowerCase().replace(/\.$/, "");
+    try { domain = new URL("http://" + domain).hostname; } catch (err) { return { why: "the part after @ is not a valid domain" }; }
+    if (!local || local.length > 64 || !E_LOCAL.test(local)) return { why: "the part before @ has spaces, two dots in a row, or odd characters" };
+    var labels = domain.split(".");
+    if (labels.length < 2 || !labels.every(function (l) { return E_LABEL.test(l); }) || /^\d+$/.test(labels[labels.length - 1]) || labels[labels.length - 1].length < 2) return { why: "the part after @ is not a valid domain" };
+    return { email: local + "@" + domain, domain: domain, local: local };
+  }
+
+  /* Same score as Python's difflib.SequenceMatcher.ratio() for short strings. */
+  function matchSize(a, b, alo, ahi, blo, bhi) {
+    var bi = alo, bj = blo, bs = 0;
+    for (var i = alo; i < ahi; i++) for (var j = blo; j < bhi; j++) {
+      var k = 0;
+      while (i + k < ahi && j + k < bhi && a[i + k] === b[j + k]) k++;
+      if (k > bs) { bs = k; bi = i; bj = j; }
+    }
+    if (!bs) return 0;
+    return bs + (bi > alo && bj > blo ? matchSize(a, b, alo, bi, blo, bj) : 0) + (bi + bs < ahi && bj + bs < bhi ? matchSize(a, b, bi + bs, ahi, bj + bs, bhi) : 0);
+  }
+  function ratio(a, b) { return a.length + b.length ? 2 * matchSize(a, b, 0, a.length, 0, b.length) / (a.length + b.length) : 1; }
+  function emailSuggest(domain) {
+    if (E_COMMON.indexOf(domain) >= 0) return null;
+    var best = null, bs = 0;
+    E_COMMON.forEach(function (c) {
+      var r = ratio(c, domain);
+      if (r >= 0.84 && (r > bs || (r === bs && c > best))) { best = c; bs = r; }
+    });
+    return best;
+  }
+
+  var DOH = ["https://cloudflare-dns.com/dns-query", "https://dns.google/resolve"];
+  var dnsCache = {};
+  async function doh(name, type) {
+    var last = null;
+    for (var b = 0; b < DOH.length; b++) {
+      try {
+        var res = await fetch(DOH[b] + "?name=" + encodeURIComponent(name) + "&type=" + type, { headers: { accept: "application/dns-json" }, credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(6000) });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var j = await res.json();
+        var want = { MX: 15, A: 1, AAAA: 28 }[type];
+        return { status: j.Status, data: (j.Answer || []).filter(function (x) { return x.type === want; }).map(function (x) { return x.data; }) };
+      } catch (err) { last = err; }
+    }
+    throw new Error("DNS over HTTPS failed: " + (last && last.message || last));
+  }
+  async function mxLookup(domain) {
+    if (dnsCache[domain]) return dnsCache[domain];
+    var out;
+    try {
+      var r = await doh(domain, "MX");
+      if (r.status === 3) out = ["nxdomain", []];
+      else {
+        var hosts = r.data.slice().sort(function (x, y) { return (parseInt(x, 10) || 99) - (parseInt(y, 10) || 99); }).map(function (a) { return a.split(" ").pop().replace(/\.$/, ""); }).filter(Boolean);
+        if (hosts.length) out = ["mx", hosts.slice(0, 5)];
+        else if (r.data.length) out = ["nullmx", []];
+        else {
+          out = ["none", []];
+          for (var t of ["A", "AAAA"]) { if ((await doh(domain, t)).data.length) { out = ["a", []]; break; } }
+        }
+      }
+    } catch (err) { out = ["error", String(err.message || err).slice(0, 120)]; }
+    dnsCache[domain] = out;
+    return out;
+  }
+  async function emailCheck(raw, useDns) {
+    var rec = { input: raw, email: null, status: "invalid", reason: null, mx: [], disposable: false, role: false, did_you_mean: null };
+    var s = emailShape(raw);
+    if (s.why) { rec.reason = s.why; return rec; }
+    rec.email = s.email; rec.disposable = E_DISPOSABLE.indexOf(s.domain) >= 0;
+    rec.role = E_ROLE.indexOf(s.local.toLowerCase().split("+")[0]) >= 0;
+    var sg = emailSuggest(s.domain);
+    if (sg) rec.did_you_mean = s.local + "@" + sg;
+    if (!useDns) { rec.status = rec.disposable ? "risky" : "unknown"; rec.reason = rec.disposable ? "throwaway inbox" : "shape is fine; DNS check turned off"; return rec; }
+    var m = await mxLookup(s.domain), kind = m[0];
+    if (kind === "mx") rec.mx = m[1];
+    if (kind === "nxdomain") rec.reason = "the domain does not exist";
+    else if (kind === "nullmx") rec.reason = "the domain says it takes no email";
+    else if (kind === "none") rec.reason = "the domain has no mail server";
+    else if (kind === "error") { rec.status = "unknown"; rec.reason = m[1]; }
+    else if (rec.disposable) { rec.status = "risky"; rec.reason = "throwaway inbox"; }
+    else if (rec.did_you_mean) { rec.status = "risky"; rec.reason = "the domain looks like a typo"; }
+    else if (kind === "a") { rec.status = "risky"; rec.reason = "no MX record, only a website address"; }
+    else if (rec.role) { rec.status = "risky"; rec.reason = "shared inbox, not a person"; }
+    else { rec.status = "valid"; rec.reason = "shape is fine and the domain takes email"; }
+    return rec;
+  }
+  async function emailRun(text, show, setStatus, maxLines) {
+    var items = text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var cut = items.length > maxLines;
+    items = items.slice(0, maxLines);
+    var lines = [], counts = { valid: 0, risky: 0, invalid: 0, unknown: 0 };
+    for (var i = 0; i < items.length; i++) {
+      setStatus("Checking " + (i + 1) + " of " + items.length + "...");
+      var r = await emailCheck(items[i], true);
+      counts[r.status]++;
+      lines.push(r.status.toUpperCase().padEnd(8) + " " + (r.email || r.input) + "  " + r.reason + (r.did_you_mean ? "  (did you mean " + r.did_you_mean + "?)" : ""));
+    }
+    show(lines.join("\n"));
+    setStatus(counts.valid + " valid, " + counts.risky + " risky, " + counts.invalid + " invalid, " + counts.unknown + " unknown." + (cut ? " Only the first " + maxLines + " were checked." : ""), counts.invalid || counts.risky ? "warn" : "ok");
   }
 
   /* ---------- Demo UI ---------- */
@@ -178,7 +300,8 @@
     var copyOut = root.querySelector('[data-copy="out"]');
     var dl = root.querySelector("[data-download]");
     var fileIn = root.querySelector("[data-file]");
-    var bytes = null, lastOut = "", busy = false;
+    var bytes = null, lastOut = "", busy = false, curName = cfg.inputName, runTimes = [];
+    var isPdf = function (u) { return u && u.length > 4 && u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46; };
 
     function setStatus(t, kind) { status.textContent = t; status.className = "tryit-status" + (kind ? " is-" + kind : ""); }
     function show(text) {
@@ -187,7 +310,7 @@
       copyOut.disabled = dl.disabled = !text;
     }
     function argv() {
-      var a = (cfg.argv || []).slice();
+      var a = (cfg.argv || []).map(function (x) { return x === "{input}" ? curName : x; });
       root.querySelectorAll("[data-opt]").forEach(function (el) {
         var kind = el.getAttribute("data-opt"), flag = el.getAttribute("data-flag");
         if (kind === "check" && el.checked) a.push(flag);
@@ -203,7 +326,14 @@
     async function go() {
       if (busy) return;
       var text = input.value;
-      if (!text.trim() && !bytes) { setStatus("Paste something first, or press “Use the example”.", "warn"); return; }
+      if (cfg.binaryOnly && !bytes) { setStatus("Open a PDF first, or press “Use the example”.", "warn"); return; }
+      if (!cfg.binaryOnly && !text.trim() && !bytes) { setStatus("Paste something first, or press “Use the example”.", "warn"); return; }
+      if (cfg.rate) {
+        var nowMs = Date.now();
+        runTimes = runTimes.filter(function (t) { return nowMs - t < cfg.rate[1] * 1000; });
+        if (runTimes.length >= cfg.rate[0]) { setStatus("That is a lot of runs in a short time. Wait a minute and try again.", "warn"); return; }
+        runTimes.push(nowMs);
+      }
       busy = true; runBtn.disabled = true; runBtn.setAttribute("aria-busy", "true");
       var t0 = performance.now();
       try {
@@ -213,6 +343,8 @@
             var r = fixText(cut ? lines.slice(0, cfg.maxLines).join("\n") : text);
             show(r.fixed);
             setStatus((r.changes.length ? "Fixed " + r.changes.length + " line" + (r.changes.length === 1 ? "" : "s") + (r.changes.length ? " (line " + r.changes.slice(0, 8).join(", ") + (r.changes.length > 8 ? ", ..." : "") + ")" : "") : "Nothing to fix. The letters look right.") + (cut ? " Showing the first " + cfg.maxLines + " lines." : ""), r.changes.length ? "ok" : "");
+          } else if (cfg.id === "email-check") {
+            await emailRun(text, show, setStatus, cfg.maxLines || 20);
           } else {
             var s = linkScan(text);
             show(s.text);
@@ -220,7 +352,7 @@
           }
         } else {
           var a = argv();
-          var res = await runPy(cfg, a, bytes || text, function (t) { setStatus(t); });
+          var res = await runPy(Object.assign({}, cfg, { inputName: curName }), a, bytes || text, function (t) { setStatus(t); });
           var outText = res.stdout + (res.stderr ? (res.stdout ? "\n" : "") + res.stderr : "");
           show(outText || "(no output)");
           var secs = (res.ms / 1000).toFixed(res.ms < 1000 ? 2 : 1);
@@ -235,9 +367,20 @@
     }
     runBtn.addEventListener("click", go);
     input.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") { ev.preventDefault(); go(); } });
-    input.addEventListener("input", function () { bytes = null; });
-    root.querySelector("[data-reset]").addEventListener("click", function () { bytes = null; input.value = sample; input.focus(); });
-    root.querySelector("[data-clear]").addEventListener("click", function () { bytes = null; input.value = ""; show(""); setStatus("Cleared."); input.focus(); });
+    input.addEventListener("input", function () { bytes = null; curName = cfg.inputName; });
+    root.querySelector("[data-reset]").addEventListener("click", function () {
+      bytes = null; curName = cfg.inputName; input.value = sample;
+      if (cfg.sampleFile) {
+        setStatus("Loading the example PDF...");
+        fetch(cfg.sampleFile).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+          bytes = new Uint8Array(buf); curName = "input.pdf";
+          input.placeholder = "sample-table.pdf (example) is loaded. Press Run."; setStatus("Example loaded. Press Run.");
+        }).catch(function () { setStatus("Could not load the example.", "error"); });
+        return;
+      }
+      input.focus();
+    });
+    root.querySelector("[data-clear]").addEventListener("click", function () { bytes = null; curName = cfg.inputName; input.value = ""; show(""); setStatus("Cleared."); input.focus(); });
     copyOut.addEventListener("click", function () { copyText(lastOut, copyOut); });
     dl.addEventListener("click", function () {
       var a = document.createElement("a");
@@ -245,14 +388,45 @@
       a.download = cfg.outName; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     });
+    var urlIn = root.querySelector("[data-url]"), fetchBtn = root.querySelector("[data-fetch]");
+    if (urlIn && fetchBtn) fetchBtn.addEventListener("click", async function () {
+      var u;
+      try { u = new URL(urlIn.value.trim()); } catch (e) { setStatus("Type a full link that starts with https://", "warn"); return; }
+      if (u.protocol !== "https:") { setStatus("Only https:// links work here.", "warn"); return; }
+      var nowMs = Date.now();
+      runTimes = runTimes.filter(function (t) { return nowMs - t < 60000; });
+      if (runTimes.length >= 8) { setStatus("That is a lot of tries in a short time. Wait a minute and try again.", "warn"); return; }
+      runTimes.push(nowMs);
+      fetchBtn.disabled = true; setStatus("Asking the site for the page...");
+      try {
+        var res = await fetch(u.href, { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", redirect: "follow", signal: AbortSignal.timeout(10000) });
+        if (!res.ok) throw new Error("The site answered " + res.status + ".");
+        var ct = res.headers.get("content-type") || "";
+        if (!/html|text/i.test(ct)) throw new Error("That link is not a web page (" + (ct || "unknown type") + ").");
+        var body = await res.text();
+        if (body.length > 3 * 1024 * 1024) throw new Error("That page is bigger than 3 MB.");
+        bytes = null; curName = cfg.inputName; input.value = body;
+        setStatus("Got the page (" + body.length + " characters). Press Run.", "ok");
+      } catch (err) {
+        var msg = err && err.name === "TypeError" ? "That site does not let a browser read it. This is normal. Open the page, choose View page source, copy it, and paste it above." : String(err.message || err);
+        setStatus(msg, "warn");
+      } finally { fetchBtn.disabled = false; }
+    });
     var cli = root.querySelector('[data-copy="cli"]');
     if (cli) cli.addEventListener("click", function () { copyText(root.querySelector(".tryit-cli code").textContent, cli); });
     if (fileIn) fileIn.addEventListener("change", function () {
       var f = fileIn.files && fileIn.files[0];
       if (!f) return;
-      if (f.size > 5 * 1024 * 1024) { setStatus("That file is over 5 MB. Use the tool on your computer for big files.", "warn"); return; }
+      var maxMB = cfg.maxMB || 5;
+      if (f.size > maxMB * 1024 * 1024) { setStatus("That file is over " + maxMB + " MB. Use the tool on your computer for big files.", "warn"); return; }
       f.arrayBuffer().then(function (buf) {
-        if (cfg.binaryOk) {
+        if (cfg.binaryOnly || (cfg.pdfInput && /\.pdf$/i.test(f.name))) {
+          bytes = new Uint8Array(buf);
+          if (!isPdf(bytes)) { bytes = null; setStatus("That does not look like a PDF file.", "warn"); return; }
+          curName = "input.pdf"; input.value = "";
+          input.placeholder = f.name + " (" + f.size + " bytes) is loaded. Press Run.";
+        } else if (cfg.binaryOk) {
+          curName = cfg.inputName;
           bytes = new Uint8Array(buf);
           var txt = null;
           try { txt = UTF8.decode(bytes); } catch (e) { txt = null; }
@@ -285,5 +459,5 @@
     upd();
   }
 
-  window.TidyByte = { fixText: fixText, linkScan: linkScan };
+  window.TidyByte = { fixText: fixText, linkScan: linkScan, emailShape: emailShape, emailSuggest: emailSuggest, emailCheck: emailCheck };
 })();

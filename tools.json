@@ -51,8 +51,11 @@
       "github": "https://github.com/tidybytetools/pdf-table-pull-lite",
       "input": "A PDF file or a link to a PDF.",
       "output": "Tables as Excel, CSV, or JSON. Numbers like (40) become -40.",
-      "try_in_browser": null,
-      "cli": null,
+      "try_in_browser": "https://tidybytetools.com/tools/pdf-table-pull/#try",
+      "cli": [
+        "pipx install pdf-table-pull-lite",
+        "pdf-table-pull-lite input.pdf"
+      ],
       "translations": {
         "es": {
           "description": "Saca tablas de PDF y las guarda en Excel, CSV o JSON.",
@@ -143,8 +146,11 @@
       "github": "https://github.com/tidybytetools/doc2md-lite",
       "input": "A PDF, Word file, HTML file, or a page link.",
       "output": "Clean Markdown. Tables stay as Markdown tables. Paid runs can also write RAG chunks.",
-      "try_in_browser": null,
-      "cli": null,
+      "try_in_browser": "https://tidybytetools.com/tools/doc2md/#try",
+      "cli": [
+        "pipx install doc2md-lite",
+        "doc2md-lite input.html -o -"
+      ],
       "translations": {
         "es": {
           "description": "Convierte PDF, Word y páginas web en Markdown limpio.",
@@ -2736,8 +2742,11 @@
       "github": null,
       "input": "Email addresses (pasted, a list, or CSV/text file links).",
       "output": "One row per unique email: status, reason, MX hosts, and disposable / role / free / typo flags.",
-      "try_in_browser": null,
-      "cli": null,
+      "try_in_browser": "https://tidybytetools.com/tools/email-verifier/#try",
+      "cli": [
+        "pipx install git+https://github.com/tidybytetools/email-check-lite",
+        "email-check-lite --file list.txt --doh"
+      ],
       "translations": {}
     },
     {
