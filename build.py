@@ -1202,6 +1202,9 @@ def with_digital_merchant_data(offer: dict) -> dict:
     offer["hasMerchantReturnPolicy"] = {
         "@type": "MerchantReturnPolicy",
         "description": REFUND_LINE,
+        # Gumroad purchases follow Gumroad's 30-day refund policy (see our FAQ and shop page).
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
         "applicableCountry": SELL_COUNTRIES,
         "merchantReturnLink": BASE + "/refunds/",
     }
