@@ -73,4 +73,5 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [tools.json](https://tidybytetools.com/tools.json), [catalog.json](https://tidybytetools.com/catalog.json), [openapi.json](https://tidybytetools.com/openapi.json)
 - [MCP catalog](https://tidybytetools.com/.well-known/mcp.json), [AI catalog](https://tidybytetools.com/.well-known/ai-catalog.json)
 - [Public API and remote MCP](https://api.tidybytetools.com/mcp): official registry name com.tidybytetools/api
+- [Free web page reader, no signup](https://api.tidybytetools.com/r/https://example.com): put any page address after https://api.tidybytetools.com/r/ to get clean Markdown. Try: curl https://api.tidybytetools.com/r/https://example.com
 - [Trust facts for agents](https://tidybytetools.com/agents/), [About](https://tidybytetools.com/about/), [Security](https://tidybytetools.com/security/), [Refunds](https://tidybytetools.com/refunds/)

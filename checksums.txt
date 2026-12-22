@@ -1,8 +1,8 @@
 # SHA-256 checksums for Tidy Byte Tools agent files. Built 2026-12-02.
 # Check one: curl -s https://tidybytetools.com/tools.json | sha256sum
 # History of every change: https://github.com/tidybytetools/tidybytetools.github.io/commits/main
-bb18f9d966e1eba0436b6e6c6a345aa63beb38498ef6db7807d2affb355426f5  llms.txt
-56c082ff37bf9104297db1fb2e93483438c0080cc2ae59636134a7cb3abc88d0  llms-full.txt
+a0daf0ce21e53f7dbe515d05c601ada3451a0edbfc62ac64a51607fa647b6ccc  llms.txt
+992ffd8592355e8d18d73d3907f2eaee2062776e724aafa107d1e6ee7753a878  llms-full.txt
 87d01dc76266d00ac95c290e4c2056fa7304e7237fe158c64c66f4a2de9e757e  tools.json
 9922c551522f404c2ee738c0954c30afe9d4612b57584b5dbc47e356d6a0dd7f  catalog.json
 f7f9f52e23eff8180b13247883308f848a65fe32582270686d49984106a74634  openapi.json

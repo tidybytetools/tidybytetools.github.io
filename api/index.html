@@ -69,6 +69,18 @@
           <li>Prices: <a href="https://api.tidybytetools.com/pricing">https://api.tidybytetools.com/pricing</a> and <a href="https://api.tidybytetools.com/pricing.json">https://api.tidybytetools.com/pricing.json</a></li>
         </ul>
         <p>The OpenAPI file above describes the Worker API. It is not the same file as <a href="/openapi.json">https://tidybytetools.com/openapi.json</a>, which describes how to call public Apify actors.</p>
+        <h2 id="reader">Free web page reader (no signup)</h2>
+        <p>Want a web page as clean Markdown? Put the page address right after <code>/r/</code>. You do not need a key or an account.</p>
+        <pre><code>curl https://api.tidybytetools.com/r/https://example.com</code></pre>
+        <p>You can also open <a href="https://api.tidybytetools.com/r/https://example.com">https://api.tidybytetools.com/r/https://example.com</a> in your browser. Add <code>?format=json</code> to get JSON back.</p>
+        <ul>
+          <li>Free limit: 20 reads per minute per IP address.</li>
+          <li>Each page can be up to 5 MB and can take up to 10 seconds to load.</li>
+          <li>Pages that need JavaScript to show their text are not rendered.</li>
+          <li>Private and local addresses (like <code>127.0.0.1</code>) are blocked.</li>
+          <li>Very large pages are cut short. The answer then has the header <code>X-Truncated: true</code> and a note at the end.</li>
+        </ul>
+        <p>For many pages, PDFs, or pages that need JavaScript, use our <a href="https://apify.com/tidybytetools/doc-to-markdown?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=api">Doc to Markdown actor on Apify</a>.</p>
         <h2>For AI agents</h2>
         <p>Point an MCP client at <code>https://api.tidybytetools.com/mcp</code> (Streamable HTTP). An API key is optional. A bad key is rejected with HTTP 401; it does not fall back to the anonymous cap.</p>
         <p>Official MCP Registry name: <code>com.tidybytetools/api</code>. Record: <a href="https://registry.modelcontextprotocol.io/v0/servers/com.tidybytetools%2Fapi/versions/1.0.0">https://registry.modelcontextprotocol.io/v0/servers/com.tidybytetools%2Fapi/versions/1.0.0</a>.</p>

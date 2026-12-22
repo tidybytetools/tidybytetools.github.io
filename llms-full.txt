@@ -113,6 +113,7 @@ These are the tools we put most of our work into. Each has a free version you ru
 - [OpenAPI for this API](https://api.tidybytetools.com/openapi.json): the Worker endpoints. This is not the same file as https://tidybytetools.com/openapi.json, which describes Apify actors.
 - [Prices](https://api.tidybytetools.com/pricing) and [https://api.tidybytetools.com/pricing.json](https://api.tidybytetools.com/pricing.json): free daily caps are $0. Paid billing is not live.
 - [Site API page](https://tidybytetools.com/api/)
+- Instant web page reader (free, no signup, no key): GET https://api.tidybytetools.com/r/<url> returns the page as clean Markdown. Example: curl https://api.tidybytetools.com/r/https://example.com . Add ?format=json for JSON. Limits: 20 reads per minute per IP, 5 MB and 10 seconds per page, no JavaScript rendering, private and local addresses blocked.
 
 ## Tools
 - [PDF Table Pull](https://tidybytetools.com/tools/pdf-table-pull/): Pull tables out of PDFs into Excel, CSV, or JSON.

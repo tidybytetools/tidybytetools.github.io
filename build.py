@@ -2211,6 +2211,18 @@ def api_page(tools: list[dict]) -> None:
           <li>Prices: <a href="{e(pricing)}">{e(pricing)}</a> and <a href="{e(pricing_json)}">{e(pricing_json)}</a></li>
         </ul>
         <p>The OpenAPI file above describes the Worker API. It is not the same file as <a href="{P('/openapi.json')}">{BASE}/openapi.json</a>, which describes how to call public Apify actors.</p>
+        <h2 id="reader">Free web page reader (no signup)</h2>
+        <p>Want a web page as clean Markdown? Put the page address right after <code>/r/</code>. You do not need a key or an account.</p>
+        <pre><code>curl https://api.tidybytetools.com/r/https://example.com</code></pre>
+        <p>You can also open <a href="https://api.tidybytetools.com/r/https://example.com">https://api.tidybytetools.com/r/https://example.com</a> in your browser. Add <code>?format=json</code> to get JSON back.</p>
+        <ul>
+          <li>Free limit: 20 reads per minute per IP address.</li>
+          <li>Each page can be up to 5 MB and can take up to 10 seconds to load.</li>
+          <li>Pages that need JavaScript to show their text are not rendered.</li>
+          <li>Private and local addresses (like <code>127.0.0.1</code>) are blocked.</li>
+          <li>Very large pages are cut short. The answer then has the header <code>X-Truncated: true</code> and a note at the end.</li>
+        </ul>
+        <p>For many pages, PDFs, or pages that need JavaScript, use our <a href="https://apify.com/tidybytetools/doc-to-markdown">Doc to Markdown actor on Apify</a>.</p>
         <h2>For AI agents</h2>
         <p>Point an MCP client at <code>{e(mcp)}</code> (Streamable HTTP). An API key is optional. A bad key is rejected with HTTP 401; it does not fall back to the anonymous cap.</p>
         <p>Official MCP Registry name: <code>com.tidybytetools/api</code>. Record: <a href="{e(registry)}">{e(registry)}</a>.</p>
@@ -2469,6 +2481,7 @@ def llms_short(tools, guides) -> str:
         f"- [tools.json]({BASE}/tools.json), [catalog.json]({BASE}/catalog.json), [openapi.json]({BASE}/openapi.json)",
         f"- [MCP catalog]({BASE}/.well-known/mcp.json), [AI catalog]({BASE}/.well-known/ai-catalog.json)",
         f"- [Public API and remote MCP]({API_WORKER}/mcp): official registry name com.tidybytetools/api",
+        f"- [Free web page reader, no signup]({API_WORKER}/r/https://example.com): put any page address after {API_WORKER}/r/ to get clean Markdown. Try: curl {API_WORKER}/r/https://example.com",
         f"- [Trust facts for agents]({BASE}/agents/), [About]({BASE}/about/), [Security]({BASE}/security/), [Refunds]({BASE}/refunds/)",
         "",
     ]
@@ -2661,6 +2674,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
         f"- [OpenAPI for this API]({API_WORKER}/openapi.json): the Worker endpoints. This is not the same file as {BASE}/openapi.json, which describes Apify actors.",
         f"- [Prices]({API_WORKER}/pricing) and [{API_WORKER}/pricing.json]({API_WORKER}/pricing.json): free daily caps are $0. Paid billing is not live.",
         f"- [Site API page]({BASE}/api/)",
+        f"- Instant web page reader (free, no signup, no key): GET {API_WORKER}/r/<url> returns the page as clean Markdown. Example: curl {API_WORKER}/r/https://example.com . Add ?format=json for JSON. Limits: 20 reads per minute per IP, 5 MB and 10 seconds per page, no JavaScript rendering, private and local addresses blocked.",
         "",
         "## Tools",
     ]
