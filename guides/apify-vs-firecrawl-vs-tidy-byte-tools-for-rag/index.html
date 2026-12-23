@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apify vs Firecrawl vs Tidy Byte Tools for RAG Web-to-Markdown</title>
+  <meta name="description" content="Apify vs Firecrawl vs Tidy Byte Tools for turning web pages and documents into clean Markdown and chunks for RAG. When to use each, what each one costs, free no-signup options, and benchmark numbers for HTML to Markdown.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Apify vs Firecrawl vs Tidy Byte Tools for RAG Web-to-Markdown">
+  <meta property="og:description" content="Apify vs Firecrawl vs Tidy Byte Tools for turning web pages and documents into clean Markdown and chunks for RAG. When to use each, what each one costs, free no-signup options, and benchmark numbers for HTML to Markdown.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og/doc2md.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apify vs Firecrawl vs Tidy Byte Tools for RAG Web-to-Markdown">
+  <meta name="twitter:description" content="Apify vs Firecrawl vs Tidy Byte Tools for turning web pages and documents into clean Markdown and chunks for RAG. When to use each, what each one costs, free no-signup options, and benchmark numbers for HTML to Markdown.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og/doc2md.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown", "description": "Apify vs Firecrawl vs Tidy Byte Tools for turning web pages and documents into clean Markdown and chunks for RAG. When to use each, what each one costs, free no-signup options, and benchmark numbers for HTML to Markdown.", "mainEntityOfPage": "https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/", "url": "https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/", "image": "https://tidybytetools.com/assets/img/og/doc2md.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown", "item": "https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Firecrawl free?", "acceptedAnswer": {"@type": "Answer", "text": "Firecrawl has a free plan with 1,000 credits a month, and keyless use with no API key or signup, capped per IP per day. Paid plans start with Hobby at $19 a month billed monthly."}}, {"@type": "Question", "name": "Can I turn a web page into Markdown with no API key and no signup?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. curl https://api.tidybytetools.com/r/https://example.com needs no key, up to 20 reads per minute per IP. It reads one page per call and does not run JavaScript."}}, {"@type": "Question", "name": "Which is best for PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Firecrawl is built for the web. For PDFs and Word files as Markdown, use a document tool: Doc to Markdown on Apify for links and batches, or doc2md-lite on your computer for text PDFs."}}], "url": "https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</p>
+      <h1>Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</h1>
+      <p class="lede">Apify vs Firecrawl vs Tidy Byte Tools for turning web pages and documents into clean Markdown and chunks for RAG. When to use each, what each one costs, free no-signup options, and benchmark numbers for HTML to Markdown.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-22. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>A RAG (retrieval-augmented generation) app needs clean text from web pages and documents. The question is how to get it: a web scraping API like Firecrawl, cloud runs on Apify, or small free tools on your own computer.</p>
+<p>This guide compares the three for one job: turning URLs and documents into clean Markdown and RAG chunks. It says when each one is the right pick.</p>
+<p>We make Tidy Byte Tools, so read this with that in mind. We tried to be fair. For free and self-hosted options, see <a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted</a>.</p>
+<h2>Side by side</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Firecrawl</th><th>Apify</th><th>Tidy Byte Tools free tools (ours)</th></tr>
+<tr><td>What it is</td><td>A web scraping API with a local binary and a self-hosted server</td><td>A cloud platform where you run actors (small cloud programs), made by Apify or by other developers</td><td>A free no-signup web page reader, free browser tools, and free local Python tools and MCP servers</td></tr>
+<tr><td>Crawls a whole site</td><td>Yes</td><td>Yes, for example with Apify's Website Content Crawler</td><td>No. The reader reads one page per call</td></tr>
+<tr><td>Pages that need JavaScript</td><td>Yes</td><td>Yes, with browser-based crawlers</td><td>No</td></tr>
+<tr><td>Reads PDFs and Word files</td><td>Firecrawl Local parses PDFs and Office documents</td><td>Yes, with document actors such as our <a href="https://apify.com/tidybytetools/doc-to-markdown?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">Doc to Markdown</a></td><td>Local doc2md-lite: text PDFs and saved HTML</td></tr>
+<tr><td>Needs a key</td><td>Keyless use with no API key or signup, capped per IP per day. A free account adds 1,000 credits a month</td><td>An Apify account and token</td><td>No</td></tr>
+<tr><td>Price</td><td>Free plan: 1,000 credits a month, 1 credit = 1 page on a basic scrape or crawl. Hobby: $19 a month billed monthly for 15,000 credits</td><td>Depends on the actor. Our document actors charge per file, page, row or chunk (see below). Apify's Website Content Crawler is pay per usage</td><td>Free</td></tr>
+<tr><td>Files stay on your computer</td><td>Only with Firecrawl Local or self-hosting</td><td>No, runs in the cloud</td><td>Yes, for the local tools and browser tools</td></tr>
+</table></div>
+<p>Firecrawl details are from its <a href="https://github.com/firecrawl/firecrawl">GitHub README</a> and <a href="https://www.firecrawl.dev/pricing">pricing page</a>. Apify Website Content Crawler details are from its <a href="https://apify.com/apify/website-content-crawler">Apify page</a>. All read December 22, 2026. Check those pages for current limits and prices.</p>
+<h2>When Firecrawl is the better pick</h2>
+<ul>
+<li><strong>You need a whole site,</strong> not one page. Firecrawl crawls, maps URLs and scrapes many URLs in a batch.</li>
+<li><strong>The pages need JavaScript,</strong> or you need to click and interact with a page.</li>
+<li><strong>You want search,</strong> screenshots or structured JSON from pages in one API.</li>
+<li><strong>You want one vendor for web data.</strong> Firecrawl Cloud adds search and its data library, Alexandria.</li>
+</ul>
+<p>The free Firecrawl plan lists 1,000 credits a month, which it describes as 1,000 pages scraped.</p>
+<h2>When Apify is the better pick</h2>
+<ul>
+<li><strong>You already run things on Apify,</strong> with schedules, webhooks, datasets and storage in one place.</li>
+<li><strong>You want to crawl a site on a schedule</strong> and save the text as Markdown. Apify's <a href="https://apify.com/apify/website-content-crawler">Website Content Crawler</a> crawls websites and extracts text content for LLM apps and RAG pipelines, in Markdown.</li>
+<li><strong>Your sources are a mix of links, PDFs and Word files,</strong> and you want them all as Markdown or chunks.</li>
+<li><strong>You need tables as rows,</strong> for a spreadsheet, a database or a RAG index that answers questions about numbers.</li>
+</ul>
+<p>Our public Tidy Byte Tools actors on Apify cover these document jobs:</p>
+<div class="table-wrap"><table>
+<tr><th>Actor</th><th>Job</th><th>Price</th></tr>
+<tr><td><a href="https://apify.com/tidybytetools/doc-to-markdown?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">Doc to Markdown</a></td><td>PDF, Word (.docx) and web page links to clean Markdown, with optional RAG chunks that keep heading paths and page numbers</td><td>$0.003 per file converted, $0.0003 per extra PDF page, $0.005 per scanned page read with OCR</td></tr>
+<tr><td><a href="https://apify.com/tidybytetools/pdf-table-pull?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">PDF Table Pull</a></td><td>Tables out of PDFs, one item per table, plus an Excel workbook per PDF</td><td>$0.003 per page with a table, $0.01 per scanned page read with OCR</td></tr>
+<tr><td><a href="https://apify.com/tidybytetools/html-table-extractor?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">HTML Table Extractor</a></td><td>Tables out of web pages as CSV or JSON rows</td><td>$0.0005 per table row saved</td></tr>
+<tr><td><a href="https://apify.com/tidybytetools/markdown-rag-chunker?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">Markdown RAG Chunker</a></td><td>Split Markdown into RAG chunks by heading</td><td>$0.0001 per chunk created</td></tr>
+</table></div>
+<p>Each run also has a small start fee ($0.00005). Prices are from the Apify API on December 22, 2026. More detail: <a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction</a>.</p>
+<p>Call Doc to Markdown from code and get Markdown chunks back in one request:</p>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/tidybytetools~doc-to-markdown/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;fileUrls&quot;:[{&quot;url&quot;:&quot;https://example.com/report.pdf&quot;}],&quot;chunks&quot;:true,&quot;outputMode&quot;:&quot;chunks&quot;}&#x27;</code></pre>
+<h2>When the free Tidy Byte Tools options are enough</h2>
+<p><strong>One web page as Markdown, right now, with no key.</strong> The free reader does that:</p>
+<pre><code>curl https://api.tidybytetools.com/r/https://example.com</code></pre>
+<pre><code># Example Domain
+
+This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.</code></pre>
+<p>No signup, 20 reads per minute per IP. Add <code>?format=json</code> for JSON with a token count. It does not run JavaScript and does not read PDFs. See the <a href="/api/">API page</a>.</p>
+<p><strong>Files on your computer.</strong> The free local tools upload nothing:</p>
+<pre><code>pip install doc2md-lite md-chunk-lite
+doc2md-lite report.pdf -o - &gt; report.md
+md-chunk-lite report.md</code></pre>
+<ul>
+<li><strong>doc2md-lite</strong> turns a text PDF or a saved HTML file into Markdown, with tables kept as Markdown tables.</li>
+<li><strong>md-chunk-lite</strong> splits Markdown at headings for RAG and keeps tables and code blocks whole.</li>
+</ul>
+<p>Both can run as MCP servers for AI coding tools. See <a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor</a>.</p>
+<p><strong>Try it in the browser.</strong> The free <a href="/tools/doc2md/">Doc to Markdown browser tool</a> and <a href="/tools/pdf-table-pull/">PDF Table Pull browser tool</a> run on your device.</p>
+<h2>A simple way to choose</h2>
+<ul>
+<li>One or a few normal web pages: the free reader.</li>
+<li>A whole site, pages that need JavaScript, or search: Firecrawl, or a crawler on Apify.</li>
+<li>Many PDFs, Word files or links, or tables as rows, without running servers: Apify actors.</li>
+<li>Files that must not leave your computer: the local tools, or self-hosted Firecrawl.</li>
+<li>Markdown you already have, split for RAG: md-chunk-lite locally, or Markdown RAG Chunker on Apify.</li>
+</ul>
+<h2>What our benchmark shows</h2>
+<p>We ran free local tools on the same script-made files, where the right answer is known. Firecrawl and Apify crawlers were not in this run, so there is no score for them here. Last run: December 21, 2026.</p>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>Tokens saved vs raw HTML</th><th>Page clutter kept (menus, cookie bar, footer)</th><th>HTML table cells in the right place</th></tr>
+<tr><td>doc2md-lite (ours)</td><td>85.4%</td><td>0 of 20</td><td>99.4%</td></tr>
+<tr><td>Docling</td><td>82.3%</td><td>4 of 20</td><td>98.1%</td></tr>
+<tr><td>MarkItDown</td><td>78.3%</td><td>20 of 20</td><td>99.5%</td></tr>
+<tr><td>Unstructured</td><td>71.5%</td><td>0 of 20</td><td>99.3%</td></tr>
+</table></div>
+<p>For chunking, md-chunk-lite never cut a table or a code block, and 0% of its chunks went over 512 tokens. LangChain's header plus recursive splitter broke 20 table pieces and 10 code pieces in the same test.</p>
+<p>The test files are made by scripts and the set is small. Full results and method: <a href="/benchmarks/">benchmark page</a>.</p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted</a></li>
+<li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives</a></li>
+<li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction</a></li>
+</ul>
+<h2>Questions</h2>
+<h3>Is Firecrawl free?</h3>
+<p>Firecrawl has a free plan with 1,000 credits a month, and keyless use with no API key or signup, capped per IP per day. Paid plans start with Hobby at $19 a month billed monthly.</p>
+<h3>Can I turn a web page into Markdown with no API key and no signup?</h3>
+<p>Yes. <code>curl https://api.tidybytetools.com/r/https://example.com</code> needs no key, up to 20 reads per minute per IP. It reads one page per call and does not run JavaScript.</p>
+<h3>Which is best for PDFs?</h3>
+<p>Firecrawl is built for the web. For PDFs and Word files as Markdown, use a document tool: <a href="https://apify.com/tidybytetools/doc-to-markdown?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">Doc to Markdown on Apify</a> for links and batches, or doc2md-lite on your computer for text PDFs.</p></article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/doc2md/">Doc to Markdown</a>: Turn PDFs, Word files, and web pages into clean Markdown.</li><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a>: Pull tables out of PDFs into Excel, CSV, or JSON.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/">Best LangChain document loaders for PDF tables and clean Markdown</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-apify-vs-firecrawl-vs-tidy-byte-tools-for-rag">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

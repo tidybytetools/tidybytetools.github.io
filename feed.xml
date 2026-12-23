@@ -8,6 +8,15 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</title>
+      <link>https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Apify vs Firecrawl vs Tidy Byte Tools for turning web pages and documents into clean Markdown and chunks for RAG. When to use each, what each one costs, free no-signup options, and benchmark numbers for HTML to Markdown.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
       <title>Best Apify actors for RAG and document extraction: which one for which job</title>
       <link>https://tidybytetools.com/guides/best-apify-actors-for-rag-and-document-extraction/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/best-apify-actors-for-rag-and-document-extraction/</guid>
@@ -31,6 +40,15 @@
       <guid isPermaLink="true">https://tidybytetools.com/guides/jina-reader-alternatives/</guid>
       <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
       <description>An honest look at Jina Reader and its alternatives for turning a web page into Markdown: our free no-signup reader, Firecrawl, Crawl4AI, MarkItDown, Docling and doc2md-lite. Where each one wins, with benchmark numbers.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>Best LangChain document loaders for PDF tables and clean Markdown</title>
+      <link>https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>LangChain document loaders compared for PDF tables and clean Markdown: PyPDFLoader, DoclingLoader, UnstructuredLoader and langchain-tidybytetools. Real outputs from the same PDFs, plus heading-aware Markdown chunking for RAG.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
     </item>
@@ -76,6 +94,15 @@
       <guid isPermaLink="true">https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-cursor/</guid>
       <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
       <description>Add the Tidy Byte Tools remote MCP server and the local doc2md-lite, pdf-table-pull-lite and md-chunk-lite MCP servers to Cursor with mcp.json, for one project or for all projects.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</title>
+      <link>https://tidybytetools.com/guides/unstructured-vs-docling-vs-doc2md/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/unstructured-vs-docling-vs-doc2md/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Unstructured vs Docling vs doc2md for turning PDFs and web pages into Markdown for RAG. File types, licenses, hosting, cost, and benchmark numbers for PDF tables, web pages, speed, memory and install size.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
     </item>

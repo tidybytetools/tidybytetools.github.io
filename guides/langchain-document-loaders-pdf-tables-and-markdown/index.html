@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best LangChain Document Loaders for PDF Tables and Markdown</title>
+  <meta name="description" content="LangChain document loaders compared for PDF tables and clean Markdown: PyPDFLoader, DoclingLoader, UnstructuredLoader and langchain-tidybytetools. Real outputs from the same PDFs, plus heading-aware Markdown chunking for RAG.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Best LangChain Document Loaders for PDF Tables and Markdown">
+  <meta property="og:description" content="LangChain document loaders compared for PDF tables and clean Markdown: PyPDFLoader, DoclingLoader, UnstructuredLoader and langchain-tidybytetools. Real outputs from the same PDFs, plus heading-aware Markdown chunking for RAG.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og/doc2md.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best LangChain Document Loaders for PDF Tables and Markdown">
+  <meta name="twitter:description" content="LangChain document loaders compared for PDF tables and clean Markdown: PyPDFLoader, DoclingLoader, UnstructuredLoader and langchain-tidybytetools. Real outputs from the same PDFs, plus heading-aware Markdown chunking for RAG.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og/doc2md.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Best LangChain document loaders for PDF tables and clean Markdown", "description": "LangChain document loaders compared for PDF tables and clean Markdown: PyPDFLoader, DoclingLoader, UnstructuredLoader and langchain-tidybytetools. Real outputs from the same PDFs, plus heading-aware Markdown chunking for RAG.", "mainEntityOfPage": "https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/", "url": "https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/", "image": "https://tidybytetools.com/assets/img/og/doc2md.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Best LangChain document loaders for PDF tables and clean Markdown", "item": "https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best LangChain loader for PDF tables?", "acceptedAnswer": {"@type": "Answer", "text": "If you need each table as its own Document with rows and columns kept, use a table-aware loader. PdfTablesLoader gives one Document per table as Markdown or CSV, and it found both the ruled invoice table and the table with no lines in our test. Test on your own PDFs."}}, {"@type": "Question", "name": "Does PyPDFLoader keep tables?", "acceptedAnswer": {"@type": "Answer", "text": "PyPDFLoader gives the text of each page. In our test the table rows came out as plain lines with no column marks."}}, {"@type": "Question", "name": "Can I load HTML files too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Doc2MdLoader reads text PDFs and HTML files and returns Markdown. On our HTML test page it kept the table as a Markdown table."}}], "url": "https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Best LangChain document loaders for PDF tables and clean Markdown</p>
+      <h1>Best LangChain document loaders for PDF tables and clean Markdown</h1>
+      <p class="lede">LangChain document loaders compared for PDF tables and clean Markdown: PyPDFLoader, DoclingLoader, UnstructuredLoader and langchain-tidybytetools. Real outputs from the same PDFs, plus heading-aware Markdown chunking for RAG.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-22. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>A LangChain app turns files into Documents, then splits them into chunks for search. The loader decides what those Documents look like. If a PDF table comes out as loose lines of numbers, the chunks carry that mess, and the answers about those numbers get worse.</p>
+<p>This guide compares four ways to load PDFs and web pages in LangChain: PyPDFLoader, DoclingLoader, UnstructuredLoader and our langchain-tidybytetools. It shows real outputs from the same small PDFs.</p>
+<p>We make langchain-tidybytetools, so read this with that in mind. We tried to be fair.</p>
+<h2>The four loaders</h2>
+<div class="table-wrap"><table>
+<tr><th>Loader</th><th>Package</th><th>What it gives you</th></tr>
+<tr><td>PyPDFLoader</td><td><code>langchain-community</code></td><td>One Document per PDF page, as plain text</td></tr>
+<tr><td>DoclingLoader</td><td><code>langchain-docling</code></td><td>Whole-file Markdown (<code>ExportType.MARKDOWN</code>) or chunks made by Docling (<code>ExportType.DOC_CHUNKS</code>, the default)</td></tr>
+<tr><td>UnstructuredLoader</td><td><code>langchain-unstructured</code></td><td>Documents made from Unstructured elements (titles, text, tables, lists)</td></tr>
+<tr><td>Doc2MdLoader, PdfTablesLoader, MarkdownChunkSplitter (ours)</td><td><code>langchain-tidybytetools</code></td><td>A PDF or HTML file as clean Markdown, one Document per PDF table, and Markdown chunks split at headings</td></tr>
+</table></div>
+<p>Versions used on this page: langchain-tidybytetools 0.1.0, langchain-community 0.4.2, langchain-docling 3.0.0, langchain-unstructured 1.1.0, doc2md-lite 1.3.0.</p>
+<h2>Install</h2>
+<pre><code>pip install langchain-tidybytetools
+pip install langchain-community pypdf
+pip install langchain-docling
+pip install langchain-unstructured &quot;unstructured[pdf]&quot;</code></pre>
+<p>langchain-tidybytetools needs Python 3.10 or newer. It runs on your computer and uploads nothing.</p>
+<h2>PDF tables: PyPDFLoader vs PdfTablesLoader</h2>
+<p>We loaded the same script-made invoice PDF from our <a href="https://github.com/tidybytetools/benchmarks">benchmark repo</a> (<code>corpus/pdf/tables/01-ruled-invoice.pdf</code>) with both loaders.</p>
+<p>PyPDFLoader:</p>
+<pre><code>from langchain_community.document_loaders import PyPDFLoader
+docs = PyPDFLoader(&quot;01-ruled-invoice.pdf&quot;).load()
+print(docs[0].page_content)</code></pre>
+<pre><code>Invoice 1042
+Item Qty Unit price Total
+Widget A 3 $4.50 $13.50
+Widget B 10 $1.25 $12.50
+Widget C 1 $99.00 $99.00
+Widget D 7 $12.40 $86.80
+Widget E 2 $0.99 $1.98
+Thank you for your business.</code></pre>
+<p>The rows are there, but the table is now plain lines. Nothing marks which number belongs to which column, except the spaces.</p>
+<p>PdfTablesLoader from langchain-tidybytetools:</p>
+<pre><code>from langchain_tidybytetools import PdfTablesLoader
+docs = PdfTablesLoader(&quot;01-ruled-invoice.pdf&quot;).load()
+print(len(docs))
+print(docs[0].page_content)
+print(docs[0].metadata)</code></pre>
+<pre><code>1
+| Item | Qty | Unit price | Total |
+| --- | --- | --- | --- |
+| Widget A | 3 | $4.50 | $13.50 |
+| Widget B | 10 | $1.25 | $12.50 |
+| Widget C | 1 | $99.00 | $99.00 |
+| Widget D | 7 | $12.40 | $86.80 |
+| Widget E | 2 | $0.99 | $1.98 |
+{&#x27;source&#x27;: &#x27;01-ruled-invoice.pdf&#x27;, &#x27;page&#x27;: 1, &#x27;table_index&#x27;: 1, &#x27;rows&#x27;: 6, &#x27;columns&#x27;: 4}</code></pre>
+<p>You get one Document per table, as a Markdown table, with the page, table number, row count and column count in the metadata. Set <code>output=&quot;csv&quot;</code> to get CSV instead.</p>
+<h3>A table with no border lines</h3>
+<p>Tables with no lines are harder. We loaded <code>corpus/pdf/L3-borderless.pdf</code>, a page with a paragraph, a table with no lines, and another paragraph.</p>
+<p>PyPDFLoader gave plain lines again:</p>
+<pre><code>Product Units Price Region
+Item A 245 34.60 East
+Item B 688 83.48 West
+...</code></pre>
+<p>PdfTablesLoader found the table and kept every cell in its column:</p>
+<pre><code>| Product | Units | Price | Region |
+| --- | --- | --- | --- |
+| Item A | 245 | 34.60 | East |
+| Item B | 688 | 83.48 | West |
+| Item C | 324 | 97.19 | East |
+...
+{&#x27;source&#x27;: &#x27;L3-borderless.pdf&#x27;, &#x27;page&#x27;: 1, &#x27;table_index&#x27;: 1, &#x27;rows&#x27;: 11, &#x27;columns&#x27;: 4}</code></pre>
+<h2>Whole files as Markdown: Doc2MdLoader</h2>
+<p>Doc2MdLoader loads a text PDF or an HTML file as one Document of clean Markdown.</p>
+<pre><code>from langchain_tidybytetools import Doc2MdLoader
+doc = Doc2MdLoader(&quot;L1-two-column.pdf&quot;).load()[0]
+print(doc.page_content[:200])
+print(doc.metadata)</code></pre>
+<pre><code># Field notes on quiet harbors
+
+Section01 Timber harbor stone pixel falcon canyon cinder meadow walnut nectar orbit quiver. ...
+{&#x27;source&#x27;: &#x27;L1-two-column.pdf&#x27;, &#x27;file_type&#x27;: &#x27;pdf&#x27;, &#x27;headings&#x27;: 1, &#x27;tables&#x27;: 0, &#x27;scanned_pages&#x27;: []}</code></pre>
+<ul>
+<li><strong>Two-column PDFs:</strong> on <code>L1-two-column.pdf</code>, the text came out in reading order, section by section, under the title as a Markdown heading.</li>
+<li><strong>Headers and footers:</strong> on <code>L4-headers-footers.pdf</code>, every page has the header "NORTHWIND LOGISTICS - INTERNAL MEMO", a "DRAFT" mark and a page number. The Doc2MdLoader output had none of them. In our benchmark, Docling left 3 of 12 running headers, footers and watermarks in.</li>
+<li><strong>HTML pages:</strong> on <code>H1-article-table.html</code>, the output kept the page heading and its table as a Markdown table:</li>
+</ul>
+<pre><code>| Plan | Price | Seats | Support |
+| --- | --- | --- | --- |
+| Free | $0 | 1 | Forum |
+| Pro | $12 | 5 | Email |
+| Team | $40 | 25 | Chat |
+| Scale | $120 | 100 | Phone |</code></pre>
+<h2>How Docling did on the same PDFs</h2>
+<p>DoclingLoader could not run in our test setup, because a Docling part was missing there. So these are Docling's saved outputs from our benchmark run, not from the LangChain loader. Docling found the table on both PDFs and kept every cell in place:</p>
+<pre><code>Invoice 1042
+
+Thank you for your business.
+
+| Item     |   Qty | Unit price   | Total   |
+|----------|-------|--------------|---------|
+| Widget A |     3 | $4.50        | $13.50  |
+| Widget B |    10 | $1.25        | $12.50  |
+| Widget C |     1 | $99.00       | $99.00  |
+| Widget D |     7 | $12.40       | $86.80  |
+| Widget E |     2 | $0.99        | $1.98   |</code></pre>
+<p>On the invoice, Docling moved the "Thank you for your business." line above the table. On the no-line table it kept the text above and below in the right place. Docling is a strong choice when your PDFs are hard, like scans or tricky layouts, and you can accept a large install.</p>
+<h2>What our benchmark shows</h2>
+<p>We ran free local tools on the same script-made PDFs, where the right answer is known. langchain-tidybytetools uses doc2md-lite and pdf-table-pull-lite under the hood. Last run: December 21, 2026.</p>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>PDF table cells in the right place</th><th>Two-column reading order</th><th>Running headers/footers left in</th><th>Cold start</th></tr>
+<tr><td>doc2md-lite (ours)</td><td>100%</td><td>1.0 (perfect)</td><td>0 of 12</td><td>0.078 s</td></tr>
+<tr><td>Docling</td><td>83.3%</td><td>1.0 (perfect)</td><td>3 of 12</td><td>7.99 s</td></tr>
+<tr><td>Unstructured hi_res</td><td>5.2%</td><td>0.6</td><td>12 of 12</td><td>8.86 s</td></tr>
+<tr><td>Unstructured fast</td><td>0%</td><td>0.6</td><td>12 of 12</td><td>2.82 s</td></tr>
+<tr><td>pdfplumber</td><td>78.2%</td><td>0.6</td><td>9 of 12</td><td>0.076 s</td></tr>
+</table></div>
+<p>On PDFs, doc2md-lite is slower per file than Unstructured fast and pdfplumber. The test files are made by scripts and the set is small. Real scans and reports are messier. Full results and method: <a href="/benchmarks/">benchmark page</a>.</p>
+<h2>Chunking Markdown at headings</h2>
+<p>After loading, you split Documents into chunks. MarkdownChunkSplitter splits Markdown at its headings and keeps tables and code blocks whole. Each chunk gets its heading path in the metadata.</p>
+<pre><code>from langchain_tidybytetools import MarkdownChunkSplitter
+
+text = open(&quot;M1-guide.md&quot;).read()
+chunks = MarkdownChunkSplitter(max_tokens=512).create_documents([text], [{&quot;source&quot;: &quot;M1-guide.md&quot;}])
+print(len(chunks))
+print(chunks[1].metadata[&quot;heading_path&quot;])</code></pre>
+<pre><code>32
+Guide 1: Saddle Zephyr &gt; Part 1.2 Meadow</code></pre>
+<p>With <code>prefix_path=True</code>, the path is also written at the top of each chunk, so the model sees where the chunk came from:</p>
+<pre><code>Guide 1: Saddle Zephyr &gt; Part 1.1 Glacier
+
+## Part 1.1 Glacier
+
+Lemon timber ledger island stone velvet garden raven cobalt river falcon glacier. ...</code></pre>
+<p>In our benchmark, md-chunk-lite (the splitter behind MarkdownChunkSplitter) never cut a table or a code block, and 0% of its chunks went over 512 tokens. LangChain's header plus recursive splitter broke 20 table pieces and 10 code pieces in the same test.</p>
+<p>To load and split in one go:</p>
+<pre><code>from langchain_tidybytetools import Doc2MdLoader, MarkdownChunkSplitter
+
+docs = Doc2MdLoader(&quot;handbook.pdf&quot;).load()
+chunks = MarkdownChunkSplitter(chunk_size=1500).split_documents(docs)</code></pre>
+<h2>Which loader to pick</h2>
+<ul>
+<li><strong>Simple PDFs where plain text is enough:</strong> PyPDFLoader is small and common.</li>
+<li><strong>Hard PDFs, scans and many file types, all local:</strong> DoclingLoader.</li>
+<li><strong>Many kinds of files split into labeled elements:</strong> UnstructuredLoader.</li>
+<li><strong>PDF tables as real tables, clean Markdown from PDFs and HTML, and heading-aware chunks, with a small install:</strong> langchain-tidybytetools.</li>
+</ul>
+<p>Scanned pages are skipped by Doc2MdLoader and PdfTablesLoader unless an OCR engine is installed for doc2md-lite. Skipped pages are listed in <code>scanned_pages</code> or reported with a warning, not dropped silently.</p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md</a></li>
+<li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li>
+<li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG</a></li>
+<li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown</a></li>
+</ul>
+<h2>Questions</h2>
+<h3>What is the best LangChain loader for PDF tables?</h3>
+<p>If you need each table as its own Document with rows and columns kept, use a table-aware loader. PdfTablesLoader gives one Document per table as Markdown or CSV, and it found both the ruled invoice table and the table with no lines in our test. Test on your own PDFs.</p>
+<h3>Does PyPDFLoader keep tables?</h3>
+<p>PyPDFLoader gives the text of each page. In our test the table rows came out as plain lines with no column marks.</p>
+<h3>Can I load HTML files too?</h3>
+<p>Yes. Doc2MdLoader reads text PDFs and HTML files and returns Markdown. On our HTML test page it kept the table as a Markdown table.</p></article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/doc2md/">Doc to Markdown</a>: Turn PDFs, Word files, and web pages into clean Markdown.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-langchain-document-loaders-pdf-tables-and-markdown">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-langchain-document-loaders-pdf-tables-and-markdown">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>
