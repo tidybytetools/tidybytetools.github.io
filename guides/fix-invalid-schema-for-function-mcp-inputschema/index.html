@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix "Invalid schema for function" and Top-Level oneOf/anyOf/allOf Errors in MCP inputSchema (2027)</title>
+  <meta name="description" content="Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Fix &quot;Invalid schema for function&quot; and Top-Level oneOf/anyOf/allOf Errors in MCP inputSchema (2027)">
+  <meta property="og:description" content="Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix &quot;Invalid schema for function&quot; and Top-Level oneOf/anyOf/allOf Errors in MCP inputSchema (2027)">
+  <meta name="twitter:description" content="Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Fix \"Invalid schema for function\" and top-level oneOf / anyOf / allOf errors in MCP tool inputSchema (OpenAI, Claude, Gemini, 2027)", "description": "Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.", "mainEntityOfPage": "https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/", "url": "https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Fix \"Invalid schema for function\" and top-level oneOf / anyOf / allOf errors in MCP tool inputSchema (OpenAI, Claude, Gemini, 2027)", "item": "https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does OpenAI say additionalProperties is required to be false?", "acceptedAnswer": {"@type": "Answer", "text": "In strict mode, OpenAI requires every object schema to set \"additionalProperties\": false. MCP tool schemas usually leave it out, so add it to the root object and to every nested object."}}, {"@type": "Question", "name": "Why must every property be in required for OpenAI?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI strict mode has no optional properties. Every key in properties must be listed in required. To keep a field optional, list it in required and allow null, for example \"type\": [\"integer\", \"null\"]."}}, {"@type": "Question", "name": "How do I fix a top-level anyOf or oneOf in an MCP inputSchema?", "acceptedAnswer": {"@type": "Answer", "text": "Rewrite it as one object with \"type\": \"object\". Merge the properties of the branches, add a discriminator field such as lookup_by when the branches are alternatives, and make branch-only fields nullable. If the branches are different actions, split them into separate tools."}}, {"@type": "Question", "name": "Does mcp-tool-lint catch all of these errors?", "acceptedAnswer": {"@type": "Answer", "text": "No. mcp-tool-lint 1.1.0 catches a root that is not an object (MTL008), required names that are not defined (MTL009), dangling $ref pointers (MTL029) and object-valued additionalProperties or $ref siblings (MTL030). It does not flag a missing additionalProperties: false or optional properties left out of required. The provider check script on this page covers those."}}], "url": "https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/fix-invalid-schema-for-function-mcp-inputschema/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Fix "Invalid schema for function" and top-level oneOf / anyOf / allOf errors in MCP tool inputSchema (OpenAI, Claude, Gemini, 2027)</p>
+      <h1>Fix "Invalid schema for function" and top-level oneOf / anyOf / allOf errors in MCP tool inputSchema (OpenAI, Claude, Gemini, 2027)</h1>
+      <p class="lede">Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>If you connect an MCP server to OpenAI, Claude or Gemini, the request can fail before the model ever sees your tools. The error comes from the tool's <code>inputSchema</code>, and the schema can be perfectly valid JSON Schema. Each provider accepts its own subset, and those subsets disagree with each other in places.</p>
+<p>These are the messages developers hit most often:</p>
+<pre><code>Invalid schema for function 'get_weather': In context=(), 'additionalProperties' is required to be supplied and to be false.</code></pre>
+<pre><code>Invalid schema for function 'semantic_scholar_search': In context=(), 'required' is required to be supplied and to be an array including every key in properties. Missing 'limit'.</code></pre>
+<pre><code>Invalid schema for function 'com_example_googleCalendar_createEvent': schema must have type 'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'not' at the top level.</code></pre>
+<pre><code>tools.0.custom.input_schema: input_schema does not support oneOf, allOf, or anyOf at the top level</code></pre>
+<pre><code>Invalid JSON payload received. Unknown name "additionalProperties" at "tools[0].function_declarations[0].parameters": Cannot find field.</code></pre>
+<p>The function names above are placeholders; the rest of each message is the wording reported in public bug reports and provider docs, checked on December 23, 2026. This guide shows the schema shape behind each error, a before and after fix for each one, and how to catch the problems before you ship. We make <a href="https://pypi.org/project/mcp-tool-lint/">mcp-tool-lint</a>, so read the linter sections with that in mind. Every example on this page was saved as JSON and checked with mcp-tool-lint 1.1.0 and with the JSON Schema 2020-12 validator from the Python <code>jsonschema</code> 4.26.0 library.</p>
+
+<h2>Which rule belongs to which provider</h2>
+<div class="table-wrap"><table>
+<tr><th>Problem</th><th>OpenAI (strict function schemas)</th><th>Claude (<code>input_schema</code>)</th><th>Gemini</th></tr>
+<tr><td>Top level is not <code>"type": "object"</code></td><td>Rejected: must have type <code>object</code></td><td>Rejected: <code>tools.0.custom.input_schema.type: Field required</code> when the root has no <code>type</code></td><td>Top-level <code>parameters</code> must use <code>"type": "object"</code> and cannot be a top-level <code>anyOf</code></td></tr>
+<tr><td>Top-level <code>oneOf</code>, <code>anyOf</code> or <code>allOf</code></td><td>Rejected, even next to <code>"type": "object"</code></td><td>Rejected: "does not support oneOf, allOf, or anyOf at the top level"</td><td>A top-level <code>anyOf</code> union is not allowed; a sibling <code>anyOf</code> next to <code>properties</code> is ignored during generation</td></tr>
+<tr><td><code>additionalProperties</code> missing or not <code>false</code></td><td>Rejected in strict mode, on every object in the schema</td><td>Allowed; strict tool use examples set it to <code>false</code></td><td>The classic <code>parameters</code> field does not know this keyword and returns "Unknown name"</td></tr>
+<tr><td>Optional property left out of <code>required</code></td><td>Rejected in strict mode: every key in <code>properties</code> must be listed</td><td>Allowed</td><td>Allowed</td></tr>
+<tr><td><code>$ref</code> and <code>$defs</code></td><td>Supported in strict mode, but a dangling pointer breaks every client</td><td>A dangling pointer breaks the tool</td><td><code>$ref</code> and <code>$defs</code> are not fields of the classic <code>parameters</code> schema</td></tr>
+</table></div>
+<p>The practical result: a schema written for OpenAI strict mode includes <code>"additionalProperties": false</code> everywhere, and that same keyword is what the classic Gemini <code>parameters</code> field rejects. If your tools go to more than one provider, convert the schema per provider instead of looking for one schema that pleases all three.</p>
+
+<h2>1. OpenAI strict mode: <code>additionalProperties</code> must be supplied and false</h2>
+<p>With <code>"strict": true</code>, OpenAI checks every object schema, including nested ones, and wants <code>"additionalProperties": false</code> on each. MCP servers usually leave the keyword out, because plain JSON Schema treats a missing <code>additionalProperties</code> as "extra keys allowed".</p>
+<p>Before:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "query": {"type": "string", "description": "Text to search for"},
+    "limit": {"type": "integer", "description": "Maximum number of results"}
+  },
+  "required": ["query"]
+}</code></pre>
+<p>After (this also fixes the <code>required</code> error in the next section):</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "query": {"type": "string", "description": "Text to search for"},
+    "limit": {"type": ["integer", "null"], "description": "Maximum number of results, or null for the default"}
+  },
+  "required": ["query", "limit"],
+  "additionalProperties": false
+}</code></pre>
+<p>Do the same for nested objects, and for the object inside <code>items</code> of an array. An object that is meant to hold arbitrary keys, such as <code>"additionalProperties": {"type": "string"}</code>, cannot be expressed in strict mode as it is. Section 4 shows one way to rewrite it.</p>
+
+<h2>2. OpenAI strict mode: <code>required</code> must list every property</h2>
+<p>Strict mode has no optional properties. If <code>limit</code> is in <code>properties</code> but not in <code>required</code>, the API answers <code>Missing 'limit'</code>. The fix is to list every property in <code>required</code> and make the ones that used to be optional accept <code>null</code>, as in the "after" schema above. The model then sends <code>"limit": null</code> when it has no value, and your tool treats <code>null</code> like "not given".</p>
+<p>Watch the other direction too: <code>required</code> must not name a property that does not exist. That is a real bug in live servers, covered in the registry audit below, and mcp-tool-lint reports it as <strong>MTL009</strong>.</p>
+
+<h2>3. Top-level <code>anyOf</code>, <code>oneOf</code> and <code>allOf</code></h2>
+<h3>A root union with no root type</h3>
+<p>Schema generators produce this when a tool accepts one of two input shapes. Before:</p>
+<pre><code>{
+  "anyOf": [
+    {"type": "object", "properties": {"id": {"type": "string", "description": "Record ID"}}, "required": ["id"], "additionalProperties": false},
+    {"type": "object", "properties": {"email": {"type": "string", "description": "Email address"}}, "required": ["email"], "additionalProperties": false}
+  ]
+}</code></pre>
+<p>Claude reports <code>input_schema.type: Field required</code> for this shape, OpenAI says the schema must have type <code>object</code>, and Gemini says top-level <code>parameters</code> cannot be a top-level <code>anyOf</code> union. mcp-tool-lint reports it as <strong>MTL008</strong>: <code>inputSchema.type is null, must be "object"</code>.</p>
+<p>After: one object, with a discriminator field that says which branch is meant:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "lookup_by": {"type": "string", "enum": ["id", "email"], "description": "Which identifier is being used"},
+    "id": {"type": ["string", "null"], "description": "Record ID when lookup_by is id, otherwise null"},
+    "email": {"type": ["string", "null"], "description": "Email address when lookup_by is email, otherwise null"}
+  },
+  "required": ["lookup_by", "id", "email"],
+  "additionalProperties": false
+}</code></pre>
+<p>The tool checks that the field named by <code>lookup_by</code> is not null. If the branches are really different actions, splitting them into two tools is often clearer for the model.</p>
+<h3>A root object with a sibling <code>anyOf</code></h3>
+<p>This is what Zod and Pydantic emit for "at least one of these fields is required". Before:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "id": {"type": "string", "description": "Customer ID"},
+    "email": {"type": "string", "description": "Customer email"}
+  },
+  "anyOf": [{"required": ["id"]}, {"required": ["email"]}],
+  "additionalProperties": false
+}</code></pre>
+<p>Claude rejects it with "input_schema does not support oneOf, allOf, or anyOf at the top level", and OpenAI rejects top-level <code>anyOf</code> as well. mcp-tool-lint 1.1.0 reports this shape as <strong>MTL009</strong>, because it checks the <code>required</code> list inside each <code>anyOf</code> branch against that branch's own <code>properties</code>, and the branches have none:</p>
+<pre><code>MTL009  find_customer: required field "id" is not defined in properties  at inputSchema.anyOf[0].required
+MTL009  find_customer: required field "email" is not defined in properties  at inputSchema.anyOf[1].required</code></pre>
+<p>After: drop the top-level <code>anyOf</code>, make both fields nullable, and put the rule in the descriptions:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "id": {"type": ["string", "null"], "description": "Customer ID, or null if searching by email. At least one of id or email must be non-null."},
+    "email": {"type": ["string", "null"], "description": "Customer email, or null if searching by id. At least one of id or email must be non-null."}
+  },
+  "required": ["id", "email"],
+  "additionalProperties": false
+}</code></pre>
+<p>Be aware of what this gives up: the flat schema accepts <code>{"id": null, "email": null}</code>, which the original <code>anyOf</code> rejected. Your tool has to check that rule itself and return a clear error. A top-level <code>allOf</code> used to merge pieces of a schema can be flattened the same way, by merging the <code>properties</code> and <code>required</code> lists of every part into one object.</p>
+
+<h2>4. Gemini: unsupported JSON Schema keywords</h2>
+<p>Gemini function declarations have two schema fields. The classic <code>parameters</code> field is an OpenAPI 3.0 subset. Its documented fields include <code>type</code>, <code>format</code>, <code>description</code>, <code>nullable</code>, <code>enum</code>, <code>items</code>, <code>properties</code>, <code>required</code> and <code>anyOf</code>, but not <code>additionalProperties</code>, <code>$schema</code>, <code>$defs</code> or <code>$ref</code>. Sending <code>additionalProperties</code> there gives <code>Unknown name "additionalProperties" ... Cannot find field</code>. The newer <code>parametersJsonSchema</code> field takes JSON Schema, and Google's own example for it includes <code>"additionalProperties": false</code>.</p>
+<p>So for Gemini you have two choices: send the schema in <code>parametersJsonSchema</code> if your SDK or client supports it, or strip the keywords the <code>parameters</code> field does not list. Gemini also compiles tool schemas into a grammar for constrained decoding, and very large or deeply nested schemas can be rejected with <code>400 INVALID_ARGUMENT</code>. Google's advice is to split large tool sets, flatten nested objects, and reduce branching from optional fields, enums and unions.</p>
+<p>A free-form map is the usual source of an object-valued <code>additionalProperties</code>. Before:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "settings": {
+      "type": "object",
+      "description": "Setting names and values",
+      "additionalProperties": {"type": "string"}
+    }
+  },
+  "required": ["settings"],
+  "additionalProperties": false
+}</code></pre>
+<p>mcp-tool-lint reports the inner object as <strong>MTL030</strong>, because strict Zod-based MCP clients reject an object-valued <code>additionalProperties</code>. After, as a list of key and value pairs, which OpenAI strict mode accepts:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "settings": {
+      "type": "array",
+      "description": "Settings to change, one entry per key",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {"type": "string", "description": "Setting name"},
+          "value": {"type": "string", "description": "New value"}
+        },
+        "required": ["key", "value"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["settings"],
+  "additionalProperties": false
+}</code></pre>
+<p>For the classic Gemini <code>parameters</code> field, remove the two <code>"additionalProperties": false</code> lines as well. Your tool then turns the list back into a map.</p>
+
+<h2>5. <code>$ref</code> and <code>$defs</code></h2>
+<p>Pydantic and other generators put shared or nested models in <code>$defs</code> and point to them with <code>$ref</code>. If the <code>$defs</code> block is lost on the way, for example when code copies only <code>properties</code>, the pointer leads nowhere. Before:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "order": {"$ref": "#/$defs/Order", "description": "The order to create"}
+  },
+  "required": ["order"],
+  "additionalProperties": false
+}</code></pre>
+<p>mcp-tool-lint 1.1.0 reports this as <strong>MTL029</strong>:</p>
+<pre><code>MTL029  create_order: dangling $ref "#/$defs/Order": it does not point to anything inside this inputSchema. ...  at inputSchema.properties.order.$ref</code></pre>
+<p>After: put <code>$defs</code> back, or inline the definition. Inlining also removes <code>$ref</code> and <code>$defs</code> for Gemini <code>parameters</code>:</p>
+<pre><code>{
+  "type": "object",
+  "properties": {
+    "order": {
+      "type": "object",
+      "description": "The order to create",
+      "properties": {
+        "customer_id": {"type": "string", "description": "Customer ID"},
+        "items": {"type": "array", "description": "Line items", "items": {"type": "string", "description": "Product SKU"}}
+      },
+      "required": ["customer_id", "items"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["order"],
+  "additionalProperties": false
+}</code></pre>
+<p>Do not inline a recursive definition without a stopping point; Gemini's docs warn about recursion through required properties. Our <a href="https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/">FastMCP JSON Schema fix guide</a> covers dangling <code>$ref</code>, <code>$ref</code> siblings and the <code>additionalProperties</code> ZodError in more detail, with a small checker script.</p>
+
+<h2>Catch these with mcp-tool-lint</h2>
+<p>mcp-tool-lint 1.1.0 has 30 rules, MTL001 to MTL030. These are the ones that relate to the errors on this page, with the descriptions printed by <code>mcp-tool-lint --list-rules</code>:</p>
+<div class="table-wrap"><table>
+<tr><th>Rule</th><th>Level</th><th>What it checks</th><th>Related error</th></tr>
+<tr><td>MTL007</td><td>error</td><td>Missing inputSchema</td><td>A tool with no schema at all</td></tr>
+<tr><td>MTL008</td><td>error</td><td>inputSchema is not an object schema (type must be "object")</td><td>Root union with no root type</td></tr>
+<tr><td>MTL009</td><td>error</td><td>required lists a property that is not defined in properties</td><td>Broken <code>required</code>; also fires on root <code>anyOf</code>/<code>allOf</code> branches that only contain <code>required</code></td></tr>
+<tr><td>MTL010</td><td>warning</td><td>Property has no type</td><td>Loose property schemas</td></tr>
+<tr><td>MTL014</td><td>warning</td><td>Large or deep anyOf/oneOf that confuses smaller models</td><td>Big unions</td></tr>
+<tr><td>MTL021</td><td>error</td><td>required or properties has the wrong JSON type</td><td><code>required</code> written as a string</td></tr>
+<tr><td>MTL029</td><td>error</td><td>Dangling $ref: a local $ref pointer does not resolve inside the tool schema</td><td>Lost <code>$defs</code></td></tr>
+<tr><td>MTL030</td><td>warning</td><td>additionalProperties is an object schema, or $ref has sibling keywords (strict MCP clients reject or drop these)</td><td>Free-form maps and <code>$ref</code> siblings</td></tr>
+</table></div>
+<p><strong>What it does not flag:</strong> mcp-tool-lint 1.1.0 has no rule for a missing <code>additionalProperties: false</code>, for optional properties left out of <code>required</code>, or for a top-level <code>anyOf</code> by itself. On the five "before" tools on this page it found the root union without a type (MTL008), the root <code>anyOf</code> with <code>required</code>-only branches (MTL009), the dangling <code>$ref</code> (MTL029) and the object-valued <code>additionalProperties</code> (MTL030), but it said nothing about the <code>search_docs</code> schema that OpenAI strict mode rejects. Use the provider check below for those.</p>
+<pre><code>pip install mcp-tool-lint
+mcp-tool-lint tools.json
+
+# or without installing:
+uvx mcp-tool-lint tools.json
+
+# lint a running local stdio server:
+mcp-tool-lint --cmd "python my_server.py"
+
+# machine-readable output, or fail on warnings too:
+mcp-tool-lint tools.json --format json
+mcp-tool-lint tools.json --strict</code></pre>
+<p>On our five "before" tools, mcp-tool-lint 1.1.0 reported 4 errors and 3 warnings, with a score of 51/100 (exit code 1). The warnings were two MTL016 findings about missing safety annotations on the <code>update_settings</code> and <code>create_order</code> tools, plus MTL030. After the fixes, and after adding the missing annotations, it reported no problems: 100/100, exit code 0.</p>
+<p>In GitHub Actions, fail the build when a schema error appears:</p>
+<pre><code>jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mcp-tool-lint
+      - run: mcp-tool-lint tools.json</code></pre>
+<p>You can also use the <a href="https://github.com/marketplace/actions/mcp-tool-lint">mcp-tool-lint GitHub Action</a>:</p>
+<pre><code>- uses: tidybytetools/mcp-tool-lint-action@v1
+  with:
+    path: tools.json</code></pre>
+<p>With no install at all, paste your <code>tools/list</code> JSON into a free browser linter. The <a href="https://huggingface.co/spaces/tidybytetools/mcp-tool-lint">MCP Tool Lint space on Hugging Face</a> includes MTL029 and MTL030. The <a href="https://tidybytetools.com/tools/mcp-lint/">MCP Tool Linter and Token Estimator on this site</a> runs the earlier 28 rules, MTL001 to MTL028, so it does not include the MTL029 and MTL030 checks.</p>
+
+<h2>A small provider check for the rules mcp-tool-lint does not cover</h2>
+<p>Save this as <code>check_provider_schema.py</code> and run <code>python3 check_provider_schema.py tools.json</code>. It flags a top level that is not an object, top-level <code>oneOf</code>/<code>anyOf</code>/<code>allOf</code>/<code>enum</code>/<code>not</code>, objects without <code>"additionalProperties": false</code>, properties missing from <code>required</code>, and keywords that the Gemini <code>parameters</code> field does not list. It exits with code 1 if it finds anything, so it can run in CI next to mcp-tool-lint.</p>
+<pre><code>#!/usr/bin/env python3
+"""Check MCP tool inputSchema for provider rules that generic linters may not flag.
+
+Usage: python3 check_provider_schema.py tools.json
+"""
+import json
+import sys
+
+COMBINATORS = ("oneOf", "anyOf", "allOf", "enum", "not")
+GEMINI_UNSUPPORTED = ("additionalProperties", "$schema", "$id", "$defs", "definitions",
+                      "$ref", "patternProperties", "unevaluatedProperties",
+                      "dependentRequired", "dependentSchemas", "if", "then", "else",
+                      "prefixItems", "contains", "propertyNames")
+
+
+def objects(node, path, out, depth=0):
+    if not isinstance(node, dict) or depth &gt; 40:
+        return
+    if node.get("type") == "object" or "properties" in node:
+        out.append((path, node))
+    for key in ("properties", "$defs", "definitions"):
+        sub = node.get(key)
+        if isinstance(sub, dict):
+            for name, s in sub.items():
+                objects(s, f"{path}.{key}.{name}", out, depth + 1)
+    for key in ("anyOf", "oneOf", "allOf", "prefixItems"):
+        sub = node.get(key)
+        if isinstance(sub, list):
+            for i, s in enumerate(sub):
+                objects(s, f"{path}.{key}[{i}]", out, depth + 1)
+    for key in ("items", "additionalProperties"):
+        if isinstance(node.get(key), dict):
+            objects(node[key], f"{path}.{key}", out, depth + 1)
+
+
+def keywords(node, path, out, depth=0):
+    if depth &gt; 40:
+        return
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in GEMINI_UNSUPPORTED:
+                out.append((f"{path}.{k}", k))
+            if k in ("properties", "$defs", "definitions") and isinstance(v, dict):
+                for name, s in v.items():
+                    keywords(s, f"{path}.{k}.{name}", out, depth + 1)
+            elif isinstance(v, (dict, list)) and k not in ("enum", "required", "default", "examples"):
+                keywords(v, f"{path}.{k}", out, depth + 1)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            keywords(v, f"{path}[{i}]", out, depth + 1)
+
+
+def check_tool(tool):
+    name = tool.get("name", "(unnamed)")
+    s = tool.get("inputSchema")
+    problems = []
+    if not isinstance(s, dict):
+        return [f"{name}: inputSchema is missing or not an object"]
+    if s.get("type") != "object":
+        problems.append(f"{name}: top level type is {json.dumps(s.get('type'))}, must be \"object\" (OpenAI, Claude, Gemini)")
+    top = [k for k in COMBINATORS if k in s]
+    if top:
+        problems.append(f"{name}: top level uses {', '.join(top)} (OpenAI strict and Claude reject this)")
+    objs = []
+    objects(s, "inputSchema", objs)
+    for path, o in objs:
+        if o.get("additionalProperties") is not False:
+            problems.append(f"{name}: {path}: OpenAI strict needs \"additionalProperties\": false")
+        props = o.get("properties")
+        if isinstance(props, dict):
+            req = o.get("required")
+            if not isinstance(req, list):
+                problems.append(f"{name}: {path}: OpenAI strict needs \"required\" to be an array")
+            else:
+                missing = [p for p in props if p not in req]
+                if missing:
+                    problems.append(f"{name}: {path}: OpenAI strict needs every property in \"required\"; missing {', '.join(missing)}")
+    bad = []
+    keywords(s, "inputSchema", bad)
+    for path, k in bad:
+        problems.append(f"{name}: {path}: keyword \"{k}\" is not in the Gemini parameters subset")
+    return problems
+
+
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+if isinstance(data, dict) and "result" in data:
+    data = data["result"]
+tools = data["tools"] if isinstance(data, dict) and "tools" in data else data
+found = 0
+for t in tools:
+    for p in check_tool(t if isinstance(t, dict) else {}):
+        print(p)
+        found += 1
+print(f"{found} problem(s) in {len(tools)} tool(s)")
+sys.exit(1 if found else 0)</code></pre>
+<p>On the five "before" tools it printed 14 problems, including:</p>
+<pre><code>search_docs: inputSchema: OpenAI strict needs "additionalProperties": false
+search_docs: inputSchema: OpenAI strict needs every property in "required"; missing limit
+lookup_record: top level type is null, must be "object" (OpenAI, Claude, Gemini)
+lookup_record: top level uses anyOf (OpenAI strict and Claude reject this)
+find_customer: top level uses anyOf (OpenAI strict and Claude reject this)</code></pre>
+<p>On the five "after" tools it printed 7 problems, and every one of them was an <code>additionalProperties</code> keyword flagged for the Gemini <code>parameters</code> subset. That is expected: the same <code>"additionalProperties": false</code> that OpenAI strict mode requires is the keyword Gemini <code>parameters</code> rejects. Strip it only on the Gemini <code>parameters</code> path, or use <code>parametersJsonSchema</code>.</p>
+
+<h2>How common are schema problems in live MCP servers?</h2>
+<p>In our <a href="https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/">2027 audit of the Official MCP Registry</a>, we ran mcp-tool-lint 1.1.0 on 2,059 live servers with 25,092 tools on December 23, 2026. 286 servers (13.9%) shipped object-valued <code>additionalProperties</code> or <code>$ref</code> siblings (MTL030), 34 servers (1.7%) listed <code>required</code> parameters that do not exist in <code>properties</code> (MTL009), and 2 servers shipped dangling local <code>$ref</code> pointers (MTL029). The audit did not count missing <code>additionalProperties: false</code> or top-level unions, because mcp-tool-lint has no rule for them.</p>
+
+<h2>Quick checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Error</th><th>Cause</th><th>Fix</th></tr>
+<tr><td><code>'additionalProperties' is required to be supplied and to be false</code></td><td>OpenAI strict mode, object without <code>"additionalProperties": false</code></td><td>Add <code>"additionalProperties": false</code> to every object, including nested ones</td></tr>
+<tr><td><code>'required' is required to be supplied and to be an array including every key in properties</code></td><td>OpenAI strict mode, optional property not listed</td><td>List every property in <code>required</code>; make optional ones nullable</td></tr>
+<tr><td><code>schema must have type 'object' and not have 'oneOf'/'anyOf'/'allOf'/'enum'/'not' at the top level</code></td><td>Root union or root that is not an object</td><td>Flatten into one object with a discriminator field, or split into separate tools</td></tr>
+<tr><td><code>input_schema does not support oneOf, allOf, or anyOf at the top level</code></td><td>Claude, root object with a sibling combinator</td><td>Remove the top-level combinator, make fields nullable, check the rule in your tool</td></tr>
+<tr><td><code>Unknown name "additionalProperties"</code></td><td>Gemini classic <code>parameters</code> field</td><td>Strip unsupported keywords, or send <code>parametersJsonSchema</code></td></tr>
+<tr><td>Dangling <code>$ref</code></td><td><code>$defs</code> missing from the schema</td><td>Restore <code>$defs</code> or inline the definition; MTL029 finds it</td></tr>
+</table></div>
+
+<h2>Questions</h2>
+<h3>Why does OpenAI say additionalProperties is required to be false?</h3>
+<p>In strict mode, OpenAI requires every object schema to set "additionalProperties": false. MCP tool schemas usually leave it out, so add it to the root object and to every nested object.</p>
+<h3>Why must every property be in required for OpenAI?</h3>
+<p>OpenAI strict mode has no optional properties. Every key in properties must be listed in required. To keep a field optional, list it in required and allow null, for example "type": ["integer", "null"].</p>
+<h3>How do I fix a top-level anyOf or oneOf in an MCP inputSchema?</h3>
+<p>Rewrite it as one object with "type": "object". Merge the properties of the branches, add a discriminator field such as lookup_by when the branches are alternatives, and make branch-only fields nullable. If the branches are different actions, split them into separate tools.</p>
+<h3>Does mcp-tool-lint catch all of these errors?</h3>
+<p>No. mcp-tool-lint 1.1.0 catches a root that is not an object (MTL008), required names that are not defined (MTL009), dangling $ref pointers (MTL029) and object-valued additionalProperties or $ref siblings (MTL030). It does not flag a missing additionalProperties: false or optional properties left out of required. The provider check script on this page covers those.</p>
+</article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/mcp-lint/">MCP Tool Linter and Token Estimator</a>: Lint MCP tool definitions with 28 rules (the browser version), a 0-100 score and a token estimate. Free, runs in your browser.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/newspaper3k-alternative-2026/">newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options</a></li><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/">Best LangChain document loaders for PDF tables and clean Markdown</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/npm-broken-link-checker-alternative/">npm broken-link-checker alternative: linkinator, lychee and no-install options</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/tabula-alternative-without-java/">Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

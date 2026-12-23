@@ -93,6 +93,7 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'](https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/)
 - [Fix npm audit warnings for xlsx 0.18.5: prototype pollution and ReDoS, no fix available](https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/)
 - [Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and "ZodError: Expected boolean, received object"](https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/)
+- [Fix "Invalid schema for function" and top-level oneOf / anyOf / allOf errors in MCP tool inputSchema (OpenAI, Claude, Gemini, 2027)](https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/)
 - [Full catalog, every product with prices](https://tidybytetools.com/llms-full.txt)
 - [tools.json](https://tidybytetools.com/tools.json), [catalog.json](https://tidybytetools.com/catalog.json), [openapi.json](https://tidybytetools.com/openapi.json)
 - [MCP catalog](https://tidybytetools.com/.well-known/mcp.json), [AI catalog](https://tidybytetools.com/.well-known/ai-catalog.json)

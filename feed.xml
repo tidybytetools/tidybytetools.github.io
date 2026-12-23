@@ -8,6 +8,14 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Fix "Invalid schema for function" and Top-Level oneOf/anyOf/allOf Errors in MCP inputSchema (2027)</title>
+      <link>https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
       <title>Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)</title>
       <link>https://tidybytetools.com/guides/best-mcp-linters-2027/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/best-mcp-linters-2027/</guid>
