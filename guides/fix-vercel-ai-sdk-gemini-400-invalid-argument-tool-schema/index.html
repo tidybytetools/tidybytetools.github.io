@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix Vercel AI SDK &amp; Gemini 400 INVALID_ARGUMENT Tool Schema Errors · Tidy Byte Tools</title>
+  <meta name="description" content="Plain fixes for Gemini 400 INVALID_ARGUMENT, $ref/$defs, oneOf/anyOf, and xAI Grok additionalProperties: false tool schema errors in Vercel AI SDK v5/v6 and Zod v4.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/fix-vercel-ai-sdk-gemini-400-invalid-argument-tool-schema/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Fix Vercel AI SDK &amp; Gemini 400 INVALID_ARGUMENT Tool Schema Errors · Tidy Byte Tools">
+  <meta property="og:description" content="Plain fixes for Gemini 400 INVALID_ARGUMENT, $ref/$defs, oneOf/anyOf, and xAI Grok additionalProperties: false tool schema errors in Vercel AI SDK v5/v6 and Zod v4.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/fix-vercel-ai-sdk-gemini-400-invalid-argument-tool-schema/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix Vercel AI SDK &amp; Gemini 400 INVALID_ARGUMENT Tool Schema Errors · Tidy Byte Tools">
+  <meta name="twitter:description" content="Plain fixes for Gemini 400 INVALID_ARGUMENT, $ref/$defs, oneOf/anyOf, and xAI Grok additionalProperties: false tool schema errors in Vercel AI SDK v5/v6 and Zod v4.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Fix Vercel AI SDK & Gemini 400 INVALID_ARGUMENT Tool Schema Errors","description":"Plain fixes for Gemini 400 INVALID_ARGUMENT, $ref/$defs, oneOf/anyOf, and xAI Grok additionalProperties: false tool schema errors in Vercel AI SDK v5/v6 and Zod v4.","url":"https://tidybytetools.com/guides/fix-vercel-ai-sdk-gemini-400-invalid-argument-tool-schema/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tidy Byte Tools","url":"https://tidybytetools.com"},"publisher":{"@type":"Organization","name":"Tidy Byte Tools","url":"https://tidybytetools.com"}}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/fix-invalid-schema-for-function-mcp-inputschema/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main" class="wrap guide-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>Fix Vercel AI SDK &amp; Gemini 400 INVALID_ARGUMENT Tool Schema Errors</span></nav>
+  <article class="prose">
+    <h1>Fix Vercel AI SDK &amp; Gemini 400 INVALID_ARGUMENT Tool Schema Errors</h1>
+    <p class="lead">A tool schema that works in OpenAI often throws 400 INVALID_ARGUMENT in Gemini or fails in xAI/Grok when you use Vercel AI SDK v5/v6 or Zod v4. Here is why each provider rejects it and how to make one clean schema that works everywhere.</p>
+    <p class="meta">Updated December 23, 2026 · Plain fixes for 2027 MCP and AI SDK setups</p>
+    
+<h2>Why the same Zod schema breaks across providers</h2>
+<p>Each model API accepts a slightly different subset of JSON Schema. When Vercel AI SDK converts your Zod or MCP tool schema into JSON Schema, a keyword required by one model can trigger a hard <code>400 INVALID_ARGUMENT</code> on another:</p>
+<table>
+  <thead><tr><th>Schema keyword</th><th>OpenAI (strict)</th><th>Claude</th><th>Gemini (<code>@ai-sdk/google</code>)</th><th>xAI / Grok</th></tr></thead>
+  <tbody>
+    <tr><td><code>$ref</code> / <code>$defs</code></td><td>Allowed</td><td>Allowed</td><td><strong>Rejects (400 INVALID_ARGUMENT)</strong> in many paths</td><td>Inconsistent</td></tr>
+    <tr><td><code>additionalProperties: false</code></td><td><strong>Required</strong></td><td>Allowed</td><td><strong>Rejects / stripped</strong></td><td><strong>Rejects</strong> in some tool-calling paths</td></tr>
+    <tr><td>Top-level <code>oneOf</code> / <code>anyOf</code></td><td><strong>Rejects</strong></td><td><strong>Rejects</strong></td><td><strong>Malformed calls / 400</strong></td><td><strong>Rejects</strong></td></tr>
+    <tr><td><code>patternProperties</code> / <code>propertyNames</code></td><td><strong>Rejects</strong></td><td>Limited</td><td><strong>Rejects (400)</strong></td><td><strong>Rejects</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>1. Stop Zod v4 from emitting <code>$defs</code> and <code>$ref</code></h2>
+<p>If you reuse a sub-schema twice in Zod (for example, a shared <code>AddressSchema</code> or <code>FilterSchema</code>), <code>z.toJSONSchema()</code> emits a <code>$defs</code> map and <code>$ref</code> pointers. Gemini's function-declaration parser rejects <code>$ref</code>/<code>$defs</code> with <code>400 INVALID_ARGUMENT</code>.</p>
+<p><strong>Fix:</strong> Inline repeated sub-schemas (or pass <code>reused: "inline"</code> if your Zod v4 converter supports it) and strip <code>$schema</code> and <code>$defs</code> before sending tools to Gemini:</p>
+<pre><code>// Plain TypeScript helper to clean a JSON Schema for Gemini &amp; cross-provider use
+export function cleanSchemaForGemini(node: any): any {
+  if (Array.isArray(node)) return node.map(cleanSchemaForGemini);
+  if (!node || typeof node !== "object") return node;
+
+  const drop = new Set([
+    "$schema", "$id", "$defs", "definitions",
+    "additionalProperties", "propertyNames", "patternProperties"
+  ]);
+  const out: Record&lt;string, any&gt; = {};
+  for (const [k, v] of Object.entries(node)) {
+    if (drop.has(k)) continue;
+    out[k] = cleanSchemaForGemini(v);
+  }
+  return out;
+}</code></pre>
+
+<h2>2. Replace <code>z.union()</code> / <code>oneOf</code> with a flat object or string enum</h2>
+<p>Both Gemini and OpenAI frequently fail or emit broken tool arguments when a tool parameter uses <code>z.union([...])</code> or <code>z.discriminatedUnion(...)</code>. Replace unions with one flat <code>z.object()</code> that has an explicit <code>mode: z.enum([...])</code> field plus optional flat fields:</p>
+<pre><code>// Avoid this (emits anyOf / oneOf):
+const BadInput = z.union([
+  z.object({ url: z.string() }),
+  z.object({ html: z.string() }),
+]);
+
+// Use this instead (works on OpenAI, Claude, Gemini, and Grok):
+const GoodInput = z.object({
+  sourceType: z.enum(["url", "html"]).describe("Whether you are passing a URL or raw HTML"),
+  url: z.string().optional().describe("Web page URL when sourceType is url"),
+  html: z.string().optional().describe("Raw HTML string when sourceType is html"),
+});</code></pre>
+
+<h2>3. Do not force <code>additionalProperties: false</code> globally</h2>
+<p>If you share one tool list across OpenAI, Gemini, and xAI/Grok in Vercel AI SDK, adding <code>additionalProperties: false</code> to every object fixes OpenAI strict mode but can break Gemini and xAI. Apply provider-specific schema transforms only inside the provider adapter, or keep OpenAI strict mode off for shared MCP tools.</p>
+
+<h2>4. Watch for silent constraint drops on Gemini</h2>
+<p>Even when Gemini accepts a schema without a 400 error, it can ignore strict bounds like <code>maxItems</code>, <code>maximum</code>, <code>maxLength</code>, or complex regex <code>pattern</code> rules. Always repeat hard limits in the field's <code>.describe("Max 10 items")</code> text and validate again inside your tool's <code>execute()</code> handler.</p>
+
+<h2>5. Lint your tool schemas in 10 seconds (free, no signup)</h2>
+<p>Before deploying to production, paste your tool JSON or MCP <code>tools/list</code> output into our free browser linter to catch all 30 cross-provider schema errors at once:</p>
+<ul>
+  <li><a href="https://huggingface.co/spaces/tidybytetools/mcp-tool-lint"><strong>Free MCP Tool Lint (Browser Space)</strong></a> — checks OpenAI, Claude, and Gemini rules locally in your browser.</li>
+  <li><code>pip install mcp-tool-lint</code> — run the same 30 checks in GitHub Actions CI (<a href="https://github.com/tidybytetools/mcp-tool-lint">GitHub repo</a>).</li>
+  <li><a href="/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/"><strong>Related guide: Fix FastMCP JSON Schema Errors</strong></a></li>
+  <li><a href="/guides/fix-mcp-streamable-http-405-406-session-id-errors/"><strong>Related guide: Fix MCP Streamable HTTP 405 &amp; 406 Errors</strong></a></li>
+</ul>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>
