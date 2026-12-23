@@ -1,23 +1,26 @@
-# Tidy Byte Tools website
+# Tidy Byte Tools
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/tidybytetools.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/tidybytetools.github.io)
 
-This is the public homepage for [Tidy Byte Tools](https://tidybytetools.com).
+Official website for [Tidy Byte Tools](https://tidybytetools.com) — MCP and AI agent developer tools, schema linters, PDF table & RAG pipelines, and pay-per-use Apify Actors.
 
-Small tools that clean up messy data. The site lists every live product, with real links and real prices, and is hosted for free on GitHub Pages. Many free tools can be tried right in the browser at [https://tidybytetools.com/try/](https://tidybytetools.com/try/) (the Python ones run with Pyodide; nothing is uploaded). Search everything at [https://tidybytetools.com/find/](https://tidybytetools.com/find/).
+## Flagship tools & datasets
 
-Pay-per-use cloud tools are on [Apify](https://apify.com/tidybytetools?ref=readme).
+- **[mcp-tool-lint](https://github.com/tidybytetools/mcp-tool-lint)** (PyPI, Homebrew, GitHub Action, Official MCP Registry) — 30-rule MCP tool schema, token-bloat, and prompt-injection linter with SARIF output.
+- **[7 free Hugging Face browser tools](https://tidybytetools.com/try/#huggingface)** — no-signup validators and converters for `SKILL.md`/`AGENTS.md`/`CLAUDE.md`, MCP schemas, PDF tables, Markdown chunking, and JSON repair.
+- **[2,059-server MCP registry audit dataset](https://huggingface.co/datasets/tidybytetools/mcp-tool-lint-audit-2026)** — open benchmark data measuring real-world MCP schema defects.
+- **Open-source PDF & RAG CLIs** — `doc2md-lite`, `pdf-table-pull-lite`, `md-chunk-lite`, `json-repair-lite`, and `agent-skills` on [GitHub](https://github.com/tidybytetools) and [PyPI](https://pypi.org/user/tidybytetools/).
+- **54 pay-per-use cloud Actors** on [Apify](https://apify.com/tidybytetools?ref=readme) and a free HTTPS + remote MCP API at [api.tidybytetools.com](https://api.tidybytetools.com).
 
-Machine-readable: [tools.json](https://tidybytetools.com/tools.json), [catalog.json](https://tidybytetools.com/catalog.json), [llms.txt](https://tidybytetools.com/llms.txt), [/.well-known/mcp.json](https://tidybytetools.com/.well-known/mcp.json), [/.well-known/api-catalog](https://tidybytetools.com/.well-known/api-catalog) and [openapi.json](https://tidybytetools.com/openapi.json).
+## Machine-readable discovery
+
+- [apis.json](https://tidybytetools.com/apis.json) · [openapi.json](https://tidybytetools.com/openapi.json) · [tools.json](https://tidybytetools.com/tools.json) · [catalog.json](https://tidybytetools.com/catalog.json)
+- [llms.txt](https://tidybytetools.com/llms.txt) · [/.well-known/agent-card.json](https://tidybytetools.com/.well-known/agent-card.json) · [/.well-known/mcp.json](https://tidybytetools.com/.well-known/mcp.json) · [/.well-known/api-catalog](https://tidybytetools.com/.well-known/api-catalog) · [status.tidybytetools.com](https://status.tidybytetools.com/)
 
 ## Rebuild
 
-```
+```bash
 python3 build.py --no-pack
 ```
 
-You need Pillow, fontTools, brotli, and (for generated product art) Google Chrome, which `build.py` uses through `/workspace/design/render.py` when a tool has no existing cover. `tryit.py` builds the browser demos, the Find page, `catalog.json`, the deals strip and `/.well-known/api-catalog`.
-
-Fonts are a subset of [Geist](https://github.com/vercel/geist-font), SIL Open Font License 1.1. The license is in `assets/fonts/OFL.txt`. The in-browser demos use [Pyodide](https://pyodide.org) (MPL 2.0) from jsDelivr and the [json-repair](https://pypi.org/project/json-repair/) wheel (MIT).
-
-The site itself is MIT licensed. See `LICENSE`.
+Fonts are a subset of [Geist](https://github.com/vercel/geist-font) (SIL OFL 1.1; see `assets/fonts/OFL.txt`). Browser demos use [Pyodide](https://pyodide.org) (MPL 2.0) and [json-repair](https://pypi.org/project/json-repair/) (MIT). Site source is MIT licensed (see `LICENSE`).

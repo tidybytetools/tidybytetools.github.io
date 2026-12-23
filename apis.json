@@ -1,0 +1,330 @@
+{
+  "aid": "tidybytetools",
+  "name": "Tidy Byte Tools",
+  "type": "Index",
+  "description": "MCP and AI agent developer tools, linters, and data pipelines: mcp-tool-lint (30-rule MCP schema & token linter), 7 free no-signup Hugging Face browser tools, 2,059-server MCP registry audit dataset, a free HTTPS & remote MCP API, open-source PDF/RAG CLIs on GitHub & PyPI, and pay-per-use Apify Actors.",
+  "image": "https://tidybytetools.com/assets/img/mark-512.png",
+  "tags": [
+    "Developer Tools",
+    "MCP",
+    "AI Agents",
+    "Data Transformation",
+    "Data Cleanup",
+    "Open Source",
+    "Free",
+    "Edge Computing"
+  ],
+  "created": "2026-11-10",
+  "modified": "2026-12-23",
+  "url": "https://tidybytetools.com/apis.json",
+  "specificationVersion": "0.18",
+  "apis": [
+    {
+      "aid": "tidybytetools:tidy-byte-tools-api",
+      "name": "Tidy Byte Tools API",
+      "description": "19 pure-compute HTTP endpoints and a remote MCP server for JSON repair, Markdown chunking, YAML/XML/JSON conversion, HTML sanitization, hashing, JWT decoding, cron parsing, and data validation. Free anonymous tier (50 calls/IP/day) and free self-serve API key (200 calls/day via POST /keys).",
+      "image": "https://tidybytetools.com/assets/img/mark-512.png",
+      "humanURL": "https://tidybytetools.com/api/",
+      "baseURL": "https://api.tidybytetools.com",
+      "tags": [
+        "Developer Tools",
+        "MCP",
+        "JSON",
+        "Data Transformation",
+        "Free"
+      ],
+      "properties": [
+        {
+          "type": "Documentation",
+          "url": "https://tidybytetools.com/api/"
+        },
+        {
+          "type": "APIReference",
+          "url": "https://api.tidybytetools.com/openapi.json"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://api.tidybytetools.com/openapi.json"
+        },
+        {
+          "type": "MCPServer",
+          "url": "https://api.tidybytetools.com/mcp"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://tidybytetools.com/connect/"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://api.tidybytetools.com/pricing"
+        },
+        {
+          "type": "RateLimits",
+          "url": "https://api.tidybytetools.com/pricing"
+        },
+        {
+          "type": "SignUp",
+          "url": "https://api.tidybytetools.com/keys"
+        },
+        {
+          "type": "StatusPage",
+          "url": "https://status.tidybytetools.com/"
+        },
+        {
+          "type": "TermsOfService",
+          "url": "https://tidybytetools.com/terms/"
+        },
+        {
+          "type": "PrivacyPolicy",
+          "url": "https://tidybytetools.com/privacy/"
+        },
+        {
+          "type": "Security",
+          "url": "https://tidybytetools.com/security/"
+        },
+        {
+          "type": "LLMsTxt",
+          "url": "https://api.tidybytetools.com/llms.txt"
+        },
+        {
+          "type": "AgentCard",
+          "url": "https://tidybytetools.com/.well-known/agent-card.json"
+        },
+        {
+          "type": "APIsJSON",
+          "url": "https://api.tidybytetools.com/apis.json"
+        }
+      ],
+      "contact": [
+        {
+          "FN": "Tidy Byte Tools",
+          "email": "support@tidybytetools.com",
+          "url": "https://tidybytetools.com/contact/",
+          "X-github": "tidybytetools",
+          "X-twitter": "tidybytetool"
+        }
+      ]
+    },
+    {
+      "aid": "tidybytetools:tidy-byte-tools-apify-actors",
+      "name": "Tidy Byte Tools Apify Actors",
+      "description": "54 pay-per-event cloud Apify Actors for PDF table extraction, document-to-Markdown conversion, RAG chunking, broken-link auditing, contact extraction, and structured data cleanup, callable via the Apify REST API and Apify MCP.",
+      "image": "https://tidybytetools.com/assets/img/mark-512.png",
+      "humanURL": "https://apify.com/tidybytetools",
+      "baseURL": "https://api.apify.com/v2",
+      "tags": [
+        "Developer Tools",
+        "Apify",
+        "PDF",
+        "RAG",
+        "MCP",
+        "Data Extraction"
+      ],
+      "properties": [
+        {
+          "type": "Documentation",
+          "url": "https://tidybytetools.com/tools/"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://tidybytetools.com/openapi.json"
+        },
+        {
+          "type": "APIReference",
+          "url": "https://tidybytetools.com/openapi.json"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://tidybytetools.com/connect/"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://apify.com/tidybytetools"
+        },
+        {
+          "type": "MCPServer",
+          "url": "https://tidybytetools.com/.well-known/mcp.json"
+        },
+        {
+          "type": "TermsOfService",
+          "url": "https://tidybytetools.com/terms/"
+        },
+        {
+          "type": "PrivacyPolicy",
+          "url": "https://tidybytetools.com/privacy/"
+        },
+        {
+          "type": "Support",
+          "url": "https://tidybytetools.com/support/"
+        }
+      ],
+      "contact": [
+        {
+          "FN": "Tidy Byte Tools",
+          "email": "support@tidybytetools.com",
+          "url": "https://tidybytetools.com/contact/",
+          "X-github": "tidybytetools"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "type": "Website",
+      "url": "https://tidybytetools.com/"
+    },
+    {
+      "type": "Documentation",
+      "url": "https://tidybytetools.com/api/"
+    },
+    {
+      "type": "APIReference",
+      "url": "https://api.tidybytetools.com/openapi.json"
+    },
+    {
+      "type": "GettingStarted",
+      "url": "https://tidybytetools.com/connect/"
+    },
+    {
+      "type": "Pricing",
+      "url": "https://api.tidybytetools.com/pricing"
+    },
+    {
+      "type": "Plans",
+      "url": "https://api.tidybytetools.com/pricing"
+    },
+    {
+      "type": "RateLimits",
+      "url": "https://api.tidybytetools.com/pricing"
+    },
+    {
+      "type": "SignUp",
+      "url": "https://api.tidybytetools.com/keys"
+    },
+    {
+      "type": "Authentication",
+      "url": "https://tidybytetools.com/api/"
+    },
+    {
+      "type": "TermsOfService",
+      "url": "https://tidybytetools.com/terms/"
+    },
+    {
+      "type": "PrivacyPolicy",
+      "url": "https://tidybytetools.com/privacy/"
+    },
+    {
+      "type": "TrustCenter",
+      "url": "https://tidybytetools.com/trust/"
+    },
+    {
+      "type": "Security",
+      "url": "https://tidybytetools.com/security/"
+    },
+    {
+      "type": "SecurityTxt",
+      "url": "https://tidybytetools.com/.well-known/security.txt"
+    },
+    {
+      "type": "VulnerabilityDisclosure",
+      "url": "https://tidybytetools.com/security/"
+    },
+    {
+      "type": "StatusPage",
+      "url": "https://status.tidybytetools.com/"
+    },
+    {
+      "type": "ChangeLog",
+      "url": "https://tidybytetools.com/changelog/"
+    },
+    {
+      "type": "Support",
+      "url": "https://tidybytetools.com/support/"
+    },
+    {
+      "type": "Contact",
+      "url": "https://tidybytetools.com/contact/"
+    },
+    {
+      "type": "AgentCard",
+      "url": "https://tidybytetools.com/.well-known/agent-card.json"
+    },
+    {
+      "type": "WellKnown",
+      "url": "https://tidybytetools.com/.well-known/api-catalog"
+    },
+    {
+      "type": "LLMsTxt",
+      "url": "https://tidybytetools.com/llms.txt"
+    },
+    {
+      "type": "MCPServer",
+      "url": "https://api.tidybytetools.com/mcp"
+    },
+    {
+      "type": "AgentSkills",
+      "url": "https://tidybytetools.com/agents/"
+    },
+    {
+      "type": "CLI",
+      "url": "https://pypi.org/project/mcp-tool-lint/"
+    },
+    {
+      "type": "Packages",
+      "url": "https://pypi.org/user/tidybytetools/"
+    },
+    {
+      "type": "SDKs",
+      "url": "https://github.com/tidybytetools"
+    },
+    {
+      "type": "GitHubOrganization",
+      "url": "https://github.com/tidybytetools"
+    },
+    {
+      "type": "Twitter",
+      "url": "https://x.com/tidybytetool"
+    },
+    {
+      "type": "Blog",
+      "url": "https://tidybytetools.com/guides/"
+    },
+    {
+      "type": "Conventions",
+      "url": "https://tidybytetools.com/how-we-test/"
+    },
+    {
+      "type": "JSONSchema",
+      "url": "https://tidybytetools.com/tools.json"
+    },
+    {
+      "type": "APIsJSON",
+      "url": "https://tidybytetools.com/apis.json"
+    },
+    {
+      "type": "X-AICatalog",
+      "url": "https://tidybytetools.com/.well-known/ai-catalog.json"
+    },
+    {
+      "type": "X-Benchmarks",
+      "url": "https://tidybytetools.com/benchmarks/"
+    },
+    {
+      "type": "X-RefundPolicy",
+      "url": "https://tidybytetools.com/refunds/"
+    },
+    {
+      "type": "X-HuggingFace",
+      "url": "https://huggingface.co/tidybytetools"
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "Tidy Byte Tools",
+      "email": "support@tidybytetools.com",
+      "url": "https://tidybytetools.com/contact/",
+      "X-github": "tidybytetools",
+      "X-twitter": "tidybytetool"
+    }
+  ]
+}

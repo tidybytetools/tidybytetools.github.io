@@ -1,6 +1,6 @@
 {
   "name": "Tidy Byte Tools",
-  "description": "Small tools that clean up messy data: repair broken JSON, pull tables out of PDFs, turn documents and web pages into Markdown, chunk Markdown for RAG, check llms.txt files, find broken links, and lint MCP tool definitions. Available as installable Agent Skills, a free remote MCP server, and a free HTTP API. This card is for discovery; Tidy Byte Tools does not run an A2A message endpoint, so call the MCP server or HTTP API listed in supportedInterfaces.",
+  "description": "MCP and AI agent developer tools: lint MCP tool schemas (mcp-tool-lint), validate SKILL.md/AGENTS.md, pull PDF tables, convert documents to Markdown, chunk Markdown for RAG, repair JSON, and check links. Available as 7 free Hugging Face browser tools, installable Agent Skills, a free remote MCP server, a free HTTP API, and 54 Apify Actors.",
   "supportedInterfaces": [
     {
       "url": "https://mcp.tidybytetools.com/mcp",

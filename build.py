@@ -1057,7 +1057,7 @@ def org_ld() -> dict:
         "name": "Tidy Byte Tools",
         "url": BASE,
         "logo": BASE + "/assets/img/mark-512.png",
-        "description": "Small tools that clean up messy data.",
+        "description": "MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, 2,059-server MCP audit, open-source PDF/RAG CLIs, remote MCP API, and Apify Actors.",
         "email": trust.SUPPORT_EMAIL,
         "foundingDate": trust.STARTED,
         "publishingPrinciples": BASE + "/editorial/",

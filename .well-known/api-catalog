@@ -44,6 +44,10 @@
       "anchor": "https://tidybytetools.com/",
       "item": [
         {
+          "href": "https://tidybytetools.com/apis.json",
+          "type": "application/json"
+        },
+        {
           "href": "https://tidybytetools.com/tools.json",
           "type": "application/json"
         },
