@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llms.txt Validator and Generator: Free, in Your Browser</title>
+  <meta name="description" content="Check an llms.txt file against the llmstxt.org rules and get a 0-100 score, or make one from your sitemap. Free, no signup, runs in your browser.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/tools/llms-txt/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="llms.txt Validator and Generator: Free, in Your Browser">
+  <meta property="og:description" content="Check an llms.txt file against the llmstxt.org rules and get a 0-100 score, or make one from your sitemap. Free, no signup, runs in your browser.">
+  <meta property="og:url" content="https://tidybytetools.com/tools/llms-txt/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="llms.txt Validator and Generator: Free, in Your Browser">
+  <meta name="twitter:description" content="Check an llms.txt file against the llmstxt.org rules and get a 0-100 score, or make one from your sitemap. Free, no signup, runs in your browser.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tidybytetools.com/tools/llms-txt/#app", "name": "llms.txt Validator and Generator", "url": "https://tidybytetools.com/tools/llms-txt/", "description": "Free browser tool that checks an llms.txt file against the llmstxt.org rules, gives a 0-100 score with a line-by-line checklist, and builds an llms.txt file from a sitemap or a list of URLs.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://tidybytetools.com/assets/img/og.png", "inLanguage": "en", "author": {"@id": "https://tidybytetools.com/#organization"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "featureList": ["Validate llms.txt against the llmstxt.org v2.1 format", "0-100 readiness score with line-by-line errors, warnings and tips", "Auto-fix common formatting issues", "Estimate tokens", "Generate llms.txt from sitemap.xml or a URL list, grouped by path", "Copy or download llms.txt", "Runs in the browser; nothing is uploaded"]}, {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com", "logo": "https://tidybytetools.com/assets/img/mark-512.png", "description": "Small tools that clean up messy data.", "email": "support@tidybytetools.com", "foundingDate": "2026-11", "publishingPrinciples": "https://tidybytetools.com/editorial/", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@tidybytetools.com", "url": "https://tidybytetools.com/contact/", "availableLanguage": "en"}, "sameAs": ["https://pypi.org/user/tidybytetools/", "https://github.com/tidybytetools", "https://apify.com/tidybytetools", "https://tidybyte.gumroad.com", "https://payhip.com/TidyByteTools", "https://dev.to/tidybytetools", "https://x.com/tidybytetool", "https://www.youtube.com/@tidybytetools"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tidybytetools.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "llms.txt Validator and Generator", "item": "https://tidybytetools.com/tools/llms-txt/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an llms.txt file?", "acceptedAnswer": {"@type": "Answer", "text": "An llms.txt file is a short Markdown file at https://yoursite.com/llms.txt. It gives AI tools a quick guide to your site: the site name, a short summary, and lists of links to your most useful pages. The idea comes from llmstxt.org."}}, {"@type": "Question", "name": "What does the validator check?", "acceptedAnswer": {"@type": "Answer", "text": "It checks the llmstxt.org rules: one H1 title at the top, an optional short summary in a blockquote, and ## sections with Markdown link lists. It also flags broken links, http links, duplicate links, unclosed Markdown, missing descriptions, very large files, and where an Optional section sits. You get a score from 0 to 100 and a line-by-line list."}}, {"@type": "Question", "name": "Is a relative link allowed in llms.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since version 2.1 of the proposal (November 2026), links can be relative. They are worked out from a \"Base URL:\" line near the top, or from the address the file was loaded from. Full https:// links are still the safest choice, because they also work when the file is pasted into a chat or copied to another place."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The checker and the generator run inside your browser. Your text stays on your device. This site never takes uploads."}}, {"@type": "Question", "name": "How is the token count worked out?", "acceptedAnswer": {"@type": "Answer", "text": "It is a rough estimate. It mixes the usual rule of about 4 characters per token with the word count, and adds a little for each link. Real token counts depend on the model, so treat it as a guide to how much of an AI model's memory your file uses."}}, {"@type": "Question", "name": "Can I make an llms.txt from my sitemap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Generate tab and paste your sitemap.xml. The tool reads every <loc> address and groups the pages by the first part of their path, like /docs/, /guides/, /tools/ or /blog/. You can also paste a plain list of URLs, one per line."}}, {"@type": "Question", "name": "Where do I put the file?", "acceptedAnswer": {"@type": "Answer", "text": "Save it as llms.txt and upload it to the top folder of your site, so it opens at https://yoursite.com/llms.txt. It can also live in a subfolder, like /docs/llms.txt, to cover just that part of the site."}}, {"@type": "Question", "name": "Does this tool check if the links work?", "acceptedAnswer": {"@type": "Answer", "text": "No. It checks the shape of each link, not whether the page loads. To test if pages load, use a broken link checker after you publish the file."}}]}]}</script>
+  <script src="/assets/js/llms-txt-core.js" defer></script>
+  <script src="/assets/js/llms-txt-ui.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+<style>
+.lt-tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--line);}
+.lt-tabs [role=tab]{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--slate);cursor:pointer;}
+.lt-tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--mint-deep,currentColor);}
+.lt-app textarea,.lt-app input[type=text],.lt-app input[type=number]{width:100%;font-family:var(--mono);font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box;}
+.lt-app input[type=text],.lt-app input[type=number]{font-family:inherit;}
+.lt-app label.tryit-label{display:block;margin:12px 0 6px;}
+.lt-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+@media (max-width:760px){.lt-fields{grid-template-columns:1fr;}}
+.lt-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;}
+.lt-opts label{display:inline-flex;align-items:center;gap:6px;font-size:15px;}
+.lt-opts input[type=number]{width:80px;}
+.lt-score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:22px 0 12px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+.lt-score-num{min-width:110px;text-align:center;}
+.lt-score-big{font-size:48px;font-weight:700;line-height:1;}
+.lt-score-of{font-size:18px;color:var(--slate);}
+.lt-s-good .lt-score-big{color:#1b7f4b;}.lt-s-ok .lt-score-big{color:#2f6f9f;}.lt-s-mid .lt-score-big{color:#a36b00;}.lt-s-bad .lt-score-big{color:#b3261e;}
+@media (prefers-color-scheme:dark){.lt-s-good .lt-score-big{color:#5fd08f;}.lt-s-ok .lt-score-big{color:#7fb8e6;}.lt-s-mid .lt-score-big{color:#f0b84a;}.lt-s-bad .lt-score-big{color:#ff8a80;}}
+.lt-score-meta p{margin:2px 0;}
+.lt-grade{font-size:20px;font-weight:650;}
+.lt-counts,.lt-stats{color:var(--slate);font-size:14.5px;}
+.lt-checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.lt-check{display:grid;grid-template-columns:78px 64px 1fr;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px;align-items:start;}
+@media (max-width:600px){.lt-check{grid-template-columns:72px 1fr;}.lt-check .lt-msg{grid-column:1 / -1;}}
+.lt-badge{font-family:var(--mono);font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;text-align:center;border:1px solid var(--line);}
+.lt-error .lt-badge{background:#b3261e;color:#fff;border-color:#b3261e;}
+.lt-warn .lt-badge{background:#f0b84a;color:#2a1d00;border-color:#f0b84a;}
+.lt-info .lt-badge{color:var(--slate);}
+.lt-pass .lt-badge{background:#1b7f4b;color:#fff;border-color:#1b7f4b;}
+.lt-line{font-family:var(--mono);font-size:13px;color:var(--slate);padding-top:2px;}
+.lt-msg{overflow-wrap:anywhere;}
+.lt-fixed{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);}
+.lt-fixed p{margin:0 0 6px;font-weight:600;}
+.lt-sections{margin-top:14px;}
+.lt-example{margin-top:10px;overflow-x:auto;max-width:100%;}
+.lt-example code{white-space:pre;}
+.wrap li code,.wrap p code,.wrap li a{overflow-wrap:anywhere;}
+.lt-example{contain:inline-size;}
+.lt-app .btn-row{flex-wrap:wrap;}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/" aria-current="page">Tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/tools/llms-txt/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <article class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / llms.txt Validator and Generator</p>
+        <p class="cat-label">AI &amp; agents</p>
+        <h1>llms.txt Validator and Generator</h1>
+        <p class="lede">Check your llms.txt file against the <a href="https://llmstxt.org/" rel="noopener">llmstxt.org</a> rules and get a score from 0 to 100. Or make a new llms.txt from your sitemap. Free, no signup, and everything runs in your browser.</p>
+        <p class="agent-index">An llms.txt file is a short Markdown guide that helps AI tools find the best pages on your site. New to it? <a href="#what">Read what it is</a>.</p>
+      </div>
+    </article>
+    <section class="lt-app">
+      <div class="wrap">
+        <div class="lt-tabs" role="tablist" aria-label="llms.txt tools">
+          <button type="button" role="tab" id="tab-validate" aria-controls="panel-validate" aria-selected="true">Validate llms.txt</button>
+          <button type="button" role="tab" id="tab-generate" aria-controls="panel-generate" aria-selected="false" tabindex="-1">Generate llms.txt</button>
+        </div>
+
+        <div role="tabpanel" id="panel-validate" aria-labelledby="tab-validate">
+          <section class="tryit" aria-labelledby="v-h">
+            <div class="tryit-head">
+              <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs instantly in your browser</p>
+              <h2 id="v-h">Validate an llms.txt file</h2>
+              <p>Paste your llms.txt below, or open the file. You get a score, a token estimate, and a line-by-line list of what to fix.</p>
+            </div>
+            <label class="tryit-label" for="v-input">Your llms.txt</label>
+            <textarea id="v-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="14"></textarea>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn btn-primary" id="v-run">Check llms.txt</button>
+              <button type="button" class="btn btn-secondary" id="v-fix">Auto-fix common formatting issues</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="v-sample">Load example</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="v-messy">Load messy example</button>
+              <label class="btn btn-sm btn-secondary tryit-file">Open a file<input type="file" id="v-file" class="sr-only" accept=".txt,.md,text/plain,text/markdown"></label>
+              <button type="button" class="btn btn-sm btn-secondary" id="v-clear">Clear</button>
+            </div>
+            <div class="btn-row" style="margin-top:8px">
+              <button type="button" class="btn btn-sm btn-secondary" id="v-copy">Copy text</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="v-download">Download llms.txt</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="v-report">Copy report</button>
+            </div>
+            <p class="tryit-status" id="v-status" role="status" aria-live="polite"></p>
+            <p class="tryit-note">Your text never leaves this page. Auto-fix only changes formatting, like heading spaces, bullets, duplicate links and unclosed code blocks. Read the result before you publish it.</p>
+            <div id="v-results" aria-live="polite" hidden></div>
+          </section>
+        </div>
+
+        <div role="tabpanel" id="panel-generate" aria-labelledby="tab-generate" hidden>
+          <section class="tryit" aria-labelledby="g-h">
+            <div class="tryit-head">
+              <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs instantly in your browser</p>
+              <h2 id="g-h">Generate an llms.txt file</h2>
+              <p>Fill in your site name, then paste your sitemap.xml or a list of URLs. The file updates as you type.</p>
+            </div>
+            <div class="lt-fields">
+              <div><label class="tryit-label" for="g-name">Site or project name</label><input type="text" id="g-name" placeholder="Acme Docs" autocomplete="off"></div>
+              <div><label class="tryit-label" for="g-summary">One-line summary (optional)</label><input type="text" id="g-summary" placeholder="Acme is a REST API for managing users." autocomplete="off"></div>
+            </div>
+            <label class="tryit-label" for="g-details">Extra notes for the top of the file (optional)</label>
+            <textarea id="g-details" rows="3" placeholder="Key facts agents should know, like how to sign in or where the Markdown versions of pages are."></textarea>
+            <label class="tryit-label" for="g-source">Sitemap.xml or URL list</label>
+            <textarea id="g-source" spellcheck="false" autocomplete="off" autocapitalize="off" rows="10" placeholder="Paste sitemap.xml, or one URL per line.
+Optional: URL | Title | Short description"></textarea>
+            <div class="lt-opts">
+              <label><input type="checkbox" id="g-group" checked> Group pages by path (like /docs/, /guides/)</label>
+              <label><input type="checkbox" id="g-skip" checked> Skip images and files like .png, .pdf, .xml</label>
+              <label><input type="checkbox" id="g-relative"> Use short relative links with a Base URL line</label>
+              <label>Max links per section <input type="number" id="g-max" min="0" step="1" placeholder="0" title="0 means no limit. Extra links go to an Optional section."></label>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="g-run">Generate llms.txt</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="g-sample">Load example sitemap</button>
+              <label class="btn btn-sm btn-secondary tryit-file">Open a file<input type="file" id="g-file" class="sr-only" accept=".xml,.txt,text/xml,application/xml,text/plain"></label>
+              <button type="button" class="btn btn-sm btn-secondary" id="g-clear">Clear</button>
+            </div>
+            <div class="tryit-out-head" style="margin-top:18px">
+              <p class="tryit-label" id="g-out-label">Your llms.txt</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-secondary" id="g-copy" disabled>Copy</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="g-download" disabled>Download llms.txt</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="g-check" disabled>Check it in the validator</button>
+              </div>
+            </div>
+            <p class="tryit-status" id="g-status" role="status" aria-live="polite"></p>
+            <textarea id="g-output" readonly rows="16" aria-labelledby="g-out-label" spellcheck="false"></textarea>
+            <p class="tryit-note" id="g-meta"></p>
+            <p class="tryit-note">Titles come from each page's address unless you give your own, like <code>URL | Title | Short description</code>. Add short descriptions so AI tools know what each page is about. Nothing is uploaded.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="what">
+      <div class="wrap">
+        <h2>What is llms.txt?</h2>
+        <p>llms.txt is a plain Markdown file that a site puts at <code>/llms.txt</code>. It tells AI tools, like coding agents and chat assistants, what the site is about and which pages are worth reading. It is a bit like a sitemap, but short and written for AI.</p>
+        <p>The rules come from the <a href="https://llmstxt.org/" rel="noopener">llms.txt proposal</a> by Jeremy Howard. Version 2.1 came out in November 2026. A file looks like this:</p>
+        <pre class="lt-example"><code># Site name
+
+&gt; One or two sentences about the site.
+
+Base URL: https://example.com/docs/
+
+Optional notes for AI tools.
+
+## Docs
+
+- [Quickstart](quickstart.md): How to get started
+- [API reference](https://example.com/docs/api.md): Every endpoint</code></pre>
+        <h3>The rules in plain words</h3>
+        <ol>
+          <li><strong>One title.</strong> Start with one H1 line, like <code># Site name</code>. This is the only part the spec requires.</li>
+          <li><strong>A short summary.</strong> Right after the title, you can add a line that starts with <code>&gt;</code>.</li>
+          <li><strong>A Base URL (optional).</strong> A line like <code>Base URL: https://example.com/docs/</code> lets you use short relative links.</li>
+          <li><strong>Notes (optional).</strong> Plain paragraphs, lists, code blocks, or <code>###</code> subheadings.</li>
+          <li><strong>Sections.</strong> Use <code>##</code> headings to group links. Each link is a list item: <code>- [Title](url): short description</code>.</li>
+        </ol>
+
+        <h2>How to use this tool</h2>
+        <h3>To check a file</h3>
+        <ol>
+          <li>Open <code>https://yoursite.com/llms.txt</code> in your browser and copy all the text. Or open the file from your computer.</li>
+          <li>Paste it into the Validate tab and press <strong>Check llms.txt</strong>.</li>
+          <li>Fix the errors first, then the warnings. Press <strong>Auto-fix common formatting issues</strong> to fix simple formatting in one click.</li>
+          <li>Copy or download the result and upload it to your site.</li>
+        </ol>
+        <h3>To make a file</h3>
+        <ol>
+          <li>Open the Generate tab and type your site name and a one-line summary.</li>
+          <li>Paste your <code>sitemap.xml</code>, or a list of URLs with one URL per line. You can add a title and description: <code>URL | Title | Short description</code>.</li>
+          <li>Press <strong>Generate llms.txt</strong>, then copy or download the file.</li>
+          <li>Press <strong>Check it in the validator</strong> to see its score.</li>
+        </ol>
+
+        <h2>What the score means</h2>
+        <p>The score starts at 100. Each error takes off 20 points, each warning 5, and each tip 1, with limits so one kind of problem cannot sink the score alone. Any error keeps the score at 79 or lower. 90 or more means the file is ready. The score is our own guide to how well the file follows the spec and common good practice. It is not an official rating from llmstxt.org.</p>
+
+        <h2>Use llms.txt with our free tools</h2>
+        <ul>
+          <li>See a real example: <a href="/llms.txt">the llms.txt file for tidybytetools.com</a>.</li>
+          <li>Read any web page as clean Markdown with our <a href="/api/">free page reader</a>, no signup: <code>https://api.tidybytetools.com/r/&lt;url&gt;</code>. For example, <a href="https://api.tidybytetools.com/r/https://example.com">api.tidybytetools.com/r/https://example.com</a>. Use it to make Markdown versions of the pages your llms.txt links to.</li>
+          <li>AI apps can call our tools through the <a href="/api/">Tidy Byte Tools MCP server</a> at <code>https://mcp.tidybytetools.com/mcp</code>.</li>
+          <li>Need to turn PDFs, Word files or web pages into Markdown in bulk? Try <a href="https://apify.com/tidybytetools/doc-to-markdown">Doc to Markdown on Apify</a> or the <a href="/tools/doc2md/">Doc to Markdown tool page</a>.</li>
+          <li>Want a closer token count? Use the <a href="/tools/llm-token-counter/">LLM Token Counter</a>.</li>
+        </ul>
+
+        <div class="faq" style="margin-top:36px"><h2>FAQ</h2><div class="faq-item"><h3>What is an llms.txt file?</h3><p>An llms.txt file is a short Markdown file at https://yoursite.com/llms.txt. It gives AI tools a quick guide to your site: the site name, a short summary, and lists of links to your most useful pages. The idea comes from llmstxt.org.</p></div><div class="faq-item"><h3>What does the validator check?</h3><p>It checks the llmstxt.org rules: one H1 title at the top, an optional short summary in a blockquote, and ## sections with Markdown link lists. It also flags broken links, http links, duplicate links, unclosed Markdown, missing descriptions, very large files, and where an Optional section sits. You get a score from 0 to 100 and a line-by-line list.</p></div><div class="faq-item"><h3>Is a relative link allowed in llms.txt?</h3><p>Yes. Since version 2.1 of the proposal (November 2026), links can be relative. They are worked out from a &quot;Base URL:&quot; line near the top, or from the address the file was loaded from. Full https:// links are still the safest choice, because they also work when the file is pasted into a chat or copied to another place.</p></div><div class="faq-item"><h3>Is my text uploaded?</h3><p>No. The checker and the generator run inside your browser. Your text stays on your device. This site never takes uploads.</p></div><div class="faq-item"><h3>How is the token count worked out?</h3><p>It is a rough estimate. It mixes the usual rule of about 4 characters per token with the word count, and adds a little for each link. Real token counts depend on the model, so treat it as a guide to how much of an AI model's memory your file uses.</p></div><div class="faq-item"><h3>Can I make an llms.txt from my sitemap?</h3><p>Yes. Open the Generate tab and paste your sitemap.xml. The tool reads every &lt;loc&gt; address and groups the pages by the first part of their path, like /docs/, /guides/, /tools/ or /blog/. You can also paste a plain list of URLs, one per line.</p></div><div class="faq-item"><h3>Where do I put the file?</h3><p>Save it as llms.txt and upload it to the top folder of your site, so it opens at https://yoursite.com/llms.txt. It can also live in a subfolder, like /docs/llms.txt, to cover just that part of the site.</p></div><div class="faq-item"><h3>Does this tool check if the links work?</h3><p>No. It checks the shape of each link, not whether the page loads. To test if pages load, use a broken link checker after you publish the file.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-llms-txt">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-llms-txt">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

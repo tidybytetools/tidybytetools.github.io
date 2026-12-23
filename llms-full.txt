@@ -117,6 +117,7 @@ These are the tools we put most of our work into. Each has a free version you ru
 - [Preview the tables in a PDF](https://tidybytetools.com/tools/pdf-table-pull/#try): Open a PDF that has real text (not a scan). You see each table it finds in the first 3 pages as CSV, and a list of any scanned pages it skipped. CLI: `pdf-table-pull-lite input.pdf`
 - [Turn a web page or PDF into Markdown](https://tidybytetools.com/tools/doc2md/#try): Paste the HTML of a page, or open a saved .html file or a text PDF. You get clean Markdown with the tables kept. You can also try a link, but most sites do not let a browser read them (see the note below). CLI: `doc2md-lite input.html -o -`
 - [Check an email address](https://tidybytetools.com/tools/email-verifier/#try): Type one or a few addresses (up to 20, one per line). It checks the shape, asks DNS if the domain takes email, and flags throwaway inboxes, shared inboxes like info@ and typos like gmial.com. CLI: `email-check-lite --file list.txt --doh`
+- [llms.txt Validator and Generator](https://tidybytetools.com/tools/llms-txt/): Free browser tool. Paste an llms.txt file to check it against the llmstxt.org v2.1 rules and get a 0-100 score with line-by-line errors, warnings and tips, or paste a sitemap.xml or URL list to generate a grouped llms.txt. Runs in the browser; nothing is uploaded.
 
 ## Public API (Cloudflare Worker)
 - [Landing page](https://api.tidybytetools.com/): human docs, examples, and a free key form (POST /keys)
