@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabula (tabula-py) Alternative Without Java</title>
+  <meta name="description" content="Want to pull tables out of a PDF but cannot or do not want to install Java? Honest comparison of tabula-py, pdfplumber, Camelot, and our free pdf-table-pull browser tool, command line, Apify actor and MCP server, with real output from the same invoice PDF.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/tabula-alternative-without-java/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Tabula (tabula-py) Alternative Without Java">
+  <meta property="og:description" content="Want to pull tables out of a PDF but cannot or do not want to install Java? Honest comparison of tabula-py, pdfplumber, Camelot, and our free pdf-table-pull browser tool, command line, Apify actor and MCP server, with real output from the same invoice PDF.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/tabula-alternative-without-java/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og/pdf-table-pull.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tabula (tabula-py) Alternative Without Java">
+  <meta name="twitter:description" content="Want to pull tables out of a PDF but cannot or do not want to install Java? Honest comparison of tabula-py, pdfplumber, Camelot, and our free pdf-table-pull browser tool, command line, Apify actor and MCP server, with real output from the same invoice PDF.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og/pdf-table-pull.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options", "description": "Want to pull tables out of a PDF but cannot or do not want to install Java? Honest comparison of tabula-py, pdfplumber, Camelot, and our free pdf-table-pull browser tool, command line, Apify actor and MCP server, with real output from the same invoice PDF.", "mainEntityOfPage": "https://tidybytetools.com/guides/tabula-alternative-without-java/", "url": "https://tidybytetools.com/guides/tabula-alternative-without-java/", "image": "https://tidybytetools.com/assets/img/og/pdf-table-pull.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options", "item": "https://tidybytetools.com/guides/tabula-alternative-without-java/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Tabula alternative that does not need Java?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. pdfplumber and Camelot are Python libraries that do not need Java, and pdf-table-pull-lite is a one-command tool that saves each table as CSV. The PDF Table Pull browser tool also runs without Java or any install."}}, {"@type": "Question", "name": "Does tabula-py need Java?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tabula-py README lists Java 8+ as a requirement, because it wraps tabula-java."}}, {"@type": "Question", "name": "Is tabula-py still maintained?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Its latest PyPI release, 2.11.0, is from November 9, 2026. The reason to look for an alternative is usually the Java requirement, not lack of updates."}}], "url": "https://tidybytetools.com/guides/tabula-alternative-without-java/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/tabula-alternative-without-java/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</p>
+      <h1>Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</h1>
+      <p class="lede">Want to pull tables out of a PDF but cannot or do not want to install Java? Honest comparison of tabula-py, pdfplumber, Camelot, and our free pdf-table-pull browser tool, command line, Apify actor and MCP server, with real output from the same invoice PDF.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-22. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>Tabula is a well-known free tool for pulling tables out of PDFs, and tabula-py is its Python wrapper. The catch is in the tabula-py README: it needs <strong>Java 8+</strong>. If Java is missing, or you cannot install it on a locked-down work laptop, a server or a CI runner, tabula-py stops with an error before it reads a single page.</p>
+<p>Tabula is still maintained. The latest tabula-py release on PyPI is 2.11.0 from November 9, 2026, and the package had 1,727,778 downloads in the last month (pypistats, checked December 22, 2026). So this is not about a dead project. It is about the Java requirement. This page shows the main ways to get PDF tables without Java, and where each one is the better pick.</p>
+<p>We make pdf-table-pull, so read this with that in mind. We tried to be fair.</p>
+<h2>What happens when Java is missing</h2>
+<p>We installed tabula-py 2.11.0 on a Linux machine with no Java and ran it on a small invoice PDF:</p>
+<pre><code>import tabula
+tabula.read_pdf(&quot;invoice.pdf&quot;, pages=&quot;all&quot;)</code></pre>
+<p>The real error:</p>
+<pre><code>tabula.errors.JavaNotFoundError: `java` command is not found from this Python process.Please ensure Java is installed and PATH is set for `java`</code></pre>
+<p>Older Java and JPype setup problems are also reported in tabula-py issues <a href="https://github.com/chezou/tabula-py/issues/388">#388</a> and <a href="https://github.com/chezou/tabula-py/issues/409">#409</a>.</p>
+<h2>Side by side</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>tabula-py (Tabula)</th><th>pdfplumber</th><th>Camelot</th><th>PDF Table Pull (ours)</th></tr>
+<tr><td>What it is</td><td>Python wrapper around Tabula, which is written in Java</td><td>Python library</td><td>Python library and command line</td><td>Browser tool, command line tool (<code>pdf-table-pull-lite</code>), Apify actor and MCP server</td></tr>
+<tr><td>Needs Java</td><td>Yes, Java 8+</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Needs Python code</td><td>Yes</td><td>Yes</td><td>No, it has a command line</td><td>No, one command or the browser</td></tr>
+<tr><td>License</td><td>MIT</td><td>MIT</td><td>MIT</td><td>MIT (free lite version)</td></tr>
+<tr><td>Latest release (PyPI, checked Dec 22, 2026)</td><td>2.11.0, Nov 9, 2026</td><td>0.11.11, Nov 21, 2026</td><td>2.3.0, Dec 19, 2026</td><td>1.4.0, Dec 16, 2026</td></tr>
+<tr><td>Output</td><td>pandas DataFrames; CSV, TSV, JSON</td><td>Python lists; you save them yourself</td><td>pandas DataFrames; CSV, JSON, Excel, HTML, Markdown, SQLite</td><td>Free: CSV. Paid and Apify: Excel, CSV, JSON</td></tr>
+<tr><td>Tables with no border lines</td><td>Yes</td><td>Yes, with settings</td><td>Yes, stream mode</td><td>Yes, picked automatically</td></tr>
+<tr><td>Scanned PDFs</td><td>No</td><td>No, works best on machine-made PDFs</td><td>Optional neural and OCR extras</td><td>Free: skipped and listed. Paid and Apify: OCR</td></tr>
+<tr><td>Try it with no install</td><td>Tabula has a desktop app</td><td>No</td><td>No</td><td>Yes, in the browser</td></tr>
+</table></div>
+<p>Library details are from the GitHub READMEs of <a href="https://github.com/chezou/tabula-py">tabula-py</a>, <a href="https://github.com/jsvine/pdfplumber">pdfplumber</a> and <a href="https://github.com/camelot-dev/camelot">Camelot</a>, and release dates from PyPI, read December 22, 2026. For a deeper look at accuracy, speed and memory, see <a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull</a>.</p>
+<h2>The same invoice PDF, without Java</h2>
+<p>We ran the three no-Java options on the same one-page invoice PDF (a script-made test file with one ruled table).</p>
+<p><strong>pdfplumber</strong> gives you rows as Python lists:</p>
+<pre><code>import pdfplumber
+
+with pdfplumber.open(&quot;invoice.pdf&quot;) as pdf:
+    for table in pdf.pages[0].extract_tables():
+        for row in table:
+            print(row)</code></pre>
+<p>Real output:</p>
+<pre><code>[&#x27;Item&#x27;, &#x27;Qty&#x27;, &#x27;Unit price&#x27;, &#x27;Total&#x27;]
+[&#x27;Widget A&#x27;, &#x27;3&#x27;, &#x27;$4.50&#x27;, &#x27;$13.50&#x27;]
+[&#x27;Widget B&#x27;, &#x27;10&#x27;, &#x27;$1.25&#x27;, &#x27;$12.50&#x27;]
+[&#x27;Widget C&#x27;, &#x27;1&#x27;, &#x27;$99.00&#x27;, &#x27;$99.00&#x27;]
+[&#x27;Widget D&#x27;, &#x27;7&#x27;, &#x27;$12.40&#x27;, &#x27;$86.80&#x27;]
+[&#x27;Widget E&#x27;, &#x27;2&#x27;, &#x27;$0.99&#x27;, &#x27;$1.98&#x27;]</code></pre>
+<p><strong>Camelot</strong> gives you a pandas DataFrame, and its command line can save CSV files:</p>
+<pre><code>import camelot
+
+tables = camelot.read_pdf(&quot;invoice.pdf&quot;, pages=&quot;1&quot;)
+print(tables[0].df)</code></pre>
+<p>It found 1 table, with the same header and five rows.</p>
+<p><strong>pdf-table-pull-lite</strong> needs no code. It writes one CSV file per table:</p>
+<pre><code>uvx pdf-table-pull-lite invoice.pdf</code></pre>
+<p>Real output:</p>
+<pre><code>Found 1 table(s).
+  page1_table1: 5 rows x 4 columns
+Saved: invoice_tables/page1_table1.csv</code></pre>
+<p>The saved CSV:</p>
+<pre><code>Item,Qty,Unit price,Total
+Widget A,3,$4.50,$13.50
+Widget B,10,$1.25,$12.50
+Widget C,1,$99.00,$99.00
+Widget D,7,$12.40,$86.80
+Widget E,2,$0.99,$1.98</code></pre>
+<p>This is one simple ruled table, so all three agreed. Messy reports, tables with no lines, and merged cells are harder, and tools can differ there. Test on your own PDFs.</p>
+<h2>No install: try it in the browser</h2>
+<p>If you just need the tables from one PDF, the free <a href="/tools/pdf-table-pull/#try">PDF Table Pull browser tool</a> runs the real Python tool inside your browser tab. Open a text PDF and it shows each table it finds in the first 3 pages as CSV, plus any scanned pages it skipped. The PDF is not uploaded. The first run downloads Python for the browser (about 25 MB, once).</p>
+<p>Its limits: it previews the first 3 pages, shows up to 12 rows per table, and takes files up to 3 MB. The free command line tool reads every page and saves full CSV files.</p>
+<h2>When each option is the better pick</h2>
+<ul>
+<li><strong>Stay with tabula-py</strong> if Java is already installed and your scripts work. It is maintained, and switching has a cost.</li>
+<li><strong>Pick pdfplumber</strong> if you want full control in Python: exact table areas, crops, and every character and line on the page.</li>
+<li><strong>Pick Camelot</strong> if you want pandas DataFrames, many export formats, quality scores per table, or its optional extras for hard borderless and scanned tables. Note that the old Camelot repo at atlanhq/camelot is archived, so old tutorials may point there; the maintained project is <a href="https://github.com/camelot-dev/camelot">camelot-dev/camelot</a>.</li>
+<li><strong>Pick PDF Table Pull</strong> if you want CSV files from one command, or a browser preview, with no Java and no code.</li>
+</ul>
+<h2>Many PDFs, or PDFs in the cloud</h2>
+<p>The pay-per-use <a href="https://apify.com/tidybytetools/pdf-table-pull?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tabula-alternative-without-java">PDF Table Pull actor on Apify</a> takes PDF links or uploads, needs no install and no Java, and adds Excel and JSON output, OCR for scanned pages, and tables joined across pages. It costs $0.003 per page with a table; pages with no tables are free.</p>
+<h2>From an AI app (MCP)</h2>
+<p>For AI apps that support MCP, <code>pdf-table-pull-lite</code> has its own local MCP server, so the AI can pull tables out of PDFs on your computer:</p>
+<pre><code>claude mcp add pdf-table-pull-lite -- uvx --from &quot;pdf-table-pull-lite[mcp]&quot; pdf-table-pull-lite-mcp</code></pre>
+<p>Our remote MCP server at <code>https://mcp.tidybytetools.com/mcp</code> is a different thing: it offers 19 small text and data tools, such as repairing JSON and chunking Markdown, and it does not open PDFs. Setup for both is in <a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code</a> and <a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor</a>.</p>
+<p>More help: <a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a>, <a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python</a>.</p>
+<h2>Questions</h2>
+<h3>Is there a Tabula alternative that does not need Java?</h3>
+<p>Yes. pdfplumber and Camelot are Python libraries that do not need Java, and pdf-table-pull-lite is a one-command tool that saves each table as CSV. The PDF Table Pull browser tool also runs without Java or any install.</p>
+<h3>Does tabula-py need Java?</h3>
+<p>Yes. The tabula-py README lists Java 8+ as a requirement, because it wraps tabula-java.</p>
+<h3>Is tabula-py still maintained?</h3>
+<p>Yes. Its latest PyPI release, 2.11.0, is from November 9, 2026. The reason to look for an alternative is usually the Java requirement, not lack of updates.</p></article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a>: Pull tables out of PDFs into Excel, CSV, or JSON.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/">Best LangChain document loaders for PDF tables and clean Markdown</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/newspaper3k-alternative-2026/">newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options</a></li><li><a href="/guides/npm-broken-link-checker-alternative/">npm broken-link-checker alternative: linkinator, lychee and no-install options</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tabula-alternative-without-java">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tabula-alternative-without-java">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

@@ -71,11 +71,38 @@
       <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
     </item>
     <item>
+      <title>newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options</title>
+      <link>https://tidybytetools.com/guides/newspaper3k-alternative-2026/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/newspaper3k-alternative-2026/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Stuck on newspaper3k, which has had no release since 2018? Honest comparison of newspaper3k, newspaper4k, trafilatura, and our free no-signup web reader, doc2md-lite and MCP servers, with real output from the same page.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>npm broken-link-checker alternative: linkinator, lychee and no-install options</title>
+      <link>https://tidybytetools.com/guides/npm-broken-link-checker-alternative/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/npm-broken-link-checker-alternative/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Still using the npm package broken-link-checker, last released in 2018? Honest comparison of broken-link-checker, linkinator, lychee, and our free link-check-lite, browser Link Check, Apify actor and MCP server, with real output from the same links.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/link-check.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/link-check.png" medium="image" />
+    </item>
+    <item>
       <title>pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</title>
       <link>https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</guid>
       <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
       <description>An honest comparison of pdfplumber, Camelot, tabula-py and our pdf-table-pull for pulling tables out of PDFs. Setup, output formats, scans, and benchmark numbers for table accuracy, speed and memory, including where we lose.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
+    </item>
+    <item>
+      <title>Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</title>
+      <link>https://tidybytetools.com/guides/tabula-alternative-without-java/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/tabula-alternative-without-java/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Want to pull tables out of a PDF but cannot or do not want to install Java? Honest comparison of tabula-py, pdfplumber, Camelot, and our free pdf-table-pull browser tool, command line, Apify actor and MCP server, with real output from the same invoice PDF.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
     </item>
