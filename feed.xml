@@ -8,6 +8,30 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)</title>
+      <link>https://tidybytetools.com/guides/best-mcp-linters-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-mcp-linters-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>We ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on the same 11-tool MCP fixture on December 23, 2026. mcp-tool-lint reported 5 errors, 11 warnings and 8 info notices in a median 29.3 ms; Ajv caught the 2 invalid JSON Schemas; the Inspector listed 10 of 11 tools and exited 0.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark</title>
+      <link>https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>We ran MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0 on the same 15 script-made PDFs on December 23, 2026. Table cells in the right place: doc2md-lite 100%, Docling 84.2%, MarkItDown 8.8%, pdfctx 5.3%. Docling was the only one that read the scanned page (100% word recall).</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>Best PDF Table Extractors for AI Agents in 2027: 7 Tools Measured</title>
+      <link>https://tidybytetools.com/guides/best-pdf-table-extractors-ai-agents-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-pdf-table-extractors-ai-agents-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>We ran tabula-py 2.11.0, pdf-table-pull-lite 1.4.0, Camelot 2.3.0, Docling 2.159.1, pdfplumber 0.11.11, pdfctx 0.4.1 and pypdf 7.4.2 on the same 9 script-made table PDFs (683 cells) on December 23, 2026. Cells in the right place: tabula-py 100%, pdf-table-pull-lite 100%, Camelot stream 91.4%, Docling 84.2%, Camelot lattice 82.6%, pdfplumber 82.6%, pdfctx 5.3%.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
       <title>2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)</title>
       <link>https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/</guid>

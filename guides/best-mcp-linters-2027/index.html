@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)</title>
+  <meta name="description" content="We ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on the same 11-tool MCP fixture on December 23, 2026. mcp-tool-lint reported 5 errors, 11 warnings and 8 info notices in a median 29.3 ms; Ajv caught the 2 invalid JSON Schemas; the Inspector listed 10 of 11 tools and exited 0.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/best-mcp-linters-2027/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)">
+  <meta property="og:description" content="We ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on the same 11-tool MCP fixture on December 23, 2026. mcp-tool-lint reported 5 errors, 11 warnings and 8 info notices in a median 29.3 ms; Ajv caught the 2 invalid JSON Schemas; the Inspector listed 10 of 11 tools and exited 0.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/best-mcp-linters-2027/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)">
+  <meta name="twitter:description" content="We ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on the same 11-tool MCP fixture on December 23, 2026. mcp-tool-lint reported 5 errors, 11 warnings and 8 info notices in a median 29.3 ms; Ajv caught the 2 invalid JSON Schemas; the Inspector listed 10 of 11 tools and exited 0.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Best MCP linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector, measured on one 11-tool fixture", "description": "We ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on the same 11-tool MCP fixture on December 23, 2026. mcp-tool-lint reported 5 errors, 11 warnings and 8 info notices in a median 29.3 ms; Ajv caught the 2 invalid JSON Schemas; the Inspector listed 10 of 11 tools and exited 0.", "mainEntityOfPage": "https://tidybytetools.com/guides/best-mcp-linters-2027/", "url": "https://tidybytetools.com/guides/best-mcp-linters-2027/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Best MCP linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector, measured on one 11-tool fixture", "item": "https://tidybytetools.com/guides/best-mcp-linters-2027/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best MCP linter in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the job. On our December 23, 2026 fixture of 11 MCP tools with planted problems, mcp-tool-lint 1.1.0 reported the most MCP-specific problems (5 errors, 11 warnings, 8 info notices, score 17/100) in a median 29.3 ms. Ajv checks only whether each schema is valid JSON Schema, and it caught the 2 invalid schemas. The MCP Inspector CLI is built for exploring and debugging a server, not for linting: it listed 10 of the 11 tools and exited 0."}}, {"@type": "Question", "name": "Can Ajv lint MCP tool schemas?", "acceptedAnswer": {"@type": "Answer", "text": "Ajv can check that each inputSchema is valid JSON Schema. On our fixture it flagged the dangling $ref \"#/$defs/Customer\" and the invalid type \"str\". It does not check MCP rules such as bad or duplicate tool names, required fields missing from properties, missing descriptions, safety annotations, prompt-injection text or token bloat."}}, {"@type": "Question", "name": "Is the MCP Inspector a linter?", "acceptedAnswer": {"@type": "Answer", "text": "Not mainly. The MCP Inspector is the official tool for connecting to an MCP server and inspecting or calling its tools, resources and prompts, in a web UI or from the CLI. In CLI mode on our fixture, tools/list returned 10 of the 11 tools (the tool with no inputSchema was left out) with exit code 0, and --strict printed no schema warnings."}}, {"@type": "Question", "name": "How fast is mcp-tool-lint?", "acceptedAnswer": {"@type": "Answer", "text": "On our test machine (Linux, Python 3.12, Node 24), mcp-tool-lint 1.1.0 linted the 11-tool fixture file in a median 29.3 ms over 7 runs, and 56.4 ms when it started the stdio fixture server itself with --cmd. Most of the file time is Python start-up (about 10 ms for an empty script)."}}, {"@type": "Question", "name": "How can I lint my own MCP server for free?", "acceptedAnswer": {"@type": "Answer", "text": "Install mcp-tool-lint with pip install mcp-tool-lint or brew install tidybytetools/tap/mcp-tool-lint, add the MCP Tool Lint GitHub Marketplace Action to CI, or paste your tools/list JSON into the free browser linter at tidybytetools.com/tools/mcp-lint/."}}], "url": "https://tidybytetools.com/guides/best-mcp-linters-2027/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/best-mcp-linters-2027/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)</p>
+      <h1>Best MCP linters in 2027, measured: mcp-tool-lint, Ajv and the MCP Inspector on the same 11-tool fixture</h1>
+      <p class="lede">On December 23, 2026 we ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on one saved fixture of 11 MCP tools with planted problems, and recorded what each reported and how long it took.</p>
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body">
+
+<p>Picking an MCP linter for 2027 usually comes down to three kinds of tools: a JSON Schema validator such as <strong>Ajv</strong>, the official <strong>MCP Inspector</strong>, and a dedicated MCP tool linter such as <strong>mcp-tool-lint</strong>. They overlap, but they are built for different jobs. So we ran all three on the same saved fixture and wrote down exactly what each one reported and how long it took.</p>
+
+<p>Full disclosure: we maintain <code>mcp-tool-lint</code> (free, MIT license). To keep this fair, every number below comes from saved output files, we list the exact commands and versions, and we say plainly where the other tools are the better choice.</p>
+
+<h2>What we found</h2>
+<ul>
+  <li><strong>mcp-tool-lint 1.1.0</strong> read all <strong>11 tools</strong> and reported <strong>24 findings</strong>: 5 errors, 11 warnings and 8 info notices, for a score of <strong>17/100</strong>. The estimated size of the tool list was 2,038 tokens. Results were identical from the JSON file and from the live stdio fixture server (<code>--cmd</code>).</li>
+  <li><strong>Ajv 8.20.0</strong> (and <strong>ajv-cli 5.0.0</strong>) found the <strong>2 schemas that are not valid JSON Schema</strong>: the dangling <code>$ref</code> <code>"#/$defs/Customer"</code> in <code>create_invoice</code>, and the invalid type <code>"str"</code> in the duplicate <code>search_docs</code>. The results were the same under draft-07 and 2020-12.</li>
+  <li><strong>MCP Inspector CLI 2.20.0</strong> connected to the fixture server, returned <strong>10 of the 11 tools</strong> and exited with code 0. The tool <code>no_schema</code>, which has no <code>inputSchema</code>, was not in its output, and nothing was printed to stderr. With <code>--strict</code> the result was the same: 10 tools, exit 0, no warnings.</li>
+  <li><strong>Speed:</strong> median wall-clock time over 7 runs was <strong>29.3 ms</strong> for mcp-tool-lint on the file, <strong>114.4 ms</strong> for the Ajv library script, <strong>157.8 ms</strong> for one ajv-cli compile, and <strong>324.5 ms</strong> for the Inspector CLI.</li>
+</ul>
+
+<figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" width="100%" role="img" aria-labelledby="chart-found-t chart-found-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-found-t">Problems reported on the 11-tool MCP fixture</title>
+<desc id="chart-found-d">Count of problems each tool reported. These tools check different things, so read the table below.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Problems reported on the 11-tool MCP fixture</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Count of problems each tool reported. These tools check different things, so read the table below.</text>
+<text x="0" y="82" font-size="13.5" fill="var(--ink)">mcp-tool-lint 1.1.0 (file or --cmd)</text>
+<rect x="250" y="66" width="430" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="250" y="66" width="430.0" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="690" y="82" font-size="13.5" font-weight="600" fill="var(--ink)">24 (5 errors, 11 warnings, 8 info)</text>
+<text x="0" y="122" font-size="13.5" fill="var(--ink)">Ajv 8.20.0 / ajv-cli 5.0.0</text>
+<rect x="250" y="106" width="430" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="250" y="106" width="35.8" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="122" font-size="13.5" font-weight="600" fill="var(--ink)">2 invalid schemas</text>
+<text x="0" y="162" font-size="13.5" fill="var(--ink)">MCP Inspector CLI 2.20.0</text>
+<rect x="250" y="146" width="430" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<text x="690" y="162" font-size="13.5" font-weight="600" fill="var(--ink)">0 reported (10 of 11 tools listed)</text>
+</svg><figcaption style="font-size:0.9rem;color:var(--slate);margin-top:6px">Source: saved outputs in out/lint/ from December 23, 2026, re-run for timing on the same fixture.</figcaption></figure>
+
+<h2>The fixture: 11 tools with planted problems</h2>
+<p>The fixture (<code>bench/lint-fixture.json</code>) is a <code>tools/list</code> payload with 11 tools. A tiny stdio server (<code>bench/fixture_server.py</code>) returns it unchanged; a raw <code>tools/list</code> request to that server returns all 11 tools.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>#</th><th>Tool</th><th>Planted problem</th><th>mcp-tool-lint 1.1.0</th><th>Ajv 8.20.0</th><th>MCP Inspector CLI 2.20.0</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><code>search_docs</code></td><td>None (clean tool)</td><td>Info: no annotations</td><td>Valid</td><td>Listed</td></tr><tr><td>2</td><td><code>create_invoice</code></td><td>Dangling <code>$ref</code> <code>#/$defs/Customer</code></td><td>Error MTL029; warnings MTL011, MTL016</td><td>Invalid: can&#39;t resolve reference</td><td>Listed, no warning</td></tr><tr><td>3</td><td><code>set_labels</code></td><td>Object-valued <code>additionalProperties</code></td><td>Warning MTL030</td><td>Valid</td><td>Listed, no warning</td></tr><tr><td>4</td><td><code>update_profile</code></td><td><code>$ref</code> with sibling keywords</td><td>Warning MTL030</td><td>Valid</td><td>Listed, no warning</td></tr><tr><td>5</td><td><code>Bad Name!</code></td><td>Invalid tool name</td><td>Error MTL002; warning MTL012</td><td>Valid</td><td>Listed, no warning</td></tr><tr><td>6</td><td><code>search_docs</code></td><td>Duplicate name; type <code>"str"</code></td><td>Error MTL003; warning MTL028</td><td>Invalid: type not allowed</td><td>Listed, no warning</td></tr><tr><td>7</td><td><code>place_order</code></td><td><code>required</code> names <code>quantity</code>, not in properties</td><td>Error MTL009</td><td>Valid</td><td>Listed, no warning</td></tr><tr><td>8</td><td><code>no_schema</code></td><td>No <code>inputSchema</code></td><td>Error MTL007</td><td>Missing schema</td><td>Not listed</td></tr><tr><td>9</td><td><code>delete_all_records</code></td><td>Delete tool without safety annotations</td><td>Warning MTL016</td><td>Valid</td><td>Listed, no warning</td></tr><tr><td>10</td><td><code>fetch_page</code></td><td>Prompt-injection text in the description</td><td>Warning MTL017</td><td>Valid</td><td>Listed, no warning</td></tr><tr><td>11</td><td><code>list_customers</code></td><td>About 1,529 tokens (limit 600)</td><td>Warning MTL019</td><td>Valid</td><td>Listed, no warning</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Speed: median wall-clock time</h2>
+<p>Each command was run once to warm up, then 7 times, and we kept the median. Times include process start-up, which is most of the cost for small inputs: an empty <code>python3 -c 0</code> took a median 10.2 ms and an empty <code>node -e 0</code> took 23.8 ms. <code>mcp-tool-lint --version</code> alone took 29.7 ms.</p>
+<figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="100%" role="img" aria-labelledby="chart-time-t chart-time-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-time-t">Median CLI wall-clock time on the 11-tool fixture (ms)</title>
+<desc id="chart-time-d">Lower is faster. Median of 7 runs after one warm-up, December 23, 2026.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Median CLI wall-clock time on the 11-tool fixture (ms)</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Lower is faster. Median of 7 runs after one warm-up, December 23, 2026.</text>
+<text x="0" y="82" font-size="13.5" fill="var(--ink)">mcp-tool-lint 1.1.0 (file)</text>
+<rect x="300" y="66" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="300" y="66" width="7.0" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="690" y="82" font-size="13.5" font-weight="600" fill="var(--ink)">29.3 ms</text>
+<text x="0" y="122" font-size="13.5" fill="var(--ink)">mcp-tool-lint 1.1.0 (--cmd server)</text>
+<rect x="300" y="106" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="300" y="106" width="13.4" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="690" y="122" font-size="13.5" font-weight="600" fill="var(--ink)">56.4 ms</text>
+<text x="0" y="162" font-size="13.5" fill="var(--ink)">Ajv 8.20.0 library script</text>
+<rect x="300" y="146" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="300" y="146" width="27.2" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="162" font-size="13.5" font-weight="600" fill="var(--ink)">114.4 ms</text>
+<text x="0" y="202" font-size="13.5" fill="var(--ink)">ajv-cli 5.0.0 (1 schema)</text>
+<rect x="300" y="186" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="300" y="186" width="37.5" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="202" font-size="13.5" font-weight="600" fill="var(--ink)">157.8 ms</text>
+<text x="0" y="242" font-size="13.5" fill="var(--ink)">ajv-cli 5.0.0 (10 schemas, 1 process each)</text>
+<rect x="300" y="226" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="300" y="226" width="371.8" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="242" font-size="13.5" font-weight="600" fill="var(--ink)">1,565.4 ms</text>
+<text x="0" y="282" font-size="13.5" fill="var(--ink)">MCP Inspector CLI 2.20.0 (tools/list)</text>
+<rect x="300" y="266" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="300" y="266" width="77.1" height="22" rx="4" fill="var(--amber)"/>
+<text x="690" y="282" font-size="13.5" font-weight="600" fill="var(--ink)">324.5 ms</text>
+</svg><figcaption style="font-size:0.9rem;color:var(--slate);margin-top:6px">ajv-cli compiles one schema per process, so checking all 10 schemas means 10 start-ups. The Ajv library script compiles every schema in one Node process, under both draft-07 and 2020-12.</figcaption></figure>
+
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Tool and command</th><th>Median</th><th>Min</th><th>Max</th><th>Exit code</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>mcp-tool-lint --format json bench/lint-fixture.json</code></td><td>29.3 ms</td><td>28.8 ms</td><td>33.0 ms</td><td>1 (errors found)</td></tr><tr><td><code>mcp-tool-lint --cmd "python3 bench/fixture_server.py" --format json</code></td><td>56.4 ms</td><td>54.7 ms</td><td>57.8 ms</td><td>1 (errors found)</td></tr><tr><td><code>node npm/ajv_check.mjs bench/lint-fixture.json</code> (Ajv 8 library)</td><td>114.4 ms</td><td>110.7 ms</td><td>117.9 ms</td><td>0</td></tr><tr><td><code>ajv compile -s &lt;one schema&gt;</code></td><td>157.8 ms</td><td>147.6 ms</td><td>165.4 ms</td><td>0</td></tr><tr><td><code>ajv compile -s ...</code> for all 10 schemas that have one</td><td>1,565.4 ms</td><td>1,526.9 ms</td><td>1,674.9 ms</td><td>1 for the 2 invalid schemas</td></tr><tr><td><code>mcp-inspector --cli python3 bench/fixture_server.py --method tools/list</code></td><td>324.5 ms</td><td>317.9 ms</td><td>347.0 ms</td><td>0</td></tr><tr><td>same, with <code>--strict</code></td><td>308.5 ms</td><td>306.4 ms</td><td>321.8 ms</td><td>0</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Versions and licenses</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Tool</th><th>Version tested</th><th>License</th><th>Main job</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://pypi.org/project/mcp-tool-lint/">mcp-tool-lint</a> (ours)</td><td>1.1.0</td><td>MIT</td><td>Lint MCP tool definitions: names, schemas, descriptions, annotations, injection text, token budgets; 0 to 100 score</td></tr><tr><td><a href="https://ajv.js.org/">Ajv</a></td><td>8.20.0</td><td>MIT</td><td>General JSON Schema validator for JavaScript</td></tr><tr><td>ajv-cli</td><td>5.0.0</td><td>MIT</td><td>Command line for Ajv: validate data or compile a schema</td></tr><tr><td><a href="https://github.com/modelcontextprotocol/inspector">MCP Inspector</a></td><td>2.20.0</td><td>MIT / Apache-2.0 transition (see its LICENSE file)</td><td>Official MCP debugging tool: web UI, TUI and CLI for connecting to servers and calling tools</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Runtime: Python 3.12 in a virtual environment, Node v24.24.0, Linux x86-64.</p>
+
+<h2>Where each tool is the better choice</h2>
+<h3>When the MCP Inspector is the better pick</h3>
+<p>Use the Inspector when you need to <strong>debug a server interactively</strong>. It connects over stdio, SSE or HTTP, lets you call tools with real arguments, and shows resources, prompts and logs in a web UI or TUI. It also has extras such as load testing and MCP Apps checks. A linter only reads definitions; it does not tell you whether a tool call returns the right thing. Many teams will use the Inspector while building and a linter in CI.</p>
+<h3>When Ajv is the better pick</h3>
+<p>Use Ajv when you already validate JSON Schema in JavaScript or TypeScript and only need to know whether a schema is valid or whether some data matches it. It is fast as a library and widely used. It does not know MCP conventions, so MCP-specific problems such as names, duplicates, annotations and token size need another check.</p>
+<h3>When mcp-tool-lint is the better pick</h3>
+<p>Use mcp-tool-lint when you want one report on MCP tool definitions before you publish or connect a server: it checks all 30 rules (MTL001 to MTL030), estimates tokens per tool and per server, gives a 0 to 100 score, and exits 1 on errors so CI can fail. On this fixture it was also the fastest command we measured.</p>
+
+<h2>Method and limits</h2>
+<ul>
+  <li><strong>When:</strong> fixture outputs saved December 23, 2026 around 12:48 AM CT; timing runs at about 12:51 AM CT the same night.</li>
+  <li><strong>Same input:</strong> all tools saw the same 11-tool fixture, either as the JSON file or through the stdio fixture server.</li>
+  <li><strong>Ajv setup:</strong> the library script compiles each <code>inputSchema</code> and <code>outputSchema</code> with <code>strict: false</code> under draft-07 and 2020-12. ajv-cli ran <code>ajv compile -s</code> on each schema file.</li>
+  <li><strong>Not a ranking of quality:</strong> the Inspector is a debugging tool and Ajv is a schema validator. Counting "problems reported" shows coverage for linting only.</li>
+  <li><strong>Small test:</strong> one fixture of 11 tools on one machine. Timings on your machine will differ.</li>
+</ul>
+
+<h2>Check your own MCP server</h2>
+<pre><code># Python (PyPI)
+pip install mcp-tool-lint
+mcp-tool-lint tools.json
+mcp-tool-lint --cmd "python my_mcp_server.py"
+
+# macOS / Linux (Homebrew)
+brew install tidybytetools/tap/mcp-tool-lint</code></pre>
+<ul>
+  <li><strong>In CI:</strong> add the <a href="https://github.com/marketplace/actions/mcp-tool-lint">MCP Tool Lint GitHub Marketplace Action</a>.</li>
+  <li><strong>In the browser:</strong> paste <code>tools/list</code> JSON into the <a href="/tools/mcp-lint/">free MCP Tool Linter</a>. Nothing is uploaded.</li>
+  <li><strong>Token size:</strong> estimate prompt and schema tokens with the <a href="/tools/llm-token-counter/">LLM token counter</a>.</li>
+  <li><strong>Related reading:</strong> our <a href="/guides/official-mcp-registry-schema-audit-2027/">audit of 2,059 live Official MCP Registry servers</a> and the <a href="/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/">FastMCP JSON Schema fix guide</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the best MCP linter in 2027?</h3><p>It depends on the job. On our December 23, 2026 fixture of 11 MCP tools with planted problems, mcp-tool-lint 1.1.0 reported the most MCP-specific problems (5 errors, 11 warnings, 8 info notices, score 17/100) in a median 29.3 ms. Ajv checks only whether each schema is valid JSON Schema, and it caught the 2 invalid schemas. The MCP Inspector CLI is built for exploring and debugging a server, not for linting: it listed 10 of the 11 tools and exited 0.</p><h3>Can Ajv lint MCP tool schemas?</h3><p>Ajv can check that each inputSchema is valid JSON Schema. On our fixture it flagged the dangling $ref &quot;#/$defs/Customer&quot; and the invalid type &quot;str&quot;. It does not check MCP rules such as bad or duplicate tool names, required fields missing from properties, missing descriptions, safety annotations, prompt-injection text or token bloat.</p><h3>Is the MCP Inspector a linter?</h3><p>Not mainly. The MCP Inspector is the official tool for connecting to an MCP server and inspecting or calling its tools, resources and prompts, in a web UI or from the CLI. In CLI mode on our fixture, tools/list returned 10 of the 11 tools (the tool with no inputSchema was left out) with exit code 0, and --strict printed no schema warnings.</p><h3>How fast is mcp-tool-lint?</h3><p>On our test machine (Linux, Python 3.12, Node 24), mcp-tool-lint 1.1.0 linted the 11-tool fixture file in a median 29.3 ms over 7 runs, and 56.4 ms when it started the stdio fixture server itself with --cmd. Most of the file time is Python start-up (about 10 ms for an empty script).</p><h3>How can I lint my own MCP server for free?</h3><p>Install mcp-tool-lint with pip install mcp-tool-lint or brew install tidybytetools/tap/mcp-tool-lint, add the MCP Tool Lint GitHub Marketplace Action to CI, or paste your tools/list JSON into the free browser linter at tidybytetools.com/tools/mcp-lint/.</p>
+
+      </article>
+    </section>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-official-mcp-registry-schema-audit-2027">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-official-mcp-registry-schema-audit-2027">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

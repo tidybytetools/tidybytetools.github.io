@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark</title>
+  <meta name="description" content="We ran MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0 on the same 15 script-made PDFs on December 23, 2026. Table cells in the right place: doc2md-lite 100%, Docling 84.2%, MarkItDown 8.8%, pdfctx 5.3%. Docling was the only one that read the scanned page (100% word recall).">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark">
+  <meta property="og:description" content="We ran MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0 on the same 15 script-made PDFs on December 23, 2026. Table cells in the right place: doc2md-lite 100%, Docling 84.2%, MarkItDown 8.8%, pdfctx 5.3%. Docling was the only one that read the scanned page (100% word recall).">
+  <meta property="og:url" content="https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark">
+  <meta name="twitter:description" content="We ran MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0 on the same 15 script-made PDFs on December 23, 2026. Table cells in the right place: doc2md-lite 100%, Docling 84.2%, MarkItDown 8.8%, pdfctx 5.3%. Docling was the only one that read the scanned page (100% word recall).">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "MarkItDown vs Docling vs pdfctx in 2027: a measured PDF-to-Markdown benchmark", "description": "We ran MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0 on the same 15 script-made PDFs on December 23, 2026. Table cells in the right place: doc2md-lite 100%, Docling 84.2%, MarkItDown 8.8%, pdfctx 5.3%. Docling was the only one that read the scanned page (100% word recall).", "mainEntityOfPage": "https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/", "url": "https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "MarkItDown vs Docling vs pdfctx in 2027: a measured PDF-to-Markdown benchmark", "item": "https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is better for PDF to Markdown in 2027: MarkItDown, Docling or pdfctx?", "acceptedAnswer": {"@type": "Answer", "text": "On our 15 script-made test PDFs from December 23, 2026, doc2md-lite 1.3.0 put 100% of table cells in the right place, Docling 2.159.1 put 84.2%, MarkItDown 0.1.10 put 8.8% and pdfctx 0.4.1 put 5.3%. Docling was the only tool that read the scanned page. MarkItDown and doc2md-lite were the only ones that read the PDF whose font has no ToUnicode map. Pick by your documents: Docling for scans, MarkItDown for many file types."}}, {"@type": "Question", "name": "Which tool reads scanned PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "In this test only Docling read the scanned page (L5), with 100% word recall, because it runs OCR. MarkItDown and pdfctx returned no text and doc2md-lite returned one character. Docling uses onnxruntime for its OCR models; onnxruntime 1.32.0 was installed alongside it."}}, {"@type": "Question", "name": "Is pdfctx a PDF-to-Markdown converter?", "acceptedAnswer": {"@type": "Answer", "text": "Not mainly. pdfctx describes itself as document retrieval for AI agents: it indexes PDFs and other documents into a section tree so an agent can search and cite passages. Its README reports 97% lenient accuracy on held-out FinanceBench questions for an agent using pdfctx, the same as PageIndex. That is pdfctx's own published result, which we did not re-run. For Markdown table grids it scored 5.3% here."}}, {"@type": "Question", "name": "How fast were the tools?", "acceptedAnswer": {"@type": "Answer", "text": "Median time per table PDF was 0.005 s for pdfctx (indexing), 0.009 s for doc2md-lite, 0.013 s for MarkItDown and 0.913 s for Docling. Across all 15 PDFs the totals were 0.203 s, 0.533 s, 0.783 s and 27.219 s. Docling also spent 0.288 s creating its converter."}}, {"@type": "Question", "name": "Can I convert a PDF to Markdown for free without installing anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free Doc to Markdown browser tool at tidybytetools.com/tools/doc2md/ runs in your browser and does not upload the file. For the command line, install doc2md-lite from PyPI."}}], "url": "https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/markitdown-vs-docling-vs-pdfctx-2027/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark</p>
+      <h1>MarkItDown vs Docling vs pdfctx in 2027: measured on the same 15 test PDFs</h1>
+      <p class="lede">On December 23, 2026 we converted the same 15 script-made PDFs with MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0, then scored tables, reading order, scans and speed.</p>
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body">
+
+<p>MarkItDown, Docling and pdfctx all read PDFs for AI apps, but they aim at different jobs. MarkItDown is Microsoft's light converter for many file types. Docling uses layout models and OCR. pdfctx is a retrieval library that lets an agent search and cite documents. We ran all three, plus our own <code>doc2md-lite</code>, on the same 15 script-made PDFs and scored the saved outputs.</p>
+
+<p>Full disclosure: we make <code>doc2md-lite</code>. We show every tool's numbers, including where others win, and we say what this small test cannot tell you.</p>
+
+<h2>Results at a glance</h2>
+<ul>
+  <li><strong>Tables (9 PDFs, 683 cells):</strong> doc2md-lite put <strong>100%</strong> of cells in the right place, Docling <strong>84.2%</strong>, MarkItDown <strong>8.8%</strong>, pdfctx <strong>5.3%</strong>.</li>
+  <li><strong>Scanned page (L5):</strong> only <strong>Docling</strong> read it, with <strong>100%</strong> word recall. MarkItDown 0%, pdfctx 0%, doc2md-lite 0%.</li>
+  <li><strong>Font without a ToUnicode map (L6):</strong> MarkItDown and doc2md-lite read <strong>100%</strong> of the words. Docling and pdfctx read <strong>0%</strong>; Docling's output was shifted characters such as <code>)DOFRQ</code> for <code>Falcon</code>.</li>
+  <li><strong>Two-column reading order (L1):</strong> Docling, pdfctx and doc2md-lite scored <strong>1.0</strong>; MarkItDown scored <strong>0.6</strong>. All four found 100% of the body words.</li>
+  <li><strong>Running headers and footers (L4, 12 possible hits):</strong> doc2md-lite left <strong>0</strong>, Docling <strong>3</strong>, pdfctx <strong>3</strong>, MarkItDown <strong>12</strong>.</li>
+  <li><strong>Speed:</strong> median time per table PDF was 0.005 s (pdfctx indexing), 0.009 s (doc2md-lite), 0.013 s (MarkItDown) and 0.913 s (Docling).</li>
+</ul>
+
+<figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="100%" role="img" aria-labelledby="chart-md-grid-t chart-md-grid-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-md-grid-t">PDF table cells in the right place (9 table PDFs, 683 cells)</title>
+<desc id="chart-md-grid-d">Share of truth cells found at the same row and column in the Markdown output. Higher is better.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">PDF table cells in the right place (9 table PDFs, 683 cells)</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Share of truth cells found at the same row and column in the Markdown output. Higher is better.</text>
+<text x="0" y="82" font-size="13.5" fill="var(--ink)">doc2md-lite 1.3.0 (ours)</text>
+<rect x="230" y="66" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="66" width="450.0" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="690" y="82" font-size="13.5" font-weight="600" fill="var(--ink)">100% (683/683)</text>
+<text x="0" y="122" font-size="13.5" fill="var(--ink)">Docling 2.159.1</text>
+<rect x="230" y="106" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="106" width="378.9" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="122" font-size="13.5" font-weight="600" fill="var(--ink)">84.2% (575/683)</text>
+<text x="0" y="162" font-size="13.5" fill="var(--ink)">MarkItDown 0.1.10</text>
+<rect x="230" y="146" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="146" width="39.6" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="162" font-size="13.5" font-weight="600" fill="var(--ink)">8.8% (60/683)</text>
+<text x="0" y="202" font-size="13.5" fill="var(--ink)">pdfctx 0.4.1</text>
+<rect x="230" y="186" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="186" width="23.8" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="202" font-size="13.5" font-weight="600" fill="var(--ink)">5.3% (36/683)</text>
+</svg><figcaption style="font-size:0.9rem;color:var(--slate);margin-top:6px">Source: out/md/scores.json, scored from saved outputs of the December 23, 2026 run.</figcaption></figure>
+
+<h2>Tables, file by file</h2>
+<p>Each cell shows correct cells / truth cells.</p>
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>PDF</th><th>MarkItDown 0.1.10</th><th>Docling 2.159.1</th><th>pdfctx 0.4.1</th><th>doc2md-lite 1.3.0 (ours)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>01-ruled-invoice</code></td><td>1/24</td><td>24/24</td><td>1/24</td><td>24/24</td></tr><tr><td><code>02-borderless-statement</code></td><td>36/36</td><td>0/36</td><td>1/36</td><td>36/36</td></tr><tr><td><code>03-ruled-wrapped-cells</code></td><td>3/12</td><td>12/12</td><td>0/12</td><td>12/12</td></tr><tr><td><code>04-two-tables</code></td><td>0/24</td><td>0/24</td><td>14/24</td><td>24/24</td></tr><tr><td><code>05-long-multipage</code></td><td>0/484</td><td>484/484</td><td>0/484</td><td>484/484</td></tr><tr><td><code>06-striped-rules-only</code></td><td>0/40</td><td>40/40</td><td>0/40</td><td>40/40</td></tr><tr><td><code>07-ruled-empty-cells</code></td><td>5/20</td><td>0/20</td><td>0/20</td><td>20/20</td></tr><tr><td><code>08-borderless-between-text</code></td><td>15/15</td><td>15/15</td><td>14/15</td><td>15/15</td></tr><tr><td><code>09-shaded-no-lines</code></td><td>0/28</td><td>0/28</td><td>6/28</td><td>28/28</td></tr><tr><td><strong>Total</strong></td><td><strong>60/683 (8.8%)</strong></td><td><strong>575/683 (84.2%)</strong></td><td><strong>36/683 (5.3%)</strong></td><td><strong>683/683 (100%)</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Docling got every cell right on the ruled invoice, wrapped cells, the long 4-page table, striped rules and the borderless table between text. On the borderless statement, the page with two tables, the ruled table with empty cells and the shaded table with no lines, it returned no Markdown table; on three of those the output holds an <code>&lt;!-- image --&gt;</code> placeholder instead. MarkItDown did well on the borderless statement (36/36) but merged columns on several other tables.</p>
+
+<h2>Layout pages</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Page</th><th>What it tests</th><th>MarkItDown</th><th>Docling</th><th>pdfctx</th><th>doc2md-lite (ours)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>L1-two-column</code></td><td>Body word recall / reading order</td><td>1.0 / 0.6</td><td>1.0 / 1.0</td><td>1.0 / 1.0</td><td>1.0 / 1.0</td></tr><tr><td><code>L2-merged-cells</code></td><td>Table cells in place (merged header cells)</td><td>10/20</td><td>3/20</td><td>10/20</td><td>20/20</td></tr><tr><td><code>L3-borderless</code></td><td>Table cells in place (borderless table)</td><td>22/44</td><td>44/44</td><td>21/44</td><td>44/44</td></tr><tr><td><code>L4-headers-footers</code></td><td>Body recall / header and footer hits left (of 12)</td><td>1.0 / 12</td><td>1.0 / 3</td><td>1.0 / 3</td><td>1.0 / 0</td></tr><tr><td><code>L5-scanned</code></td><td>Body word recall on an image-only page</td><td>0.0</td><td><strong>1.0</strong></td><td>0.0</td><td>0.0</td></tr><tr><td><code>L6-cid-no-tounicode</code></td><td>Body word recall, font without ToUnicode</td><td>1.0</td><td>0.0</td><td>0.0</td><td>1.0</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Note on L2: Docling kept the table content (it merged the two header rows into labels such as "Sales - 2025"), but because the rows moved, only 3 of 20 cells landed at the same position as the truth grid. MarkItDown split the table into two tables and dropped the "North" labels.</p>
+
+<h2>Speed</h2>
+<figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="100%" role="img" aria-labelledby="chart-md-speed-t chart-md-speed-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-md-speed-t">Median seconds per table PDF</title>
+<desc id="chart-md-speed-d">Median over the 9 table PDFs. Lower is faster.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Median seconds per table PDF</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Median over the 9 table PDFs. Lower is faster.</text>
+<text x="0" y="82" font-size="13.5" fill="var(--ink)">pdfctx 0.4.1</text>
+<rect x="230" y="66" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="66" width="2.2" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="82" font-size="13.5" font-weight="600" fill="var(--ink)">0.005 s</text>
+<text x="0" y="122" font-size="13.5" fill="var(--ink)">doc2md-lite 1.3.0 (ours)</text>
+<rect x="230" y="106" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="106" width="4.0" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="690" y="122" font-size="13.5" font-weight="600" fill="var(--ink)">0.009 s</text>
+<text x="0" y="162" font-size="13.5" fill="var(--ink)">MarkItDown 0.1.10</text>
+<rect x="230" y="146" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="146" width="5.8" height="22" rx="4" fill="var(--mist)"/>
+<text x="690" y="162" font-size="13.5" font-weight="600" fill="var(--ink)">0.013 s</text>
+<text x="0" y="202" font-size="13.5" fill="var(--ink)">Docling 2.159.1</text>
+<rect x="230" y="186" width="450" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="230" y="186" width="410.9" height="22" rx="4" fill="var(--amber)"/>
+<text x="690" y="202" font-size="13.5" font-weight="600" fill="var(--ink)">0.913 s</text>
+</svg><figcaption style="font-size:0.9rem;color:var(--slate);margin-top:6px">Docling times are warm runs after one warm-up; its converter set-up took 0.288 s. pdfctx time is indexing one PDF into its SQLite database.</figcaption></figure>
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Tool</th><th>Median s, table PDFs</th><th>Total s, all 15 PDFs</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>pdfctx 0.4.1</td><td>0.005</td><td>0.203</td></tr><tr><td>doc2md-lite 1.3.0 (ours)</td><td>0.009</td><td>0.533</td></tr><tr><td>MarkItDown 0.1.10</td><td>0.013</td><td>0.783</td></tr><tr><td>Docling 2.159.1</td><td>0.913</td><td>27.219</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Versions and licenses</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Tool</th><th>Version</th><th>License</th><th>How it was run</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://github.com/microsoft/markitdown">MarkItDown</a></td><td>0.1.10</td><td>MIT</td><td>Python API <code>MarkItDown().convert()</code>, default settings</td></tr><tr><td><a href="https://github.com/docling-project/docling">Docling</a></td><td>2.159.1</td><td>MIT</td><td>Python API <code>DocumentConverter()</code>, default settings (OCR on), Markdown export plus table data frames</td></tr><tr><td><a href="https://pypi.org/project/pdfctx/">pdfctx</a></td><td>0.4.1</td><td>MIT</td><td>Indexed each PDF into its own SQLite database, then read the stored blocks in page order</td></tr><tr><td><a href="https://pypi.org/project/doc2md-lite/">doc2md-lite</a> (ours)</td><td>1.3.0</td><td>MIT</td><td>Python API <code>convert()</code>, default settings</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Where each tool wins</h2>
+<h3>When Docling is the better pick</h3>
+<p><strong>Scanned PDFs.</strong> Docling was the only tool here that read the scanned page. It also kept perfect reading order on the two-column page and read the borderless table on L3 fully. The cost is speed and size: it was about 70 to 100 times slower per table PDF than the others, and its environment is much larger because it installs PyTorch and model packages. Docling also reads Word, PowerPoint, Excel, HTML and images.</p>
+<p><strong>onnxruntime note:</strong> Docling's OCR path uses onnxruntime (Docling lists <code>onnxruntime</code> and <code>rapidocr</code> extras that pull it in). In our Docling environment onnxruntime 1.32.0 was installed, with CPU and Azure execution providers available, so OCR ran on the CPU.</p>
+<h3>When MarkItDown is the better pick</h3>
+<p><strong>Many file types.</strong> MarkItDown converts Office files (Word, PowerPoint, Excel), audio, images, HTML, CSV, JSON, EPUB and more with one light tool. Our test only used PDFs, so that breadth is not scored here. It was also one of only two tools that read the PDF with a missing ToUnicode map.</p>
+<h3>When pdfctx is the better pick</h3>
+<p><strong>Retrieval and citations.</strong> pdfctx is built so an agent can search a document, open sections and cite the page and box, not to export Markdown tables. Its README reports that an agent using pdfctx answered <strong>97%</strong> of held-out FinanceBench questions under lenient grading, the same as PageIndex, without a model at indexing time. That is pdfctx's own published result; we did not re-run it. If your agent needs to find and cite passages in long filings, pdfctx fits better than a converter. If you need Markdown tables, its 5.3% grid score here shows it is not the tool for that.</p>
+<h3>When doc2md-lite is the better pick</h3>
+<p>Text PDFs and saved web pages where tables should stay Markdown tables, with a small install and fast runs. It does not read scans without its optional OCR extra, and the free version does not read Word files.</p>
+
+<h2>Method and limits</h2>
+<ul>
+  <li><strong>When:</strong> December 23, 2026, around 12:44 to 12:46 AM CT. This page uses those saved outputs and scores; nothing was re-run for the PDF results.</li>
+  <li><strong>Files:</strong> 15 script-made PDFs: 9 table PDFs (683 truth cells) and 6 layout PDFs. Truth tables and text were written by the scripts that made the PDFs.</li>
+  <li><strong>Table score:</strong> a cell counts only if the same text is at the same row and column. Markdown pipe tables and HTML tables were both read; merged cells were expanded.</li>
+  <li><strong>Timing:</strong> each file ran 3 times after a warm-up and the median was kept. pdfctx was timed once per file, including indexing.</li>
+  <li><strong>Limits:</strong> script-made PDFs are cleaner than real reports, and 15 files is a small set. Real scans and real layouts can change the order.</li>
+</ul>
+
+<h2>Try it yourself</h2>
+<ul>
+  <li><strong>Browser, no install:</strong> the <a href="/tools/doc2md/">free Doc to Markdown tool</a> runs in your browser.</li>
+  <li><strong>Command line:</strong> <code>pip install doc2md-lite</code> or <code>uvx doc2md-lite report.pdf</code> (<a href="https://pypi.org/project/doc2md-lite/">PyPI</a>).</li>
+  <li><strong>Pay per use in the cloud:</strong> the <a href="https://apify.com/tidybytetools/doc-to-markdown">Doc to Markdown Apify Actor</a>, also usable from the <a href="https://github.com/tidybytetools/n8n-apify-workflows">n8n workflow templates</a>.</li>
+  <li><strong>Related reading:</strong> <a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite</a>, <a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md</a>, and <a href="/guides/best-pdf-table-extractors-ai-agents-2027/">best PDF table extractors for AI agents in 2027</a>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Which is better for PDF to Markdown in 2027: MarkItDown, Docling or pdfctx?</h3><p>On our 15 script-made test PDFs from December 23, 2026, doc2md-lite 1.3.0 put 100% of table cells in the right place, Docling 2.159.1 put 84.2%, MarkItDown 0.1.10 put 8.8% and pdfctx 0.4.1 put 5.3%. Docling was the only tool that read the scanned page. MarkItDown and doc2md-lite were the only ones that read the PDF whose font has no ToUnicode map. Pick by your documents: Docling for scans, MarkItDown for many file types.</p><h3>Which tool reads scanned PDFs?</h3><p>In this test only Docling read the scanned page (L5), with 100% word recall, because it runs OCR. MarkItDown and pdfctx returned no text and doc2md-lite returned one character. Docling uses onnxruntime for its OCR models; onnxruntime 1.32.0 was installed alongside it.</p><h3>Is pdfctx a PDF-to-Markdown converter?</h3><p>Not mainly. pdfctx describes itself as document retrieval for AI agents: it indexes PDFs and other documents into a section tree so an agent can search and cite passages. Its README reports 97% lenient accuracy on held-out FinanceBench questions for an agent using pdfctx, the same as PageIndex. That is pdfctx&#x27;s own published result, which we did not re-run. For Markdown table grids it scored 5.3% here.</p><h3>How fast were the tools?</h3><p>Median time per table PDF was 0.005 s for pdfctx (indexing), 0.009 s for doc2md-lite, 0.013 s for MarkItDown and 0.913 s for Docling. Across all 15 PDFs the totals were 0.203 s, 0.533 s, 0.783 s and 27.219 s. Docling also spent 0.288 s creating its converter.</p><h3>Can I convert a PDF to Markdown for free without installing anything?</h3><p>Yes. The free Doc to Markdown browser tool at tidybytetools.com/tools/doc2md/ runs in your browser and does not upload the file. For the command line, install doc2md-lite from PyPI.</p>
+
+      </article>
+    </section>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-markitdown-vs-docling-vs-pdfctx-2027">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-markitdown-vs-docling-vs-pdfctx-2027">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>
