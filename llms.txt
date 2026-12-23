@@ -71,6 +71,7 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [Screaming Frog alternative for broken links: an honest comparison](https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/)
 - [Split Markdown by heading for RAG and keep the line numbers](https://tidybytetools.com/guides/split-markdown-by-heading-for-rag/)
 - [Split Markdown tables for RAG without losing the header row](https://tidybytetools.com/guides/split-markdown-tables-for-rag-without-losing-the-header/)
+- [2,059 Live Official MCP Servers Audited: Token Tax & Schema Bugs (2027 Benchmark)](https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/)
 - [llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit](https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/)
 - [AI slop in a README: the words and patterns to cut, with plain swaps](https://tidybytetools.com/guides/ai-slop-in-a-readme/)
 - [Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options](https://tidybytetools.com/guides/tabula-alternative-without-java/)

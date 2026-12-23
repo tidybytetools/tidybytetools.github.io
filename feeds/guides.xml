@@ -8,6 +8,14 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)</title>
+      <link>https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>On December 23, 2026 we queried 2,059 live public MCP servers (25,092 tools) from the Official MCP Registry using mcp-tool-lint 1.1.0: mean 5,539 tokens per server (up to 290,641), 23.5% over 4,000 tokens, 13.9% shipping strict Zod client schema bugs, and 21 servers with prompt-injection patterns.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
       <title>Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</title>
       <link>https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/</guid>

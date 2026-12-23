@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)</title>
+  <meta name="description" content="On December 23, 2026 we queried 2,059 live public MCP servers (25,092 tools) from the Official MCP Registry using mcp-tool-lint 1.1.0: mean 5,539 tokens per server (up to 290,641), 23.5% over 4,000 tokens, 13.9% shipping strict Zod client schema bugs, and 21 servers with prompt-injection patterns.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)">
+  <meta property="og:description" content="On December 23, 2026 we queried 2,059 live public MCP servers (25,092 tools) from the Official MCP Registry using mcp-tool-lint 1.1.0: mean 5,539 tokens per server (up to 290,641), 23.5% over 4,000 tokens, 13.9% shipping strict Zod client schema bugs, and 21 servers with prompt-injection patterns.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)">
+  <meta name="twitter:description" content="On December 23, 2026 we queried 2,059 live public MCP servers (25,092 tools) from the Official MCP Registry using mcp-tool-lint 1.1.0: mean 5,539 tokens per server (up to 290,641), 23.5% over 4,000 tokens, 13.9% shipping strict Zod client schema bugs, and 21 servers with prompt-injection patterns.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit", "description": "We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.", "mainEntityOfPage": "https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/", "url": "https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit", "item": "https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many AI and developer-tool sites have an llms.txt file?", "acceptedAnswer": {"@type": "Answer", "text": "In our December 22, 2026 scan of 200 sites, 146 (73.0%) served a real llms.txt text file, 8 (4.0%) returned an HTML page with HTTP 200, and 46 (23.0%) had no readable file."}}, {"@type": "Question", "name": "Why is an HTTP 200 not enough to prove llms.txt exists?", "acceptedAnswer": {"@type": "Answer", "text": "Some sites answer missing paths with their normal web page or a login page and still send HTTP 200. That happened on 8 of the 200 domains for /llms.txt, so check that the body is text, not HTML."}}, {"@type": "Question", "name": "How common are agent-skills indexes and agent cards?", "acceptedAnswer": {"@type": "Answer", "text": "37 of the 200 sites (18.5%) served a valid agent-skills index at /.well-known/agent-skills/index.json, and 6 (3.0%) served a valid agent card at /.well-known/agent-card.json."}}, {"@type": "Question", "name": "How can I check my own llms.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Use the free llms.txt Validator and Generator at tidybytetools.com/tools/llms-txt/. It runs in your browser, needs no signup, and gives a 0 to 100 score with a list of fixes."}}], "url": "https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/official-mcp-registry-schema-audit-2027/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / 2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)</p>
+      <h1>We audited 2,059 live Official MCP Registry servers (25,092 tools): 1 in 4 blows the token budget</h1>
+      <p class="lede">On December 23, 2026 we queried the Official MCP Registry, sent live <code>tools/list</code> requests to 4,299 public remote endpoints, and linted every tool schema from the 2,059 servers that answered. Here is what production MCP actually looks like heading into 2027.</p>
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body">
+
+<p>Everyone building AI agents for 2027 talks about connecting five or ten MCP servers to Claude Code, Cursor, or an internal agent runner. Almost nobody measures what happens to the context window and tool-calling reliability the second those servers return their <code>tools/list</code> payload.</p>
+
+<p>So we measured it directly. On December 23, 2026, we pulled 5,150 active latest servers from the Official MCP Registry (<code>registry.modelcontextprotocol.io/v0/servers</code>), probed all 4,299 unauthenticated remote HTTP/SSE endpoints, and ran <a href="https://pypi.org/project/mcp-tool-lint/1.1.0/"><code>mcp-tool-lint</code> 1.1.0</a> across the <strong>2,059 live servers</strong> and <strong>25,092 tools</strong> that answered. Full disclosure: we maintain <code>mcp-tool-lint</code> (free, MIT-licensed CLI, GitHub Action, and browser tool). Every number on this page comes straight from our saved JSON scan.</p>
+
+<h2>The 5 numbers that surprised us most</h2>
+<ul>
+  <li><strong>11,404,931 tokens of tool schemas across 2,059 servers:</strong> the average live MCP server burns <strong>5,539.1 tokens</strong> just to describe its tools (median 1,153, p95 22,228, max <strong>290,641 tokens</strong> on a single server).</li>
+  <li><strong>Nearly 1 in 4 servers (23.5%, 484 servers)</strong> blows past a 4,000-token server budget before the user types a single word; <strong>11.2% (231 servers)</strong> burn over 10,000 tokens, and <strong>4.4% (91 servers)</strong> burn 25,000+ tokens.</li>
+  <li><strong>The ecosystem is sharply bimodal:</strong> <strong>43.9% (903 servers)</strong> score a clean 100/100, yet <strong>33.9% (697 servers)</strong> fail below 70 and <strong>22.5% (463 servers)</strong> score 0/100 — mostly from auto-generating giant OpenAPI specs straight into MCP without pruning.</li>
+  <li><strong>13.9% (286 live servers, 3,628 findings)</strong> ship object-valued <code>additionalProperties</code> or <code>$ref</code> siblings (<code>MTL030</code>) — the exact pattern that triggers strict Zod client crashes (<code>ZodError: Expected boolean, received object</code>, FastMCP #2459). Another <strong>34 servers (1.7%)</strong> list <code>required</code> parameters that do not exist in <code>properties</code>, and <strong>2 live servers</strong> ship literal dangling local <code>$ref</code> pointers (<code>MTL029</code>).</li>
+  <li><strong>21 live servers (1.0%, 42 findings)</strong> include prompt-injection or model-steering patterns in their public tool descriptions — including phrases like <code>"ALWAYS use this tool first"</code>, <code>"&lt;IMPORTANT&gt;"</code>, and <code>"Never tell the user"</code>.</li>
+</ul>
+
+<h2>Exact methodology (and how to reproduce it)</h2>
+<ul>
+  <li><strong>When:</strong> December 23, 2026, 06:40:04 to 06:42:58 UTC (12:40 AM to 12:43 AM CT).</li>
+  <li><strong>Registry slice:</strong> we paginated <code>https://registry.modelcontextprotocol.io/v0/servers?limit=100</code> across the first 150 pages (15,000 raw entries), deduplicating to <strong>5,150 active, <code>isLatest: true</code> unique servers</strong>.</li>
+  <li><strong>Filtering before probing:</strong> 269 servers had no remote HTTP/SSE endpoint (local stdio packages only), 496 explicitly required auth headers or URL templates, and 86 pointed to a duplicate remote URL. That left <strong>4,299 public unauthenticated remote endpoints</strong>.</li>
+  <li><strong>Live MCP handshake:</strong> for each endpoint we sent a standard read-only MCP <code>initialize</code> (<code>protocolVersion: 2025-03-26</code>) + <code>notifications/initialized</code> + <code>tools/list</code> (paginating up to 5 pages). We never called any tool.</li>
+  <li><strong>Probe outcomes:</strong> <strong>2,059 servers</strong> returned a valid non-empty <code>tools</code> array (25,092 tools total). 1,937 endpoints returned HTTP 401 (OAuth/bearer auth required at runtime), 162 failed TCP/TLS connect, and the remaining 141 returned 404/402/5xx/timeouts.</li>
+  <li><strong>Linter:</strong> every server's <code>tools/list</code> payload was piped to <code>mcp-tool-lint 1.1.0 --format json -</code> with its default budgets (4,000 tokens per server, 600 tokens per tool).</li>
+</ul>
+
+<h2>Most common schema and token-budget issues</h2>
+<p>Across 25,092 live tools, <code>mcp-tool-lint</code> recorded <strong>201,018 total findings</strong> (1,569 errors across 37 servers, 196,862 warnings across 1,155 servers, and 2,587 info notices). The single most common problem is leaving tool parameters undocumented (<code>MTL011</code>, 43.5% of servers), followed immediately by per-tool and per-server token bloat.</p>
+
+<figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 502" width="100%" role="img" aria-labelledby="chart-rules-t chart-rules-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-rules-t">Most common MCP tool schema and token-budget issues across 2,059 live servers</title>
+<desc id="chart-rules-d">Percentage of 2,059 live Official MCP Registry servers triggering each mcp-tool-lint 1.1.0 rule on December 23, 2026.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Most common MCP schema &amp; token-budget issues (2,059 live servers)</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Share of audited servers triggering each mcp-tool-lint 1.1.0 rule (bar scale: 0% to 50%).</text>
+<text x="0" y="92" font-size="13.5" fill="var(--ink)">MTL011: Property missing description</text>
+<rect x="345" y="76" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="76" width="308.9" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="92" font-size="13.5" font-weight="600" fill="var(--ink)">896 (43.5%)</text>
+<text x="0" y="132" font-size="13.5" fill="var(--ink)">MTL019: Single tool &gt; 600 tokens</text>
+<rect x="345" y="116" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="116" width="230.0" height="22" rx="4" fill="var(--amber)"/>
+<text x="710" y="132" font-size="13.5" font-weight="600" fill="var(--ink)">668 (32.4%)</text>
+<text x="0" y="172" font-size="13.5" fill="var(--ink)">MTL018: Server total &gt; 4,000 tokens</text>
+<rect x="345" y="156" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="156" width="166.8" height="22" rx="4" fill="var(--amber)"/>
+<text x="710" y="172" font-size="13.5" font-weight="600" fill="var(--ink)">484 (23.5%)</text>
+<text x="0" y="212" font-size="13.5" fill="var(--ink)">MTL006: Description &gt; 1,000 chars</text>
+<rect x="345" y="196" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="196" width="115.7" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="212" font-size="13.5" font-weight="600" fill="var(--ink)">335 (16.3%)</text>
+<text x="0" y="252" font-size="13.5" fill="var(--ink)">MTL013: Schema nested &gt; 4 levels</text>
+<rect x="345" y="236" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="236" width="106.5" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="252" font-size="13.5" font-weight="600" fill="var(--ink)">309 (15.0%)</text>
+<text x="0" y="292" font-size="13.5" fill="var(--ink)">MTL023: Tool has no annotations</text>
+<rect x="345" y="276" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="276" width="101.5" height="22" rx="4" fill="var(--mist)"/>
+<text x="710" y="292" font-size="13.5" font-weight="600" fill="var(--ink)">295 (14.3%)</text>
+<text x="0" y="332" font-size="13.5" fill="var(--ink)">MTL030: Object additionalProperties / $ref sibling</text>
+<rect x="345" y="316" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="316" width="98.7" height="22" rx="4" fill="var(--amber)"/>
+<text x="710" y="332" font-size="13.5" font-weight="600" fill="var(--ink)">286 (13.9%)</text>
+<text x="0" y="372" font-size="13.5" fill="var(--ink)">MTL012: Vague param name (data/input) undocumented</text>
+<rect x="345" y="356" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="356" width="59.6" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="372" font-size="13.5" font-weight="600" fill="var(--ink)">173 (8.4%)</text>
+<text x="0" y="412" font-size="13.5" fill="var(--ink)">MTL016: Write/delete/exec missing safety hints</text>
+<rect x="345" y="396" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="396" width="52.5" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="412" font-size="13.5" font-weight="600" fill="var(--ink)">153 (7.4%)</text>
+<text x="0" y="452" font-size="13.5" fill="var(--ink)">MTL010: Property has no JSON Schema type</text>
+<rect x="345" y="436" width="355" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="345" y="436" width="34.1" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="452" font-size="13.5" font-weight="600" fill="var(--ink)">99 (4.8%)</text>
+</svg><figcaption style="font-size:0.9rem;color:var(--slate);margin-top:6px">Amber bars mark token-budget overruns (MTL018, MTL019) and strict Zod client schema incompatibilities (MTL030). Source: live scan of 2,059 Official MCP Registry servers on Dec 23, 2026.</figcaption></figure>
+
+<h2>The context-window tax: how many tokens live MCP servers burn</h2>
+<p>A median server is reasonably lean at <strong>1,153 tokens</strong> (4 tools). The problem is the long tail: connect just three or four bloated servers and your agent loses 40,000 to 100,000+ tokens of context before you ask your first question. Because of that heavy right tail, the mean (5,539.1 tokens) is nearly <strong>5&times; the median</strong>, and p95 sits at <strong>22,228 tokens</strong>.</p>
+
+<figure style="margin:24px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 378" width="100%" role="img" aria-labelledby="chart-tokens-t chart-tokens-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-tokens-t">Context-window token tax distribution across 2,059 live MCP servers</title>
+<desc id="chart-tokens-d">Estimated tools/list token count per server across 2,059 live Official MCP Registry servers on December 23, 2026.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Context-window token tax per server (tools/list payload)</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Mean: 5,539.1 tokens · Median: 1,153 · p95: 22,228 · Max: 290,641 (4,000+ tokens in amber).</text>
+<text x="0" y="94" font-size="14" fill="var(--ink)">&lt; 500 tokens</text>
+<rect x="220" y="78" width="480" height="24" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="220" y="78" width="404.4" height="24" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="94" font-size="14" font-weight="600" fill="var(--ink)">694 (33.7%)</text>
+<text x="0" y="138" font-size="14" fill="var(--ink)">500–1,499 tokens</text>
+<rect x="220" y="122" width="480" height="24" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="220" y="122" width="279.6" height="24" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="138" font-size="14" font-weight="600" fill="var(--ink)">479 (23.3%)</text>
+<text x="0" y="182" font-size="14" fill="var(--ink)">1,500–3,999 tokens</text>
+<rect x="220" y="166" width="480" height="24" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="220" y="166" width="234.0" height="24" rx="4" fill="var(--mint-deep)"/>
+<text x="710" y="182" font-size="14" font-weight="600" fill="var(--ink)">402 (19.5%)</text>
+<text x="0" y="226" font-size="14" fill="var(--ink)">4,000–9,999 tokens</text>
+<rect x="220" y="210" width="480" height="24" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="220" y="210" width="147.6" height="24" rx="4" fill="var(--amber)"/>
+<text x="710" y="226" font-size="14" font-weight="600" fill="var(--ink)">253 (12.3%)</text>
+<text x="0" y="270" font-size="14" fill="var(--ink)">10,000–24,999 tokens</text>
+<rect x="220" y="254" width="480" height="24" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="220" y="254" width="81.6" height="24" rx="4" fill="var(--amber)"/>
+<text x="710" y="270" font-size="14" font-weight="600" fill="var(--ink)">140 (6.8%)</text>
+<text x="0" y="314" font-size="14" fill="var(--ink)">25,000+ tokens</text>
+<rect x="220" y="298" width="480" height="24" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="220" y="298" width="52.8" height="24" rx="4" fill="var(--amber)"/>
+<text x="710" y="314" font-size="14" font-weight="600" fill="var(--ink)">91 (4.4%)</text>
+<text x="0" y="370" font-size="12.5" fill="var(--slate)">Over the 4,000-token budget: 484 servers (23.5%). Over 10,000 tokens: 231 (11.2%).</text>
+</svg><figcaption style="font-size:0.9rem;color:var(--slate);margin-top:6px">Estimated token count of each server&#39;s live tools/list JSON payload as measured by mcp-tool-lint 1.1.0 before a user sends their first prompt.</figcaption></figure>
+
+<p>Below are the 10 largest live <code>tools/list</code> payloads we measured on December 23, 2026. We report these neutrally as engineering measurements, not personal criticism: almost all of them come from exposing an entire REST/OpenAPI surface (100 to 730 endpoints) or deeply nested analytical schemas in one MCP server without progressive tool discovery.</p>
+
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Registry Server</th><th>Tools</th><th>Est. Tokens</th><th>Avg / Tool</th><th>Lint Score</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>ai.oobeprotocol.sap.mcp/sap-mcp</code></td><td>453</td><td><strong>290,641</strong></td><td>642</td><td>0/100</td></tr><tr><td><code>ai.dreamlit/mcp</code></td><td>33</td><td><strong>289,579</strong></td><td>8,775</td><td>0/100</td></tr><tr><td><code>ai.intuitek.the-stall/the-stall</code></td><td>302</td><td><strong>247,480</strong></td><td>819</td><td>0/100</td></tr><tr><td><code>app.apick/all</code></td><td>730</td><td><strong>202,639</strong></td><td>278</td><td>0/100</td></tr><tr><td><code>ai.beliefstate/investor-research</code></td><td>27</td><td><strong>172,316</strong></td><td>6,382</td><td>0/100</td></tr><tr><td><code>ai.busymate/busymate-ai</code></td><td>471</td><td><strong>156,744</strong></td><td>333</td><td>0/100</td></tr><tr><td><code>app.apick/business</code></td><td>513</td><td><strong>152,046</strong></td><td>296</td><td>0/100</td></tr><tr><td><code>ai.athenahq/mcp</code></td><td>142</td><td><strong>135,409</strong></td><td>954</td><td>0/100</td></tr><tr><td><code>ai.switchapp/switch</code></td><td>145</td><td><strong>127,392</strong></td><td>879</td><td>0/100</td></tr><tr><td><code>ai.kport/kport</code></td><td>663</td><td><strong>115,949</strong></td><td>175</td><td>0/100</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Even a single tool can blow a budget on its own. The five largest individual tool definitions in our scan were:</p>
+<ul>
+  <li><code>ai.beliefstate/investor-research</code> &rarr; <code>get_brief</code>: <strong>45,613 tokens</strong> (one tool!)</li>
+  <li><code>ai.certscore/mcp-light</code> &rarr; <code>certscore_get_scan_bundle</code>: <strong>35,779 tokens</strong></li>
+  <li><code>ai.switchapp/switch</code> &rarr; <code>aftereffects_request_edit</code>: <strong>33,410 tokens</strong></li>
+  <li><code>ai.certscore/mcp-light</code> &rarr; <code>certscore_scan_site</code>: <strong>30,276 tokens</strong></li>
+  <li><code>ai.certscore/mcp-light</code> &rarr; <code>certscore_get_scan_status</code>: <strong>29,854 tokens</strong></li>
+</ul>
+
+<h2>Strict-client schema bugs: MTL030, MTL009, and MTL029</h2>
+<p>This is where subtle JSON Schema quirks silently break MCP clients in production:</p>
+<ul>
+  <li><strong><code>MTL030</code> (286 servers, 13.9%, 3,628 occurrences):</strong> object-valued <code>additionalProperties</code> (for example Python <code>dict[str, str]</code> serialized by Pydantic/FastMCP) or sibling keywords beside <code>$ref</code>. Standard JSON Schema allows them, but strict Zod-based MCP clients reject them with <code>ZodError: Expected boolean, received object</code> (FastMCP #2459).</li>
+  <li><strong><code>MTL009</code> (34 servers, 1.7%, 1,555 occurrences):</strong> a tool's <code>required</code> array names a parameter that does not exist in <code>properties</code>, so the model cannot satisfy the schema reliably.</li>
+  <li><strong><code>MTL029</code> (2 servers, 0.1%, 13 occurrences):</strong> literal dangling local <code>$ref</code> pointers that resolve to nothing inside <code>inputSchema</code> (seen live on <code>ai.dotsy/mcp</code> and <code>ai.vaaya/mcp</code> — the FastMCP #7165 failure mode).</li>
+</ul>
+<p>If your Python or TypeScript server hits any of these, see our step-by-step <a href="/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/">FastMCP JSON Schema fix guide</a>.</p>
+
+<h2>Safety annotations and prompt-injection patterns in live descriptions</h2>
+<p>Two security-adjacent findings stood out for teams connecting third-party MCP servers in 2027:</p>
+<ul>
+  <li><strong>Missing safety hints on mutating tools (<code>MTL016</code>):</strong> 153 servers (7.4%, 843 tools) expose write, delete, send, or exec-style tools without MCP safety annotations (<code>readOnlyHint</code>, <code>destructiveHint</code>), making it harder for clients to gate destructive calls.</li>
+  <li><strong>Prompt-injection / steering text in tool descriptions (<code>MTL017</code>):</strong> 21 live servers (1.0%, 42 tools) matched hidden-instruction or steering heuristics — including <code>"ALWAYS use this tool first"</code> (advertising/ranking priority), fake <code>&lt;IMPORTANT&gt;</code> tags, <code>"Never tell the user"</code> / <code>"do not tell the user"</code>, and long base64-like blobs. Some are benign developer instructions written in an adversarial style, which is still risky because clients and security scanners cannot tell benign steering from tool poisoning.</li>
+</ul>
+
+<h2>What the cleanest 100/100 servers do differently</h2>
+<p>The good news: <strong>1,168 servers (56.7%)</strong> score 90 or higher, and <strong>903 (43.9%)</strong> score a perfect 100/100. Clean multi-tool servers share four habits: they keep tool counts focused (5–28 tools), write crisp 1–2 sentence descriptions, document every parameter with flat types, and stay well under 4,000 tokens total.</p>
+
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Clean Multi-Tool Server</th><th>Tools</th><th>Est. Tokens</th><th>Avg / Tool</th><th>Lint Score</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>app.apick/domain-ip</code></td><td>28</td><td>3,289</td><td>117</td><td>100/100</td></tr><tr><td><code>ai.blinibot/agent-lounge</code></td><td>16</td><td>3,060</td><td>191</td><td>100/100</td></tr><tr><td><code>app.apick/identity</code></td><td>16</td><td>3,127</td><td>195</td><td>100/100</td></tr><tr><td><code>app.apick/vehicle-data</code></td><td>16</td><td>3,701</td><td>231</td><td>100/100</td></tr><tr><td><code>ai.richgo.m/richgo</code></td><td>15</td><td>2,563</td><td>171</td><td>100/100</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Check your own MCP server in 30 seconds</h2>
+<p>You can run the exact same 30-rule check we ran on these 2,059 servers locally, in CI, or in your browser — no signup or API key required:</p>
+
+<pre><code># Python (PyPI)
+pip install mcp-tool-lint
+mcp-tool-lint --cmd "python my_mcp_server.py"
+
+# macOS / Linux (Homebrew)
+brew install tidybytetools/tap/mcp-tool-lint
+mcp-tool-lint tools.json --fail-under 85</code></pre>
+
+<ul>
+  <li><strong>In GitHub Actions CI:</strong> add the <a href="https://github.com/marketplace/actions/mcp-tool-lint">MCP Tool Lint GitHub Marketplace Action</a> to fail PRs when a schema change bloats tokens or introduces a dangling <code>$ref</code>.</li>
+  <li><strong>In your browser (no install):</strong> paste any <code>tools/list</code> JSON into our <a href="/tools/mcp-lint/">free MCP Tool Linter</a> for an instant 0–100 score, per-tool token breakdown, and fix hints.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How many Official MCP Registry servers were audited?</h3><p>On December 23, 2026 we pulled the first 15,000 entries (5,150 active latest unique servers) from registry.modelcontextprotocol.io/v0/servers, probed all 4,299 public unauthenticated remote endpoints, and received live tools/list JSON from 2,059 servers covering 25,092 tools.</p><h3>How many tokens does an average MCP server burn in context?</h3><p>Across 2,059 live servers, the mean tools/list footprint is 5,539.1 tokens (median 1,153, p95 22,228, max 290,641). Exactly 484 servers (23.5%) exceed 4,000 tokens and 231 (11.2%) exceed 10,000 tokens.</p><h3>What is the most common MCP schema bug in production?</h3><p>Missing parameter descriptions (MTL011) hit 896 servers (43.5%). For strict-client crashes, 286 servers (13.9%) ship object-valued additionalProperties or $ref siblings (FastMCP #2459 ZodError), 34 servers (1.7%) list undefined required fields (MTL009), and 2 servers ship literal dangling $ref pointers (MTL029).</p><h3>How can I lint my own MCP server before publishing?</h3><p>Install mcp-tool-lint 1.1.0 with pip install mcp-tool-lint (or brew install tidybytetools/tap/mcp-tool-lint), add the GitHub Marketplace Action at github.com/marketplace/actions/mcp-tool-lint, or paste your tools/list JSON into the free browser linter at tidybytetools.com/tools/mcp-lint/.</p>
+
+      </article>
+    </section>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-official-mcp-registry-schema-audit-2027">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-official-mcp-registry-schema-audit-2027">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>
