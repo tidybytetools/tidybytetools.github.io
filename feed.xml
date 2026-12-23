@@ -8,6 +8,74 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027)</title>
+      <link>https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/</link>
+      <guid>https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/</guid>
+      <pubDate>Wed, 23 Dec 2026 18:30:00 +0000</pubDate>
+      <description>Plain fixes for MCP 2026-07-28 errors: -32022 unsupported protocol version, -32020 HeaderMismatch for MCP-Protocol-Version, Mcp-Method and Mcp-Name, server/discover method not found, and missing ttlMs or cacheScope.</description>
+    </item>
+    <item>
+      <title>Fix SKILL.md Validation Errors: Frontmatter, Name Rules and &quot;Unexpected key(s)&quot;</title>
+      <link>https://tidybytetools.com/guides/fix-skill-md-validation-errors-frontmatter/</link>
+      <guid>https://tidybytetools.com/guides/fix-skill-md-validation-errors-frontmatter/</guid>
+      <pubDate>Wed, 23 Dec 2026 18:30:00 +0000</pubDate>
+      <description>Fix SKILL.md validation errors: missing or unclosed YAML frontmatter, tabs and unquoted colons, invalid skill names, folder name mismatch, and &quot;Unexpected key(s) in SKILL.md frontmatter&quot; on claude.ai uploads and the Skills API.</description>
+    </item>
+        <item>
+      <title>Fix MCP Streamable HTTP 405, 406, and Mcp-Session-Id Errors (2027)</title>
+      <link>https://tidybytetools.com/guides/fix-mcp-streamable-http-405-406-session-id-errors/</link>
+      <guid>https://tidybytetools.com/guides/fix-mcp-streamable-http-405-406-session-id-errors/</guid>
+      <pubDate>Wed, 23 Dec 2026 17:30:00 +0000</pubDate>
+      <description>Plain fixes for MCP Streamable HTTP 405 Method Not Allowed, 406 Not Acceptable, 400 Invalid session, missing Mcp-Session-Id, and CORS header errors.</description>
+    </item>
+    <item>
+      <title>Fix Vercel AI SDK &amp; Gemini 400 INVALID_ARGUMENT Tool Schema Errors</title>
+      <link>https://tidybytetools.com/guides/fix-vercel-ai-sdk-gemini-400-invalid-argument-tool-schema/</link>
+      <guid>https://tidybytetools.com/guides/fix-vercel-ai-sdk-gemini-400-invalid-argument-tool-schema/</guid>
+      <pubDate>Wed, 23 Dec 2026 17:30:00 +0000</pubDate>
+      <description>Plain fixes for Gemini 400 INVALID_ARGUMENT, $ref/$defs, oneOf/anyOf, and xAI Grok additionalProperties: false tool schema errors in Vercel AI SDK v5/v6 and Zod v4.</description>
+    </item>
+    <item>
+      <title>Fix "Invalid schema for function" and Top-Level oneOf/anyOf/allOf Errors in MCP inputSchema (2027)</title>
+      <link>https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>Fix MCP tool inputSchema errors across OpenAI, Claude and Gemini: OpenAI strict mode additionalProperties and required errors, top-level oneOf/anyOf/allOf rejections, Gemini unsupported keywords, and dangling $ref. Before and after schemas, mcp-tool-lint checks and a provider check script.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)</title>
+      <link>https://tidybytetools.com/guides/best-mcp-linters-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-mcp-linters-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>We ran mcp-tool-lint 1.1.0, Ajv 8.20.0 / ajv-cli 5.0.0 and the MCP Inspector CLI 2.20.0 on the same 11-tool MCP fixture on December 23, 2026. mcp-tool-lint reported 5 errors, 11 warnings and 8 info notices in a median 29.3 ms; Ajv caught the 2 invalid JSON Schemas; the Inspector listed 10 of 11 tools and exited 0.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark</title>
+      <link>https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>We ran MarkItDown 0.1.10, Docling 2.159.1, pdfctx 0.4.1 and doc2md-lite 1.3.0 on the same 15 script-made PDFs on December 23, 2026. Table cells in the right place: doc2md-lite 100%, Docling 84.2%, MarkItDown 8.8%, pdfctx 5.3%. Docling was the only one that read the scanned page (100% word recall).</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>Best PDF Table Extractors for AI Agents in 2027: 7 Tools Measured</title>
+      <link>https://tidybytetools.com/guides/best-pdf-table-extractors-ai-agents-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-pdf-table-extractors-ai-agents-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>We ran tabula-py 2.11.0, pdf-table-pull-lite 1.4.0, Camelot 2.3.0, Docling 2.159.1, pdfplumber 0.11.11, pdfctx 0.4.1 and pypdf 7.4.2 on the same 9 script-made table PDFs (683 cells) on December 23, 2026. Cells in the right place: tabula-py 100%, pdf-table-pull-lite 100%, Camelot stream 91.4%, Docling 84.2%, Camelot lattice 82.6%, pdfplumber 82.6%, pdfctx 5.3%.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>2,059 Live Official MCP Servers Audited: Token Tax &amp; Schema Bugs (2027 Benchmark)</title>
+      <link>https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0600</pubDate>
+      <description>On December 23, 2026 we queried 2,059 live public MCP servers (25,092 tools) from the Official MCP Registry using mcp-tool-lint 1.1.0: mean 5,539 tokens per server (up to 290,641), 23.5% over 4,000 tokens, 13.9% shipping strict Zod client schema bugs, and 21 servers with prompt-injection patterns.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
       <title>Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</title>
       <link>https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/</guid>
@@ -409,6 +477,42 @@
       <guid isPermaLink="true">https://tidybytetools.com/guides/install-a-claude-code-skill/</guid>
       <pubDate>Wed, 25 Nov 2026 12:00:00 -0600</pubDate>
       <description>Install a Claude Code skill with the skills CLI, with a plugin marketplace, or by hand. Where the folders go, how to list a repo without installing, and what to read first.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit</title>
+      <link>https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'</title>
+      <link>https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open './test/data/05-versions-space.pdf' when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix npm audit warnings for xlsx 0.18.5: prototype pollution and ReDoS, no fix available</title>
+      <link>https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>Why npm audit flags xlsx 0.18.5 as high severity for prototype pollution (CVE-2023-30533) and ReDoS (CVE-2024-22363) with no fix available, and how to move to SheetJS 0.20.3, another library, or a conversion service.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and "ZodError: Expected boolean, received object"</title>
+      <link>https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
     </item>

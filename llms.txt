@@ -71,6 +71,11 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [Screaming Frog alternative for broken links: an honest comparison](https://tidybytetools.com/guides/screaming-frog-alternative-broken-links/)
 - [Split Markdown by heading for RAG and keep the line numbers](https://tidybytetools.com/guides/split-markdown-by-heading-for-rag/)
 - [Split Markdown tables for RAG without losing the header row](https://tidybytetools.com/guides/split-markdown-tables-for-rag-without-losing-the-header/)
+- [Best MCP Linters in 2027: mcp-tool-lint vs Ajv vs MCP Inspector (Measured)](https://tidybytetools.com/guides/best-mcp-linters-2027/)
+- [MarkItDown vs Docling vs pdfctx in 2027: PDF to Markdown Benchmark](https://tidybytetools.com/guides/markitdown-vs-docling-vs-pdfctx-2027/)
+- [Best PDF Table Extractors for AI Agents in 2027: 7 Tools Measured](https://tidybytetools.com/guides/best-pdf-table-extractors-ai-agents-2027/)
+- [2,059 Live Official MCP Servers Audited: Token Tax & Schema Bugs (2027 Benchmark)](https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/)
+- [llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit](https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/)
 - [AI slop in a README: the words and patterns to cut, with plain swaps](https://tidybytetools.com/guides/ai-slop-in-a-readme/)
 - [Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options](https://tidybytetools.com/guides/tabula-alternative-without-java/)
 - [How to test a Claude Code skill pack before you install it](https://tidybytetools.com/guides/test-a-claude-code-skill-pack-before-installing/)
@@ -81,8 +86,27 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [Unstructured vs Docling vs doc2md: document-to-Markdown for RAG](https://tidybytetools.com/guides/unstructured-vs-docling-vs-doc2md/)
 - [How to write Cursor rules (.mdc): where they go and what to put in them](https://tidybytetools.com/guides/write-cursor-rules/)
 
+- [llms.txt Validator and Generator (free, in your browser)](https://tidybytetools.com/tools/llms-txt/): check an llms.txt file against the llmstxt.org v2.1 rules with a 0-100 score, or make one from a sitemap or URL list. Nothing is uploaded.
+- [MCP Tool Linter and Token Estimator (free, in your browser)](https://tidybytetools.com/tools/mcp-lint/): check MCP tool definitions (tools/list JSON) with 28 rules, a 0-100 score and fix tips, and estimate the context tokens each tool uses. Nothing is uploaded.
 ## More
 - [All tools](https://tidybytetools.com/tools/), [Find a tool](https://tidybytetools.com/find/), [Guides and templates](https://tidybytetools.com/guides/)
+- [Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'](https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/)
+- [Fix npm audit warnings for xlsx 0.18.5: prototype pollution and ReDoS, no fix available](https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/)
+- [Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and "ZodError: Expected boolean, received object"](https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/)
+- [Fix "Invalid schema for function" and top-level oneOf / anyOf / allOf errors in MCP tool inputSchema (OpenAI, Claude, Gemini, 2027)](https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/)
+- [Fix MCP Streamable HTTP 405, 406, and Mcp-Session-Id Errors (2027)](https://tidybytetools.com/guides/fix-mcp-streamable-http-405-406-session-id-errors/)
+- [Fix Vercel AI SDK & Gemini 400 INVALID_ARGUMENT Tool Schema Errors](https://tidybytetools.com/guides/fix-vercel-ai-sdk-gemini-400-invalid-argument-tool-schema/)
+- [Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027)](https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/)
+- [Fix SKILL.md Validation Errors: Frontmatter, Name Rules and "Unexpected key(s)"](https://tidybytetools.com/guides/fix-skill-md-validation-errors-frontmatter/)
+- [Free SKILL.md, AGENTS.md & CLAUDE.md Browser Validator](https://huggingface.co/spaces/tidybytetools/skill-md-validator)
+- [MCP Tool Lint on Hugging Face (free browser Space)](https://huggingface.co/spaces/tidybytetools/mcp-tool-lint): paste MCP tools/list JSON to see token cost, a quality score and schema problems with fixes.
+- [PDF Table Pull on Hugging Face (free browser Space)](https://huggingface.co/spaces/tidybytetools/pdf-table-pull): preview PDF table extraction to JSON and CSV.
+- [llms.txt Validator on Hugging Face (free browser Space)](https://huggingface.co/spaces/tidybytetools/llms-txt-validator): check llms.txt format, links and AI readability.
+- [SEO Meta & JSON-LD Audit on Hugging Face (free browser Space)](https://huggingface.co/spaces/tidybytetools/seo-meta-jsonld-audit): audit page titles, meta tags and JSON-LD structured data.
+- [Website Contact Extractor on Hugging Face (free browser Space)](https://huggingface.co/spaces/tidybytetools/website-contact-extractor): pull emails, phones and social links from page HTML.
+- [Markdown RAG Chunker on Hugging Face (free browser Space)](https://huggingface.co/spaces/tidybytetools/markdown-rag-chunker): split Markdown for RAG by heading, keeping code blocks whole.
+- [Official MCP Registry audit dataset, 2,059 servers (Hugging Face)](https://huggingface.co/datasets/tidybytetools/official-mcp-registry-audit-2027): one row per live server we checked with mcp-tool-lint on December 23, 2026.
+- [Tidy Byte Tools on Hugging Face (profile)](https://huggingface.co/tidybytetools): all our free browser Spaces and open datasets.
 - [Full catalog, every product with prices](https://tidybytetools.com/llms-full.txt)
 - [tools.json](https://tidybytetools.com/tools.json), [catalog.json](https://tidybytetools.com/catalog.json), [openapi.json](https://tidybytetools.com/openapi.json)
 - [MCP catalog](https://tidybytetools.com/.well-known/mcp.json), [AI catalog](https://tidybytetools.com/.well-known/ai-catalog.json)
