@@ -113,7 +113,13 @@ def lint(data, catalog=None):
         if not isinstance(n, dict): continue
         t, v = n.get("type"), n.get("typeVersion")
         if cat is not None and isinstance(t, str):
-            if t not in cat:
+            # n8n generates a "<node>Tool" twin of many nodes for AI agents (httpRequestTool, slackTool).
+            # They are not in the base list, so check the base node instead.
+            base = t[:-4] if t.endswith("Tool") and t[:-4] in cat else None
+            if base:
+                if v is not None and v not in cat[base]["v"]:
+                    add("E007", nm, f"typeVersion {v} is not known for {t}. Known: {cat[base]['v']}")
+            elif t not in cat:
                 sug = difflib.get_close_matches(t, list(cat), n=3, cutoff=0.6)
                 add("E006", nm, f"unknown node type '{t}'" + (f". Did you mean: {', '.join(sug)}?" if sug else ""))
             elif v is not None and v not in cat[t]["v"]:
@@ -147,6 +153,19 @@ def lint(data, catalog=None):
                     for c in (g if isinstance(g, list) else []):
                         if isinstance(c, dict) and c.get("node") in names and c["node"] not in seen:
                             seen.add(c["node"]); stack.append(c["node"])
+    # AI sub-nodes (models, tools, memory, parsers) only have outgoing ai_* links to their agent.
+    # They count as reachable when the node they feed is reachable.
+    changed = True
+    while changed:
+        changed = False
+        for src, val in conns.items():
+            if src in seen or src not in names or not isinstance(val, dict): continue
+            for kind, groups in val.items():
+                if kind == "main" or not isinstance(groups, list): continue
+                for g in groups:
+                    for c in (g if isinstance(g, list) else []):
+                        if isinstance(c, dict) and c.get("node") in seen and src not in seen:
+                            seen.add(src); changed = True
     for nm, n in names.items():
         if not isinstance(n, dict) or n.get("type") == "n8n-nodes-base.stickyNote": continue
         if nm not in targets and nm not in has_out and nm not in trig:

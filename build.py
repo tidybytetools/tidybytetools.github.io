@@ -987,7 +987,11 @@ def footer_html(tools: list[dict], lang: str = "en") -> str:
       <h2>{e(u("footer_site"))}</h2>
       <ul>
         <li><a href="{P("/guides/")}">{e(u("nav_guides"))}</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free tools &amp; dataset)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="https://pypi.org/user/tidybytetools/">PyPI</a></li>
         <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="https://x.com/tidybytetool">X (@tidybytetool)</a></li>
         <li><a href="{HF_FIX_BROKEN_JSON}">Fix Broken JSON</a></li>
         <li><a href="{JSON_REPAIR_SKILL}">JSON repair skill</a></li>
         <li><a href="{P("/connect/")}">{e(u("nav_connect"))}</a></li>
@@ -1067,6 +1071,7 @@ def org_ld() -> dict:
         "sameAs": [
             "https://pypi.org/user/tidybytetools/",
             "https://github.com/tidybytetools",
+            "https://huggingface.co/tidybytetools",
             "https://apify.com/tidybytetools",
             "https://tidybyte.gumroad.com",
             "https://payhip.com/TidyByteTools",

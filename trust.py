@@ -278,6 +278,7 @@ def _cat_counts(tools):
 def profiles() -> list[tuple[str, str]]:
     return [
         ("GitHub (all free code)", "https://github.com/tidybytetools"),
+        ("Hugging Face (7 free browser tools & 2027 MCP dataset)", "https://huggingface.co/tidybytetools"),
         ("Apify (pay-per-use tools)", "https://apify.com/tidybytetools"),
         ("Gumroad (downloads)", "https://tidybyte.gumroad.com"),
         ("Payhip (spreadsheets and templates)", "https://payhip.com/TidyByteTools"),
