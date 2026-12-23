@@ -8,6 +8,42 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Firecrawl alternatives, free and self-hosted: an honest comparison</title>
+      <link>https://tidybytetools.com/guides/firecrawl-alternatives-free-and-self-hosted/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/firecrawl-alternatives-free-and-self-hosted/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Free and self-hosted alternatives to Firecrawl for turning web pages into Markdown: Crawl4AI, Jina Reader, our free no-signup reader, and local tools. What each one does, where Firecrawl wins, and benchmark numbers for HTML to Markdown.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>Jina Reader alternatives: free ways to turn a web page into Markdown</title>
+      <link>https://tidybytetools.com/guides/jina-reader-alternatives/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/jina-reader-alternatives/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>An honest look at Jina Reader and its alternatives for turning a web page into Markdown: our free no-signup reader, Firecrawl, Crawl4AI, MarkItDown, Docling and doc2md-lite. Where each one wins, with benchmark numbers.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</title>
+      <link>https://tidybytetools.com/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>An honest comparison of LlamaParse, Docling, Microsoft MarkItDown and our doc2md for turning PDFs and other documents into Markdown. Hosted or local, file types, scans, and benchmark numbers for PDF tables, speed and memory.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</title>
+      <link>https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>An honest comparison of pdfplumber, Camelot, tabula-py and our pdf-table-pull for pulling tables out of PDFs. Setup, output formats, scans, and benchmark numbers for table accuracy, speed and memory, including where we lose.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
+    </item>
+    <item>
       <title>A broken link checker API: check links with one HTTP call</title>
       <link>https://tidybytetools.com/guides/broken-link-checker-api/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/broken-link-checker-api/</guid>
