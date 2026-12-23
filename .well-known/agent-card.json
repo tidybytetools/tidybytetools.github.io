@@ -1,0 +1,153 @@
+{
+  "name": "Tidy Byte Tools",
+  "description": "Small tools that clean up messy data: repair broken JSON, pull tables out of PDFs, turn documents and web pages into Markdown, chunk Markdown for RAG, check llms.txt files, find broken links, and lint MCP tool definitions. Available as installable Agent Skills, a free remote MCP server, and a free HTTP API. This card is for discovery; Tidy Byte Tools does not run an A2A message endpoint, so call the MCP server or HTTP API listed in supportedInterfaces.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.tidybytetools.com/mcp",
+      "protocolBinding": "MCP",
+      "protocolVersion": "2025-06-18"
+    },
+    {
+      "url": "https://api.tidybytetools.com/",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "Tidy Byte Tools",
+    "url": "https://tidybytetools.com/"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://tidybytetools.com/agents/",
+  "iconUrl": "https://tidybytetools.com/assets/img/mark-512.png",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json",
+    "text/markdown"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "json-repair",
+      "name": "JSON Repair",
+      "description": "Repair broken JSON from AI chats, logs, tool output or exports: markdown fences, trailing commas, smart quotes, single quotes, unquoted keys, comments, Python True/False/None, and missing closing brackets.",
+      "tags": [
+        "json",
+        "repair",
+        "data-cleaning"
+      ],
+      "examples": [
+        "Fix this JSON: {name: 'Ada', tags: [1, 2,],}",
+        "The JSON the model returned is invalid, clean it up"
+      ]
+    },
+    {
+      "id": "pdf-table-pull",
+      "name": "PDF Table Pull",
+      "description": "Pull tables out of a text PDF into CSV files, one CSV per table, keeping rows and columns in order.",
+      "tags": [
+        "pdf",
+        "tables",
+        "csv"
+      ],
+      "examples": [
+        "Extract the tables from this PDF to CSV",
+        "Get the table out of this invoice"
+      ]
+    },
+    {
+      "id": "doc-to-markdown",
+      "name": "Doc to Markdown",
+      "description": "Turn a PDF, saved HTML page, Word file or web page into clean Markdown with real headings, lists and tables, ready for LLMs and RAG. Public web pages can be read directly at https://api.tidybytetools.com/r/<url>.",
+      "tags": [
+        "markdown",
+        "pdf",
+        "html",
+        "docx",
+        "conversion"
+      ],
+      "examples": [
+        "Convert this PDF to markdown",
+        "Turn https://example.com into markdown"
+      ]
+    },
+    {
+      "id": "broken-link-checker",
+      "name": "Broken Link Checker",
+      "description": "Check a list of links for broken pages (404, 410, 5xx), redirects and redirect loops, and report the HTTP status of each URL.",
+      "tags": [
+        "links",
+        "http",
+        "site-check"
+      ],
+      "examples": [
+        "Check these links for 404s",
+        "Which URLs in this README are broken?"
+      ]
+    },
+    {
+      "id": "mcp-tool-lint",
+      "name": "MCP Tool Lint",
+      "description": "Lint MCP tool definitions (a tools/list JSON file) for broken JSON Schemas, bad or duplicate tool names, names over 64 characters, wasted description tokens, missing safety annotations, and prompt-injection text hidden in descriptions.",
+      "tags": [
+        "mcp",
+        "lint",
+        "json-schema",
+        "agents"
+      ],
+      "examples": [
+        "Lint my MCP tools",
+        "Why does my tool schema fail in Claude or Cursor?"
+      ]
+    },
+    {
+      "id": "markdown-rag-chunker",
+      "name": "Markdown RAG Chunker",
+      "description": "Split Markdown into heading-aware chunks for RAG, embeddings, search indexes or LLM context windows. Each chunk is one JSON Lines record with its heading path, anchor and start/end line numbers.",
+      "tags": [
+        "markdown",
+        "rag",
+        "chunking",
+        "embeddings"
+      ],
+      "examples": [
+        "Chunk this markdown for RAG",
+        "Split these docs for embeddings"
+      ]
+    },
+    {
+      "id": "llms-txt-validator",
+      "name": "llms.txt Validator",
+      "description": "Check an llms.txt file against the llms.txt proposal v2.1: one H1 title at the top, optional summary blockquote, H2 sections with link lists, broken or duplicate links, and unclosed brackets. Gives a 0-100 score with line numbers and fixes.",
+      "tags": [
+        "llms.txt",
+        "validation",
+        "agents"
+      ],
+      "examples": [
+        "Is my llms.txt valid?",
+        "Check https://example.com/llms.txt"
+      ]
+    }
+  ],
+  "x-discovery": {
+    "website": "https://tidybytetools.com/",
+    "agentSkillsIndex": "https://tidybytetools.com/.well-known/agent-skills/index.json",
+    "agentSkillsRepo": "https://github.com/tidybytetools/agent-skills",
+    "installSkills": "npx skills add https://tidybytetools.com",
+    "mcp": "https://mcp.tidybytetools.com/mcp",
+    "mcpCatalog": "https://tidybytetools.com/.well-known/mcp.json",
+    "api": "https://api.tidybytetools.com/",
+    "webReader": "https://api.tidybytetools.com/r/<url>",
+    "llmsTxt": "https://tidybytetools.com/llms.txt"
+  }
+}

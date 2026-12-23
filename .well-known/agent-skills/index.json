@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "json-repair",
+      "type": "archive",
+      "description": "Repair broken JSON from AI chats, logs, tool output or exports (markdown fences, trailing commas, smart quotes, single quotes, unquoted keys, // comments, Python True/False/None, missing closing brackets). Use when JSON fails to parse, when the user says \"fix this JSON\", \"this JSON is invalid\", \"clean up the JSON the model returned\", or when a JSON.parse / json.loads error blocks the next step. Runs a local Python 3 standard-library script; nothing is uploaded.",
+      "url": "/.well-known/agent-skills/json-repair.tar.gz",
+      "digest": "sha256:53a9f67b82b90368950519fcf8a90f486095c02bbd357c030049dc14289254c6"
+    },
+    {
+      "name": "pdf-table-pull",
+      "type": "archive",
+      "description": "Pull tables out of a text PDF into CSV files, one CSV per table, keeping rows and columns in order. Use when the user asks to \"extract tables from this PDF\", \"PDF to CSV\", \"get the table out of this invoice/statement/report\", or needs PDF numbers in a spreadsheet. Uses the free pdf-table-pull-lite command (uvx or pip) locally, the free browser tool, or the Apify actor for scans and bulk jobs.",
+      "url": "/.well-known/agent-skills/pdf-table-pull.tar.gz",
+      "digest": "sha256:7895a057c289095580db9e8044e7e5a4e4af250a7248bf5f23c9104179bb7002"
+    },
+    {
+      "name": "doc-to-markdown",
+      "type": "archive",
+      "description": "Turn a PDF, saved HTML page, Word file or web page into clean Markdown with real headings, lists and tables, ready for LLMs and RAG. Use when the user asks to \"convert this PDF to markdown\", \"turn this web page into markdown\", \"make this document readable for an LLM\", or wants docs prepared for chunking. Uses the free doc2md-lite command locally, the free web reader https://api.tidybytetools.com/r/<url> for public web pages, the browser tool, or the Apify actor for Word files, scans and bulk jobs.",
+      "url": "/.well-known/agent-skills/doc-to-markdown.tar.gz",
+      "digest": "sha256:ed0cbd190dd8b1fc00c78c577cfcd89e378f28a502b998e71ed5861b30f8b2b8"
+    },
+    {
+      "name": "broken-link-checker",
+      "type": "archive",
+      "description": "Check a list of links for broken pages (404, 410, 5xx), redirects and redirect loops, and report the HTTP status of each URL. Use when the user asks \"check these links\", \"find broken links\", \"which URLs are 404\", \"does this link redirect\", or before publishing docs, a README, a sitemap list or a site migration. Runs a local Python 3 standard-library script that sends one polite request per link.",
+      "url": "/.well-known/agent-skills/broken-link-checker.tar.gz",
+      "digest": "sha256:6be0723464588a41d10d5ae06ce196fef9124b33906af370ce52e33245b987a4"
+    },
+    {
+      "name": "mcp-tool-lint",
+      "type": "archive",
+      "description": "Lint MCP tool definitions (a tools/list JSON file) for broken JSON Schemas, bad or duplicate tool names, names over 64 characters, wasted description tokens, missing safety annotations (readOnlyHint, destructiveHint) and prompt-injection text hidden in descriptions. Use when building or reviewing an MCP server, when an MCP client rejects a tool schema, when the user asks \"lint my MCP tools\", \"why does my tool fail in Claude/Cursor\", or before publishing an MCP server. Runs the bundled mcp-tool-lint package locally with Python 3 standard library only.",
+      "url": "/.well-known/agent-skills/mcp-tool-lint.tar.gz",
+      "digest": "sha256:62cd361ad46495be7770a69b415d2a6f67b20e694a80f3d8087d26d49b846b6a"
+    },
+    {
+      "name": "markdown-rag-chunker",
+      "type": "archive",
+      "description": "Split Markdown into heading-aware chunks for RAG, embeddings, search indexes or LLM context windows. Each chunk is one JSON Lines record with its heading path, anchor and start/end line numbers; code blocks are not split at fake headings. Use when the user asks to \"chunk this markdown\", \"split docs for RAG\", \"prepare markdown for embeddings\", or when a document is too long for one context window. Runs a local Python 3 standard-library script.",
+      "url": "/.well-known/agent-skills/markdown-rag-chunker.tar.gz",
+      "digest": "sha256:11e81b5ac811e378b91e951c9c0ec9c0e29baa273c59ec5d05fef69744333ec8"
+    },
+    {
+      "name": "llms-txt-validator",
+      "type": "archive",
+      "description": "Check an llms.txt file against the llms.txt proposal v2.1 (llmstxt.org) - one H1 title at the top, optional summary blockquote and Base URL line, H2 sections with \"- [Title](url): description\" lists, broken or duplicate links, http links and unclosed brackets. Gives a 0-100 score with line numbers and fixes. Use when the user asks \"is my llms.txt valid\", \"check llms.txt\", \"why don't agents read my llms.txt\", or before publishing /llms.txt. Runs a local Python 3 standard-library script on a file, stdin or a URL.",
+      "url": "/.well-known/agent-skills/llms-txt-validator.tar.gz",
+      "digest": "sha256:aef83ef53181e19e40a8443f89c8ceef7ddc5aa2a76cd67ac5d5a304031edee1"
+    }
+  ]
+}
