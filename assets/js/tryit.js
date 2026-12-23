@@ -281,6 +281,34 @@
     }
     show(lines.join("\n"));
     setStatus(counts.valid + " valid, " + counts.risky + " risky, " + counts.invalid + " invalid, " + counts.unknown + " unknown." + (cut ? " Only the first " + maxLines + " were checked." : ""), counts.invalid || counts.risky ? "warn" : "ok");
+    return cut;
+  }
+
+
+  /* ---------- Limit handoff: only shown when a free in-browser limit is actually hit ---------- */
+  var ACTOR_BASE = "https://apify.com/tidybytetools/";
+  var HANDOFF = {
+    "char-fix": { slug: "csv-encoding-fixer-splitter", note: "Need bigger files, bulk cleanup, or API automation?" },
+    "to-markdown": { slug: "doc-to-markdown", note: "Need big files, Word or scanned PDFs, batch runs, or API automation?" },
+    "json-repair": { slug: "json-repair", note: "Need bigger files, batch runs, or API automation?" },
+    "pdf-tables": { slug: "pdf-table-pull", note: "Need big files, more than 3 pages, scanned PDFs, Excel output, or API automation?" },
+    "base64": { slug: "base64-encode-decode", note: "Need bigger files, batch runs, or API automation?" },
+    "json-shaper": { slug: "", note: "Need bigger files, batch runs, or API automation?" },
+    "hash": { slug: "hash-checksum", note: "Need bigger files, batch runs, or API automation?" },
+    "email-check": { slug: "email-verifier", note: "Need to check more than 20 emails at once, bulk lists, or API automation?" },
+    "n8n-lint": { slug: "", note: "Need bigger files or batch checks?" },
+    "link-scan": { slug: "broken-link-checker", note: "Need bigger files, live link checks across a whole site, or scheduled runs?" },
+    "md-chunk": { slug: "markdown-rag-chunker", note: "Need bigger files, batch runs, or API automation?" }
+  };
+  function pdfPageCount(u8) {
+    // Best effort: largest /Count in the page tree, else count of /Type /Page objects. 0 = unknown.
+    try {
+      var s = new TextDecoder("latin1").decode(u8), m, best = 0;
+      var re = /\/Type\s*\/Pages\b[^>]*?\/Count\s+(\d+)|\/Count\s+(\d+)[^>]*?\/Type\s*\/Pages\b/g;
+      while ((m = re.exec(s))) best = Math.max(best, parseInt(m[1] || m[2], 10) || 0);
+      if (best) return best;
+      return (s.match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
+    } catch (e) { return 0; }
   }
 
   /* ---------- Demo UI ---------- */
@@ -304,6 +332,33 @@
     var isPdf = function (u) { return u && u.length > 4 && u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46; };
 
     function setStatus(t, kind) { status.textContent = t; status.className = "tryit-status" + (kind ? " is-" + kind : ""); }
+    var handoff = null;
+    function hideHandoff() { if (handoff) handoff.hidden = true; }
+    function showHandoff(reason) {
+      var h = HANDOFF[cfg.id] || { slug: "", note: "Need bigger files, batch runs, or API automation?" };
+      if (!handoff) {
+        handoff = document.createElement("div");
+        handoff.className = "tryit-handoff";
+        handoff.setAttribute("role", "note");
+        handoff.style.cssText = "margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--mint-deep);border-radius:10px;background:var(--card);font-size:15px;line-height:1.5;";
+        status.parentNode.insertBefore(handoff, status.nextSibling);
+      }
+      handoff.textContent = "";
+      var why = document.createElement("p");
+      why.style.cssText = "margin:0 0 4px;font-weight:600;";
+      why.textContent = reason;
+      var p = document.createElement("p");
+      p.style.cssText = "margin:0;";
+      p.appendChild(document.createTextNode(h.note + " Run it on Apify pay-per-use, with no monthly subscription: "));
+      var a = document.createElement("a");
+      var camp = (location.pathname.split("/").filter(Boolean).pop() || "tools");
+      a.href = ACTOR_BASE + h.slug + "?utm_source=tidybytetools-site&utm_medium=website&utm_campaign=limit-handoff-" + camp;
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = h.slug ? "apify.com/tidybytetools/" + h.slug : "See our Apify tools";
+      p.appendChild(a);
+      handoff.appendChild(why); handoff.appendChild(p);
+      handoff.hidden = false;
+    }
     function show(text) {
       lastOut = text;
       output.textContent = text.length > 200000 ? text.slice(0, 200000) + "\n... (cut off here to keep the page fast)" : text;
@@ -334,6 +389,7 @@
         if (runTimes.length >= cfg.rate[0]) { setStatus("That is a lot of runs in a short time. Wait a minute and try again.", "warn"); return; }
         runTimes.push(nowMs);
       }
+      hideHandoff();
       busy = true; runBtn.disabled = true; runBtn.setAttribute("aria-busy", "true");
       var t0 = performance.now();
       try {
@@ -342,9 +398,11 @@
             var lines = text.split("\n"), cut = cfg.maxLines && lines.length > cfg.maxLines;
             var r = fixText(cut ? lines.slice(0, cfg.maxLines).join("\n") : text);
             show(r.fixed);
+            if (cut) showHandoff("Only the first " + cfg.maxLines + " lines were processed here.");
             setStatus((r.changes.length ? "Fixed " + r.changes.length + " line" + (r.changes.length === 1 ? "" : "s") + (r.changes.length ? " (line " + r.changes.slice(0, 8).join(", ") + (r.changes.length > 8 ? ", ..." : "") + ")" : "") : "Nothing to fix. The letters look right.") + (cut ? " Showing the first " + cfg.maxLines + " lines." : ""), r.changes.length ? "ok" : "");
           } else if (cfg.id === "email-check") {
-            await emailRun(text, show, setStatus, cfg.maxLines || 20);
+            var emailCut = await emailRun(text, show, setStatus, cfg.maxLines || 20);
+            if (emailCut) showHandoff("Only the first " + (cfg.maxLines || 20) + " email addresses were checked here.");
           } else {
             var s = linkScan(text);
             show(s.text);
@@ -355,6 +413,15 @@
           var res = await runPy(Object.assign({}, cfg, { inputName: curName }), a, bytes || text, function (t) { setStatus(t); });
           var outText = res.stdout + (res.stderr ? (res.stdout ? "\n" : "") + res.stderr : "");
           show(outText || "(no output)");
+          var why = [];
+          if (cfg.id === "pdf-tables" && bytes) {
+            var pc = pdfPageCount(bytes);
+            if (pc > 3) why.push("This PDF has " + pc + " pages, and the free preview reads only the first 3.");
+            if (/Scanned pages skipped/.test(outText)) why.push("Some pages are scans with no text layer, so they were skipped here.");
+            if (/more rows \(the command line tool saves every row\)/.test(outText)) why.push("Some tables have more than 12 rows, so only the first 12 rows of each are shown.");
+          }
+          if (lastOut.length > 200000) why.push("The output was cut off here to keep the page fast.");
+          if (why.length) showHandoff(why.join(" "));
           var secs = (res.ms / 1000).toFixed(res.ms < 1000 ? 2 : 1);
           if (res.code === 0) setStatus("Done in " + secs + " s.", "ok");
           else setStatus("Finished in " + secs + " s with exit code " + res.code + ": the tool found problems or could not read the input.", "warn");
@@ -369,6 +436,7 @@
     input.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") { ev.preventDefault(); go(); } });
     input.addEventListener("input", function () { bytes = null; curName = cfg.inputName; });
     root.querySelector("[data-reset]").addEventListener("click", function () {
+      hideHandoff();
       bytes = null; curName = cfg.inputName; input.value = sample;
       if (cfg.sampleFile) {
         setStatus("Loading the example PDF...");
@@ -380,7 +448,7 @@
       }
       input.focus();
     });
-    root.querySelector("[data-clear]").addEventListener("click", function () { bytes = null; curName = cfg.inputName; input.value = ""; show(""); setStatus("Cleared."); input.focus(); });
+    root.querySelector("[data-clear]").addEventListener("click", function () { hideHandoff(); bytes = null; curName = cfg.inputName; input.value = ""; show(""); setStatus("Cleared."); input.focus(); });
     copyOut.addEventListener("click", function () { copyText(lastOut, copyOut); });
     dl.addEventListener("click", function () {
       var a = document.createElement("a");
@@ -404,7 +472,7 @@
         var ct = res.headers.get("content-type") || "";
         if (!/html|text/i.test(ct)) throw new Error("That link is not a web page (" + (ct || "unknown type") + ").");
         var body = await res.text();
-        if (body.length > 3 * 1024 * 1024) throw new Error("That page is bigger than 3 MB.");
+        if (body.length > 3 * 1024 * 1024) { showHandoff("That page is bigger than 3 MB, over the limit for this free browser tool."); throw new Error("That page is bigger than 3 MB."); }
         bytes = null; curName = cfg.inputName; input.value = body;
         setStatus("Got the page (" + body.length + " characters). Press Run.", "ok");
       } catch (err) {
@@ -418,7 +486,7 @@
       var f = fileIn.files && fileIn.files[0];
       if (!f) return;
       var maxMB = cfg.maxMB || 5;
-      if (f.size > maxMB * 1024 * 1024) { setStatus("That file is over " + maxMB + " MB. Use the tool on your computer for big files.", "warn"); return; }
+      if (f.size > maxMB * 1024 * 1024) { setStatus("That file is over " + maxMB + " MB. Use the tool on your computer for big files.", "warn"); showHandoff("That file is " + (f.size / 1024 / 1024).toFixed(1) + " MB, over the " + maxMB + " MB limit for this free browser tool."); return; }
       f.arrayBuffer().then(function (buf) {
         if (cfg.binaryOnly || (cfg.pdfInput && /\.pdf$/i.test(f.name))) {
           bytes = new Uint8Array(buf);

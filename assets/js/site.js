@@ -52,6 +52,8 @@
  var link = document.querySelector("[data-find-link]");
  if (link) location.href = link.href;
  });
+ /* Consumer money-template promos (e.g. NEWYEAR27) never show on developer pages. */
+ if (/^\/(?:(?:de|es|fr|ja|pt|zh)\/)?(?:tools|guides|agents|mcp|api)(?:\/|$)/.test(location.pathname)) return;
  var strip = document.querySelector("[data-deals]");
  if (!strip) return;
  var deals = [];
