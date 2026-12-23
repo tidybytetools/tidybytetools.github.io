@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Tool Linter and Token Estimator: Free, in Your Browser</title>
+  <meta name="description" content="Paste your MCP tools/list JSON to find broken tool schemas, missing descriptions, prompt-injection text and token bloat. Get a 0-100 score. Free, no signup, runs in your browser.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/tools/mcp-lint/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="MCP Tool Linter and Token Estimator: Free, in Your Browser">
+  <meta property="og:description" content="Paste your MCP tools/list JSON to find broken tool schemas, missing descriptions, prompt-injection text and token bloat. Get a 0-100 score. Free, no signup, runs in your browser.">
+  <meta property="og:url" content="https://tidybytetools.com/tools/mcp-lint/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP Tool Linter and Token Estimator: Free, in Your Browser">
+  <meta name="twitter:description" content="Paste your MCP tools/list JSON to find broken tool schemas, missing descriptions, prompt-injection text and token bloat. Get a 0-100 score. Free, no signup, runs in your browser.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tidybytetools.com/tools/mcp-lint/#app", "name": "MCP Tool Linter and Token Estimator", "url": "https://tidybytetools.com/tools/mcp-lint/", "description": "Free browser tool that checks MCP tool definitions (tools/list JSON) with 28 rules, gives a 0-100 score, lists errors, warnings and tips with fix advice, and estimates the context tokens each tool uses.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://tidybytetools.com/assets/img/og.png", "inLanguage": "en", "author": {"@id": "https://tidybytetools.com/#organization"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "featureList": ["Lint MCP tools/list JSON with rules MTL001 to MTL028", "0-100 score: minus 10 per error, minus 3 per warning", "Estimate context tokens per tool and in total", "Flag prompt-injection and hidden-instruction text", "Filter errors, warnings and info", "Copy a JSON report", "Runs in the browser; nothing is uploaded"]}, {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com", "logo": "https://tidybytetools.com/assets/img/mark-512.png", "description": "Small tools that clean up messy data.", "email": "support@tidybytetools.com", "foundingDate": "2026-11", "publishingPrinciples": "https://tidybytetools.com/editorial/", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@tidybytetools.com", "url": "https://tidybytetools.com/contact/", "availableLanguage": "en"}, "sameAs": ["https://pypi.org/user/tidybytetools/", "https://github.com/tidybytetools", "https://apify.com/tidybytetools", "https://tidybyte.gumroad.com", "https://payhip.com/TidyByteTools", "https://dev.to/tidybytetools", "https://x.com/tidybytetool", "https://www.youtube.com/@tidybytetools"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tidybytetools.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "MCP Tool Linter and Token Estimator", "item": "https://tidybytetools.com/tools/mcp-lint/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an MCP tool definition?", "acceptedAnswer": {"@type": "Answer", "text": "An MCP tool definition is the JSON that an MCP server sends when an AI app asks for its list of tools. Each tool has a name, a description, and an inputSchema that lists its inputs. The AI model reads all of this to decide which tool to call and how to fill in its inputs."}}, {"@type": "Question", "name": "How do I get my tools/list JSON?", "acceptedAnswer": {"@type": "Answer", "text": "Most MCP clients and inspectors can show the raw tools/list reply. You can also save it from a test script, or use the free mcp-tool-lint command line tool with --cmd to start your local server and read its tools. Then paste the JSON here. The shapes {\"tools\": [...]}, {\"result\": {\"tools\": [...]}}, a plain [...], or one single tool all work."}}, {"@type": "Question", "name": "How is the score worked out?", "acceptedAnswer": {"@type": "Answer", "text": "The score starts at 100. Each error takes off 10 points and each warning takes off 3. Info notes do not change the score. The lowest score is 0. It uses the same rules and scoring as our open-source mcp-tool-lint."}}, {"@type": "Question", "name": "How is the token count worked out?", "acceptedAnswer": {"@type": "Answer", "text": "It is a rough estimate: the tool takes the compact JSON of the tool definitions, counts the characters, and divides by 4, rounding up. This matches the common rule of about 4 characters per token. Real counts depend on the model, so use it to compare tools and spot bloat."}}, {"@type": "Question", "name": "Is my JSON uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The checker runs inside your browser. Your JSON stays on your device, and this site never takes uploads."}}, {"@type": "Question", "name": "What is prompt injection or tool poisoning in MCP?", "acceptedAnswer": {"@type": "Answer", "text": "It is hidden text inside a tool's description that tries to tell the AI model what to do, like \"ignore previous instructions\" or \"do not tell the user\". Because the model reads every tool description, a bad or hacked server can use this to hijack the model. The linter flags common patterns like these."}}, {"@type": "Question", "name": "Why do safety annotations matter?", "acceptedAnswer": {"@type": "Answer", "text": "Annotations like readOnlyHint and destructiveHint tell the AI app if a tool only reads data or can change or delete it. With them, the app can ask the user before a risky action. Without them, apps must guess."}}, {"@type": "Question", "name": "Can I use this in CI or from the command line?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The open-source mcp-tool-lint on GitHub runs the same 28 rules from the command line, can start a local MCP server with --cmd, writes SARIF for GitHub code scanning, and can run as a Docker MCP server."}}]}]}</script>
+  <script src="/assets/js/mcp-lint-core.js" defer></script>
+  <script src="/assets/js/mcp-lint-ui.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+<style>
+.ml-app textarea{width:100%;font-family:var(--mono);font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);box-sizing:border-box;}
+.ml-app label.tryit-label{display:block;margin:12px 0 6px;}
+.lt-score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:22px 0 12px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+.lt-score-num{min-width:110px;text-align:center;}
+.lt-score-big{font-size:48px;font-weight:700;line-height:1;}
+.lt-score-of{font-size:18px;color:var(--slate);}
+.lt-s-good .lt-score-big{color:#1b7f4b;}.lt-s-ok .lt-score-big{color:#2f6f9f;}.lt-s-mid .lt-score-big{color:#a36b00;}.lt-s-bad .lt-score-big{color:#b3261e;}
+@media (prefers-color-scheme:dark){.lt-s-good .lt-score-big{color:#5fd08f;}.lt-s-ok .lt-score-big{color:#7fb8e6;}.lt-s-mid .lt-score-big{color:#f0b84a;}.lt-s-bad .lt-score-big{color:#ff8a80;}}
+.lt-score-meta{min-width:0;flex:1 1 220px;}
+.lt-score-meta p{margin:2px 0;overflow-wrap:anywhere;}
+.lt-grade{font-size:20px;font-weight:650;}
+.lt-counts,.lt-stats{color:var(--slate);font-size:14.5px;}
+.ml-error-box{margin:22px 0 12px;padding:16px 18px;border:1px solid #b3261e;border-radius:var(--radius);background:var(--card);}
+.ml-error-box p{margin:4px 0;overflow-wrap:anywhere;}
+.ml-tokens{margin:18px 0;}
+.ml-tokens h3{margin:0 0 8px;font-size:17px;}
+.ml-bar-row{display:grid;grid-template-columns:minmax(0,220px) 1fr minmax(70px,auto);gap:10px;align-items:center;padding:4px 0;font-size:14px;}
+.ml-bar-name{font-family:var(--mono);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ml-bar-track{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden;}
+.ml-bar{display:block;height:100%;background:#2f6f9f;border-radius:6px;}
+.ml-bar-over{background:#b3261e;}
+.ml-bar-num{text-align:right;color:var(--slate);font-size:13px;}
+@media (max-width:600px){.ml-bar-row{grid-template-columns:minmax(0,1fr) auto;}.ml-bar-track{grid-column:1 / -1;grid-row:2;}}
+.ml-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px;}
+.ml-filter[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px;font-weight:700;}
+.ml-checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.ml-check{padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px;}
+.ml-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ml-badge{font-family:var(--mono);font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;border:1px solid var(--line);}
+.ml-error .ml-badge{background:#b3261e;color:#fff;border-color:#b3261e;}
+.ml-warning .ml-badge{background:#f0b84a;color:#2a1d00;border-color:#f0b84a;}
+.ml-info .ml-badge{color:var(--slate);}
+.ml-pass .ml-badge{background:#1b7f4b;color:#fff;border-color:#1b7f4b;}
+.ml-rule{font-family:var(--mono);font-size:13px;font-weight:600;}
+.ml-tool{font-family:var(--mono);font-size:13px;color:var(--slate);overflow-wrap:anywhere;min-width:0;}
+.ml-check p{margin:4px 0 0;overflow-wrap:anywhere;}
+.ml-title{font-weight:600;}
+.ml-tip{color:var(--slate);}
+.ml-example{margin-top:10px;overflow-x:auto;max-width:100%;contain:inline-size;}
+.ml-example code{white-space:pre;}
+.wrap li code,.wrap p code,.wrap li a,.wrap td code{overflow-wrap:anywhere;}
+.ml-app .btn-row{flex-wrap:wrap;}
+.ml-table-wrap{overflow-x:auto;max-width:100%;}
+.ml-table{border-collapse:collapse;width:100%;font-size:14.5px;}
+.ml-table th,.ml-table td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;}
+.ml-table td:first-child{font-family:var(--mono);white-space:nowrap;}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/" aria-current="page">Tools</a></li><li><a href="/guides/">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/tools/mcp-lint/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <article class="page-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / MCP Tool Linter and Token Estimator</p>
+        <p class="cat-label">AI &amp; agents</p>
+        <h1>MCP Tool Linter and Token Estimator</h1>
+        <p class="lede">Paste the tool list from your MCP server and see what is broken, what wastes tokens, and what could trick an AI model. You get a score from 0 to 100 and plain tips on how to fix each problem. Free, no signup, and everything runs in your browser.</p>
+        <p class="agent-index">New to MCP tools? <a href="#why">Read why tool definitions matter</a>.</p>
+      </div>
+    </article>
+    <section class="ml-app lt-app">
+      <div class="wrap">
+        <section class="tryit" aria-labelledby="m-h">
+          <div class="tryit-head">
+            <p class="tryit-kicker"><span class="dot" aria-hidden="true"></span>Runs instantly in your browser</p>
+            <h2 id="m-h">Check your MCP tool definitions</h2>
+            <p>Paste your <code>tools/list</code> JSON below, or open a .json file. It can be <code>{"tools": [...]}</code>, a full reply <code>{"result": {"tools": [...]}}</code>, a plain list <code>[...]</code>, or one tool.</p>
+          </div>
+          <label class="tryit-label" for="m-input">Your MCP tools JSON</label>
+          <textarea id="m-input" spellcheck="false" autocomplete="off" autocapitalize="off" rows="14" placeholder='{"tools": [{"name": "get_weather", "description": "...", "inputSchema": {"type": "object", "properties": {}}}]}'></textarea>
+          <div class="btn-row" style="margin-top:12px">
+            <button type="button" class="btn btn-primary" id="m-run">Check tools</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="m-clean">Load Clean Example</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="m-messy">Load Messy Example</button>
+            <label class="btn btn-sm btn-secondary tryit-file">Open a .json file<input type="file" id="m-file" class="sr-only" accept=".json,application/json,text/plain"></label>
+            <button type="button" class="btn btn-sm btn-secondary" id="m-clear">Clear</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="m-report" disabled>Copy JSON Report</button>
+          </div>
+          <p class="tryit-status" id="m-status" role="status" aria-live="polite"></p>
+          <p class="tryit-note">Your JSON never leaves this page. Tip: press Ctrl+Enter (Cmd+Enter on Mac) to check.</p>
+          <div id="m-results" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <h2>Why MCP tool definitions matter</h2>
+        <p>MCP (Model Context Protocol) lets AI apps use outside tools. When an app connects to an MCP server, it asks for the list of tools. The server sends back a JSON list. Each tool has a name, a description, and a schema of its inputs.</p>
+        <p>The AI model reads this whole list before it does anything. So the list is part of the model's instructions. If it is broken or confusing, the model makes mistakes. If it is very long, it uses up the model's memory and costs more on every single turn.</p>
+        <h3>How tool schemas break models</h3>
+        <ul>
+          <li><strong>No description.</strong> The model has to guess what the tool does, so it picks the wrong tool or skips the right one.</li>
+          <li><strong>Bad names.</strong> Names with spaces or over 64 characters can be rejected by model APIs. Two tools with the same name confuse the model.</li>
+          <li><strong>Broken schemas.</strong> If <code>required</code> names a field that does not exist, or <code>inputSchema</code> is not an object, the model may send inputs the server cannot use.</li>
+          <li><strong>Vague inputs.</strong> A field called <code>data</code> with no description tells the model nothing about what to put there.</li>
+          <li><strong>Deep or tricky schemas.</strong> Many nested levels or long <code>anyOf</code> lists are hard for smaller models to fill in correctly.</li>
+          <li><strong>Hidden instructions.</strong> Text like "ignore previous instructions" inside a description can hijack the model. This is called tool poisoning.</li>
+          <li><strong>Missing safety hints.</strong> Without <code>destructiveHint</code> and friends, apps cannot tell a delete tool from a read tool.</li>
+        </ul>
+        <h3>How tool definitions waste tokens</h3>
+        <p>Every tool definition is sent to the model with every message. A server with 40 tools and long descriptions can use thousands of tokens before the user even types. Shorter, clearer descriptions usually work better and cost less.</p>
+
+        <h2>How to use this tool</h2>
+        <ol>
+          <li>Get the <code>tools/list</code> JSON from your MCP server, client, or inspector.</li>
+          <li>Paste it into the box, or open a .json file.</li>
+          <li>Press <strong>Check tools</strong>. Try <strong>Load Clean Example</strong> or <strong>Load Messy Example</strong> to see how it works.</li>
+          <li>Fix the errors first, then the warnings. Use the filter buttons to focus on one kind.</li>
+          <li>Press <strong>Copy JSON Report</strong> to save the result or share it with your team.</li>
+        </ol>
+
+        <h2>What the score means</h2>
+        <p>The score starts at 100. Each error takes off 10 points, and each warning takes off 3. Info notes do not change the score. The lowest score is 0. A score of 100 means no errors or warnings were found. The rules and scoring are the same as in our open-source <a href="https://github.com/tidybytetools/mcp-tool-lint" rel="noopener">mcp-tool-lint</a>.</p>
+
+        <h2>A messy tool, before and after</h2>
+        <p>This tool has no description, and its input is vague:</p>
+        <pre class="ml-example"><code>{
+  "name": "search_customers",
+  "inputSchema": {
+    "type": "object",
+    "properties": { "data": {} }
+  }
+}</code></pre>
+        <p>A clearer version tells the model what the tool does and what to put in each field:</p>
+        <pre class="ml-example"><code>{
+  "name": "search_customers",
+  "description": "Search customers by name or email and return matching customer IDs.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "query": { "type": "string", "description": "Text to search for in customer names and emails." }
+    },
+    "required": ["query"]
+  },
+  "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true }
+}</code></pre>
+
+        <h2>All 28 rules</h2>
+        <div class="ml-table-wrap"><table class="ml-table"><thead><tr><th>Rule</th><th>Level</th><th>What it checks</th></tr></thead><tbody>
+<tr><td>MTL001</td><td>Error</td><td>Missing or empty tool name</td></tr>
+<tr><td>MTL002</td><td>Error</td><td>Tool name has bad characters or is longer than 64 characters</td></tr>
+<tr><td>MTL003</td><td>Error</td><td>Duplicate tool name</td></tr>
+<tr><td>MTL004</td><td>Warning</td><td>Missing or empty description</td></tr>
+<tr><td>MTL005</td><td>Warning</td><td>Description too short (under 15 characters)</td></tr>
+<tr><td>MTL006</td><td>Warning</td><td>Description too long (over 1000 characters)</td></tr>
+<tr><td>MTL007</td><td>Error</td><td>Missing inputSchema</td></tr>
+<tr><td>MTL008</td><td>Error</td><td>inputSchema is not an object schema (type must be &quot;object&quot;)</td></tr>
+<tr><td>MTL009</td><td>Error</td><td>required lists a property that is not defined in properties</td></tr>
+<tr><td>MTL010</td><td>Warning</td><td>Property has no type</td></tr>
+<tr><td>MTL011</td><td>Warning</td><td>Property has no description</td></tr>
+<tr><td>MTL012</td><td>Warning</td><td>Vague parameter name (data, input, arg, x, ...) with no description</td></tr>
+<tr><td>MTL013</td><td>Warning</td><td>Schema nested deeper than 4 levels</td></tr>
+<tr><td>MTL014</td><td>Warning</td><td>Large or deep anyOf/oneOf that confuses smaller models</td></tr>
+<tr><td>MTL015</td><td>Error</td><td>Invalid enum (empty, duplicates, or values of the wrong type)</td></tr>
+<tr><td>MTL016</td><td>Warning</td><td>Write, delete, send or exec style tool is missing safety annotations</td></tr>
+<tr><td>MTL017</td><td>Warning</td><td>Prompt-injection or hidden-instruction pattern in a description</td></tr>
+<tr><td>MTL018</td><td>Warning</td><td>All tool definitions together go over the token budget</td></tr>
+<tr><td>MTL019</td><td>Warning</td><td>One tool definition goes over the per-tool token budget</td></tr>
+<tr><td>MTL020</td><td>Error</td><td>Tool entry is not a JSON object</td></tr>
+<tr><td>MTL021</td><td>Error</td><td>required or properties has the wrong JSON type</td></tr>
+<tr><td>MTL022</td><td>Warning</td><td>Tool name does not use snake_case or camelCase words</td></tr>
+<tr><td>MTL023</td><td>Info</td><td>Tool has no annotations at all</td></tr>
+<tr><td>MTL024</td><td>Warning</td><td>Annotation hint has a value that is not true or false</td></tr>
+<tr><td>MTL025</td><td>Warning</td><td>Invisible or direction-changing Unicode character in text</td></tr>
+<tr><td>MTL026</td><td>Warning</td><td>outputSchema is present but is not an object schema</td></tr>
+<tr><td>MTL027</td><td>Info</td><td>Tool name is not unique once letter case is ignored</td></tr>
+<tr><td>MTL028</td><td>Warning</td><td>Property uses a type name that JSON Schema does not have</td></tr>
+</tbody></table></div>
+
+        <h2>Use it from the command line or CI</h2>
+        <p>For bigger projects, use the free open-source <a href="https://github.com/tidybytetools/mcp-tool-lint" rel="noopener">mcp-tool-lint on GitHub</a>. It runs the same checks and:</p>
+        <ul>
+          <li>lints a saved JSON file or JSON from stdin;</li>
+          <li>starts your local MCP server with <code>--cmd</code> and lints the tools it returns;</li>
+          <li>writes SARIF, so GitHub code scanning can show findings in pull requests;</li>
+          <li>runs as an MCP server in Docker, so AI apps can lint tools for you.</li>
+        </ul>
+
+        <h2>More free tools for AI apps</h2>
+        <ul>
+          <li>Check or make an llms.txt file with the <a href="https://tidybytetools.com/tools/llms-txt/">llms.txt Validator and Generator</a>.</li>
+          <li>See all our <a href="https://tidybytetools.com/tools/">free browser tools</a>.</li>
+          <li>AI apps can call our tools through the <a href="https://tidybytetools.com/api/">Tidy Byte Tools hosted MCP server and API</a>.</li>
+          <li>Count tokens more closely with the <a href="/tools/llm-token-counter/">LLM Token Counter</a>.</li>
+        </ul>
+
+        <div class="faq" style="margin-top:36px"><h2>FAQ</h2><div class="faq-item"><h3>What is an MCP tool definition?</h3><p>An MCP tool definition is the JSON that an MCP server sends when an AI app asks for its list of tools. Each tool has a name, a description, and an inputSchema that lists its inputs. The AI model reads all of this to decide which tool to call and how to fill in its inputs.</p></div><div class="faq-item"><h3>How do I get my tools/list JSON?</h3><p>Most MCP clients and inspectors can show the raw tools/list reply. You can also save it from a test script, or use the free mcp-tool-lint command line tool with --cmd to start your local server and read its tools. Then paste the JSON here. The shapes {&quot;tools&quot;: [...]}, {&quot;result&quot;: {&quot;tools&quot;: [...]}}, a plain [...], or one single tool all work.</p></div><div class="faq-item"><h3>How is the score worked out?</h3><p>The score starts at 100. Each error takes off 10 points and each warning takes off 3. Info notes do not change the score. The lowest score is 0. It uses the same rules and scoring as our open-source mcp-tool-lint.</p></div><div class="faq-item"><h3>How is the token count worked out?</h3><p>It is a rough estimate: the tool takes the compact JSON of the tool definitions, counts the characters, and divides by 4, rounding up. This matches the common rule of about 4 characters per token. Real counts depend on the model, so use it to compare tools and spot bloat.</p></div><div class="faq-item"><h3>Is my JSON uploaded?</h3><p>No. The checker runs inside your browser. Your JSON stays on your device, and this site never takes uploads.</p></div><div class="faq-item"><h3>What is prompt injection or tool poisoning in MCP?</h3><p>It is hidden text inside a tool&#x27;s description that tries to tell the AI model what to do, like &quot;ignore previous instructions&quot; or &quot;do not tell the user&quot;. Because the model reads every tool description, a bad or hacked server can use this to hijack the model. The linter flags common patterns like these.</p></div><div class="faq-item"><h3>Why do safety annotations matter?</h3><p>Annotations like readOnlyHint and destructiveHint tell the AI app if a tool only reads data or can change or delete it. With them, the app can ask the user before a risky action. Without them, apps must guess.</p></div><div class="faq-item"><h3>Can I use this in CI or from the command line?</h3><p>Yes. The open-source mcp-tool-lint on GitHub runs the same 28 rules from the command line, can start a local MCP server with --cmd, writes SARIF for GitHub code scanning, and can run as a Docker MCP server.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-mcp-lint">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=tools-mcp-lint">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

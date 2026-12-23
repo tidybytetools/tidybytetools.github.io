@@ -82,6 +82,7 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [How to write Cursor rules (.mdc): where they go and what to put in them](https://tidybytetools.com/guides/write-cursor-rules/)
 
 - [llms.txt Validator and Generator (free, in your browser)](https://tidybytetools.com/tools/llms-txt/): check an llms.txt file against the llmstxt.org v2.1 rules with a 0-100 score, or make one from a sitemap or URL list. Nothing is uploaded.
+- [MCP Tool Linter and Token Estimator (free, in your browser)](https://tidybytetools.com/tools/mcp-lint/): check MCP tool definitions (tools/list JSON) with 28 rules, a 0-100 score and fix tips, and estimate the context tokens each tool uses. Nothing is uploaded.
 ## More
 - [All tools](https://tidybytetools.com/tools/), [Find a tool](https://tidybytetools.com/find/), [Guides and templates](https://tidybytetools.com/guides/)
 - [Full catalog, every product with prices](https://tidybytetools.com/llms-full.txt)
