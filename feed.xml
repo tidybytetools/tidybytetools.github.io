@@ -413,6 +413,15 @@
       <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
     </item>
     <item>
+      <title>llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit</title>
+      <link>https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>AI slop in a README: the words and patterns to cut, with plain swaps</title>
       <link>https://tidybytetools.com/guides/ai-slop-in-a-readme/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/ai-slop-in-a-readme/</guid>

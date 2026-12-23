@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llms.txt and Agent Discovery on 200 AI Dev-Tool Sites (2026 Audit)</title>
+  <meta name="description" content="We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="llms.txt and Agent Discovery on 200 AI Dev-Tool Sites (2026 Audit)">
+  <meta property="og:description" content="We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="llms.txt and Agent Discovery on 200 AI Dev-Tool Sites (2026 Audit)">
+  <meta name="twitter:description" content="We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit", "description": "We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.", "mainEntityOfPage": "https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/", "url": "https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit", "item": "https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many AI and developer-tool sites have an llms.txt file?", "acceptedAnswer": {"@type": "Answer", "text": "In our December 22, 2026 scan of 200 sites, 146 (73.0%) served a real llms.txt text file, 8 (4.0%) returned an HTML page with HTTP 200, and 46 (23.0%) had no readable file."}}, {"@type": "Question", "name": "Why is an HTTP 200 not enough to prove llms.txt exists?", "acceptedAnswer": {"@type": "Answer", "text": "Some sites answer missing paths with their normal web page or a login page and still send HTTP 200. That happened on 8 of the 200 domains for /llms.txt, so check that the body is text, not HTML."}}, {"@type": "Question", "name": "How common are agent-skills indexes and agent cards?", "acceptedAnswer": {"@type": "Answer", "text": "37 of the 200 sites (18.5%) served a valid agent-skills index at /.well-known/agent-skills/index.json, and 6 (3.0%) served a valid agent card at /.well-known/agent-card.json."}}, {"@type": "Question", "name": "How can I check my own llms.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Use the free llms.txt Validator and Generator at tidybytetools.com/tools/llms-txt/. It runs in your browser, needs no signup, and gives a 0 to 100 score with a list of fixes."}}], "url": "https://tidybytetools.com/guides/ai-devtool-llms-txt-audit-2026/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/ai-devtool-llms-txt-audit-2026/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit</p>
+      <h1>llms.txt and agent discovery on 200 AI dev-tool sites: a 2026 audit</h1>
+      <p class="lede">We checked 200 AI and developer-tool sites on December 22, 2026: 146 (73.0%) serve a real llms.txt, 8 return an HTML page with HTTP 200, 37 have an agent-skills index and 6 an agent card. Findings, examples and a checklist.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>On December 22, 2026 we checked 200 public websites of AI and developer-tool companies for four files that help AI agents find their way around a site: <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>/.well-known/agent-skills/index.json</code> and <code>/.well-known/agent-card.json</code>. This page reports what we found, with the real numbers and examples.</p>
+<p>The short version: <strong>146 of the 200 sites (73.0%) serve a real <code>/llms.txt</code> text file</strong>, but 8 more (4.0%) answer <code>/llms.txt</code> with an HTML web page and an HTTP 200 status, which can fool a simple check. The newer agent-discovery files are much rarer: 37 sites (18.5%) serve a valid agent-skills index, and only 6 (3.0%) serve a valid agent card.</p>
+<p>We make free and paid tools that check <code>llms.txt</code> files and links, so read this with that in mind. Every number below comes from our saved scan results.</p>
+
+<h2>What we checked, and how</h2>
+<ul>
+<li><strong>Sites:</strong> 200 domains of AI labs, AI coding tools, developer platforms, databases, cloud hosts, scraping and search APIs, and similar tools.</li>
+<li><strong>When:</strong> December 22, 2026. The whole scan took about 30 seconds (05:50:45 to 05:51:15 UTC, which is 11:50 PM CT on December 22).</li>
+<li><strong>How:</strong> plain read-only GET requests to <code>https://&lt;domain&gt;</code> plus the four paths, following redirects, with up to 16 requests at a time and a 10 second timeout. Our scanner identified itself as <code>TidyByteToolsResearchAudit/1.0</code>.</li>
+<li><strong>Real file or not:</strong> an HTTP 200 is not enough. We counted <code>/llms.txt</code> or <code>/llms-full.txt</code> only when the response was text, and the two JSON files only when the response was valid JSON. A 200 response whose body is an HTML page was counted separately as an "HTML page with HTTP 200" (a soft 404). Everything else (404, blocked, rate limited, server error or no response) was counted as not found, blocked or error.</li>
+<li><strong>Links:</strong> for each real <code>llms.txt</code>, we checked up to the first 5 internal links in the file.</li>
+</ul>
+<p>This is one snapshot of 200 sites on one day. Sites change, and some block or rate-limit automated requests, so treat the results as a picture of that day, not a permanent ranking.</p>
+
+<h2>Adoption: llms.txt is common, agent files are not</h2>
+<figure style="margin:20px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 384" width="100%" role="img" aria-labelledby="chart-adoption-t chart-adoption-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-adoption-t">Adoption across 200 AI and developer-tool domains</title>
+<desc id="chart-adoption-d">Number of the 200 scanned domains serving each file on December 22, 2026.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Adoption across 200 AI and developer-tool domains</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Domains out of 200. Scan date: December 22, 2026.</text>
+<text x="0" y="86" font-size="14.5" fill="var(--ink)">/llms.txt: text file</text>
+<rect x="330" y="70" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="330" y="70" width="277.4" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="720" y="86" font-size="14.5" font-weight="600" fill="var(--ink)">146 (73.0%)</text>
+<text x="0" y="132" font-size="14.5" fill="var(--ink)">/llms.txt: HTML page with HTTP 200</text>
+<rect x="330" y="116" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="330" y="116" width="15.2" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="132" font-size="14.5" font-weight="600" fill="var(--ink)">8 (4.0%)</text>
+<text x="0" y="178" font-size="14.5" fill="var(--ink)">/llms.txt: not found, blocked or error</text>
+<rect x="330" y="162" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="330" y="162" width="87.4" height="22" rx="4" fill="var(--mist)"/>
+<text x="720" y="178" font-size="14.5" font-weight="600" fill="var(--ink)">46 (23.0%)</text>
+<text x="0" y="224" font-size="14.5" fill="var(--ink)">/llms-full.txt: text file</text>
+<rect x="330" y="208" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="330" y="208" width="114.0" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="720" y="224" font-size="14.5" font-weight="600" fill="var(--ink)">60 (30.0%)</text>
+<text x="0" y="270" font-size="14.5" fill="var(--ink)">/.well-known/agent-skills/index.json</text>
+<rect x="330" y="254" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="330" y="254" width="70.3" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="720" y="270" font-size="14.5" font-weight="600" fill="var(--ink)">37 (18.5%)</text>
+<text x="0" y="316" font-size="14.5" fill="var(--ink)">/.well-known/agent-card.json</text>
+<rect x="330" y="300" width="380" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="330" y="300" width="11.4" height="22" rx="4" fill="var(--mint-deep)"/>
+<text x="720" y="316" font-size="14.5" font-weight="600" fill="var(--ink)">6 (3.0%)</text>
+</svg><figcaption>Domains out of 200 that served each file on December 22, 2026.</figcaption></figure>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Real file</th><th>HTML page with HTTP 200</th><th>Not found, blocked or error</th></tr>
+<tr><td><code>/llms.txt</code></td><td>146 (73.0%)</td><td>8 (4.0%)</td><td>46 (23.0%)</td></tr>
+<tr><td><code>/llms-full.txt</code></td><td>60 (30.0%)</td><td>14 (7.0%)</td><td>126 (63.0%)</td></tr>
+<tr><td><code>/.well-known/agent-skills/index.json</code></td><td>37 (18.5%)</td><td>8 (4.0%)</td><td>155 (77.5%)</td></tr>
+<tr><td><code>/.well-known/agent-card.json</code></td><td>6 (3.0%)</td><td>9 (4.5%)</td><td>185 (92.5%)</td></tr>
+</table></div>
+<p>The HTTP status codes for <code>/llms.txt</code> were: 200 on 154 domains, 404 on 38, 403 on 4, 429 on 2, 401 on 1 and 502 on 1. The 154 responses with status 200 include the 8 HTML pages, which is why checking the status code alone overstates adoption.</p>
+<p>Some well-known sites had no <code>llms.txt</code> on the day of the scan, including openai.com, anthropic.com, huggingface.co, deepseek.com, docker.com, pypi.org and playwright.dev (all 404). A few others blocked or limited the request, such as perplexity.ai and npmjs.com (403), hashicorp.com and contentful.com (429), meta.ai (401) and tabnine.com (502). A block does not prove the file is missing; it only means our scanner could not read it.</p>
+<p>All 60 sites with a real <code>/llms-full.txt</code> also had a real <code>/llms.txt</code>. 36 of the 37 sites with a valid agent-skills index also had a real <code>/llms.txt</code>; huggingface.co is the exception, with an agent-skills index but no <code>/llms.txt</code>.</p>
+
+<h2>The soft 404 trap: HTTP 200 with an HTML page</h2>
+<p>8 domains answered <code>/llms.txt</code> with HTTP 200 but sent back an HTML page instead of a text file: deno.com, cloud.google.com, wandb.ai, anyscale.com, windsurf.com, v0.app, bolt.new and roocode.com. For <code>/llms-full.txt</code> it happened on 14 domains, including cursor.com, linear.app, browserbase.com, sentry.io and elevenlabs.io.</p>
+<p>Some of these redirects end somewhere unexpected. On the day of the scan, <code>roocode.com/llms.txt</code> ended at <code>https://roomote.dev/</code>, the site's home page. <code>browserbase.com/llms-full.txt</code> ended at a sign-in page, and <code>sentry.io/llms-full.txt</code> ended at a login path. A tool or agent that only looks at the status code would think these files exist and then try to read a web page or a login form as Markdown.</p>
+<p><strong>What to do:</strong> when you check for <code>llms.txt</code>, look at the body, not just the status. A real file starts with text (normally an <code>#</code> heading), not with <code>&lt;!doctype html&gt;</code> or <code>&lt;html&gt;</code>. For the JSON files, check that the body actually parses as JSON.</p>
+
+<h2>Quality problems in live llms.txt files</h2>
+<figure style="margin:20px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 384" width="100%" role="img" aria-labelledby="chart-issues-t chart-issues-d" style="max-width:860px;height:auto;font-family:inherit">
+<title id="chart-issues-t">Issues found in live llms.txt files</title>
+<desc id="chart-issues-d">Counts of issues found in the December 22, 2026 scan.</desc>
+<text x="0" y="26" font-size="19" font-weight="650" fill="var(--ink)">Issues found in live llms.txt files</text>
+<text x="0" y="48" font-size="13.5" fill="var(--slate)">Counts from the December 22, 2026 scan. Link checks covered up to 5 internal links per file.</text>
+<text x="0" y="86" font-size="14.5" fill="var(--ink)">llms.txt larger than 100,000 bytes</text>
+<rect x="400" y="70" width="310" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="400" y="70" width="310.0" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="86" font-size="14.5" font-weight="600" fill="var(--ink)">9 files</text>
+<text x="0" y="132" font-size="14.5" fill="var(--ink)">HTML page returned with HTTP 200 for /llms.txt</text>
+<rect x="400" y="116" width="310" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="400" y="116" width="275.6" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="132" font-size="14.5" font-weight="600" fill="var(--ink)">8 domains</text>
+<text x="0" y="178" font-size="14.5" fill="var(--ink)">404 or 410 among first 5 internal links checked</text>
+<rect x="400" y="162" width="310" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="400" y="162" width="206.7" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="178" font-size="14.5" font-weight="600" fill="var(--ink)">6 files</text>
+<text x="0" y="224" font-size="14.5" fill="var(--ink)">No Markdown links in llms.txt</text>
+<rect x="400" y="208" width="310" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="400" y="208" width="137.8" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="224" font-size="14.5" font-weight="600" fill="var(--ink)">4 files</text>
+<text x="0" y="270" font-size="14.5" fill="var(--ink)">First line is not an H1 heading</text>
+<rect x="400" y="254" width="310" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="400" y="254" width="103.3" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="270" font-size="14.5" font-weight="600" fill="var(--ink)">3 files</text>
+<text x="0" y="316" font-size="14.5" fill="var(--ink)">llms-full.txt identical to llms.txt</text>
+<rect x="400" y="300" width="310" height="22" rx="4" fill="var(--line)" opacity="0.55"/>
+<rect x="400" y="300" width="103.3" height="22" rx="4" fill="var(--amber)"/>
+<text x="720" y="316" font-size="14.5" font-weight="600" fill="var(--ink)">3 domains</text>
+</svg><figcaption>Issues found in the 146 real llms.txt files on December 22, 2026.</figcaption></figure>
+
+<h3>Broken links inside llms.txt</h3>
+<p>We checked 696 internal links in 141 of the files, up to the first 5 internal links per file. 671 returned 200. 8 returned 404 and 1 returned 410 (gone). The other non-200 answers were 11 with 405, 2 with 400, 2 with 429 and 1 with 403; several of the 405 answers came from MCP server addresses, which often refuse a plain GET, so we do not count those as broken.</p>
+<p>6 files had at least one 404 or 410 among the links we checked:</p>
+<ul>
+<li><strong>lmstudio.ai:</strong> 4 of its 5 checked links returned 404, such as <code>https://lmstudio.ai/app/basics/rag</code> and <code>https://lmstudio.ai/api/openai-api</code>.</li>
+<li><strong>assemblyai.com:</strong> <code>https://www.assemblyai.com/llms/models-previous-generation.md</code> returned 404.</li>
+<li><strong>kaggle.com:</strong> <code>https://www.kaggle.com/docs/getting-started</code> returned 404.</li>
+<li><strong>launchdarkly.com:</strong> <code>https://launchdarkly.com/pricing/md</code> returned 404.</li>
+<li><strong>lancedb.com:</strong> <code>https://docs.lancedb.com/training/why-lancedb.md</code> returned 404.</li>
+<li><strong>chronosphere.io:</strong> <code>https://chronosphere.io/faqs/</code> returned 410.</li>
+</ul>
+<p>Because we checked only the first 5 internal links in each file, this is a lower bound: files with more links may have more broken ones further down.</p>
+
+<h3>Files that do not start with an H1 heading</h3>
+<p>The llms.txt format starts with an <code>#</code> heading that names the site or project. 3 of the 146 files did not start with one:</p>
+<ul>
+<li><strong>pydantic.dev</strong> starts with <code>## Querying This Documentation</code>, a level-two heading.</li>
+<li><strong>algolia.com</strong> starts with the plain word <code>Algolia</code>, with no <code>#</code>.</li>
+<li><strong>pagerduty.com</strong> starts with <code>PagerDuty - AI and Machine Learning Capabilities Guide</code>, underlined in the older plain-text style instead of Markdown.</li>
+</ul>
+
+<h3>Files with no Markdown links</h3>
+<p>The main job of an llms.txt file is to point to useful pages. 4 files contained no Markdown links at all: cohere.com, turso.tech, scrapfly.io and hyperbolic.xyz.</p>
+
+<h3>llms-full.txt that is a copy of llms.txt</h3>
+<p><code>/llms-full.txt</code> is meant to hold the full content, while <code>/llms.txt</code> is the short guide. On 3 domains the two files were identical: github.com, clerk.com and digitalocean.com.</p>
+
+<h3>Very large llms.txt files</h3>
+<p>The real llms.txt files ranged from 674 bytes (hyperbolic.xyz) to 1,902,302 bytes (fivetran.com), with a median of 13,727.5 bytes. 9 files were larger than 100,000 bytes, 4 larger than 250,000, 2 larger than 500,000 and 1 larger than 1,000,000. The five largest were fivetran.com (1,902,302 bytes), datadoghq.com (616,458), plaid.com (366,810), dbt.com (334,469) and okta.com (241,113). A very large llms.txt uses a lot of an AI model's context window, which works against the idea of a short guide. Those sites may be better served by keeping <code>/llms.txt</code> short and putting the full text in <code>/llms-full.txt</code>.</p>
+
+<h2>Agent skills indexes and agent cards</h2>
+<p>37 domains served a valid JSON agent-skills index at <code>/.well-known/agent-skills/index.json</code>. 36 of them listed at least one skill, and together they listed 293 skills. sentry.io served a valid index with an empty skills list. The largest index was qdrant.tech with 37 skills; cloudflare.com and huggingface.co listed 25 each, and render.com and clerk.com listed 22 each.</p>
+<p>The indexes do not all point to the same schema. 31 of the 37 name <code>https://schemas.agentskills.io/discovery/0.2.0/schema.json</code>, 3 name no schema, and 3 name other schema addresses.</p>
+<p>Only 6 domains served a valid JSON agent card at <code>/.well-known/agent-card.json</code>: fly.io, pinecone.io, pydantic.dev, tavily.com, jina.ai and novita.ai. Another 9 answered that path with an HTML page and HTTP 200.</p>
+
+<h2>A checklist for your own site</h2>
+<ol>
+<li>Open <code>https://yourdomain.com/llms.txt</code> and confirm you see plain Markdown text, not your home page or a login page.</li>
+<li>Start the file with an <code>#</code> heading that names your site or project.</li>
+<li>Use Markdown links to your most useful pages, grouped under <code>##</code> headings.</li>
+<li>Open every link in the file and fix any that return 404 or 410.</li>
+<li>Keep <code>/llms.txt</code> short. If you publish <code>/llms-full.txt</code>, make it the full content, not a copy.</li>
+<li>If you publish an agent-skills index or agent card, make sure the response is valid JSON and not an HTML page.</li>
+</ol>
+
+<h2>Check your llms.txt for free</h2>
+<p>The free <a href="https://tidybytetools.com/tools/llms-txt/">llms.txt Validator and Generator</a> checks a pasted or opened llms.txt file against the llmstxt.org rules. It gives a score from 0 to 100, a token estimate and a line-by-line list of what to fix. It needs no signup, and your text stays in your browser.</p>
+<p>If you use an AI coding agent that supports skills, you can add our llms.txt validator skill from <a href="https://skills.sh/tidybytetools/agent-skills">our skills on skills.sh</a>:</p>
+<pre><code>npx skills add https://tidybytetools.com --skill llms-txt-validator</code></pre>
+
+<h2>Check many sites or many links</h2>
+<p>To check the links in llms.txt files, or links across many pages, in bulk, the <a href="https://apify.com/tidybytetools/broken-link-checker">Broken Link Checker actor on Apify</a> runs the checks in the cloud and returns the broken links as a dataset. For a guide to checking links, see <a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a>.</p>
+
+<h2>Questions</h2>
+<h3>How many AI and developer-tool sites have an llms.txt file?</h3>
+<p>In our December 22, 2026 scan of 200 sites, 146 (73.0%) served a real llms.txt text file, 8 (4.0%) returned an HTML page with HTTP 200, and 46 (23.0%) had no readable file.</p>
+<h3>Why is an HTTP 200 not enough to prove llms.txt exists?</h3>
+<p>Some sites answer missing paths with their normal web page or a login page and still send HTTP 200. That happened on 8 of the 200 domains for /llms.txt, so check that the body is text, not HTML.</p>
+<h3>How common are agent-skills indexes and agent cards?</h3>
+<p>37 of the 200 sites (18.5%) served a valid agent-skills index at /.well-known/agent-skills/index.json, and 6 (3.0%) served a valid agent card at /.well-known/agent-card.json.</p>
+<h3>How can I check my own llms.txt?</h3>
+<p>Use the free llms.txt Validator and Generator at tidybytetools.com/tools/llms-txt/. It runs in your browser, needs no signup, and gives a 0 to 100 score with a list of fixes.</p>
+</article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/llms-txt/">llms.txt Validator and Generator</a>: Check an llms.txt file against the llmstxt.org rules with a 0-100 score, or make one from a sitemap. Free, no signup, runs in your browser.</li><li><a href="/tools/link-check/">Link Check</a>: Check links for broken pages, free in your browser.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/newspaper3k-alternative-2026/">newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options</a></li><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/">Best LangChain document loaders for PDF tables and clean Markdown</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/npm-broken-link-checker-alternative/">npm broken-link-checker alternative: linkinator, lychee and no-install options</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/tabula-alternative-without-java/">Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>
