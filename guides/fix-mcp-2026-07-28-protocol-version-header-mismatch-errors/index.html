@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027) · Tidy Byte Tools</title>
+  <meta name="description" content="Plain fixes for MCP 2026-07-28 errors: -32022 unsupported protocol version, -32020 HeaderMismatch for MCP-Protocol-Version, Mcp-Method and Mcp-Name, server/discover method not found, and missing ttlMs or cacheScope.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027) · Tidy Byte Tools">
+  <meta property="og:description" content="Plain fixes for MCP 2026-07-28 errors: -32022 unsupported protocol version, -32020 HeaderMismatch for MCP-Protocol-Version, Mcp-Method and Mcp-Name, server/discover method not found, and missing ttlMs or cacheScope.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027) · Tidy Byte Tools">
+  <meta name="twitter:description" content="Plain fixes for MCP 2026-07-28 errors: -32022 unsupported protocol version, -32020 HeaderMismatch for MCP-Protocol-Version, Mcp-Method and Mcp-Name, server/discover method not found, and missing ttlMs or cacheScope.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027)","description":"Plain fixes for MCP 2026-07-28 errors: -32022 unsupported protocol version, -32020 HeaderMismatch for MCP-Protocol-Version, Mcp-Method and Mcp-Name, server/discover method not found, and missing ttlMs or cacheScope.","url":"https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"Tidy Byte Tools","url":"https://tidybytetools.com"},"publisher":{"@type":"Organization","name":"Tidy Byte Tools","url":"https://tidybytetools.com"}}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/fix-invalid-schema-for-function-mcp-inputschema/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main" class="wrap guide-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>Fix MCP -32022, -32020 and server/discover Errors (2026-07-28)</span></nav>
+  <article class="prose">
+    <h1>Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors</h1>
+    <p class="lead">The MCP revision <code>2026-07-28</code> removed the <code>initialize</code> handshake and sessions. Clients and servers from different revisions now meet on the same endpoint, and the failures show up as a few new error codes. Here is what each one means and how to fix it.</p>
+    <p class="meta">Updated December 23, 2026 · Plain fixes for 2027 MCP and AI SDK setups</p>
+
+<h2>Quick lookup table</h2>
+<table>
+  <thead><tr><th>Error</th><th>What went wrong</th><th>Fastest fix</th></tr></thead>
+  <tbody>
+    <tr><td><code>-32022</code> Unsupported protocol version (HTTP 400)</td><td>The request asks for a protocol version the server does not implement, often <code>2026-07-28</code> sent to a server that only speaks <code>2025-11-25</code>.</td><td>Read <code>data.supported</code> in the error, retry with a version both sides support, or upgrade the older side.</td></tr>
+    <tr><td><code>-32020</code> HeaderMismatch (HTTP 400)</td><td>A required header (<code>MCP-Protocol-Version</code>, <code>Mcp-Method</code>, or <code>Mcp-Name</code>) is missing, or a header does not match the JSON body.</td><td>Send every required header and copy its value from the body exactly.</td></tr>
+    <tr><td><code>-32601</code> Method not found for <code>server/discover</code></td><td>A modern client probed a server built before <code>2026-07-28</code>, which does not know <code>server/discover</code>.</td><td>A client that supports both eras falls back to <code>initialize</code>. If yours does not, pin the older protocol version or upgrade the server.</td></tr>
+    <tr><td>Client rejects <code>tools/list</code>: missing <code>ttlMs</code> or <code>cacheScope</code></td><td>The server says it speaks <code>2026-07-28</code> but leaves out fields that revision requires on list results.</td><td>Upgrade the server SDK, or add both fields to list and read results.</td></tr>
+    <tr><td><code>-32602</code> for a missing resource</td><td>Not a bug. <code>2026-07-28</code> changed "resource not found" from <code>-32002</code> to <code>-32602</code>.</td><td>Update error handling that checks for <code>-32002</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>What changed in MCP 2026-07-28</h2>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">2026-07-28 changelog</a> lists the changes behind these errors:</p>
+<ul>
+  <li>There is no <code>initialize</code> / <code>notifications/initialized</code> handshake. Every request carries its protocol version and client capabilities in <code>params._meta</code>.</li>
+  <li>Protocol-level sessions and the <code>Mcp-Session-Id</code> header are gone from Streamable HTTP.</li>
+  <li>Servers must implement <code>server/discover</code>, which reports supported versions, capabilities and identity.</li>
+  <li>Streamable HTTP POST requests must carry <code>Mcp-Method</code>, and <code>Mcp-Name</code> for <code>tools/call</code>, <code>resources/read</code> and <code>prompts/get</code>.</li>
+  <li>Results from <code>server/discover</code>, <code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, <code>resources/read</code> and <code>resources/templates/list</code> must include <code>ttlMs</code> and <code>cacheScope</code>.</li>
+</ul>
+<p>The spec calls <code>2026-07-28</code> and later "modern", and <code>2025-11-25</code> and earlier "legacy". A "dual-era" client or server supports both. Most errors below happen when one side is modern and the other is legacy or only partly modern.</p>
+
+<h2>1. See which era your server speaks</h2>
+<p>Send a modern <code>server/discover</code> request with curl:</p>
+<pre><code>curl -i -X POST https://your-server.example/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "MCP-Protocol-Version: 2026-07-28" \
+  -H "Mcp-Method: server/discover" \
+  -d '{"jsonrpc":"2.0","id":"discover-1","method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"curl-test","version":"1.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}'</code></pre>
+<ul>
+  <li><strong>200 with <code>supportedVersions</code>:</strong> the server speaks the modern revision. Use one of the listed versions.</li>
+  <li><strong>400 with <code>-32022</code>:</strong> the server is modern but does not support the version you asked for. The error lists the versions it supports.</li>
+  <li><strong>400 with <code>-32020</code>:</strong> the server is modern but a header is missing or wrong. See section 3.</li>
+  <li><strong>An error such as <code>-32601</code>, or a 4xx without a modern error body:</strong> the server is most likely legacy. Test it with the old <code>initialize</code> call shown in our <a href="/guides/fix-mcp-streamable-http-405-406-session-id-errors/">Streamable HTTP 405/406 guide</a>.</li>
+</ul>
+
+<h2>2. Fix -32022 Unsupported protocol version</h2>
+<p>A modern server that does not implement the requested version must answer HTTP 400 with this error:</p>
+<pre><code>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32022,
+    "message": "Unsupported protocol version",
+    "data": {
+      "supported": ["2026-07-28", "2025-11-25"],
+      "requested": "1900-01-01"
+    }
+  }
+}</code></pre>
+<p>Common causes and fixes:</p>
+<ul>
+  <li><strong>The client asks for a version the server does not have.</strong> Pick a version from <code>data.supported</code> and retry. The spec says the client should choose a mutually supported version from that list.</li>
+  <li><strong>A proxy or gateway rewrites the version.</strong> If a proxy forwards a body that says <code>2026-07-28</code> with a header that says <code>2025-11-25</code>, servers that compare the two reject the request. Make the proxy pass both through unchanged, or set both to the same value.</li>
+  <li><strong>A legacy client talks to a modern-only server.</strong> Legacy clients have no way to move forward to the new revision. Either upgrade the client SDK, or run the server in dual-era mode if your SDK offers it, so it still answers <code>initialize</code>.</li>
+</ul>
+
+<h2>3. Fix -32020 HeaderMismatch</h2>
+<p>On Streamable HTTP, <code>2026-07-28</code> copies some body fields into headers so gateways can route requests without reading the body. The server checks that they match. It returns HTTP 400 and <code>-32020</code> when:</p>
+<ul>
+  <li><code>MCP-Protocol-Version</code> is missing, or differs from <code>io.modelcontextprotocol/protocolVersion</code> in the body's <code>_meta</code>.</li>
+  <li><code>Mcp-Method</code> is missing, or differs from <code>method</code> in the body. Values are case-sensitive.</li>
+  <li><code>Mcp-Name</code> is missing on <code>tools/call</code>, <code>resources/read</code> or <code>prompts/get</code>, or differs from <code>params.name</code> or <code>params.uri</code>.</li>
+  <li>A tool schema marks a parameter with <code>x-mcp-header</code>, and the matching <code>Mcp-Param-{Name}</code> header is missing or differs from the body.</li>
+</ul>
+<p>A correct <code>tools/call</code> request looks like this:</p>
+<pre><code>POST /mcp HTTP/1.1
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tools/call
+Mcp-Name: get_weather
+
+{"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+ "params": {"name": "get_weather", "arguments": {"city": "Austin"},
+  "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}}}}</code></pre>
+<p>If a name or parameter value is not plain ASCII, has leading or trailing spaces, or contains a newline, the spec requires the Base64 sentinel form <code>=?base64?...?=</code>. Servers decode it before comparing.</p>
+<p>Also check CORS. A browser client can only send these custom headers if the server allows them, for example <code>allowedHeaders: ["Content-Type", "Accept", "MCP-Protocol-Version", "Mcp-Method", "Mcp-Name"]</code>.</p>
+
+<h2>4. Fix "server/discover" method not found</h2>
+<p>Modern clients may send <code>server/discover</code> before anything else. A server built before <code>2026-07-28</code> does not know this method. Over HTTP, a server that does not implement the requested method returns 404 with JSON-RPC <code>-32601</code>.</p>
+<ul>
+  <li><strong>If your client supports both eras:</strong> it should treat this as a legacy server and fall back to <code>initialize</code>. Update the client SDK if it does not.</li>
+  <li><strong>If your client only speaks <code>2026-07-28</code>:</strong> upgrade the server to a version that implements <code>server/discover</code>, or configure the client to use the legacy protocol version if it allows that.</li>
+  <li><strong>If you maintain the server:</strong> implement <code>server/discover</code>. Servers on <code>2026-07-28</code> must implement it, and its result must include <code>supportedVersions</code>, <code>capabilities</code>, <code>ttlMs</code> and <code>cacheScope</code>.</li>
+</ul>
+
+<h2>5. Fix missing ttlMs or cacheScope on tools/list</h2>
+<p>Some servers announce <code>2026-07-28</code> but return list results without the two new cache fields. Strict clients then reject the response. Each result from <code>tools/list</code> and the other cacheable methods needs both:</p>
+<pre><code>{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "resultType": "complete",
+    "tools": [ ... ],
+    "ttlMs": 300000,
+    "cacheScope": "private"
+  }
+}</code></pre>
+<p><code>ttlMs</code> tells the client how long it may treat the result as fresh. <code>cacheScope</code> is <code>"public"</code> or <code>"private"</code>; use <code>"private"</code> for results that depend on the user. Results also carry <code>resultType</code>, which is <code>"complete"</code> for normal results. Upgrading the server SDK is usually the simplest fix.</p>
+
+<h2>6. Check your tool schemas too (free, no signup)</h2>
+<p>Once both sides agree on a protocol version, the next failure is often a tool schema that a model provider rejects. Paste your <code>tools/list</code> JSON into our free browser linter. Nothing leaves your browser.</p>
+<ul>
+  <li><a href="https://huggingface.co/spaces/tidybytetools/mcp-tool-lint"><strong>Free MCP Tool Lint (Browser Space)</strong></a>: checks tool schemas and token size.</li>
+  <li><a href="https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/"><strong>2027 Official MCP Registry Audit</strong></a>: what we found across 2,059 live servers and 25,092 tools.</li>
+  <li><a href="https://huggingface.co/datasets/tidybytetools/official-mcp-registry-audit-2027"><strong>Open audit dataset on Hugging Face</strong></a> (MIT license).</li>
+  <li><a href="/guides/fix-mcp-streamable-http-405-406-session-id-errors/"><strong>Related guide: Fix MCP Streamable HTTP 405, 406, and Mcp-Session-Id Errors</strong></a></li>
+  <li><a href="/guides/fix-invalid-schema-for-function-mcp-inputschema/"><strong>Related guide: Fix "Invalid schema for function" in MCP inputSchema</strong></a></li>
+</ul>
+<p>Sources: the <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">MCP 2026-07-28 changelog</a>, the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">versioning</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http">Streamable HTTP</a> and <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/discover">server/discover</a> pages of the spec. SDK options differ by language and version, so check your SDK's docs for dual-era and protocol version settings.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

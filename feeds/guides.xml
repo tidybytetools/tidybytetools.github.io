@@ -8,6 +8,22 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027)</title>
+      <link>https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/</guid>
+      <pubDate>Wed, 23 Dec 2026 12:30:00 -0600</pubDate>
+      <description>Plain fixes for MCP 2026-07-28 errors: -32022 unsupported protocol version, -32020 HeaderMismatch for MCP-Protocol-Version, Mcp-Method and Mcp-Name, server/discover method not found, and missing ttlMs or cacheScope.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
+      <title>Fix SKILL.md Validation Errors: Frontmatter, Name Rules and &quot;Unexpected key(s)&quot;</title>
+      <link>https://tidybytetools.com/guides/fix-skill-md-validation-errors-frontmatter/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-skill-md-validation-errors-frontmatter/</guid>
+      <pubDate>Wed, 23 Dec 2026 12:30:00 -0600</pubDate>
+      <description>Fix SKILL.md validation errors: missing or unclosed YAML frontmatter, tabs and unquoted colons, invalid skill names, folder name mismatch, and &quot;Unexpected key(s) in SKILL.md frontmatter&quot; on claude.ai uploads and the Skills API.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" length="0" />
+    </item>
+    <item>
       <title>Fix "Invalid schema for function" and Top-Level oneOf/anyOf/allOf Errors in MCP inputSchema (2027)</title>
       <link>https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/fix-invalid-schema-for-function-mcp-inputschema/</guid>
