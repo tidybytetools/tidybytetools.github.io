@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidy Byte Tools MCP with Claude Code - Setup Guide</title>
+  <meta name="description" content="Add the Tidy Byte Tools remote MCP server and the local document MCP servers (doc2md-lite, pdf-table-pull-lite, md-chunk-lite) to Claude Code, check they connect, and know what each one can and cannot do.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Tidy Byte Tools MCP with Claude Code - Setup Guide">
+  <meta property="og:description" content="Add the Tidy Byte Tools remote MCP server and the local document MCP servers (doc2md-lite, pdf-table-pull-lite, md-chunk-lite) to Claude Code, check they connect, and know what each one can and cannot do.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og/doc2md.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tidy Byte Tools MCP with Claude Code - Setup Guide">
+  <meta name="twitter:description" content="Add the Tidy Byte Tools remote MCP server and the local document MCP servers (doc2md-lite, pdf-table-pull-lite, md-chunk-lite) to Claude Code, check they connect, and know what each one can and cannot do.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og/doc2md.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Tidy Byte Tools MCP with Claude Code: add small data tools and document tools", "description": "Add the Tidy Byte Tools remote MCP server and the local document MCP servers (doc2md-lite, pdf-table-pull-lite, md-chunk-lite) to Claude Code, check they connect, and know what each one can and cannot do.", "mainEntityOfPage": "https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/", "url": "https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/", "image": "https://tidybytetools.com/assets/img/og/doc2md.png", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Tidy Byte Tools MCP with Claude Code: add small data tools and document tools", "item": "https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an API key for the Tidy Byte Tools MCP server?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can use it without a key, with 50 calls per IP each UTC day. A free key raises the cap to 200 calls per key each UTC day."}}, {"@type": "Question", "name": "Are my files uploaded when I use the local document servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. doc2md-lite, pdf-table-pull-lite and md-chunk-lite run on your computer and read files there."}}, {"@type": "Question", "name": "What is the difference between mcp.tidybytetools.com and api.tidybytetools.com?", "acceptedAnswer": {"@type": "Answer", "text": "They are the same remote MCP server. https://mcp.tidybytetools.com/mcp and https://api.tidybytetools.com/mcp both work."}}], "url": "https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</p>
+      <h1>Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</h1>
+      <p class="lede">Add the Tidy Byte Tools remote MCP server and the local document MCP servers (doc2md-lite, pdf-table-pull-lite, md-chunk-lite) to Claude Code, check they connect, and know what each one can and cannot do.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-22. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>MCP (Model Context Protocol) lets Claude Code call outside tools. With the Tidy Byte Tools servers, Claude Code can repair broken JSON, format SQL, normalize dates, convert YAML and JSON, turn a PDF into Markdown, pull tables out of a PDF, and split Markdown for RAG, without you writing a script.</p>
+<p>There are two kinds of server:</p>
+<ul>
+<li><strong>The remote server</strong> at <code>https://mcp.tidybytetools.com/mcp</code> (same as <code>https://api.tidybytetools.com/mcp</code>). Nothing to install. It offers 19 small text and data tools.</li>
+<li><strong>Local document servers</strong> from PyPI: doc2md-lite, pdf-table-pull-lite and md-chunk-lite. They run on your computer, so your files stay with you.</li>
+</ul>
+<h2>Add the remote server</h2>
+<p>In your terminal:</p>
+<pre><code>claude mcp add --transport http tidy-byte-tools https://mcp.tidybytetools.com/mcp</code></pre>
+<p>No key is needed to start. You can try the API without a key (50 calls per IP each UTC day), or get a free key to raise the cap to 200 calls per key each UTC day. See the <a href="/api/">API page</a>.</p>
+<p>The 19 tools are: json_repair, json_format, json_shaper, yaml_json, xml_json, date_timezone, sql_format, md_chunk, text_diff, html_sanitize, base64, hash, url_codec, unicode, id_generate, jwt_decode, cron_parse, gtin_checksum and unit_convert.</p>
+<p>Things to ask Claude Code once it is added:</p>
+<ul>
+<li>"This config came back from the API with trailing commas. Repair it and show me valid JSON."</li>
+<li>"Format this SQL query so I can read it."</li>
+<li>"Turn 'March 14, 2026 3:00 PM' in America/Chicago into UTC."</li>
+<li>"Split this Markdown file at its headings for RAG."</li>
+</ul>
+<h2>Add the local document servers</h2>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a> installed, because these commands use <code>uvx</code>.</p>
+<pre><code>claude mcp add doc2md-lite -- uvx --from &quot;doc2md-lite[mcp]&quot; doc2md-lite-mcp
+claude mcp add pdf-table-pull-lite -- uvx --from &quot;pdf-table-pull-lite[mcp]&quot; pdf-table-pull-lite-mcp
+claude mcp add md-chunk-lite -- uvx --from &quot;md-chunk-lite[mcp]&quot; md-chunk-lite-mcp</code></pre>
+<p>What each one does:</p>
+<div class="table-wrap"><table>
+<tr><th>Server</th><th>Tool it gives Claude Code</th><th>Good for</th><th>Limits</th></tr>
+<tr><td>doc2md-lite</td><td>convert_to_markdown</td><td>Text PDFs and saved .html pages to Markdown, tables kept as Markdown tables</td><td>Reads files on your computer. Scanned pages need the optional OCR engine</td></tr>
+<tr><td>pdf-table-pull-lite</td><td>extract_pdf_tables</td><td>Rows and columns of PDF tables as CSV, optionally saved to a folder</td><td>Text PDFs only, no OCR. Download web PDFs first</td></tr>
+<tr><td>md-chunk-lite</td><td>chunk_markdown, outline_markdown, get_section, save_chunks_jsonl</td><td>Splitting Markdown at headings for RAG, listing headings, reading one section</td><td>Works on Markdown you already have</td></tr>
+</table></div>
+<p>The first start downloads the package, so it can take a little longer than later starts.</p>
+<p>Things to ask:</p>
+<ul>
+<li>"Turn ~/Downloads/report.pdf into Markdown and summarize the tables."</li>
+<li>"Pull the tables out of ~/docs/invoice.pdf and save them as CSV in ~/docs/tables."</li>
+<li>"Show me the outline of docs/guide.md, then chunk it for RAG."</li>
+</ul>
+<h2>Check that the servers connect</h2>
+<pre><code>claude mcp list</code></pre>
+<p>Claude Code shows a health status next to each server, such as connected or failed to connect. Inside a Claude Code session, <code>/mcp</code> shows the servers and their tools.</p>
+<p>If a local server fails to connect, run its command by hand in a terminal, for example <code>uvx --from &quot;doc2md-lite[mcp]&quot; doc2md-lite-mcp</code>. If <code>uvx</code> is not found, install uv first. If it waits for input, that is normal: MCP servers talk over standard input.</p>
+<h2>Share the setup with your team</h2>
+<p>By default <code>claude mcp add</code> saves the server for you only. Add <code>--scope project</code> to write it to a <code>.mcp.json</code> file in the project, which you can commit so teammates get the same servers.</p>
+<h2>Use it from Cursor too</h2>
+<p>The same servers work in Cursor with a small JSON file. See <a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor</a>.</p>
+<h2>Honest limits</h2>
+<ul>
+<li>The remote server handles small text and data jobs. It does not open PDFs. For PDFs use the local document servers, or the pay-per-use <a href="https://apify.com/tidybytetools/doc-to-markdown?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tidy-byte-tools-mcp-with-claude-code">Doc to Markdown</a> and <a href="https://apify.com/tidybytetools/pdf-table-pull?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tidy-byte-tools-mcp-with-claude-code">PDF Table Pull</a> actors on Apify.</li>
+<li>The local lite tools read files on your computer. They do not fetch web pages for you. For one web page as Markdown, use the free reader: <code>curl https://api.tidybytetools.com/r/&lt;url&gt;</code>.</li>
+<li>Treat tool output like any outside content: check it before you rely on it.</li>
+</ul>
+<h2>Benchmark</h2>
+<p>On our public benchmark, the free tools behind these servers score 12 wins, 4 losses and 17 ties against popular free tools. For example, PDF tables come out with 100.0% of cells in the right place, vs 83.3% for Docling, and broken JSON repair fixes 40 of 40 test cases. See the <a href="/benchmarks/">benchmark page</a>.</p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents</a></li>
+<li><a href="/guides/install-a-claude-code-skill/">Install a Claude Code skill</a></li>
+<li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction</a></li>
+</ul>
+<h2>Questions</h2>
+<h3>Do I need an API key for the Tidy Byte Tools MCP server?</h3>
+<p>No. You can use it without a key, with 50 calls per IP each UTC day. A free key raises the cap to 200 calls per key each UTC day.</p>
+<h3>Are my files uploaded when I use the local document servers?</h3>
+<p>No. doc2md-lite, pdf-table-pull-lite and md-chunk-lite run on your computer and read files there.</p>
+<h3>What is the difference between mcp.tidybytetools.com and api.tidybytetools.com?</h3>
+<p>They are the same remote MCP server. <code>https://mcp.tidybytetools.com/mcp</code> and <code>https://api.tidybytetools.com/mcp</code> both work.</p></article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/doc2md/">Doc to Markdown</a>: Turn PDFs, Word files, and web pages into clean Markdown.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tidy-byte-tools-mcp-with-claude-code">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-tidy-byte-tools-mcp-with-claude-code">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

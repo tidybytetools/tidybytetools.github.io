@@ -8,6 +8,15 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Best Apify actors for RAG and document extraction: which one for which job</title>
+      <link>https://tidybytetools.com/guides/best-apify-actors-for-rag-and-document-extraction/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/best-apify-actors-for-rag-and-document-extraction/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Which Apify actor to use for RAG and document extraction: PDFs, Word files, web pages, PDF tables, HTML tables and Markdown chunking. Our five public actors, the free ways to do the same job, and honest limits.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
       <title>Firecrawl alternatives, free and self-hosted: an honest comparison</title>
       <link>https://tidybytetools.com/guides/firecrawl-alternatives-free-and-self-hosted/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/firecrawl-alternatives-free-and-self-hosted/</guid>
@@ -35,6 +44,15 @@
       <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
     </item>
     <item>
+      <title>n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</title>
+      <link>https://tidybytetools.com/guides/n8n-web-to-markdown-and-pdf-table-pipeline/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/n8n-web-to-markdown-and-pdf-table-pipeline/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Build an n8n workflow that turns web pages into clean Markdown for RAG with the free Tidy Byte Tools reader, pulls tables out of PDFs with the PDF Table Pull actor on Apify, and cleans up JSON, dates and SQL with the Tidy Byte Tools node.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
       <title>pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</title>
       <link>https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</guid>
@@ -42,6 +60,24 @@
       <description>An honest comparison of pdfplumber, Camelot, tabula-py and our pdf-table-pull for pulling tables out of PDFs. Setup, output formats, scans, and benchmark numbers for table accuracy, speed and memory, including where we lose.</description>
       <enclosure url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" type="image/png" />
       <media:content url="https://tidybytetools.com/assets/img/og/pdf-table-pull.png" medium="image" />
+    </item>
+    <item>
+      <title>Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</title>
+      <link>https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Add the Tidy Byte Tools remote MCP server and the local document MCP servers (doc2md-lite, pdf-table-pull-lite, md-chunk-lite) to Claude Code, check they connect, and know what each one can and cannot do.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
+    </item>
+    <item>
+      <title>Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</title>
+      <link>https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-cursor/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-cursor/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 -0600</pubDate>
+      <description>Add the Tidy Byte Tools remote MCP server and the local doc2md-lite, pdf-table-pull-lite and md-chunk-lite MCP servers to Cursor with mcp.json, for one project or for all projects.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og/doc2md.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og/doc2md.png" medium="image" />
     </item>
     <item>
       <title>A broken link checker API: check links with one HTTP call</title>

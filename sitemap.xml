@@ -580,6 +580,10 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.com/guides/best-apify-actors-for-rag-and-document-extraction/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.com/guides/best-free-budget-spreadsheets-2027/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
@@ -636,6 +640,10 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.com/guides/firecrawl-alternatives-free-and-self-hosted/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.com/guides/fix-json-loads-errors-from-llm-output/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
@@ -656,11 +664,27 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.com/guides/jina-reader-alternatives/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.com/guides/keep-code-blocks-whole-when-chunking-markdown/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.com/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/n8n-web-to-markdown-and-pdf-table-pipeline/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
@@ -696,6 +720,14 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-claude-code/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/tidy-byte-tools-mcp-with-cursor/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://tidybytetools.com/guides/turn-pdf-or-word-into-markdown-for-ai/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
@@ -705,22 +737,6 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/write-cursor-rules/</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://tidybytetools.com/guides/firecrawl-alternatives-free-and-self-hosted/</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://tidybytetools.com/guides/jina-reader-alternatives/</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://tidybytetools.com/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
@@ -738,10 +754,5 @@
   <url>
     <loc>https://tidybytetools.com/find/</loc>
     <lastmod>2026-12-15</lastmod>
-  </url>
-
-  <url>
-    <loc>https://tidybytetools.com/benchmarks/</loc>
-    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

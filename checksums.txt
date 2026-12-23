@@ -1,8 +1,8 @@
 # SHA-256 checksums for Tidy Byte Tools agent files. Built 2026-12-02.
 # Check one: curl -s https://tidybytetools.com/tools.json | sha256sum
 # History of every change: https://github.com/tidybytetools/tidybytetools.github.io/commits/main
-9e76f07d7e2f5d8c965699f43d26a327c10cfeb03976585b97e5161a5986e04b  llms.txt
-60905e71caa8542ad13fad8bb3d42596859fe0bbd5d844135fb0245b811ba9dc  llms-full.txt
+31c56457ec95646a8375ad7c92c2969f0348055a10b509dfb0b1e8ac83d1ef83  llms.txt
+dbcdea10c08d2a57b482eaefee2367599d16a2160216485897fbe961cdf8c7f7  llms-full.txt
 87d01dc76266d00ac95c290e4c2056fa7304e7237fe158c64c66f4a2de9e757e  tools.json
 9922c551522f404c2ee738c0954c30afe9d4612b57584b5dbc47e356d6a0dd7f  catalog.json
 f7f9f52e23eff8180b13247883308f848a65fe32582270686d49984106a74634  openapi.json
@@ -12,4 +12,4 @@ f7f9f52e23eff8180b13247883308f848a65fe32582270686d49984106a74634  openapi.json
 28695556bd983bf0a555df649eea9cd30becef940ef31912b0ed82e799a9dc97  .well-known/security.txt
 2c64d1f699596df45c76ed890d42beb44b13da3d881744448b2d75f42e0a4f5b  deals.json
 b56773c9dac12841c65c3598b45b67183034709ff7092abcf73323ba8bbac95b  robots.txt
-e6e46f88d29dbae53e00e43ea4efa29a32f5af288fa34a2f4166baf4e356a11d  sitemap.xml
+7e7bb9a5a358098bb87c820209fb2d753e547ff8bae31aaf38c83ecb602b6ac3  sitemap.xml
