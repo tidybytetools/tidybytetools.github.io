@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix pdf-parse ENOENT: open &#x27;./test/data/05-versions-space.pdf&#x27;</title>
+  <meta name="description" content="Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open &#x27;./test/data/05-versions-space.pdf&#x27; when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Fix pdf-parse ENOENT: open &#x27;./test/data/05-versions-space.pdf&#x27;">
+  <meta property="og:description" content="Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open &#x27;./test/data/05-versions-space.pdf&#x27; when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix pdf-parse ENOENT: open &#x27;./test/data/05-versions-space.pdf&#x27;">
+  <meta name="twitter:description" content="Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open &#x27;./test/data/05-versions-space.pdf&#x27; when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'", "description": "Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open &#x27;./test/data/05-versions-space.pdf&#x27; when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.", "mainEntityOfPage": "https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/", "url": "https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'", "item": "https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does pdf-parse try to open ./test/data/05-versions-space.pdf?", "acceptedAnswer": {"@type": "Answer", "text": "In pdf-parse 1.1.1, the entry file runs a debug block when module.parent is empty. Some loaders and bundlers leave it empty, so the block runs and looks for a test PDF that is not in your deployed app."}}, {"@type": "Question", "name": "Does upgrading to pdf-parse 1.1.4 fix the ENOENT error?", "acceptedAnswer": {"@type": "Answer", "text": "In our tests, 1.1.4 no longer had the debug block, and an esbuild CommonJS bundle worked. A Bun bundle of 1.1.4 failed with a different error, so test your own build."}}, {"@type": "Question", "name": "Is require('pdf-parse/lib/pdf-parse.js') safe?", "acceptedAnswer": {"@type": "Answer", "text": "It worked for 1.1.1 in our tests, but it loads a file inside the package, which a future release could move. Pin the version if you rely on it."}}, {"@type": "Question", "name": "Can I get PDF tables without installing anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PDF Table Pull at tidybytetools.com/tools/pdf-table-pull/ shows the tables in the first 3 pages of a text PDF as CSV, free, in your browser."}}], "url": "https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'</p>
+      <h1>Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'</h1>
+      <p class="lede">Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open &#x27;./test/data/05-versions-space.pdf&#x27; when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>If your Node.js app crashes with this error, you are not alone:</p>
+<pre><code>Error: ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'</code></pre>
+<p>It often shows up after a deploy to Vercel, Next.js or AWS Lambda, or when code is bundled, even though the same code works on your own computer. This page explains why it happens, shows fixes we tested, and gives a no-install option if you just need the text or tables out of a PDF.</p>
+<p>We make PDF Table Pull and other PDF tools, so read this with that in mind. Everything below was checked on December 23, 2026 with Node.js v24.24.0, unless we say otherwise.</p>
+
+<h2>Why pdf-parse looks for a test file</h2>
+<p>In <code>pdf-parse</code> version 1.1.1 (published in 2018), the package entry file <code>index.js</code> has a debug block. It decides it is in "debug mode" when <code>module.parent</code> is empty:</p>
+<pre><code>let isDebugMode = !module.parent;
+
+if (isDebugMode) {
+    let PDF_FILE = './test/data/05-versions-space.pdf';
+    let dataBuffer = Fs.readFileSync(PDF_FILE);
+    ...
+}</code></pre>
+<p>When you load the package with a normal <code>require()</code>, <code>module.parent</code> is set, so the block is skipped. But some loaders and bundlers leave <code>module.parent</code> empty. Then the debug block runs and tries to open a test PDF that only exists inside the package's own source, not in your deployed app. That is where the <code>ENOENT</code> error comes from.</p>
+<p>The npm package <code>pdf-parse</code> had 55,641,857 downloads in the month from November 22 to December 21, 2026, and many tutorials and AI coding assistants still show the old 1.x API.</p>
+
+<h2>What we tested</h2>
+<p>We installed <code>pdf-parse</code> 1.1.1 and 1.1.4, and tried to read a small one-page PDF in different ways.</p>
+<div class="table-wrap"><table>
+<tr><th>How the code was loaded</th><th>pdf-parse 1.1.1</th><th>pdf-parse 1.1.4</th></tr>
+<tr><td>Plain <code>require('pdf-parse')</code> in Node.js</td><td>Worked</td><td>Worked</td></tr>
+<tr><td>Dynamic <code>import('pdf-parse')</code> in Node.js</td><td><code>ENOENT ... 05-versions-space.pdf</code></td><td>Failed with <code>bad XRef entry</code> for our test PDF</td></tr>
+<tr><td>Bundled with esbuild to CommonJS</td><td><code>ENOENT ... 05-versions-space.pdf</code></td><td>Worked</td></tr>
+<tr><td>Bundled with Bun (<code>bun build --target=node</code>)</td><td><code>ENOENT ... 05-versions-space.pdf</code></td><td>Failed with <code>Cannot find module './pdf.js/v1.10.100/build/pdf.js'</code></td></tr>
+<tr><td><code>require('pdf-parse/lib/pdf-parse.js')</code>, plain or bundled with esbuild</td><td>Worked</td><td>Worked</td></tr>
+</table></div>
+<p>So on 1.1.1, the crash depends on how the package is loaded. Version 1.1.4 (published October 29, 2025) removed the debug block, so the <code>05-versions-space.pdf</code> error went away in our tests, but bundling can still break it in other ways, as the Bun row shows.</p>
+
+<h2>Fix 1: import the inner file</h2>
+<p>The inner file <code>lib/pdf-parse.js</code> does the real work and has no debug block. Load it directly:</p>
+<pre><code>// CommonJS
+const pdf = require('pdf-parse/lib/pdf-parse.js');
+const fs = require('fs');
+
+pdf(fs.readFileSync('my.pdf')).then((data) =&gt; {
+  console.log(data.text);
+});</code></pre>
+<p>In an ES module file, you can do the same with <code>createRequire</code>:</p>
+<pre><code>import { createRequire } from 'node:module';
+import fs from 'node:fs';
+
+const require = createRequire(import.meta.url);
+const pdf = require('pdf-parse/lib/pdf-parse.js');
+
+const data = await pdf(fs.readFileSync('my.pdf'));
+console.log(data.text);</code></pre>
+<p>This worked for 1.1.1 in our tests, both plain and bundled with esbuild. One caution: it points at a file inside the package, so a future release could move it. Pin your version if you use this fix.</p>
+
+<h2>Fix 2: update within the 1.x line</h2>
+<pre><code>npm install pdf-parse@1.1.4</code></pre>
+<p>The <code>minor</code> tag on npm points to 1.1.4. This keeps the same <code>pdf(buffer)</code> API and removed the debug block. It fixed the esbuild CommonJS bundle in our test, but not the Bun bundle, so test your own build.</p>
+
+<h2>Fix 3: move to pdf-parse 2.x (new API)</h2>
+<p>The latest version on npm is 2.4.5. It is a rewrite with a different API, so old code will not work unchanged:</p>
+<pre><code>npm install pdf-parse@latest</code></pre>
+<pre><code>const { PDFParse } = require('pdf-parse');
+const fs = require('fs');
+
+const parser = new PDFParse({ data: fs.readFileSync('my.pdf') });
+parser.getText().then(async (result) =&gt; {
+  console.log(result.text);
+  await parser.destroy();
+});</code></pre>
+<p>This printed the text of our test PDF. Version 2.4.5 lists Node.js <code>&gt;=20.16.0 &lt;21 || &gt;=22.3.0</code> as its supported versions.</p>
+
+<h2>Fix 4: keep pdf-parse out of the bundle</h2>
+<p>If a bundler causes the problem, you can tell it to leave <code>pdf-parse</code> as a normal <code>require</code> at run time. In Next.js, that means adding it to <code>serverExternalPackages</code> in <code>next.config.js</code>. Check your framework's docs for the exact option name in your version.</p>
+
+<h2>Which fix should you pick?</h2>
+<div class="table-wrap"><table>
+<tr><th>Your situation</th><th>Try first</th></tr>
+<tr><td>Stuck on 1.1.1 and need a quick fix</td><td>Fix 1: import <code>pdf-parse/lib/pdf-parse.js</code></td></tr>
+<tr><td>Want the same API with the debug block gone</td><td>Fix 2: update to 1.1.4, then test your build</td></tr>
+<tr><td>Starting fresh or ready to change code</td><td>Fix 3: pdf-parse 2.x</td></tr>
+<tr><td>You only need the text or tables from some PDFs</td><td>Skip the library: use a browser tool or cloud actor below</td></tr>
+</table></div>
+
+<h2>No install: pull tables out of a PDF in your browser</h2>
+<p>If you just need the tables from a PDF, the free <a href="https://tidybytetools.com/tools/pdf-table-pull/">PDF Table Pull</a> runs in your browser. Open a PDF that has real text (not a scan), and it shows each table it finds in the first 3 pages as CSV. Nothing is installed, and the file stays in your browser. For plain text or Markdown from a PDF or Word file, see <a href="https://tidybytetools.com/tools/doc2md/">doc2md</a>.</p>
+<p>If you use an AI coding agent that supports skills, you can add our PDF table skill from <a href="https://skills.sh/tidybytetools/agent-skills">our skills on skills.sh</a>:</p>
+<pre><code>npx skills add https://tidybytetools.com --skill pdf-table-pull</code></pre>
+
+<h2>Many PDFs, scanned pages, or a pipeline</h2>
+<p>For bulk work, the <a href="https://apify.com/tidybytetools/pdf-table-pull">PDF Table Extractor actor on Apify</a> pulls tables from PDF files, with or without border lines, into CSV, Excel and JSON, and has OCR for scanned pages. It runs in the cloud, so there is no serverless bundle to fix. You pay only for pages with tables.</p>
+
+<h2>Questions</h2>
+<h3>Why does pdf-parse try to open ./test/data/05-versions-space.pdf?</h3>
+<p>In pdf-parse 1.1.1, the entry file runs a debug block when <code>module.parent</code> is empty. Some loaders and bundlers leave it empty, so the block runs and looks for a test PDF that is not in your deployed app.</p>
+<h3>Does upgrading to pdf-parse 1.1.4 fix the ENOENT error?</h3>
+<p>In our tests, 1.1.4 no longer had the debug block, and an esbuild CommonJS bundle worked. A Bun bundle of 1.1.4 failed with a different error, so test your own build.</p>
+<h3>Is require('pdf-parse/lib/pdf-parse.js') safe?</h3>
+<p>It worked for 1.1.1 in our tests, but it loads a file inside the package, which a future release could move. Pin the version if you rely on it.</p>
+<h3>Can I get PDF tables without installing anything?</h3>
+<p>Yes. PDF Table Pull at tidybytetools.com/tools/pdf-table-pull/ shows the tables in the first 3 pages of a text PDF as CSV, free, in your browser.</p>
+</article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a>: See the tables in the first 3 pages of a text PDF as CSV. Free, no signup, runs in your browser.</li><li><a href="/tools/doc2md/">doc2md</a>: Turn a PDF or Word file into clean Markdown.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/newspaper3k-alternative-2026/">newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options</a></li><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/">Best LangChain document loaders for PDF tables and clean Markdown</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/npm-broken-link-checker-alternative/">npm broken-link-checker alternative: linkinator, lychee and no-install options</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/tabula-alternative-without-java/">Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix FastMCP JSON Schema Errors: $ref, additionalProperties, ZodError</title>
+  <meta name="description" content="How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Fix FastMCP JSON Schema Errors: $ref, additionalProperties, ZodError">
+  <meta property="og:description" content="How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix FastMCP JSON Schema Errors: $ref, additionalProperties, ZodError">
+  <meta name="twitter:description" content="How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and \"ZodError: Expected boolean, received object\"", "description": "How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.", "mainEntityOfPage": "https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/", "url": "https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and \"ZodError: Expected boolean, received object\"", "item": "https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is \"Expected boolean, received object\" at additionalProperties a FastMCP bug?", "acceptedAnswer": {"@type": "Answer", "text": "The FastMCP maintainers closed issue #2459 on October 29, 2026 as a client-side schema-validation issue. JSON Schema allows additionalProperties to be a schema object, but some clients only accept true or false."}}, {"@type": "Question", "name": "Does mcp-tool-lint detect broken $ref pointers?", "acceptedAnswer": {"@type": "Answer", "text": "No. In our tests, mcp-tool-lint 1.0.0 did not report a dangling $ref or additionalProperties written as an object. Use the checker script on this page for $ref pointers."}}, {"@type": "Question", "name": "Why do FastMCP tool schemas contain $defs and $ref?", "acceptedAnswer": {"@type": "Answer", "text": "Pydantic puts nested models in $defs and points to them with $ref. In our test, FastMCP 2.13.0 and 2.13.0.2 kept $defs inside inputSchema, while FastMCP 4.2.11 wrote nested models out in full."}}, {"@type": "Question", "name": "How can I lint MCP tool schemas for free?", "acceptedAnswer": {"@type": "Answer", "text": "Run uvx mcp-tool-lint tools.json, or use the free browser linter at tidybytetools.com/tools/mcp-lint/. Both use the same 28 rules."}}], "url": "https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and "ZodError: Expected boolean, received object"</p>
+      <h1>Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and "ZodError: Expected boolean, received object"</h1>
+      <p class="lede">How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-23. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>MCP clients sometimes reject a tool because of its JSON Schema. Two error messages come up a lot with FastMCP and Pydantic servers:</p>
+<pre><code>ZodError: Expected boolean, received object at path: tools.4.outputSchema.additionalProperties</code></pre>
+<pre><code>Invalid schema for function 'generate_chart_ui': In context=('properties', 'figsize', 'anyOf', '0'), array schema missing items.</code></pre>
+<p>Other problems are quieter: a <code>$ref</code> that points to a definition that is missing, or tool schemas so big that they use up a lot of the model's context. This page explains each one, shows how to check your schemas, and is honest about what our linter does and does not catch.</p>
+<p>We make mcp-tool-lint, so read this with that in mind. We checked the GitHub issues and ran the tests below on December 23, 2026.</p>
+
+<h2>1. additionalProperties as an object, and the ZodError</h2>
+<p>In <a href="https://github.com/PrefectHQ/fastmcp/issues/2459">PrefectHQ/fastmcp issue #2459</a>, a user reported that FastMCP 2.13.0.2 generated an <code>outputSchema</code> like this:</p>
+<pre><code>{
+  "type": "object",
+  "additionalProperties": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}</code></pre>
+<p>A TypeScript MCP SDK client then failed with the <code>ZodError</code> above, because its validator expected <code>true</code> or <code>false</code>.</p>
+<p><strong>The important nuance:</strong> the FastMCP maintainers closed #2459 on October 29, 2026 as a client-side schema-validation issue, not a FastMCP bug. They pointed out that JSON Schema allows <code>additionalProperties</code> to be a schema object, and that replacing it with <code>true</code> would remove the declared value constraints. So the schema can be valid JSON Schema and still be rejected by a client that only accepts a boolean.</p>
+<p>In our own test, a tool that returns <code>Dict[str, Any]</code> on FastMCP 2.13.0.2 and on 4.2.11 produced <code>"outputSchema": {"additionalProperties": true, "type": "object"}</code>, so we did not reproduce the object form with that example.</p>
+<h3>What to do</h3>
+<ul>
+<li>Update the client or SDK that raises the error, if a newer version accepts schema objects.</li>
+<li>If you cannot change the client, give the tool an explicit output schema that uses a boolean, and accept that this drops the value type details:</li>
+</ul>
+<pre><code>from typing import Any, Dict
+from fastmcp import FastMCP
+
+mcp = FastMCP("Test Server")
+
+@mcp.tool(output_schema={"type": "object", "additionalProperties": True})
+def test_tool() -&gt; Dict[str, Any]:
+    """Test tool that returns a dictionary."""
+    return {"key": "value"}</code></pre>
+<p>We ran this on FastMCP 2.13.0.2 and 4.2.11, and the tool's <code>outputSchema</code> came out as <code>{"type": "object", "additionalProperties": true}</code> on both.</p>
+
+<h2>2. Broken or dangling $ref</h2>
+<p>Pydantic puts nested models in <code>$defs</code> and points to them with <code>$ref</code>. In our test, FastMCP 2.13.0 and 2.13.0.2 put <code>$defs</code> inside each tool's <code>inputSchema</code>, for example <code>"order": {"$ref": "#/$defs/Order"}</code>. FastMCP 4.2.11 wrote the nested models out in full instead, with no <code>$ref</code>.</p>
+<p>A <code>$ref</code> breaks when the thing it points to is not in the same schema. For example, if code copies <code>properties</code> into a new schema but leaves <code>$defs</code> behind, the client sees a pointer to nothing. Related reports:</p>
+<ul>
+<li><a href="https://github.com/PrefectHQ/fastmcp/issues/7165">PrefectHQ/fastmcp #7165</a> (open): <code>dereference_refs</code> can leave dangling <code>$ref</code> pointers inside sibling keywords and drop nested siblings under <code>#/definitions/</code>.</li>
+<li><a href="https://github.com/punkpeye/fastmcp/issues/704">punkpeye/fastmcp #704</a> (closed): an OpenAPI 3.1 request body with both <code>$ref</code> and sibling <code>properties</code> lost the referenced fields, so a call with the referenced <code>id</code> field was rejected with <code>id: must NOT have additional properties</code>.</li>
+</ul>
+<h3>A small checker for dangling $ref pointers</h3>
+<p>Save a tool list (the JSON from <code>tools/list</code>, or <code>{"tools": [...]}</code>) as <code>tools.json</code>, then run <code>python3 check_refs.py tools.json</code>. It prints every local <code>$ref</code> that does not resolve inside its own schema.</p>
+<pre><code>import json, sys
+from urllib.parse import unquote
+
+def resolve(root, ref):
+    if not ref.startswith("#"):
+        return False  # external reference
+    path = unquote(ref[1:]).strip("/")
+    node = root
+    if path == "":
+        return True
+    for part in path.split("/"):
+        part = part.replace("~1", "/").replace("~0", "~")
+        if isinstance(node, dict) and part in node:
+            node = node[part]
+        elif isinstance(node, list) and part.isdigit() and int(part) &lt; len(node):
+            node = node[int(part)]
+        else:
+            return False
+    return True
+
+def walk(node, root, where, problems):
+    if isinstance(node, dict):
+        ref = node.get("$ref")
+        if isinstance(ref, str) and not resolve(root, ref):
+            problems.append(f"{where}: {ref} does not resolve")
+        for k, v in node.items():
+            walk(v, root, f"{where}.{k}", problems)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            walk(v, root, f"{where}[{i}]", problems)
+
+data = json.load(open(sys.argv[1]))
+tools = data["tools"] if isinstance(data, dict) and "tools" in data else data
+for t in tools:
+    for key in ("inputSchema", "outputSchema"):
+        schema = t.get(key)
+        if isinstance(schema, dict):
+            problems = []
+            walk(schema, schema, key, problems)
+            for p in problems:
+                print(f"{t.get('name')}: {p}")</code></pre>
+<p>On the schemas FastMCP 2.13.0 generated, it printed nothing. After we removed <code>$defs</code> from the same schema, it printed:</p>
+<pre><code>create_order: inputSchema.properties.order: #/$defs/Order does not resolve</code></pre>
+<p>To fix a dangling <code>$ref</code>, put the missing <code>$defs</code> back into that schema, or replace each <code>$ref</code> with the full definition it points to (inlining).</p>
+
+<h2>3. OpenAI: "array schema missing items"</h2>
+<p>In <a href="https://github.com/PrefectHQ/fastmcp/issues/2464">PrefectHQ/fastmcp issue #2464</a>, an optional tuple field written as Pydantic's <code>prefixItems</code> inside <code>anyOf</code> caused this error from an Azure OpenAI call. OpenAI's function schemas do not accept every JSON Schema keyword. A common fix is to describe that field in a simpler way, for example a list of numbers with <code>items</code>, or to post-process the generated schema before sending it to the API.</p>
+
+<h2>4. Token bloat</h2>
+<p>Every tool definition is sent to the model, so large schemas cost tokens on every request. Deep nesting, long descriptions and repeated definitions all add up. Keeping schemas small and flat helps models pick the right tool and leaves more room for the conversation.</p>
+
+<h2>What mcp-tool-lint checks, and what it does not</h2>
+<p><a href="https://pypi.org/project/mcp-tool-lint/">mcp-tool-lint</a> is a free command-line linter for MCP tool definitions. Version 1.0.0 has 28 rules (MTL001 to MTL028). It checks things like missing names and descriptions, <code>inputSchema</code> that is not an object schema, <code>required</code> fields that are not defined, bad enums, deep nesting, large <code>anyOf</code>/<code>oneOf</code>, missing safety annotations, and token budgets.</p>
+<p><strong>To be clear:</strong> in our tests, mcp-tool-lint 1.0.0 did <em>not</em> report a dangling <code>$ref</code>, and it did <em>not</em> report <code>additionalProperties</code> written as an object. Use the checker above for <code>$ref</code> problems. Use mcp-tool-lint for the other schema and token problems.</p>
+<pre><code>pip install mcp-tool-lint
+mcp-tool-lint tools.json
+
+# or without installing:
+uvx mcp-tool-lint tools.json
+
+# or lint a running local stdio server:
+uvx mcp-tool-lint --cmd "python my_server.py"</code></pre>
+<p>On our FastMCP 2.13.0 test server with two tools, it reported 0 errors, 6 warnings and 1 info, with a score of 82/100. The warnings were about missing descriptions and missing annotations.</p>
+<p>To run the same checks in CI, use the <a href="https://github.com/marketplace/actions/mcp-tool-lint">mcp-tool-lint GitHub Action</a>:</p>
+<pre><code>- uses: tidybytetools/mcp-tool-lint-action@v1
+  with:
+    path: tools.json</code></pre>
+<p>If you prefer no install at all, the free <a href="https://tidybytetools.com/tools/mcp-lint/">MCP Tool Linter and Token Estimator</a> runs the same 28 rules in your browser, with the same 0-100 score and token estimate. Your text stays in your browser.</p>
+<p>If you use an AI coding agent that supports skills, you can add our MCP linter skill from <a href="https://skills.sh/tidybytetools/agent-skills">our skills on skills.sh</a>:</p>
+<pre><code>npx skills add https://tidybytetools.com --skill mcp-tool-lint</code></pre>
+
+<h2>Quick checklist</h2>
+<div class="table-wrap"><table>
+<tr><th>Problem</th><th>How to spot it</th><th>Fix</th></tr>
+<tr><td><code>additionalProperties</code> is an object and a client rejects it</td><td><code>ZodError: Expected boolean, received object</code></td><td>Update the client, or set an explicit output schema with a boolean</td></tr>
+<tr><td>Dangling <code>$ref</code></td><td>The checker script above prints "does not resolve"</td><td>Put <code>$defs</code> back, or inline the definition</td></tr>
+<tr><td><code>$ref</code> with sibling keywords loses fields</td><td>Fields from the referenced schema are missing</td><td>Update the library, or rewrite with <code>allOf</code></td></tr>
+<tr><td>OpenAI rejects a tuple or optional field</td><td><code>array schema missing items</code></td><td>Simplify the field schema before sending it</td></tr>
+<tr><td>Large tool schemas</td><td>Token estimate from mcp-tool-lint</td><td>Flatten nesting and shorten descriptions</td></tr>
+</table></div>
+
+<h2>Questions</h2>
+<h3>Is "Expected boolean, received object" at additionalProperties a FastMCP bug?</h3>
+<p>The FastMCP maintainers closed issue #2459 on October 29, 2026 as a client-side schema-validation issue. JSON Schema allows additionalProperties to be a schema object, but some clients only accept true or false.</p>
+<h3>Does mcp-tool-lint detect broken $ref pointers?</h3>
+<p>No. In our tests, mcp-tool-lint 1.0.0 did not report a dangling $ref or additionalProperties written as an object. Use the checker script on this page for $ref pointers.</p>
+<h3>Why do FastMCP tool schemas contain $defs and $ref?</h3>
+<p>Pydantic puts nested models in $defs and points to them with $ref. In our test, FastMCP 2.13.0 and 2.13.0.2 kept $defs inside inputSchema, while FastMCP 4.2.11 wrote nested models out in full.</p>
+<h3>How can I lint MCP tool schemas for free?</h3>
+<p>Run uvx mcp-tool-lint tools.json, or use the free browser linter at tidybytetools.com/tools/mcp-lint/. Both use the same 28 rules.</p>
+</article>
+      <aside class="prose related" style="margin-top:28px"><h2>Tools in this guide</h2><ul><li><a href="/tools/mcp-lint/">MCP Tool Linter and Token Estimator</a>: Lint MCP tool definitions with 28 rules, a 0-100 score and a token estimate. Free, runs in your browser.</li></ul></aside>
+      <aside style="margin-top:36px">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/newspaper3k-alternative-2026/">newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options</a></li><li><a href="/guides/apify-actor-or-free-tool-for-data-cleanup/">Apify Actor or a free tool for data cleanup? How to choose</a></li><li><a href="/guides/apify-vs-firecrawl-vs-tidy-byte-tools-for-rag/">Apify vs Firecrawl vs Tidy Byte Tools for RAG web-to-Markdown</a></li><li><a href="/guides/best-apify-actors-for-rag-and-document-extraction/">Best Apify actors for RAG and document extraction: which one for which job</a></li><li><a href="/guides/best-free-budget-spreadsheets-2027/">Best free budget spreadsheets for 2027 (and when to pay)</a></li><li><a href="/guides/best-free-invoice-tools-for-freelancers/">Best free invoice tools for freelancers: apps and spreadsheets</a></li><li><a href="/guides/best-free-mcp-servers-for-pdfs-and-documents/">Best free MCP servers for PDFs and documents (2026)</a></li><li><a href="/guides/broken-link-checker-api/">A broken link checker API: check links with one HTTP call</a></li><li><a href="/guides/check-a-website-for-broken-links/">How to check a website for broken links</a></li><li><a href="/guides/check-broken-links-in-python/">Check a website for broken links in Python</a></li><li><a href="/guides/check-if-an-email-domain-can-receive-mail/">Check if an email domain can receive mail (MX lookup in Python)</a></li><li><a href="/guides/anti-slop-skills-compared/">Anti-slop skills compared: free prompts, a rewriter, or a checker</a></li><li><a href="/guides/claude-md-vs-agents-md-vs-cursor-rules/">CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</a></li><li><a href="/guides/count-llm-tokens-and-estimate-cost/">How to count LLM tokens and estimate cost</a></li><li><a href="/guides/detect-disposable-email-domains-in-python/">Detect disposable email domains in Python (throwaway inbox check)</a></li><li><a href="/guides/encode-or-decode-base64/">How to encode or decode Base64 for text and files</a></li><li><a href="/guides/extract-a-borderless-table-from-a-pdf-in-python/">Extract a borderless table from a PDF in Python (no grid lines)</a></li><li><a href="/guides/extract-pdf-tables-to-excel-or-csv/">How to extract tables from a PDF into Excel or CSV</a></li><li><a href="/guides/firecrawl-alternatives-free-and-self-hosted/">Firecrawl alternatives, free and self-hosted: an honest comparison</a></li><li><a href="/guides/fix-json-loads-errors-from-llm-output/">Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas</a></li><li><a href="/guides/fix-truncated-json-from-an-llm/">Fix truncated JSON from an LLM (when the output got cut off)</a></li><li><a href="/guides/flatten-nested-json-into-csv/">How to flatten nested JSON into CSV</a></li><li><a href="/guides/free-broken-link-checkers-compared/">Free broken link checkers compared: Screaming Frog, LinkChecker, link-check-lite</a></li><li><a href="/guides/install-a-claude-code-skill/">How to install a Claude Code skill: three ways, and what to check first</a></li><li><a href="/guides/jina-reader-alternatives/">Jina Reader alternatives: free ways to turn a web page into Markdown</a></li><li><a href="/guides/keep-code-blocks-whole-when-chunking-markdown/">Keep code blocks whole when chunking Markdown for RAG</a></li><li><a href="/guides/langchain-document-loaders-pdf-tables-and-markdown/">Best LangChain document loaders for PDF tables and clean Markdown</a></li><li><a href="/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/">LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown</a></li><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/">MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown</a></li><li><a href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">n8n web to Markdown and PDF table pipeline with Tidy Byte Tools</a></li><li><a href="/guides/npm-broken-link-checker-alternative/">npm broken-link-checker alternative: linkinator, lychee and no-install options</a></li><li><a href="/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/">pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables</a></li><li><a href="/guides/pull-tables-out-of-a-text-pdf/">Pull tables out of a text PDF into CSV with one command (and where it goes wrong)</a></li><li><a href="/guides/read-a-two-column-pdf-in-the-right-order-in-python/">Read a two-column PDF in the right order in Python</a></li><li><a href="/guides/repair-a-jsonl-file-line-by-line/">Repair a broken JSONL file line by line (batch LLM output)</a></li><li><a href="/guides/screaming-frog-alternative-broken-links/">Screaming Frog alternative for broken links: an honest comparison</a></li><li><a href="/guides/split-markdown-by-heading-for-rag/">Split Markdown by heading for RAG and keep the line numbers</a></li><li><a href="/guides/split-markdown-tables-for-rag-without-losing-the-header/">Split Markdown tables for RAG without losing the header row</a></li><li><a href="/guides/ai-slop-in-a-readme/">AI slop in a README: the words and patterns to cut, with plain swaps</a></li><li><a href="/guides/tabula-alternative-without-java/">Tabula (tabula-py) alternative without Java: pdfplumber, Camelot and no-install options</a></li><li><a href="/guides/test-a-claude-code-skill-pack-before-installing/">How to test a Claude Code skill pack before you install it</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-claude-code/">Tidy Byte Tools MCP with Claude Code: add small data tools and document tools</a></li><li><a href="/guides/tidy-byte-tools-mcp-with-cursor/">Tidy Byte Tools MCP with Cursor: set up data tools and document tools in mcp.json</a></li><li><a href="/guides/turn-pdf-or-word-into-markdown-for-ai/">How to turn a PDF or Word file into Markdown for AI and notes</a></li><li><a href="/guides/turn-a-web-page-into-clean-markdown-for-rag/">Turn a web page into clean Markdown for RAG (without the menus and footer)</a></li><li><a href="/guides/unstructured-vs-docling-vs-doc2md/">Unstructured vs Docling vs doc2md: document-to-Markdown for RAG</a></li><li><a href="/guides/write-cursor-rules/">How to write Cursor rules (.mdc): where they go and what to put in them</a></li></ul>
+      </aside>
+    </section>
+    </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

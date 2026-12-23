@@ -422,6 +422,33 @@
       <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
     </item>
     <item>
+      <title>Fix pdf-parse ENOENT: no such file or directory, open './test/data/05-versions-space.pdf'</title>
+      <link>https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>Why pdf-parse 1.1.1 fails with ENOENT: no such file or directory, open './test/data/05-versions-space.pdf' when bundled or loaded with import(), what we tested on 1.1.1 and 1.1.4, and four fixes.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix npm audit warnings for xlsx 0.18.5: prototype pollution and ReDoS, no fix available</title>
+      <link>https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>Why npm audit flags xlsx 0.18.5 as high severity for prototype pollution (CVE-2023-30533) and ReDoS (CVE-2024-22363) with no fix available, and how to move to SheetJS 0.20.3, another library, or a conversion service.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>Fix FastMCP JSON Schema errors: dangling $ref, additionalProperties and "ZodError: Expected boolean, received object"</title>
+      <link>https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:30:00 -0600</pubDate>
+      <description>How to fix MCP tool schema errors from FastMCP and Pydantic servers: the additionalProperties ZodError, dangling $ref pointers (with a small checker script), OpenAI schema errors and token bloat, plus free linting with mcp-tool-lint.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>AI slop in a README: the words and patterns to cut, with plain swaps</title>
       <link>https://tidybytetools.com/guides/ai-slop-in-a-readme/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/ai-slop-in-a-readme/</guid>

@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/privacy/</loc>
@@ -562,6 +562,18 @@
   <url>
     <loc>https://tidybytetools.com/guides/ats-resume-template/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/fix-fastmcp-json-schema-ref-additionalproperties-zoderror/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/fix-pdf-parse-enoent-test-data-05-versions-space-pdf/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://tidybytetools.com/guides/fix-xlsx-0-18-5-vulnerabilities-prototype-pollution-redos/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://tidybytetools.com/guides/free-invoice-template-for-freelancers/</loc>
