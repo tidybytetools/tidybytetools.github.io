@@ -294,7 +294,7 @@ def about_page(tools):
     plist = "".join(f'<li><a href="{e(u)}">{e(n)}</a></li>' for n, u in profiles())
     inner = f'''
         <h1>About Tidy Byte Tools</h1>
-        <p class="lede">We make small tools that clean up messy data. Each one does one job.</p>
+        <p class="lede">We build MCP, AI agent, and data developer tools — fast, transparent, and verifiable.</p>
         <h2>What we make</h2>
         <p>Right now there are {len(tools)} products on this site: {e(_cat_counts(tools))}. Many have a free version. When there is a paid version, the free one still works on its own.</p>
         <p>We started in November 2026. Everything here is sold under the name Tidy Byte Tools.</p>

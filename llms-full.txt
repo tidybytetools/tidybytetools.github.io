@@ -1,6 +1,6 @@
 # Tidy Byte Tools
 
-> Small tools that clean up messy data. Each one does one job and does it well.
+> MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, open 2027 benchmark datasets, PDF table & RAG CLIs, public Worker API/MCP, and Apify Actors.
 
 Official homepage: https://tidybytetools.com
 

@@ -1,6 +1,6 @@
 {
   "name": "Tidy Byte Tools",
-  "description": "Small tools that clean up messy data. Call the public Worker API over HTTP or remote MCP, call public Apify actors through Apify MCP, or run a free lite MCP server on your computer.",
+  "description": "MCP, AI agent, and data developer tools. Call the public Worker API over HTTP or remote MCP, run mcp-tool-lint and local lite MCP servers, or call public Apify actors through Apify MCP.",
   "website": "https://tidybytetools.com/",
   "connect": "https://tidybytetools.com/connect/",
   "api": "https://tidybytetools.com/api/",

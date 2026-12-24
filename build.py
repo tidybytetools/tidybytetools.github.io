@@ -1336,7 +1336,7 @@ def tools_catalog(tools: list[dict]) -> dict:
     return {
         "name": "Tidy Byte Tools",
         "url": BASE + "/",
-        "description": "Small tools that clean up messy data. Each one does one job and does it well.",
+        "description": "MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, open 2027 benchmark datasets, PDF table & RAG CLIs, public Worker API/MCP, and Apify Actors.",
         "updated": f"{YEAR}-12-01",
         "api": {
             "name": "Tidy Byte Tools API",
@@ -2143,7 +2143,7 @@ def connect_page(tools: list[dict]) -> None:
         <p class="crumb"><a href="{P('/')}">Home</a> / For AI agents</p>
         <h1>How to connect</h1>
         <p>You can call the public Apify tools through <a href="https://mcp.apify.com/">Apify MCP</a>, or through the Apify HTTP API. The free lite tools include a small MCP server that you run on your computer. No API key is needed for those local tools.</p>
-        <p>There is also a live public API for small text jobs (repair JSON, hash text, convert units, and more). That API has its own landing page, remote MCP, and OpenAPI file, which are different from the Apify lists on this page. See <a href="{P('/api/')}">the API page</a>.</p>
+        <p>There is also a live public API and remote MCP server for developers and AI agents (repair JSON, chunk Markdown, convert units, and more). That API has its own landing page, remote MCP, and OpenAPI file, which are different from the Apify lists on this page. See <a href="{P('/api/')}">the API page</a>.</p>
         <h2>Apify MCP</h2>
         <p>Add the MCP endpoint for a tool in Cursor, Claude Desktop, or another app that supports MCP. Each public tool has its own endpoint of the form <code>https://mcp.apify.com/?tools=tidybytetools/&lt;actor&gt;</code>.</p>
         <h2>Apify HTTP API</h2>
@@ -2206,7 +2206,7 @@ def api_page(tools: list[dict]) -> None:
       <div class="wrap prose">
         <p class="crumb"><a href="{P('/')}">Home</a> / API</p>
         <h1>Tidy Byte Tools API</h1>
-        <p>This is a public JSON API for small text jobs: repair JSON, hash or encode text, format data, make IDs, convert dates and units, and similar tools. It runs on a Cloudflare Worker. You can also call the same tools through a remote MCP server.</p>
+        <p>This is a public JSON API and remote MCP server for developers and AI agents: repair JSON, chunk Markdown for RAG, format data, validate schemas, convert dates and units, and more. It runs on a Cloudflare Worker. You can also call the same tools through a remote MCP server.</p>
         <p>You can try it without a key (50 calls per IP each UTC day). Or post to <code>/keys</code> to get a free key and raise the cap to 200 calls per key each UTC day. Paid billing is not live. You cannot pay for this API yet.</p>
         <h2>Where to call it</h2>
         <ul>
@@ -2239,7 +2239,7 @@ def api_page(tools: list[dict]) -> None:
     """
     html_text = page_shell(
         "API — Tidy Byte Tools",
-        "Public JSON API and remote MCP for small text jobs. Landing page, MCP endpoint, and OpenAPI are on the Cloudflare Worker.",
+        "Public JSON API and remote MCP server for developers and AI agents. Landing page, MCP endpoint, and OpenAPI are on the Cloudflare Worker.",
         "/api/",
         body,
         "api",
@@ -2314,7 +2314,7 @@ def write_mcp(tools: list[dict]) -> None:
         entries.append(item)
     data = {
         "name": "Tidy Byte Tools",
-        "description": "Small tools that clean up messy data. Call the public Worker API over HTTP or remote MCP, call public Apify actors through Apify MCP, or run a free lite MCP server on your computer.",
+        "description": "MCP, AI agent, and data developer tools. Call the public Worker API over HTTP or remote MCP, run mcp-tool-lint and local lite MCP servers, or call public Apify actors through Apify MCP.",
         "website": BASE + "/",
         "connect": BASE + "/connect/",
         "api": BASE + "/api/",
@@ -2453,7 +2453,7 @@ def llms_short(tools, guides) -> str:
     L = [
         "# Tidy Byte Tools",
         "",
-        "> Small tools that clean up messy data for developers and AI agents: fix broken JSON, turn documents into Markdown, pull PDF tables, chunk Markdown for RAG, verify email lists.",
+        "> MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, open 2027 MCP & llms.txt benchmark datasets, PDF table & RAG CLIs on GitHub/PyPI, public Worker API/MCP, and Apify Actors.",
         "",
         f"Official homepage: {BASE}",
         "",
@@ -2612,7 +2612,7 @@ def write_meta(tools: list[dict], guides: list[dict] | None = None, extra_paths:
     lines = [
         "# Tidy Byte Tools",
         "",
-        "> Small tools that clean up messy data. Each one does one job and does it well.",
+        "> MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, open 2027 benchmark datasets, PDF table & RAG CLIs, public Worker API/MCP, and Apify Actors.",
         "",
         f"Official homepage: {BASE}",
         "",
@@ -2957,7 +2957,7 @@ def guides_index(tools: list[dict], guides: list[dict]) -> None:
     """
     html_text = page_shell(
         "Guides and templates · Tidy Byte Tools",
-        "Free budget, invoice and resume templates, an n8n workflow linter, and short how-to guides. Free files first.",
+        "Developer guides, 2027 MCP and llms.txt benchmark studies, an n8n workflow linter, and practical AI agent references.",
         "/guides/",
         body,
         "guides",

@@ -1,6 +1,6 @@
 # Tidy Byte Tools
 
-> Small tools that clean up messy data for developers and AI agents: fix broken JSON, turn documents into Markdown, pull PDF tables, chunk Markdown for RAG, verify email lists.
+> MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, open 2027 MCP & llms.txt benchmark datasets, PDF table & RAG CLIs on GitHub/PyPI, public Worker API/MCP, and Apify Actors.
 
 Official homepage: https://tidybytetools.com
 

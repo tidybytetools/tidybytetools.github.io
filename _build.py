@@ -534,7 +534,7 @@ def head(title: str, desc: str, path: str, extra: str = "") -> str:
   <meta property="og:image" content="{BASE}/assets/img/og.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Tidy Byte Tools — small tools that clean up messy data">
+  <meta property="og:image:alt" content="Tidy Byte Tools — MCP, AI agent & data developer tools">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
@@ -558,7 +558,7 @@ def org_jsonld() -> str:
                 "name": "Tidy Byte Tools",
                 "url": BASE,
                 "logo": BASE + "/assets/img/logo-512.png",
-                "description": "Small tools that clean up messy data. Each one does one job and does it well.",
+                "description": "MCP, AI agent, and data developer tools — fast, transparent, and verifiable.",
                 "sameAs": [
                     "https://github.com/tidybytetools",
                     "https://apify.com/tidybytetools",
@@ -608,7 +608,7 @@ def footer() -> str:
     <div class="wrap footer-grid">
       <div>
         <a class="logo" href="/"><img src="/assets/img/lockup.svg" alt="Tidy Byte Tools" width="200" height="30"></a>
-        <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+        <p>MCP, AI agent, and data developer tools — fast, transparent, and verifiable.</p>
       </div>
       <div>
         <h2>Where to find us</h2>
@@ -692,7 +692,7 @@ def homepage() -> str:
     <section class="hero">
       <div class="wrap">
         <p class="kicker">Tidy Byte Tools</p>
-        <h1>Small tools that clean up messy data.</h1>
+        <h1>MCP, AI agent &amp; data developer tools.</h1>
         <p class="lede">Each tool does one job and does it well. Pull tables out of PDFs. Clean spreadsheets. Turn documents into Markdown. Check for broken links. Run them on your own computer, or pay only for what you use.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#free-tools">See the tools</a>
