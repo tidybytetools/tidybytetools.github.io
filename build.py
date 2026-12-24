@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """Build the Tidy Byte Tools static website into this folder."""
+#
+# WARNING (Dec 24, 2026): do not run this build over the live site without checking the diff.
+# Some live pages were finished by hand after the last build and are NOT yet wired into the
+# sources under /workspace/products, so a plain rebuild overwrites or drops them:
+#   - 14 hand-added /guides/ pages (the 2027 MCP/llms.txt/PDF benchmark and fix guides) and
+#     their cards on /guides/, plus their sitemap, feed, llms.txt and llms-full.txt entries.
+#   - Hugging Face cards and links on /, /try/ (the #huggingface section), /tools/ and 3 guides.
+#   - The /tools/llms-txt/ and /tools/mcp-lint/ browser-tool cards on /tools/, and the Dec 23 README.
+# Build into a separate DEST folder, compare with the live files, and keep every hand-added item.
 from __future__ import annotations
 
 import html
