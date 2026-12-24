@@ -34,7 +34,7 @@ jobs:
           if [ "$DRY" = "1" ]; then python3 .github/scripts/freshness.py --check; exit 0; fi
           python3 .github/scripts/freshness.py
           git diff --quiet -- sitemap.xml && { echo "no changes"; exit 0; }
-          git config user.name "tbt-autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          git config user.name "tidybytetools"; git config user.email "352319590+tidybytetools@users.noreply.github.com"
           git add sitemap.xml && git commit -q -m "sitemap: lastmod from real content changes"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep $((i*10)); [ $i = 3 ] && exit 1; done
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null || echo "pages build request failed (it may build on its own)"
