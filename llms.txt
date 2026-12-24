@@ -59,6 +59,7 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [Jina Reader alternatives: free ways to turn a web page into Markdown](https://tidybytetools.com/guides/jina-reader-alternatives/)
 - [Keep code blocks whole when chunking Markdown for RAG](https://tidybytetools.com/guides/keep-code-blocks-whole-when-chunking-markdown/)
 - [Best LangChain document loaders for PDF tables and clean Markdown](https://tidybytetools.com/guides/langchain-document-loaders-pdf-tables-and-markdown/)
+- [State of llms.txt in the Wild (2027): 300-Site Live Spec Audit](https://tidybytetools.com/guides/llms-txt-ecosystem-audit-2027/)
 - [LlamaParse vs Docling vs MarkItDown vs doc2md: which to use for documents to Markdown](https://tidybytetools.com/guides/llamaparse-vs-docling-vs-markitdown-vs-doc2md/)
 - [MarkItDown vs Docling vs doc2md-lite: which to use for PDF to Markdown](https://tidybytetools.com/guides/markitdown-vs-docling-vs-doc2md-lite/)
 - [n8n web to Markdown and PDF table pipeline with Tidy Byte Tools](https://tidybytetools.com/guides/n8n-web-to-markdown-and-pdf-table-pipeline/)

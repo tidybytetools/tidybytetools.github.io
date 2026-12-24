@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>State of llms.txt in the Wild (2027): 300-Site Live Spec Audit · Tidy Byte Tools</title>
+  <meta name="description" content="We scanned 300 live public llms.txt endpoints across top AI, developer-tool, and SaaS domains on December 23, 2026. 10.7% were unreachable, 70.9% of live files triggered spec errors or warnings, 38.8% scored Poor (<50/100), and files reached 133,270 tokens. Full open MIT dataset and free validator.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  <link rel="canonical" href="https://tidybytetools.com/guides/llms-txt-ecosystem-audit-2027/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="State of llms.txt in the Wild (2027): 300-Site Live Spec Audit">
+  <meta property="og:description" content="We scanned 300 live public llms.txt endpoints across top AI, developer-tool, and SaaS domains on December 23, 2026. 10.7% were unreachable, 70.9% of live files triggered spec errors or warnings, 38.8% scored Poor (<50/100), and files reached 133,270 tokens. Full open MIT dataset and free validator.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/llms-txt-ecosystem-audit-2027/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="State of llms.txt in the Wild (2027): 300-Site Live Spec Audit">
+  <meta name="twitter:description" content="We scanned 300 live public llms.txt endpoints across top AI, developer-tool, and SaaS domains on December 23, 2026. 10.7% were unreachable, 70.9% of live files triggered spec errors or warnings, 38.8% scored Poor (<50/100), and files reached 133,270 tokens. Full open MIT dataset and free validator.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "State of llms.txt in the Wild (2027): 300-Site Live Spec Audit", "description": "We scanned 300 live public llms.txt endpoints across top AI, developer-tool, and SaaS domains on December 23, 2026. 10.7% were unreachable, 70.9% of live files triggered spec errors or warnings, 38.8% scored Poor (<50/100), and files reached 133,270 tokens. Full open MIT dataset and free validator.", "mainEntityOfPage": "https://tidybytetools.com/guides/llms-txt-ecosystem-audit-2027/", "url": "https://tidybytetools.com/guides/llms-txt-ecosystem-audit-2027/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "State of llms.txt in the Wild (2027): 300-Site Live Spec Audit", "item": "https://tidybytetools.com/guides/llms-txt-ecosystem-audit-2027/"}]}, {"@type": "Dataset", "name": "State of llms.txt in the Wild (2027): 300-Site Live Spec Audit", "description": "We scanned 300 live public llms.txt endpoints across top AI, developer-tool, and SaaS domains on December 23, 2026. 10.7% were unreachable, 70.9% of live files triggered spec errors or warnings, 38.8% scored Poor (<50/100), and files reached 133,270 tokens. Full open MIT dataset and free validator.", "url": "https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027", "license": "https://opensource.org/licenses/MIT", "creator": {"@id": "https://tidybytetools.com/#organization"}, "datePublished": "2026-12-23", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027/resolve/main/llms_txt_audit_2027.csv"}, {"@type": "DataDownload", "encodingFormat": "application/x-ndjson", "contentUrl": "https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027/resolve/main/llms_txt_audit_2027.jsonl"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many public llms.txt files actually follow the llms.txt specification?", "acceptedAnswer": {"@type": "Answer", "text": "In our December 23, 2026 live audit of 300 public llms.txt endpoints (268 returning HTTP 200), 70.9% (190 of 268) triggered at least one spec error or warning, 38.8% (104 of 268) scored Poor (<50/100), and only 29.1% (78 of 268) scored a clean 100/100."}}, {"@type": "Question", "name": "What are the most common mistakes in llms.txt files?", "acceptedAnswer": {"@type": "Answer", "text": "The top five issues across 268 live files were: bullet list items with no Markdown link (59.0%), H2 sections with zero links (57.8%), duplicate links (22.8%), token bloat over 8,000 tokens (22.4%, with 6.7% over 20,000 tokens up to 133,270 tokens), and files with zero Markdown links at all (12.3%) or no blockquote summary (10.1%)."}}, {"@type": "Question", "name": "How did tidybytetools.com score under the exact same audit?", "acceptedAnswer": {"@type": "Answer", "text": "https://tidybytetools.com/llms.txt scored 100/100 (Great) with 0 errors, 0 warnings, and 1 disclosed info note (section_no_links on our Free lite tools overview paragraph), at 3,944 estimated tokens, 91 unique links, 0 duplicates, and a live HTTP 200 companion /llms-full.txt."}}]}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+  <style>
+    .stat-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:20px 0 28px; }
+    .stat-box { border:1px solid var(--border, #d4ddd8); border-radius:10px; padding:14px 16px; background:var(--surface, rgba(127,127,127,0.05)); }
+    .stat-box .num { font-size:1.75rem; font-weight:700; line-height:1.1; margin:0 0 4px; }
+    .stat-box .lbl { font-size:0.88rem; opacity:0.82; margin:0; }
+    .chart-card { border:1px solid var(--border, #d4ddd8); border-radius:10px; padding:18px; margin:20px 0 26px; background:var(--surface, rgba(127,127,127,0.03)); }
+    .chart-card svg { width:100%; height:auto; display:block; }
+    .cta-box { border:1px solid var(--border, #d4ddd8); border-radius:10px; padding:18px 20px; margin:24px 0; background:var(--surface, rgba(127,127,127,0.05)); }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .table-wrap { overflow-x:auto; margin:16px 0 24px; }
+    .badge-ok { color:#15803d; font-weight:600; }
+    .badge-warn { color:#b45309; font-weight:600; }
+    .badge-err { color:#b91c1c; font-weight:600; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/llms-txt-ecosystem-audit-2027/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+<article class="wrap" style="max-width:860px; padding-top:28px; padding-bottom:48px;">
+  <nav aria-label="Breadcrumb" class="small" style="margin-bottom:14px;">
+    <a href="/">Home</a> &rsaquo; <a href="/guides/">Guides</a> &rsaquo; <span>State of llms.txt (2027 Audit)</span>
+  </nav>
+
+  <h1>State of llms.txt in the Wild (2027): 300-Site Live Spec Audit</h1>
+  <p class="lede">On December 23, 2026, we fetched and validated <strong>300 live public <code>llms.txt</code> endpoints</strong> across 49 major AI and developer-tool documentation sites, 250 public directory domains from <code>llmstxthub.com</code>, and our own <code>tidybytetools.com/llms.txt</code> right beside them. <strong>70.9% of live files triggered spec errors or warnings, 38.8% scored Poor (&lt;50/100), and 10.7% were dead or unreachable.</strong></p>
+
+  <div class="stat-strip">
+    <div class="stat-box"><p class="num">300</p><p class="lbl">Public endpoints scanned live</p></div>
+    <div class="stat-box"><p class="num">70.9%</p><p class="lbl">Live files with errors or warnings (190/268)</p></div>
+    <div class="stat-box"><p class="num">38.8%</p><p class="lbl">Live files scoring Poor &lt;50/100 (104/268)</p></div>
+    <div class="stat-box"><p class="num">133,270</p><p class="lbl">Largest single llms.txt (est. tokens)</p></div>
+  </div>
+
+  <div class="cta-box">
+    <strong>Check your own <code>llms.txt</code> with the exact same rule engine (free, no signup):</strong>
+    <p style="margin:6px 0 0;">Every score in this study uses the exact rubric running in our browser validator. Paste your file or download the full MIT dataset below.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-sm" href="https://huggingface.co/spaces/tidybytetools/llms-txt-validator">Open Free llms.txt Validator</a>
+      <a class="btn btn-secondary btn-sm" href="https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027">Download MIT Dataset on Hugging Face</a>
+      <a class="btn btn-secondary btn-sm" href="/tools/">Browse Tidy Byte Tools</a>
+    </div>
+  </div>
+
+  <h2>1. Headline findings across 300 live endpoints</h2>
+  <p>The <code>llms.txt</code> format is intentionally tiny: a single <code># H1</code> title, a short <code>&gt;</code> summary blockquote, and <code>##</code> sections of <code>- [Title](url): notes</code> links pointing AI agents to clean Markdown documentation. In practice, real-world files split sharply into two camps: tight documentation indexes that score 90–100, and unstructured marketing prose or giant doc dumps that fail basic parsing checks.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th style="text-align:right">Count</th><th style="text-align:right">Share</th></tr></thead>
+      <tbody>
+        <tr><td>Total unique domains scanned</td><td style="text-align:right">300</td><td style="text-align:right">100.0%</td></tr>
+        <tr><td>Live HTTP 200 responses</td><td style="text-align:right">268</td><td style="text-align:right">89.3% of all</td></tr>
+        <tr><td>Unreachable (16 HTTP 404, 8 DNS/TLS errors, 8 HTTP 5xx)</td><td style="text-align:right">32</td><td style="text-align:right">10.7% of all</td></tr>
+        <tr><td>Live files with &ge;1 spec error or warning</td><td style="text-align:right">190</td><td style="text-align:right">70.9% of live</td></tr>
+        <tr><td>Live files scoring <strong>Great (90–100)</strong></td><td style="text-align:right">110</td><td style="text-align:right">41.0% of live</td></tr>
+        <tr><td>Live files scoring a clean <strong>100 / 100</strong></td><td style="text-align:right">78</td><td style="text-align:right">29.1% of live</td></tr>
+        <tr><td>Live files scoring <strong>Poor (&lt;50 / 100)</strong></td><td style="text-align:right">104</td><td style="text-align:right">38.8% of live</td></tr>
+        <tr><td>Live files exceeding <strong>8,000 tokens</strong></td><td style="text-align:right">60</td><td style="text-align:right">22.4% of live</td></tr>
+        <tr><td>Live files exceeding <strong>20,000 tokens</strong></td><td style="text-align:right">18</td><td style="text-align:right">6.7% of live</td></tr>
+        <tr><td>Live sites also serving <code>/llms-full.txt</code> (HTTP 200)</td><td style="text-align:right">182</td><td style="text-align:right">67.9% of live</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Across the 268 live HTTP 200 responses, the <strong>mean score was 59.3 / 100</strong> while the <strong>median score was 78.5 / 100</strong> — a textbook bimodal distribution. Valid Markdown files had a median size of <strong>2,478 estimated tokens</strong>, but the tail stretched all the way to <strong>133,270 tokens</strong> in a single index file.</p>
+
+  <div class="chart-card">
+    <h3 style="margin-top:0;">Score grade distribution across all 300 scanned endpoints</h3>
+    <svg viewBox="0 0 760 220" role="img" aria-label="Horizontal bar chart showing grade distribution across 300 scanned llms.txt endpoints: Great 110, Poor 104, Good 34, Unreachable 32, Needs work 20.">
+      <style>
+        text { font-family: system-ui, -apple-system, sans-serif; fill: currentColor; font-size: 13px; }
+        .val { font-weight: 700; }
+      </style>
+      <text x="8" y="34">Great (90–100)</text>
+      <rect x="160" y="18" width="440" height="22" rx="4" fill="#16a34a"/>
+      <text x="610" y="34" class="val">110 (36.7%)</text>
+
+      <text x="8" y="74">Poor (&lt;50)</text>
+      <rect x="160" y="58" width="416" height="22" rx="4" fill="#dc2626"/>
+      <text x="586" y="74" class="val">104 (34.7%)</text>
+
+      <text x="8" y="114">Good (75–89)</text>
+      <rect x="160" y="98" width="136" height="22" rx="4" fill="#0d9488"/>
+      <text x="306" y="114" class="val">34 (11.3%)</text>
+
+      <text x="8" y="154">Unreachable</text>
+      <rect x="160" y="138" width="128" height="22" rx="4" fill="#64748b"/>
+      <text x="298" y="154" class="val">32 (10.7%)</text>
+
+      <text x="8" y="194">Needs work (50–74)</text>
+      <rect x="160" y="178" width="80" height="22" rx="4" fill="#d97706"/>
+      <text x="250" y="194" class="val">20 (6.7%)</text>
+    </svg>
+  </div>
+
+  <h2>2. Top failure modes in the wild (n = 268 live files)</h2>
+  <p>Most failures are not subtle edge cases. They happen because teams treat <code>llms.txt</code> like a marketing brochure or dump an entire sitemap into a single file without checking how an agent parses it.</p>
+
+  <div class="chart-card">
+    <h3 style="margin-top:0;">Most frequent issues across 268 live llms.txt files</h3>
+    <svg viewBox="0 0 760 265" role="img" aria-label="Horizontal bar chart of top 6 llms.txt failure modes: unlinked list items 59.0%, sections with no links 57.8%, duplicate links 22.8%, over 8k tokens 22.4%, zero markdown links 12.3%, missing blockquote summary 10.1%.">
+      <style>
+        text { font-family: system-ui, -apple-system, sans-serif; fill: currentColor; font-size: 13px; }
+        .val { font-weight: 700; }
+      </style>
+      <text x="8" y="34">Unlinked list items</text>
+      <rect x="210" y="18" width="383" height="22" rx="4" fill="#dc2626"/>
+      <text x="603" y="34" class="val">59.0% (158)</text>
+
+      <text x="8" y="74">Sections with 0 links</text>
+      <rect x="210" y="58" width="376" height="22" rx="4" fill="#ea580c"/>
+      <text x="596" y="74" class="val">57.8% (155)</text>
+
+      <text x="8" y="114">Duplicate links</text>
+      <rect x="210" y="98" width="148" height="22" rx="4" fill="#d97706"/>
+      <text x="368" y="114" class="val">22.8% (61)</text>
+
+      <text x="8" y="154">Over 8,000 tokens</text>
+      <rect x="210" y="138" width="145" height="22" rx="4" fill="#ca8a04"/>
+      <text x="365" y="154" class="val">22.4% (60)</text>
+
+      <text x="8" y="194">Zero Markdown links</text>
+      <rect x="210" y="178" width="80" height="22" rx="4" fill="#9333ea"/>
+      <text x="300" y="194" class="val">12.3% (33)</text>
+
+      <text x="8" y="234">Missing &gt; summary</text>
+      <rect x="210" y="218" width="66" height="22" rx="4" fill="#2563eb"/>
+      <text x="286" y="234" class="val">10.1% (27)</text>
+    </svg>
+  </div>
+
+  <ol>
+    <li><strong>Unlinked bullet lists (59.0%, 158 sites):</strong> Teams paste feature bullets (<code>- Fast cloud hosting</code>) under <code>##</code> headings instead of <code>- [Title](https://...): description</code>. Agents get marketing claims with nowhere to read next.</li>
+    <li><strong>Sections with zero links (57.8%, 155 sites):</strong> Whole <code>##</code> sections contain prose paragraphs and zero Markdown links.</li>
+    <li><strong>Duplicate links (22.8%, 61 sites):</strong> Auto-generated scripts emit the same doc URL multiple times across categories, inflating token budgets for no extra coverage.</li>
+    <li><strong>Token bloat (22.4% over 8k tokens; 6.7% over 20k tokens):</strong> 18 live files crossed 20,000 estimated tokens — including <code>shopify.ecom-store.pro</code> (133,270 tokens), <code>callhub.io</code> (84,675), <code>upstash.com</code> (47,204), <code>docs.mistral.ai</code> (41,986), and <code>docs.anthropic.com</code> (40,639). Long full-text dumps belong in <code>llms-full.txt</code>, not <code>llms.txt</code>.</li>
+    <li><strong>Zero Markdown links (12.3%, 33 sites) &amp; missing blockquote summary (10.1%, 27 sites):</strong> 33 live files had not a single <code>[Name](url)</code> link, and 27 skipped the <code>&gt;</code> summary line directly under <code># Title</code>.</li>
+  </ol>
+
+  <h2>3. Top developer &amp; AI docs vs. public directory sites</h2>
+  <p>Major developer platforms generally maintain cleaner <code>llms.txt</code> files than general web directories, yet even top AI and infrastructure docs run into massive token bloat or unlinked list warnings.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Cohort</th><th style="text-align:right">Live / Scanned</th><th style="text-align:right">Mean Score</th><th style="text-align:right">Great (90+)</th><th style="text-align:right">Poor (&lt;50)</th><th style="text-align:right">Has llms-full.txt</th></tr></thead>
+      <tbody>
+        <tr><td>Curated top dev &amp; AI docs</td><td style="text-align:right">41 / 49</td><td style="text-align:right"><strong>76.3</strong></td><td style="text-align:right">65.9%</td><td style="text-align:right">22.0%</td><td style="text-align:right">85.4%</td></tr>
+        <tr><td>Public directory (<code>llmstxthub.com</code>)</td><td style="text-align:right">226 / 250</td><td style="text-align:right"><strong>56.1</strong></td><td style="text-align:right">36.3%</td><td style="text-align:right">42.0%</td><td style="text-align:right">64.6%</td></tr>
+        <tr><td><strong>Tidy Byte Tools (dogfood self-audit)</strong></td><td style="text-align:right">1 / 1</td><td style="text-align:right"><strong>100.0</strong></td><td style="text-align:right">100.0%</td><td style="text-align:right">0.0%</td><td style="text-align:right">100.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Selected public developer &amp; AI endpoints (live snapshot, Dec 23, 2026)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Domain</th><th style="text-align:right">Score</th><th>Grade</th><th style="text-align:right">Est. Tokens</th><th style="text-align:right">Links</th><th>llms-full.txt</th></tr></thead>
+      <tbody>
+        <tr><td><code>tidybytetools.com</code> (self-audit)</td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">3,944</td><td style="text-align:right">91</td><td>Yes</td></tr>
+        <tr><td><code>developers.cloudflare.com</code></td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">4,262</td><td style="text-align:right">113</td><td>Yes</td></tr>
+        <tr><td><code>platform.openai.com</code></td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">1,697</td><td style="text-align:right">45</td><td>Yes</td></tr>
+        <tr><td><code>docs.github.com</code></td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">7,159</td><td style="text-align:right">117</td><td>No</td></tr>
+        <tr><td><code>docs.apify.com</code></td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">6,799</td><td style="text-align:right">143</td><td>Yes</td></tr>
+        <tr><td><code>cursor.com</code></td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">18,596</td><td style="text-align:right">628</td><td>Yes</td></tr>
+        <tr><td><code>vercel.com</code></td><td style="text-align:right"><span class="badge-ok">100</span></td><td>Great</td><td style="text-align:right">3,922</td><td style="text-align:right">115</td><td>No</td></tr>
+        <tr><td><code>upstash.com</code></td><td style="text-align:right"><span class="badge-ok">92</span></td><td>Great</td><td style="text-align:right">47,204</td><td style="text-align:right">1,515</td><td>Yes</td></tr>
+        <tr><td><code>docs.stripe.com</code></td><td style="text-align:right"><span class="badge-ok">80</span></td><td>Good</td><td style="text-align:right">25,230</td><td style="text-align:right">543</td><td>No</td></tr>
+        <tr><td><code>docs.mistral.ai</code></td><td style="text-align:right"><span class="badge-warn">62</span></td><td>Needs work</td><td style="text-align:right">41,986</td><td style="text-align:right">1,007</td><td>Yes</td></tr>
+        <tr><td><code>docs.anthropic.com</code></td><td style="text-align:right"><span class="badge-err">44</span></td><td>Poor</td><td style="text-align:right">40,639</td><td style="text-align:right">1,353</td><td>Yes</td></tr>
+        <tr><td><code>render.com</code></td><td style="text-align:right"><span class="badge-err">0</span></td><td>Poor</td><td style="text-align:right">8,979</td><td style="text-align:right">277</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Full 300-row table with exact HTTP statuses, error/warning counts, and per-site issue codes is in <a href="https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027">the open MIT dataset on Hugging Face</a>.</p>
+
+  <h2>4. Transparent dogfooding: how <code>tidybytetools.com/llms.txt</code> scored</h2>
+  <p>We ran the exact same scanner against <a href="/llms.txt"><code>https://tidybytetools.com/llms.txt</code></a> (flagged <code>is_dogfood_self: true</code> in the dataset) with zero special-case exemptions:</p>
+  <ul>
+    <li><strong>Score:</strong> <code>100 / 100 (Great)</code> — 0 errors, 0 warnings, 1 info note.</li>
+    <li><strong>Disclosed info note:</strong> Our <code>## Free lite tools (CLI, Python, MCP servers)</code> section triggered <code>section_no_links</code> because it lists package names in prose and prints plain URLs rather than Markdown bullet links. We left that finding visible in the raw dataset rather than hiding info notes.</li>
+    <li><strong>Measured specs:</strong> 3,944 estimated tokens (under the 8k info threshold), 91 unique Markdown links, 0 duplicate links, <code>Content-Type: text/plain; charset=utf-8</code>, and a live HTTP 200 companion <a href="/llms-full.txt"><code>/llms-full.txt</code></a>.</li>
+  </ul>
+
+  <h2>5. Methodology &amp; how to reproduce</h2>
+  <ul>
+    <li><strong>Sample construction:</strong> 300 unique domains deduplicated by host: 49 curated developer/AI/cloud doc endpoints, 1 dogfood self-target (<code>tidybytetools.com</code>), and the first 250 additional unique domains listed in <code>https://llmstxthub.com/llms.txt</code>.</li>
+    <li><strong>Scan window:</strong> December 23, 2026 CT (<code>2026-12-24T01:51Z</code>), 12-second HTTP timeout, 2 MB read cap, plus a companion <code>HEAD</code> check for <code>/llms-full.txt</code>.</li>
+    <li><strong>Scoring formula:</strong> Exact parity with <a href="https://huggingface.co/spaces/tidybytetools/llms-txt-validator"><code>tidybytetools/llms-txt-validator</code></a>: <code>score = max(0, min(100, 100 - 15 * errors - 4 * warnings))</code>. Grades: Great (90–100), Good (75–89), Needs work (50–74), Poor (&lt;50).</li>
+    <li><strong>Reproduce in one command:</strong> Download <code>scan_llms_txt.py</code> from <a href="https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027">our Hugging Face dataset</a> and run <code>python3 scan_llms_txt.py</code> (Python 3 standard library only, zero pip dependencies).</li>
+  </ul>
+
+  <div class="cta-box">
+    <strong>Next step: validate your own docs or inspect our agent tools</strong>
+    <p style="margin:6px 0 0;">Test your <code>llms.txt</code> in seconds with zero signup, or use our open-source Python CLI, MCP servers, and Apify Actors to clean documents and data for AI agents.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-sm" href="https://huggingface.co/spaces/tidybytetools/llms-txt-validator">Validate Your llms.txt Free</a>
+      <a class="btn btn-secondary btn-sm" href="https://huggingface.co/datasets/tidybytetools/llms-txt-ecosystem-audit-2027">Open 300-Site Dataset (MIT)</a>
+      <a class="btn btn-secondary btn-sm" href="https://github.com/tidybytetools">GitHub</a>
+      <a class="btn btn-secondary btn-sm" href="https://apify.com/tidybytetools">Apify Actors</a>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-official-mcp-registry-schema-audit-2027">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-official-mcp-registry-schema-audit-2027">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free tools &amp; dataset)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="https://pypi.org/user/tidybytetools/">PyPI</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="https://x.com/tidybytetool">X (@tidybytetool)</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>
