@@ -1211,6 +1211,8 @@ def with_digital_merchant_data(offer: dict) -> dict:
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 30,
         "applicableCountry": SELL_COUNTRIES,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
         "merchantReturnLink": BASE + "/refunds/",
     }
     return offer
