@@ -3361,7 +3361,7 @@
         {
           "place": "Apify",
           "label": "Pay per use",
-          "price": "$0.0001 per row",
+          "price": "$0.0001 per row (rising to $0.40 per 1,000 on Jan 6, 2027)",
           "url": "https://apify.com/tidybytetools/json-to-csv-flattener"
         }
       ],

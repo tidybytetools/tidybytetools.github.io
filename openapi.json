@@ -688,7 +688,7 @@
       "post": {
         "operationId": "run_json_to_csv",
         "summary": "JSON to CSV Converter",
-        "description": "JSON to CSV Converter: Flatten nested JSON or JSON Lines into a CSV table. Input: JSON, JSON Lines, or a dataset link. You pick how lists are flattened. Output: A flat CSV table, with columns like user.name and user.tags. Price: $0.0001 per rows (Row converted). Start fee $5e-05.",
+        "description": "JSON to CSV Converter: Flatten nested JSON or JSON Lines into a CSV table. Input: JSON, JSON Lines, or a dataset link. You pick how lists are flattened. Output: A flat CSV table, with columns like user.name and user.tags. Price: $0.0001 per rows (Row converted) (rising to $0.40 per 1,000 on Jan 6, 2027). Start fee $5e-05.",
         "tags": [
           "JSON to CSV Converter"
         ],

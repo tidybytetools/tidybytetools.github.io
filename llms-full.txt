@@ -529,7 +529,7 @@ These are the tools we put most of our work into. Each has a free version you ru
     - ja: GPT、Claude、Geminiのトークン数を数え、費用の目安を出します。 | トークン カウント, LLM 費用, GPT トークン, Claude トークン
     - zh-CN: 统计 GPT、Claude 和 Gemini 的 token，并估算费用。 | 统计 token, LLM 费用, GPT token, Claude token
 - [JSON to CSV Converter](https://tidybytetools.com/tools/json-to-csv/): Flatten nested JSON or JSON Lines into a CSV table.
-  - Pay per use (Apify, $0.0001 per row): https://apify.com/tidybytetools/json-to-csv-flattener
+  - Pay per use (Apify, $0.0001 per row (rising to $0.40 per 1,000 on Jan 6, 2027)): https://apify.com/tidybytetools/json-to-csv-flattener
   - Multilingual keywords:
     - es: Aplana JSON anidado o JSON Lines y lo convierte en una tabla CSV. | json a csv, aplanar json, json lines a csv, json anidado
     - pt-BR: Achate JSON aninhado ou JSON Lines e transforme em uma tabela CSV. | json para csv, achatar json, json lines para csv, json aninhado
