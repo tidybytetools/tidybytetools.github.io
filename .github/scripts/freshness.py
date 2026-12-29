@@ -62,4 +62,57 @@ def main():
     print(f"{len(changed)} lastmod values corrected")
     if changed and not check: sm.write_text(new)
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()
+
+ROW_RX = re.compile(r'(<td><a href="/([^"]+)"><code>[^<]*</code></a></td><td><code class="hash">)([0-9a-f]{64})(</code></td><td>)([\d,]+)(</td>)')
+
+def sync_checksums(check):
+    """Keep /checksums.txt and the /agents/ checksum table equal to the real SHA-256 and byte size of each listed file.
+    The weekly sitemap lastmod edit changes sitemap.xml, which used to leave both checksum lists stale."""
+    ck = pathlib.Path("checksums.txt")
+    if not ck.exists():
+        return []
+    lines = ck.read_text().split("\n")
+    actual = {}
+    for l in lines:
+        if l.strip() and not l.startswith("#"):
+            f = l.split()[1]
+            if pathlib.Path(f).exists():
+                data = pathlib.Path(f).read_bytes()
+                actual[f] = (hashlib.sha256(data).hexdigest(), len(data))
+    fixed = []
+    out = []
+    for l in lines:
+        if l.strip() and not l.startswith("#"):
+            h, f = l.split()
+            if f in actual and actual[f][0] != h:
+                fixed.append("checksums.txt " + f)
+                l = f"{actual[f][0]}  {f}"
+        out.append(l)
+    if fixed and not check:
+        ck.write_text("\n".join(out))
+    ap = pathlib.Path("agents/index.html")
+    if ap.exists():
+        page = ap.read_text()
+        stale = []
+        def row(m):
+            f = m.group(2)
+            if f in actual:
+                h, n = actual[f]
+                if m.group(3) != h or m.group(5) != f"{n:,}":
+                    stale.append(f)
+                    return m.group(1) + h + m.group(4) + f"{n:,}" + m.group(6)
+            return m.group(0)
+        newp = ROW_RX.sub(row, page)
+        if stale:
+            fixed += ["agents/index.html " + f for f in stale]
+            if not check:
+                ap.write_text(newp)
+    for f in fixed:
+        print("checksum refreshed:", f)
+    print(f"{len(fixed)} stale checksum entries")
+    return fixed
+
+if __name__ == "__main__":
+    sync_checksums("--check" in sys.argv)
