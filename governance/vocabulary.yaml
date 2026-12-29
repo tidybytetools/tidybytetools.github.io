@@ -1,0 +1,573 @@
+# Tidy Byte Tools API vocabulary. Written by Tidy Byte Tools.
+method: authored
+publisher: Tidy Byte Tools
+source: https://tidybytetools.com/governance/vocabulary.yaml
+vocabulary:
+  name: Tidy Byte Tools API Vocabulary
+  description: The names Tidy Byte Tools uses in its API, MCP tools, request fields and responses, with what each one means. Written by Tidy Byte
+    Tools from our own OpenAPI, MCP tool schemas and pricing data.
+  version: 1.0.0
+  updated: '2026-12-29'
+  terms:
+  - term: Tidy Byte Tools API
+    definition: The free HTTPS API at https://api.tidybytetools.com and its remote MCP server at https://api.tidybytetools.com/mcp. It serves
+      19 pure-compute tool endpoints.
+    source: https://tidybytetools.com/api/
+  - term: Tool endpoint
+    definition: One POST /v1/<tool> path that takes a JSON body and returns a JSON result. Tool paths use lower-case words joined by hyphens,
+      for example /v1/json-repair.
+    source: https://api.tidybytetools.com/openapi.json
+  - term: MCP tool
+    definition: The same tool offered over the remote MCP server. MCP tool names use snake_case and match the operationId of the HTTP endpoint,
+      for example json_repair for POST /v1/json-repair.
+    source: https://api.tidybytetools.com/mcp
+  - term: Anonymous tier
+    definition: Calls made with no key. Limited to 50 calls per IP address per UTC day, with a 16 KB body cap.
+    source: https://api.tidybytetools.com/pricing.json
+  - term: Free API key
+    definition: 'A key created with POST /keys and shown once. It raises the free cap to 200 calls per key per UTC day. It is sent as Authorization:
+      Bearer tbt_..., X-Api-Key, or an api_key query parameter.'
+    source: https://api.tidybytetools.com/openapi.json
+  - term: Daily quota
+    definition: The free call count for one UTC day, counted per IP address for anonymous calls or per key for keyed calls. Health, catalog, pricing,
+      probe and key creation calls are left out of the quota.
+    source: https://api.tidybytetools.com/pricing.json
+  - term: Burst limit
+    definition: About 30 tool calls per minute per caller, counted per Cloudflare location.
+    source: https://api.tidybytetools.com/pricing.json
+  - term: Planned price
+    definition: A per-call price listed in pricing.json for paid billing. Paid billing is not live, so nothing is charged today.
+    source: https://api.tidybytetools.com/pricing.json
+  - term: POST /keys
+    definition: 'Create a free API key instantly. operationId: createKey.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: GET /v1/probe
+    definition: 'Auth probe (free). operationId: probeAuth.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: GET /v1/health
+    definition: 'Health check. operationId: health.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: GET /v1/tools
+    definition: 'List tools. operationId: listTools.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: GET /pricing
+    definition: 'Human pricing page. operationId: pricingPage.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: GET /pricing.json
+    definition: 'Machine-readable prices. operationId: pricingJson.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/json-repair
+    definition: 'Repair JSON. operationId: json_repair.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/base64
+    definition: 'Base64 encode or decode. operationId: base64.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/hash
+    definition: 'Hash text. operationId: hash.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/json-shaper
+    definition: 'Shape text into JSON. operationId: json_shaper.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/json-format
+    definition: 'Format or minify JSON. operationId: json_format.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/md-chunk
+    definition: 'Chunk Markdown. operationId: md_chunk.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/text-diff
+    definition: 'Diff two texts. operationId: text_diff.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/yaml-json
+    definition: 'YAML ↔ JSON. operationId: yaml_json.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/xml-json
+    definition: 'XML ↔ JSON. operationId: xml_json.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/html-sanitize
+    definition: 'Sanitize HTML. operationId: html_sanitize.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/date-timezone
+    definition: 'Normalize dates. operationId: date_timezone.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/url-codec
+    definition: 'URL encode or decode. operationId: url_codec.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/unicode
+    definition: 'Normalize Unicode. operationId: unicode.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/id-generate
+    definition: 'Make IDs. operationId: id_generate.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/jwt-decode
+    definition: 'Decode a JWT. operationId: jwt_decode.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/cron-parse
+    definition: 'Parse a cron expression. operationId: cron_parse.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/gtin-checksum
+    definition: 'GTIN / EAN / UPC checksum. operationId: gtin_checksum.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/sql-format
+    definition: 'Format SQL. operationId: sql_format.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: POST /v1/unit-convert
+    definition: 'Convert units. operationId: unit_convert.'
+    tags:
+    - Operation
+    source: https://api.tidybytetools.com/openapi.json
+  - term: text (json_repair)
+    definition: The broken or cut-off JSON text to fix. Code fences and text from language models are fine.
+    tags:
+    - Request field
+    used_by:
+    - json_repair
+    source: https://api.tidybytetools.com/mcp
+  - term: text (base64)
+    definition: The text to encode, or the Base64 string to decode.
+    tags:
+    - Request field
+    used_by:
+    - base64
+    source: https://api.tidybytetools.com/mcp
+  - term: text (hash)
+    definition: The text to hash. It is read as UTF-8 and cannot be empty.
+    tags:
+    - Request field
+    used_by:
+    - hash
+    source: https://api.tidybytetools.com/mcp
+  - term: text (json_shaper)
+    definition: The key-value lines, CSV, or Markdown table to turn into JSON.
+    tags:
+    - Request field
+    used_by:
+    - json_shaper
+    source: https://api.tidybytetools.com/mcp
+  - term: text (json_format)
+    definition: The valid JSON text to pretty-print or shrink.
+    tags:
+    - Request field
+    used_by:
+    - json_format
+    source: https://api.tidybytetools.com/mcp
+  - term: text (md_chunk)
+    definition: The Markdown text to split into chunks.
+    tags:
+    - Request field
+    used_by:
+    - md_chunk
+    source: https://api.tidybytetools.com/mcp
+  - term: text (yaml_json)
+    definition: The YAML text to convert to JSON, or the JSON text to convert to YAML.
+    tags:
+    - Request field
+    used_by:
+    - yaml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: text (xml_json)
+    definition: The XML text to convert to JSON, or the JSON text to convert to XML.
+    tags:
+    - Request field
+    used_by:
+    - xml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: text (date_timezone)
+    definition: The date and time as written, in almost any common format.
+    tags:
+    - Request field
+    used_by:
+    - date_timezone
+    source: https://api.tidybytetools.com/mcp
+  - term: text (url_codec)
+    definition: The string to percent-encode or decode.
+    tags:
+    - Request field
+    used_by:
+    - url_codec
+    source: https://api.tidybytetools.com/mcp
+  - term: text (unicode)
+    definition: The text to normalize.
+    tags:
+    - Request field
+    used_by:
+    - unicode
+    source: https://api.tidybytetools.com/mcp
+  - term: text (unit_convert)
+    definition: Instead of the three fields above, you can send words like "10 km to mi".
+    tags:
+    - Request field
+    used_by:
+    - unit_convert
+    source: https://api.tidybytetools.com/mcp
+  - term: action (base64)
+    definition: 'What to do: "encode", "decode", or "auto" (the default, which guesses from the text).'
+    tags:
+    - Request field
+    used_by:
+    - base64
+    source: https://api.tidybytetools.com/mcp
+  - term: action (url_codec)
+    definition: 'What to do: "encode", "decode", or "auto" (the default, which guesses).'
+    tags:
+    - Request field
+    used_by:
+    - url_codec
+    source: https://api.tidybytetools.com/mcp
+  - term: action (gtin_checksum)
+    definition: 'What to do: "check" (the default) to test the last digit, or "fill" to add the missing check digit.'
+    tags:
+    - Request field
+    used_by:
+    - gtin_checksum
+    source: https://api.tidybytetools.com/mcp
+  - term: urlSafe
+    definition: Set to true to use the URL-safe Base64 alphabet when encoding. Default false.
+    tags:
+    - Request field
+    used_by:
+    - base64
+    source: https://api.tidybytetools.com/mcp
+  - term: dataUri
+    definition: 'Set to true to also return a data: URI when encoding. Default false.'
+    tags:
+    - Request field
+    used_by:
+    - base64
+    source: https://api.tidybytetools.com/mcp
+  - term: mime
+    definition: The media type to put in the data URI. Default text/plain;charset=utf-8.
+    tags:
+    - Request field
+    used_by:
+    - base64
+    source: https://api.tidybytetools.com/mcp
+  - term: algorithms
+    definition: 'Which hashes to return: any of "sha256", "sha1", "md5", "sha512", as a list or a comma-separated string. Default is the common
+      set.'
+    tags:
+    - Request field
+    used_by:
+    - hash
+    source: https://api.tidybytetools.com/mcp
+  - term: format
+    definition: 'Input format: "auto" (the default, which guesses), "kv", "csv", or "markdown".'
+    tags:
+    - Request field
+    used_by:
+    - json_shaper
+    source: https://api.tidybytetools.com/mcp
+  - term: mode
+    definition: Use "pretty" (the default) to indent the JSON, or "minify" to remove all extra spaces.
+    tags:
+    - Request field
+    used_by:
+    - json_format
+    source: https://api.tidybytetools.com/mcp
+  - term: indent
+    definition: 'Spaces per indent level for pretty mode: 0, 1, 2, 3, 4, or 8. Default 2.'
+    tags:
+    - Request field
+    used_by:
+    - json_format
+    source: https://api.tidybytetools.com/mcp
+  - term: maxChars
+    definition: Largest size of a chunk in characters, as a whole number of 200 or more. Default 1500.
+    tags:
+    - Request field
+    used_by:
+    - md_chunk
+    source: https://api.tidybytetools.com/mcp
+  - term: overlapChars
+    definition: Characters to repeat between neighbor chunks, from 0 up to half of maxChars. Default 0.
+    tags:
+    - Request field
+    used_by:
+    - md_chunk
+    source: https://api.tidybytetools.com/mcp
+  - term: prefixPath
+    definition: Set to true to start each chunk with its heading path. Default false.
+    tags:
+    - Request field
+    used_by:
+    - md_chunk
+    source: https://api.tidybytetools.com/mcp
+  - term: a
+    definition: The original text, compared line by line.
+    tags:
+    - Request field
+    used_by:
+    - text_diff
+    source: https://api.tidybytetools.com/mcp
+  - term: b
+    definition: The changed text to compare against a.
+    tags:
+    - Request field
+    used_by:
+    - text_diff
+    source: https://api.tidybytetools.com/mcp
+  - term: from (text_diff)
+    definition: Optional name for the original text in the patch header. Default "a".
+    tags:
+    - Request field
+    used_by:
+    - text_diff
+    source: https://api.tidybytetools.com/mcp
+  - term: from (unit_convert)
+    definition: The unit you have, like "km", "lb", "C", or "MB".
+    tags:
+    - Request field
+    used_by:
+    - unit_convert
+    source: https://api.tidybytetools.com/mcp
+  - term: to (text_diff)
+    definition: Optional name for the changed text in the patch header. Default "b".
+    tags:
+    - Request field
+    used_by:
+    - text_diff
+    source: https://api.tidybytetools.com/mcp
+  - term: to (unit_convert)
+    definition: The unit you want, like "mi", "kg", "F", or "GB".
+    tags:
+    - Request field
+    used_by:
+    - unit_convert
+    source: https://api.tidybytetools.com/mcp
+  - term: direction (yaml_json)
+    definition: 'Which way to convert: "to-json", "to-yaml", or "auto" (the default, which guesses).'
+    tags:
+    - Request field
+    used_by:
+    - yaml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: direction (xml_json)
+    definition: 'Which way to convert: "to-json", "to-xml", or "auto" (the default, which guesses).'
+    tags:
+    - Request field
+    used_by:
+    - xml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: json (yaml_json)
+    definition: A JSON value to turn into YAML. Use this instead of text when you already have an object.
+    tags:
+    - Request field
+    used_by:
+    - yaml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: json (xml_json)
+    definition: A JSON object to turn into XML. Use this instead of text when you already have an object.
+    tags:
+    - Request field
+    used_by:
+    - xml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: compact
+    definition: Set to false to keep the full XML tree with attributes listed. Default true, which gives short JSON.
+    tags:
+    - Request field
+    used_by:
+    - xml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: root
+    definition: Name of the root XML element when converting to XML. Default "root".
+    tags:
+    - Request field
+    used_by:
+    - xml_json
+    source: https://api.tidybytetools.com/mcp
+  - term: html
+    definition: The HTML to clean. Scripts and unsafe markup are removed, and a short list of safe tags is kept.
+    tags:
+    - Request field
+    used_by:
+    - html_sanitize
+    source: https://api.tidybytetools.com/mcp
+  - term: sourceTimezone
+    definition: IANA timezone name the text is written in, like "America/Chicago". Default UTC.
+    tags:
+    - Request field
+    used_by:
+    - date_timezone
+    source: https://api.tidybytetools.com/mcp
+  - term: targetTimezone
+    definition: IANA timezone name to convert the date into, like "UTC" or "Asia/Tokyo". Default UTC.
+    tags:
+    - Request field
+    used_by:
+    - date_timezone
+    source: https://api.tidybytetools.com/mcp
+  - term: dateOrder
+    definition: 'How to read dates like 03/04/2026: "mdy" (month first), "dmy" (day first), or "auto" (the default).'
+    tags:
+    - Request field
+    used_by:
+    - date_timezone
+    source: https://api.tidybytetools.com/mcp
+  - term: outputFormat
+    definition: Set to any text to also get a readable formatted date in the target timezone.
+    tags:
+    - Request field
+    used_by:
+    - date_timezone
+    source: https://api.tidybytetools.com/mcp
+  - term: params
+    definition: Optional object of query keys and values to encode into a query string, used instead of text.
+    tags:
+    - Request field
+    used_by:
+    - url_codec
+    source: https://api.tidybytetools.com/mcp
+  - term: component
+    definition: Set to false to encode a whole URL instead of one piece of it. Default true.
+    tags:
+    - Request field
+    used_by:
+    - url_codec
+    source: https://api.tidybytetools.com/mcp
+  - term: form
+    definition: 'The normalization form: "NFC" (the default), "NFD", "NFKC", or "NFKD".'
+    tags:
+    - Request field
+    used_by:
+    - unicode
+    source: https://api.tidybytetools.com/mcp
+  - term: type
+    definition: 'Kind of ID to make: "uuid" (the default), "ulid", or "nanoid".'
+    tags:
+    - Request field
+    used_by:
+    - id_generate
+    source: https://api.tidybytetools.com/mcp
+  - term: count (id_generate)
+    definition: How many IDs to make, a whole number from 1 to 50. Default 1.
+    tags:
+    - Request field
+    used_by:
+    - id_generate
+    source: https://api.tidybytetools.com/mcp
+  - term: count (cron_parse)
+    definition: How many upcoming run times to list, a whole number from 1 to 20. Default 5.
+    tags:
+    - Request field
+    used_by:
+    - cron_parse
+    source: https://api.tidybytetools.com/mcp
+  - term: size
+    definition: Length of each NanoID in characters. Only used when type is nanoid. Default 21.
+    tags:
+    - Request field
+    used_by:
+    - id_generate
+    source: https://api.tidybytetools.com/mcp
+  - term: token
+    definition: The JWT string to read, in three parts joined by dots. It is only decoded, the signature is not checked, and it is not stored.
+    tags:
+    - Request field
+    used_by:
+    - jwt_decode
+    source: https://api.tidybytetools.com/mcp
+  - term: expression
+    definition: The cron schedule, with 5 or 6 fields, like "0 9 * * 1-5".
+    tags:
+    - Request field
+    used_by:
+    - cron_parse
+    source: https://api.tidybytetools.com/mcp
+  - term: start
+    definition: Optional start date and time for the list, in ISO format. Default is now.
+    tags:
+    - Request field
+    used_by:
+    - cron_parse
+    source: https://api.tidybytetools.com/mcp
+  - term: code
+    definition: The barcode digits (7 to 14 of them). Spaces and dashes are ignored.
+    tags:
+    - Request field
+    used_by:
+    - gtin_checksum
+    source: https://api.tidybytetools.com/mcp
+  - term: sql
+    definition: The SQL query text to pretty-print.
+    tags:
+    - Request field
+    used_by:
+    - sql_format
+    source: https://api.tidybytetools.com/mcp
+  - term: keywordCase
+    definition: 'How to write SQL keywords: "upper" (the default), "lower", or "keep".'
+    tags:
+    - Request field
+    used_by:
+    - sql_format
+    source: https://api.tidybytetools.com/mcp
+  - term: value
+    definition: The number to convert.
+    tags:
+    - Request field
+    used_by:
+    - unit_convert
+    source: https://api.tidybytetools.com/mcp
+  - term: ok
+    definition: Boolean in a tool response. True when the call worked.
+    tags:
+    - Response field
+    source: https://api.tidybytetools.com/mcp
+  - term: tool
+    definition: String in a tool response naming the tool that ran.
+    tags:
+    - Response field
+    source: https://api.tidybytetools.com/mcp
+  - term: result
+    definition: The tool output in a tool response. Its shape depends on the tool.
+    tags:
+    - Response field
+    source: https://api.tidybytetools.com/mcp

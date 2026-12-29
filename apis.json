@@ -15,7 +15,7 @@
     "Edge Computing"
   ],
   "created": "2026-11-10",
-  "modified": "2026-12-23",
+  "modified": "2026-12-29",
   "url": "https://tidybytetools.com/apis.json",
   "specificationVersion": "0.18",
   "apis": [
@@ -316,6 +316,38 @@
     {
       "type": "X-HuggingFace",
       "url": "https://huggingface.co/tidybytetools"
+    },
+    {
+      "type": "Spectral",
+      "url": "https://tidybytetools.com/governance/spectral.yaml"
+    },
+    {
+      "type": "Overlay",
+      "url": "https://tidybytetools.com/governance/openapi-overlay.yaml"
+    },
+    {
+      "type": "Vocabulary",
+      "url": "https://tidybytetools.com/governance/vocabulary.yaml"
+    },
+    {
+      "type": "Conformance",
+      "url": "https://tidybytetools.com/governance/conformance.yaml"
+    },
+    {
+      "type": "Deprecation",
+      "url": "https://tidybytetools.com/deprecation/"
+    },
+    {
+      "type": "DeprecationSchedule",
+      "url": "https://tidybytetools.com/governance/deprecation-schedule.json"
+    },
+    {
+      "type": "DataSubjectRequest",
+      "url": "https://tidybytetools.com/privacy/#your-choices"
+    },
+    {
+      "type": "Subprocessors",
+      "url": "https://tidybytetools.com/subprocessors/"
     }
   ],
   "maintainers": [

@@ -1,0 +1,41 @@
+{
+  "deprecation_schedule": "0.1.0",
+  "provider": "Tidy Byte Tools",
+  "url": "https://tidybytetools.com/deprecation/",
+  "updated": "2026-12-29",
+  "method": "authored",
+  "publisher": "Tidy Byte Tools",
+  "source": "https://tidybytetools.com/governance/deprecation-schedule.json",
+  "versioning_scheme": {
+    "value": "uri",
+    "text": "Tool endpoints live under the /v1/ path prefix, and the API contract is version 1.0.0."
+  },
+  "minimum_notice": {
+    "period": "P90D",
+    "text": "Before we remove or break a published endpoint, we give at least 90 days of notice."
+  },
+  "exceptions": [
+    "The only exception is a security problem that forces a faster change. In that case we fix it as fast as we can and explain why on the changelog."
+  ],
+  "announcement_channels": [
+    {
+      "channel": "changelog",
+      "url": "https://tidybytetools.com/changelog/"
+    },
+    {
+      "channel": "rss",
+      "url": "https://tidybytetools.com/changelog/feed.xml"
+    },
+    {
+      "channel": "json-feed",
+      "url": "https://tidybytetools.com/changelog/feed.json"
+    },
+    {
+      "channel": "github",
+      "url": "https://github.com/tidybytetools/tidybytetools.github.io/commits/main"
+    }
+  ],
+  "deprecated": [],
+  "note": "As of 2026-12-29, no endpoint is deprecated, and none has a planned removal date.",
+  "contact": "https://tidybytetools.com/contact/"
+}

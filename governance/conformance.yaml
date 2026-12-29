@@ -1,0 +1,48 @@
+# Tidy Byte Tools conformance declaration. Written by Tidy Byte Tools.
+# Each entry says what our published contract or live service actually does, and where to check it.
+method: authored
+publisher: Tidy Byte Tools
+source: https://tidybytetools.com/governance/conformance.yaml
+updated: '2026-12-29'
+provider: Tidy Byte Tools
+standards:
+  - id: openapi-3.1
+    name: OpenAPI Specification 3.1.0
+    conforms: true
+    evidence: https://api.tidybytetools.com/openapi.json declares openapi 3.1.0.
+  - id: json-schema-2020-12
+    name: JSON Schema 2020-12
+    conforms: true
+    evidence: OpenAPI 3.1 uses the JSON Schema 2020-12 dialect for its schemas, and the request schemas in our overlay are written in that dialect.
+  - id: mcp-2025-06-18
+    name: Model Context Protocol, revision 2025-06-18
+    conforms: true
+    evidence: POST https://api.tidybytetools.com/mcp answers initialize with protocolVersion 2025-06-18 and serves tools/list for 19 tools.
+  - id: openapi-overlay-1.0
+    name: OpenAPI Overlay Specification 1.0.0
+    conforms: true
+    evidence: https://tidybytetools.com/governance/openapi-overlay.yaml declares overlay 1.0.0.
+  - id: spectral
+    name: Spectral ruleset format
+    conforms: true
+    evidence: https://tidybytetools.com/governance/spectral.yaml loads in @stoplight/spectral-cli 6.17.1, and the live OpenAPI reports 0 errors against it.
+  - id: apis-json-0.18
+    name: APIs.json 0.18
+    conforms: true
+    evidence: https://tidybytetools.com/apis.json declares specificationVersion 0.18.
+  - id: rfc9116
+    name: RFC 9116 security.txt
+    conforms: true
+    evidence: https://tidybytetools.com/.well-known/security.txt lists Contact, Expires, Canonical and Policy.
+  - id: draft-ietf-httpapi-ratelimit-headers
+    name: RateLimit header fields (IETF HTTPAPI draft)
+    conforms: false
+    evidence: The API sends X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset, and Retry-After when limited. It does not send the draft RateLimit and RateLimit-Policy fields.
+  - id: rfc9457
+    name: RFC 9457 Problem Details for HTTP APIs
+    conforms: false
+    evidence: Errors are JSON with ok false, an error code and a message, sent as application/json, not application/problem+json.
+  - id: oauth2
+    name: OAuth 2.0
+    conforms: false
+    evidence: The API uses optional API keys (bearer header, X-Api-Key header, or api_key query parameter), not OAuth.

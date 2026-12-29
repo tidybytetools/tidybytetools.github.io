@@ -1,0 +1,602 @@
+# Tidy Byte Tools OpenAPI Overlay 1.0.0. Written by Tidy Byte Tools.
+overlay: 1.0.0
+info:
+  title: 'Tidy Byte Tools API overlay: tags, descriptions and request schemas'
+  version: 1.0.0
+  description: Written by Tidy Byte Tools. Adds tag groups to all 25 operations, descriptions to the 4 operations that lack
+    one, and request body fields taken from the inputSchema of our own MCP tools. It does not change any endpoint, limit or
+    response.
+extends: https://api.tidybytetools.com/openapi.json
+x-provenance:
+  method: authored
+  publisher: Tidy Byte Tools
+  source: https://tidybytetools.com/governance/openapi-overlay.yaml
+  updated: '2026-12-29'
+actions:
+- target: $
+  description: Declare the tag groups used by the operations below.
+  update:
+    tags:
+    - name: Tools
+      description: The 19 pure-compute tool endpoints. Each one is also an MCP tool on https://api.tidybytetools.com/mcp with
+        the same name.
+    - name: Keys and access
+      description: Create a free API key, and check whether a key is accepted.
+    - name: Status and catalog
+      description: Health check and the list of tools.
+    - name: Pricing
+      description: Free limits and planned prices, for people and for machines.
+- target: $.paths['/keys'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Keys and access
+- target: $.paths['/v1/probe'].get
+  description: Add a tag group.
+  update:
+    tags:
+    - Keys and access
+- target: $.paths['/v1/health'].get
+  description: Add a tag group and a description.
+  update:
+    tags:
+    - Status and catalog
+    description: Reports whether the API is up, the brand name, how many tools it serves, and that paid billing is coming
+      soon. This call does not use the daily free quota.
+- target: $.paths['/v1/tools'].get
+  description: Add a tag group and a description.
+  update:
+    tags:
+    - Status and catalog
+    description: Lists the tool endpoints on this API, with each tool id, path, title, summary and method. This call does
+      not use the daily free quota.
+- target: $.paths['/pricing'].get
+  description: Add a tag group and a description.
+  update:
+    tags:
+    - Pricing
+    description: 'Human-readable pricing page for this API: the free anonymous tier, the free key tier, and planned paid prices.
+      Paid billing is not live.'
+- target: $.paths['/pricing.json'].get
+  description: Add a tag group and a description.
+  update:
+    tags:
+    - Pricing
+    description: 'Machine-readable prices and limits: free anonymous and free key daily caps, the body size cap, the burst
+      limit, endpoints left out of the quota, and planned paid prices. Paid billing is not live.'
+- target: $.paths['/v1/json-repair'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/json-repair'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool json_repair,
+    whose inputSchema describes the POST body of /v1/json-repair.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The broken or cut-off JSON text to fix. Code fences and text from language models are fine.
+          examples:
+          - '{name: ''Ada'', ok: True,}'
+      additionalProperties: true
+      description: POST body for /v1/json-repair
+- target: $.paths['/v1/base64'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/base64'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool base64, whose
+    inputSchema describes the POST body of /v1/base64.
+  update:
+    schema:
+      type: object
+      properties:
+        action:
+          type: string
+          description: 'What to do: "encode", "decode", or "auto" (the default, which guesses from the text).'
+          examples:
+          - encode
+        text:
+          type: string
+          description: The text to encode, or the Base64 string to decode.
+          examples:
+          - hello
+        urlSafe:
+          type: boolean
+          description: Set to true to use the URL-safe Base64 alphabet when encoding. Default false.
+        dataUri:
+          type: boolean
+          description: 'Set to true to also return a data: URI when encoding. Default false.'
+        mime:
+          type: string
+          description: The media type to put in the data URI. Default text/plain;charset=utf-8.
+      additionalProperties: true
+      description: POST body for /v1/base64
+- target: $.paths['/v1/hash'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/hash'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool hash, whose
+    inputSchema describes the POST body of /v1/hash. The MCP schema lists algorithms as an array without item types; here
+    it is written as an array of hash names or a comma-separated string, which is what the field description says it accepts.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The text to hash. It is read as UTF-8 and cannot be empty.
+          examples:
+          - hello
+        algorithms:
+          description: 'Which hashes to return: any of "sha256", "sha1", "md5", "sha512", as a list or a comma-separated string.
+            Default is the common set. Either form is accepted.'
+          oneOf:
+          - type: array
+            items:
+              type: string
+              enum:
+              - sha256
+              - sha1
+              - md5
+              - sha512
+          - type: string
+          examples:
+          - - sha256
+            - md5
+      additionalProperties: true
+      description: POST body for /v1/hash
+- target: $.paths['/v1/json-shaper'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/json-shaper'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool json_shaper,
+    whose inputSchema describes the POST body of /v1/json-shaper.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The key-value lines, CSV, or Markdown table to turn into JSON.
+          examples:
+          - 'name: Ada
+
+            year: 1815'
+        format:
+          type: string
+          description: 'Input format: "auto" (the default, which guesses), "kv", "csv", or "markdown".'
+      additionalProperties: true
+      description: POST body for /v1/json-shaper
+- target: $.paths['/v1/json-format'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/json-format'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool json_format,
+    whose inputSchema describes the POST body of /v1/json-format.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The valid JSON text to pretty-print or shrink.
+          examples:
+          - '{"a":1,"b":[2,3]}'
+        mode:
+          type: string
+          description: Use "pretty" (the default) to indent the JSON, or "minify" to remove all extra spaces.
+          examples:
+          - pretty
+        indent:
+          type: number
+          description: 'Spaces per indent level for pretty mode: 0, 1, 2, 3, 4, or 8. Default 2.'
+      additionalProperties: true
+      description: POST body for /v1/json-format
+- target: $.paths['/v1/md-chunk'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/md-chunk'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool md_chunk,
+    whose inputSchema describes the POST body of /v1/md-chunk.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The Markdown text to split into chunks.
+          examples:
+          - '# Title
+
+
+            Hello.
+
+
+            ## Part
+
+
+            More text.'
+        maxChars:
+          type: number
+          description: Largest size of a chunk in characters, as a whole number of 200 or more. Default 1500.
+          examples:
+          - 400
+        overlapChars:
+          type: number
+          description: Characters to repeat between neighbor chunks, from 0 up to half of maxChars. Default 0.
+        prefixPath:
+          type: boolean
+          description: Set to true to start each chunk with its heading path. Default false.
+      additionalProperties: true
+      description: POST body for /v1/md-chunk
+- target: $.paths['/v1/text-diff'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/text-diff'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool text_diff,
+    whose inputSchema describes the POST body of /v1/text-diff.
+  update:
+    schema:
+      type: object
+      properties:
+        a:
+          type: string
+          description: The original text, compared line by line.
+          examples:
+          - 'one
+
+            two
+
+            three'
+        b:
+          type: string
+          description: The changed text to compare against a.
+          examples:
+          - 'one
+
+            two changed
+
+            three'
+        from:
+          type: string
+          description: Optional name for the original text in the patch header. Default "a".
+        to:
+          type: string
+          description: Optional name for the changed text in the patch header. Default "b".
+      additionalProperties: true
+      description: POST body for /v1/text-diff
+- target: $.paths['/v1/yaml-json'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/yaml-json'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool yaml_json,
+    whose inputSchema describes the POST body of /v1/yaml-json.
+  update:
+    schema:
+      type: object
+      properties:
+        direction:
+          type: string
+          description: 'Which way to convert: "to-json", "to-yaml", or "auto" (the default, which guesses).'
+          examples:
+          - to-json
+        text:
+          type: string
+          description: The YAML text to convert to JSON, or the JSON text to convert to YAML.
+          examples:
+          - 'name: Ada
+
+            years: [1815, 1852]'
+        json:
+          description: A JSON value to turn into YAML. Use this instead of text when you already have an object.
+      additionalProperties: true
+      description: POST body for /v1/yaml-json
+- target: $.paths['/v1/xml-json'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/xml-json'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool xml_json,
+    whose inputSchema describes the POST body of /v1/xml-json.
+  update:
+    schema:
+      type: object
+      properties:
+        direction:
+          type: string
+          description: 'Which way to convert: "to-json", "to-xml", or "auto" (the default, which guesses).'
+          examples:
+          - to-json
+        text:
+          type: string
+          description: The XML text to convert to JSON, or the JSON text to convert to XML.
+          examples:
+          - <person name="Ada"><year>1815</year></person>
+        json:
+          description: A JSON object to turn into XML. Use this instead of text when you already have an object.
+        compact:
+          type: boolean
+          description: Set to false to keep the full XML tree with attributes listed. Default true, which gives short JSON.
+        root:
+          type: string
+          description: Name of the root XML element when converting to XML. Default "root".
+      additionalProperties: true
+      description: POST body for /v1/xml-json
+- target: $.paths['/v1/html-sanitize'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/html-sanitize'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool html_sanitize,
+    whose inputSchema describes the POST body of /v1/html-sanitize.
+  update:
+    schema:
+      type: object
+      properties:
+        html:
+          type: string
+          description: The HTML to clean. Scripts and unsafe markup are removed, and a short list of safe tags is kept.
+          examples:
+          - <p>Hello <script>alert(1)</script><a href="https://example.com">link</a></p>
+      additionalProperties: true
+      description: POST body for /v1/html-sanitize
+- target: $.paths['/v1/date-timezone'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/date-timezone'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool date_timezone,
+    whose inputSchema describes the POST body of /v1/date-timezone.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The date and time as written, in almost any common format.
+          examples:
+          - March 14, 2026 3:00 PM
+        sourceTimezone:
+          type: string
+          description: IANA timezone name the text is written in, like "America/Chicago". Default UTC.
+          examples:
+          - America/Chicago
+        targetTimezone:
+          type: string
+          description: IANA timezone name to convert the date into, like "UTC" or "Asia/Tokyo". Default UTC.
+          examples:
+          - UTC
+        dateOrder:
+          type: string
+          description: 'How to read dates like 03/04/2026: "mdy" (month first), "dmy" (day first), or "auto" (the default).'
+        outputFormat:
+          type: string
+          description: Set to any text to also get a readable formatted date in the target timezone.
+      additionalProperties: true
+      description: POST body for /v1/date-timezone
+- target: $.paths['/v1/url-codec'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/url-codec'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool url_codec,
+    whose inputSchema describes the POST body of /v1/url-codec.
+  update:
+    schema:
+      type: object
+      properties:
+        action:
+          type: string
+          description: 'What to do: "encode", "decode", or "auto" (the default, which guesses).'
+          examples:
+          - encode
+        text:
+          type: string
+          description: The string to percent-encode or decode.
+          examples:
+          - hello world & cats
+        params:
+          type: object
+          description: Optional object of query keys and values to encode into a query string, used instead of text.
+        component:
+          type: boolean
+          description: Set to false to encode a whole URL instead of one piece of it. Default true.
+      additionalProperties: true
+      description: POST body for /v1/url-codec
+- target: $.paths['/v1/unicode'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/unicode'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool unicode,
+    whose inputSchema describes the POST body of /v1/unicode.
+  update:
+    schema:
+      type: object
+      properties:
+        text:
+          type: string
+          description: The text to normalize.
+          examples:
+          - café
+        form:
+          type: string
+          description: 'The normalization form: "NFC" (the default), "NFD", "NFKC", or "NFKD".'
+          examples:
+          - NFC
+      additionalProperties: true
+      description: POST body for /v1/unicode
+- target: $.paths['/v1/id-generate'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/id-generate'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool id_generate,
+    whose inputSchema describes the POST body of /v1/id-generate.
+  update:
+    schema:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Kind of ID to make: "uuid" (the default), "ulid", or "nanoid".'
+          examples:
+          - uuid
+        count:
+          type: number
+          description: How many IDs to make, a whole number from 1 to 50. Default 1.
+          examples:
+          - 2
+        size:
+          type: number
+          description: Length of each NanoID in characters. Only used when type is nanoid. Default 21.
+      additionalProperties: true
+      description: POST body for /v1/id-generate
+- target: $.paths['/v1/jwt-decode'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/jwt-decode'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool jwt_decode,
+    whose inputSchema describes the POST body of /v1/jwt-decode.
+  update:
+    schema:
+      type: object
+      properties:
+        token:
+          type: string
+          description: The JWT string to read, in three parts joined by dots. It is only decoded, the signature is not checked,
+            and it is not stored.
+          examples:
+          - eyJhbGciOiJub25lIn0.eyJzdWIiOiJhZGEifQ.
+      additionalProperties: true
+      description: POST body for /v1/jwt-decode
+- target: $.paths['/v1/cron-parse'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/cron-parse'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool cron_parse,
+    whose inputSchema describes the POST body of /v1/cron-parse.
+  update:
+    schema:
+      type: object
+      properties:
+        expression:
+          type: string
+          description: The cron schedule, with 5 or 6 fields, like "0 9 * * 1-5".
+          examples:
+          - 0 9 * * 1-5
+        count:
+          type: number
+          description: How many upcoming run times to list, a whole number from 1 to 20. Default 5.
+          examples:
+          - 3
+        start:
+          type: string
+          description: Optional start date and time for the list, in ISO format. Default is now.
+      additionalProperties: true
+      description: POST body for /v1/cron-parse
+- target: $.paths['/v1/gtin-checksum'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/gtin-checksum'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool gtin_checksum,
+    whose inputSchema describes the POST body of /v1/gtin-checksum.
+  update:
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The barcode digits (7 to 14 of them). Spaces and dashes are ignored.
+          examples:
+          - '4006381333931'
+        action:
+          type: string
+          description: 'What to do: "check" (the default) to test the last digit, or "fill" to add the missing check digit.'
+          examples:
+          - check
+      additionalProperties: true
+      description: POST body for /v1/gtin-checksum
+- target: $.paths['/v1/sql-format'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/sql-format'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool sql_format,
+    whose inputSchema describes the POST body of /v1/sql-format.
+  update:
+    schema:
+      type: object
+      properties:
+        sql:
+          type: string
+          description: The SQL query text to pretty-print.
+          examples:
+          - select id,name from users where active=1 order by name
+        keywordCase:
+          type: string
+          description: 'How to write SQL keywords: "upper" (the default), "lower", or "keep".'
+      additionalProperties: true
+      description: POST body for /v1/sql-format
+- target: $.paths['/v1/unit-convert'].post
+  description: Add a tag group.
+  update:
+    tags:
+    - Tools
+- target: $.paths['/v1/unit-convert'].post.requestBody.content['application/json']
+  description: The published request schema is an untyped object. This adds the field list from our own MCP tool unit_convert,
+    whose inputSchema describes the POST body of /v1/unit-convert.
+  update:
+    schema:
+      type: object
+      properties:
+        value:
+          type: number
+          description: The number to convert.
+          examples:
+          - 10
+        from:
+          type: string
+          description: The unit you have, like "km", "lb", "C", or "MB".
+          examples:
+          - km
+        to:
+          type: string
+          description: The unit you want, like "mi", "kg", "F", or "GB".
+          examples:
+          - mi
+        text:
+          type: string
+          description: Instead of the three fields above, you can send words like "10 km to mi".
+      additionalProperties: true
+      description: POST body for /v1/unit-convert

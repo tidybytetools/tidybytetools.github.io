@@ -1,0 +1,100 @@
+# Tidy Byte Tools API ruleset
+# Written by Tidy Byte Tools for our own API contract: https://api.tidybytetools.com/openapi.json
+# Run it: npx @stoplight/spectral-cli lint https://api.tidybytetools.com/openapi.json -r https://tidybytetools.com/governance/spectral.yaml
+# Authorship (APIs.io author markers): method authored, with publisher and source.
+x-provenance:
+  method: authored
+  publisher: Tidy Byte Tools
+  source: https://tidybytetools.com/governance/spectral.yaml
+  version: 1.0.0
+  updated: '2026-12-29'
+extends:
+  - ["spectral:oas", "recommended"]
+rules:
+  tbt-servers-https:
+    description: Every server URL uses HTTPS.
+    message: "Server URL {{value}} does not use HTTPS."
+    severity: error
+    given: $.servers[*].url
+    then:
+      function: pattern
+      functionOptions:
+        match: "^https://"
+  tbt-info-version-semver:
+    description: info.version is a semantic version (major.minor.patch).
+    severity: error
+    given: $.info.version
+    then:
+      function: pattern
+      functionOptions:
+        match: "^\\d+\\.\\d+\\.\\d+$"
+  tbt-operation-summary-present:
+    description: Every operation has a short summary.
+    severity: error
+    given: $.paths[*][get,post,put,patch,delete]
+    then:
+      field: summary
+      function: truthy
+  tbt-response-description-present:
+    description: Every response has a description that says what it means.
+    severity: error
+    given: $.paths[*][get,post,put,patch,delete].responses[*]
+    then:
+      field: description
+      function: truthy
+  tbt-tool-operationid-snake-case:
+    description: Tool endpoints under /v1/ use snake_case operationIds, matching the MCP tool names.
+    severity: error
+    given: $.paths[?(@property.match(/^\/v1\/(?!probe$|health$|tools$)/))][post]
+    then:
+      field: operationId
+      function: casing
+      functionOptions:
+        type: snake
+  tbt-tool-declares-quota-errors:
+    description: Every tool endpoint documents the 400, 429 and 413 responses a caller can get.
+    severity: error
+    given: $.paths[?(@property.match(/^\/v1\/(?!probe$|health$|tools$)/))][post].responses
+    then:
+      - field: "400"
+        function: truthy
+      - field: "413"
+        function: truthy
+      - field: "429"
+        function: truthy
+  tbt-tool-request-body-json:
+    description: Every tool endpoint accepts an application/json request body.
+    severity: error
+    given: $.paths[?(@property.match(/^\/v1\/(?!probe$|health$|tools$)/))][post]
+    then:
+      field: requestBody.content.application/json
+      function: truthy
+  tbt-path-kebab-case:
+    description: Path segments are lower-case words joined by hyphens (a dot is allowed for .json).
+    severity: warn
+    given: $.paths[*]~
+    then:
+      function: pattern
+      functionOptions:
+        match: "^(/([a-z0-9]+(-[a-z0-9]+)*(\\.json)?|\\{[a-zA-Z0-9_]+\\}))+$"
+  tbt-operation-has-examples:
+    description: Tool endpoints should carry copy-paste examples (x-examples) in curl, Python and JavaScript.
+    severity: warn
+    given: $.paths[?(@property.match(/^\/v1\/(?!probe$|health$|tools$)/))][post]
+    then:
+      field: x-examples
+      function: truthy
+  tbt-security-scheme-described:
+    description: Each security scheme should explain how to send the key.
+    severity: info
+    given: $.components.securitySchemes[*]
+    then:
+      field: description
+      function: truthy
+  tbt-info-contact-url:
+    description: info.contact should give a URL where callers can get help.
+    severity: info
+    given: $.info.contact
+    then:
+      field: url
+      function: truthy

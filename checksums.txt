@@ -1,7 +1,7 @@
 # SHA-256 checksums for Tidy Byte Tools agent files. Built 2026-12-02.
 # Check one: curl -s https://tidybytetools.com/tools.json | sha256sum
 # History of every change: https://github.com/tidybytetools/tidybytetools.github.io/commits/main
-a0fb2804fa1e47f51c7af4b5966de48e448ed4ebdba3de71769c42a29f8811ec  llms.txt
+f032950682e15f7c25dd46d671517903c30bad0c0da9cdbfcbafb8d8eda66aa1  llms.txt
 5cb49bce25bf50b03f6a9408ebffdd45d3a8af2d2cbf373e971303fe7adebd9f  llms-full.txt
 a9d6cb74a40404ca5ed4ef2c00b1a33be7a2f906e07bd9291869748b0258d6e4  tools.json
 9922c551522f404c2ee738c0954c30afe9d4612b57584b5dbc47e356d6a0dd7f  catalog.json
@@ -12,4 +12,10 @@ f7f9f52e23eff8180b13247883308f848a65fe32582270686d49984106a74634  openapi.json
 28695556bd983bf0a555df649eea9cd30becef940ef31912b0ed82e799a9dc97  .well-known/security.txt
 2c64d1f699596df45c76ed890d42beb44b13da3d881744448b2d75f42e0a4f5b  deals.json
 b56773c9dac12841c65c3598b45b67183034709ff7092abcf73323ba8bbac95b  robots.txt
-dfc42a890c232c60cc9d1b18137562b84ebe601b3bf3dafdeeed8f2322c324da  sitemap.xml
+bcb200ade14a0d97024f12eda1bd8ca567f0d8807b04257390d92a69cbe4fe91  sitemap.xml
+a82e3a2476f1b46c500b3e37d9e736ba33069f46b5193e310727766669616a6d  governance/spectral.yaml
+9ce6ab9bd5c890a0431fbd085aa2a65e01101065c7699b4514451852729a4e32  governance/openapi-overlay.yaml
+60c169627352bae9a8a51635f3ade20ecf7d54a50f0549e9528daacad3534d83  governance/vocabulary.yaml
+bf837971ca91a464e1275e956137735a09ac7d418ad558424df9b55f6d69458d  governance/conformance.yaml
+590e5df534d6a5982cfabd3daf113dcb9c9eb4fdb10225ea3202f477666ae480  governance/deprecation-schedule.json
+3daa08428088d22997a06410487ce8e4329efd8b22658938e51acb803ea099d5  apis.json
