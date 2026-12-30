@@ -47,6 +47,17 @@ COPY = {
         "sec_trust_eye": "Open & verifiable",
         "sec_trust_h2": "Real numbers, public benchmarks & SHA-256 checksums",
         "sec_faq_h2": "Frequently asked questions",
+        "bundle_desc": "Both flagship kits in one instant ZIP download ($78 value). One-time payment.",
+        "bundle_b1": "16 AI coding rules + 12 workflows (Claude Code, Cursor, Windsurf, Codex, Aider)",
+        "bundle_b2": "6 n8n JSON workflows (15–25 functional nodes each, n8n v1.60+)",
+        "bundle_b3": "One-command compiler + built-in kit test (node test-kit.mjs)",
+        "kit_b1": "16 Markdown engineering rules",
+        "kit_b2": "12 written agent workflows",
+        "kit_b3": "One-command compiler for 5 AI tools (Node 18+, offline)",
+        "n8n_pill": "Payhip · n8n JSON",
+        "faq_kits": "(rules, workflows, compiler)",
+        "faq1_q": "How do Payhip kits, Apify actors, and free GitHub tools differ?",
+        "faq1_a": "<strong>Payhip kits ($39–$59)</strong> are one-time instant ZIP downloads (rules, workflows, compiler) you own forever. <strong>Apify actors</strong> run in the cloud on pay-per-use pricing with zero failed-item charges. <strong>GitHub lite tools</strong> are free, MIT-licensed local CLIs and MCP servers.",
     },
     "es": {
         "title": "Tidy Byte Tools — Herramientas para desarrolladores, kits IA y scrapers",
@@ -67,6 +78,17 @@ COPY = {
         "sec_trust_eye": "Abierto y verificable",
         "sec_trust_h2": "Datos reales, benchmarks públicos y checksums SHA-256",
         "sec_faq_h2": "Preguntas frecuentes",
+        "bundle_desc": "Ambos kits principales en una descarga ZIP instantánea (valor de $78). Pago único.",
+        "bundle_b1": "16 reglas de programación con IA + 12 flujos de trabajo (Claude Code, Cursor, Windsurf, Codex, Aider)",
+        "bundle_b2": "6 flujos de trabajo n8n en JSON (15–25 nodos funcionales cada uno, n8n v1.60+)",
+        "bundle_b3": "Compilador de un solo comando + prueba integrada del kit (node test-kit.mjs)",
+        "kit_b1": "16 reglas de ingeniería en Markdown",
+        "kit_b2": "12 flujos de trabajo escritos para agentes",
+        "kit_b3": "Compilador de un solo comando para 5 herramientas de IA (Node 18+, sin conexión)",
+        "n8n_pill": "Payhip · JSON de n8n",
+        "faq_kits": "(reglas, flujos de trabajo, compilador)",
+        "faq1_q": "¿En qué se diferencian los kits de Payhip, los actores de Apify y las herramientas gratuitas de GitHub?",
+        "faq1_a": "Los <strong>kits de Payhip ($39–$59)</strong> son descargas ZIP instantáneas de pago único (reglas, flujos de trabajo, compilador) que son tuyas para siempre. Los <strong>actores de Apify</strong> se ejecutan en la nube con pago por uso y no cobran los elementos fallidos. Las <strong>herramientas lite de GitHub</strong> son CLI y servidores MCP locales, gratuitos y con licencia MIT.",
     },
     "pt-BR": {
         "title": "Tidy Byte Tools — Ferramentas dev, kits de IA e scrapers na nuvem",
@@ -87,6 +109,17 @@ COPY = {
         "sec_trust_eye": "Aberto e verificável",
         "sec_trust_h2": "Números reais, benchmarks públicos e checksums SHA-256",
         "sec_faq_h2": "Perguntas frequentes",
+        "bundle_desc": "Os dois kits principais em um download ZIP instantâneo (valor de $78). Pagamento único.",
+        "bundle_b1": "16 regras de programação com IA + 12 fluxos de trabalho (Claude Code, Cursor, Windsurf, Codex, Aider)",
+        "bundle_b2": "6 fluxos de trabalho n8n em JSON (15–25 nós funcionais cada, n8n v1.60+)",
+        "bundle_b3": "Compilador de um comando + teste integrado do kit (node test-kit.mjs)",
+        "kit_b1": "16 regras de engenharia em Markdown",
+        "kit_b2": "12 fluxos de trabalho escritos para agentes",
+        "kit_b3": "Compilador de um comando para 5 ferramentas de IA (Node 18+, offline)",
+        "n8n_pill": "Payhip · JSON do n8n",
+        "faq_kits": "(regras, fluxos de trabalho, compilador)",
+        "faq1_q": "Qual é a diferença entre os kits da Payhip, os actors do Apify e as ferramentas gratuitas do GitHub?",
+        "faq1_a": "Os <strong>kits da Payhip ($39–$59)</strong> são downloads ZIP instantâneos de pagamento único (regras, fluxos de trabalho, compilador) que são seus para sempre. Os <strong>actors do Apify</strong> rodam na nuvem com pagamento por uso e não cobram itens com falha. As <strong>ferramentas lite do GitHub</strong> são CLIs e servidores MCP locais, gratuitos e com licença MIT.",
     },
     "de": {
         "title": "Tidy Byte Tools — Entwickler-Tools, KI-Coding-Kits & Cloud-Scraper",
@@ -107,6 +140,17 @@ COPY = {
         "sec_trust_eye": "Offen & prüfbar",
         "sec_trust_h2": "Echte Zahlen, öffentliche Benchmarks & SHA-256-Prüfsummen",
         "sec_faq_h2": "Häufige Fragen",
+        "bundle_desc": "Beide Top-Kits in einem sofortigen ZIP-Download (Wert: $78). Einmalige Zahlung.",
+        "bundle_b1": "16 KI-Coding-Regeln + 12 Workflows (Claude Code, Cursor, Windsurf, Codex, Aider)",
+        "bundle_b2": "6 n8n-Workflows als JSON (je 15–25 funktionale Nodes, n8n v1.60+)",
+        "bundle_b3": "Ein-Befehl-Compiler + integrierter Kit-Test (node test-kit.mjs)",
+        "kit_b1": "16 Engineering-Regeln in Markdown",
+        "kit_b2": "12 ausgeschriebene Agenten-Workflows",
+        "kit_b3": "Ein-Befehl-Compiler für 5 KI-Tools (Node 18+, offline)",
+        "n8n_pill": "Payhip · n8n-JSON",
+        "faq_kits": "(Regeln, Workflows, Compiler)",
+        "faq1_q": "Worin unterscheiden sich Payhip-Kits, Apify-Actors und kostenlose GitHub-Tools?",
+        "faq1_a": "<strong>Payhip-Kits ($39–$59)</strong> sind sofortige ZIP-Downloads zum Einmalpreis (Regeln, Workflows, Compiler), die Ihnen dauerhaft gehören. <strong>Apify-Actors</strong> laufen in der Cloud mit nutzungsabhängiger Abrechnung, fehlgeschlagene Elemente werden nicht berechnet. <strong>GitHub-Lite-Tools</strong> sind kostenlose, MIT-lizenzierte lokale CLIs und MCP-Server.",
     },
     "fr": {
         "title": "Tidy Byte Tools — Outils dev, kits IA & scrapers cloud",
@@ -127,6 +171,17 @@ COPY = {
         "sec_trust_eye": "Ouvert et vérifiable",
         "sec_trust_h2": "Chiffres réels, benchmarks publics et sommes SHA-256",
         "sec_faq_h2": "Questions fréquentes",
+        "bundle_desc": "Les deux kits phares dans un téléchargement ZIP instantané (valeur : 78 $). Paiement unique.",
+        "bundle_b1": "16 règles de code IA + 12 workflows (Claude Code, Cursor, Windsurf, Codex, Aider)",
+        "bundle_b2": "6 workflows n8n en JSON (15 à 25 nœuds fonctionnels chacun, n8n v1.60+)",
+        "bundle_b3": "Compilateur en une commande + test intégré du kit (node test-kit.mjs)",
+        "kit_b1": "16 règles d'ingénierie en Markdown",
+        "kit_b2": "12 workflows d'agent rédigés",
+        "kit_b3": "Compilateur en une commande pour 5 outils d'IA (Node 18+, hors ligne)",
+        "n8n_pill": "Payhip · JSON n8n",
+        "faq_kits": "(règles, workflows, compilateur)",
+        "faq1_q": "Quelle est la différence entre les kits Payhip, les acteurs Apify et les outils GitHub gratuits ?",
+        "faq1_a": "Les <strong>kits Payhip (39–59 $)</strong> sont des téléchargements ZIP instantanés en paiement unique (règles, workflows, compilateur) qui vous appartiennent pour toujours. Les <strong>acteurs Apify</strong> s'exécutent dans le cloud avec une tarification à l'usage, et les éléments en échec ne sont pas facturés. Les <strong>outils lite GitHub</strong> sont des CLI et serveurs MCP locaux, gratuits et sous licence MIT.",
     },
     "ja": {
         "title": "Tidy Byte Tools — 開発者ツール・AIコーディングキット・クラウドスクレイパー",
@@ -147,6 +202,17 @@ COPY = {
         "sec_trust_eye": "公開＆検証可能",
         "sec_trust_h2": "実データ・再現可能なベンチマーク・SHA-256チェックサム",
         "sec_faq_h2": "よくある質問",
+        "bundle_desc": "主力キット2つを1つのZIPで即時ダウンロード（$78相当）。買い切りの一回払いです。",
+        "bundle_b1": "AIコーディングルール16個 + ワークフロー12個（Claude Code、Cursor、Windsurf、Codex、Aider）",
+        "bundle_b2": "n8n JSONワークフロー6本（各15〜25個の機能ノード、n8n v1.60以降）",
+        "bundle_b3": "ワンコマンドコンパイラ + キット内蔵テスト（node test-kit.mjs）",
+        "kit_b1": "Markdown形式のエンジニアリングルール16個",
+        "kit_b2": "文章で書かれたエージェント用ワークフロー12個",
+        "kit_b3": "5つのAIツール向けワンコマンドコンパイラ（Node 18+、オフライン動作）",
+        "n8n_pill": "Payhip · n8n JSON",
+        "faq_kits": "（ルール、ワークフロー、コンパイラ）",
+        "faq1_q": "Payhipのキット、Apifyアクター、無料のGitHubツールはどう違いますか？",
+        "faq1_a": "<strong>Payhipのキット（$39〜$59）</strong>は買い切りの即時ZIPダウンロード（ルール、ワークフロー、コンパイラ）で、ずっと自分のものとして使えます。<strong>Apifyアクター</strong>はクラウドで従量課金で動作し、失敗した項目には課金されません。<strong>GitHubのライトツール</strong>は無料でMITライセンスのローカルCLIおよびMCPサーバーです。",
     },
     "zh-CN": {
         "title": "Tidy Byte Tools — 开发者工具、AI 编程套件与云端爬虫",
@@ -167,6 +233,17 @@ COPY = {
         "sec_trust_eye": "开放且可验证",
         "sec_trust_h2": "真实数据、公开基准测试与 SHA-256 校验和",
         "sec_faq_h2": "常见问题",
+        "bundle_desc": "两个旗舰套件合并为一个 ZIP 即时下载（价值 $78）。一次性付款。",
+        "bundle_b1": "16 条 AI 编程规则 + 12 个工作流（Claude Code、Cursor、Windsurf、Codex、Aider）",
+        "bundle_b2": "6 个 n8n JSON 工作流（每个含 15–25 个功能节点，适用于 n8n v1.60+）",
+        "bundle_b3": "一条命令编译器 + 内置套件测试（node test-kit.mjs）",
+        "kit_b1": "16 条 Markdown 工程规则",
+        "kit_b2": "12 个书面智能体工作流",
+        "kit_b3": "一条命令为 5 个 AI 工具生成配置的编译器（Node 18+，可离线运行）",
+        "n8n_pill": "Payhip · n8n JSON",
+        "faq_kits": "（规则、工作流、编译器）",
+        "faq1_q": "Payhip 套件、Apify 工具和免费 GitHub 工具有什么区别？",
+        "faq1_a": "<strong>Payhip 套件（$39–$59）</strong>是一次性付费的即时 ZIP 下载（规则、工作流、编译器），永久归你所有。<strong>Apify 工具</strong>在云端按用量计费运行，失败的条目不收费。<strong>GitHub 轻量工具</strong>是免费、MIT 许可的本地 CLI 和 MCP 服务器。",
     },
 }
 
@@ -361,7 +438,7 @@ def json_ld_home() -> str:
                         "item": {
                             "@type": "Product",
                             "name": "6 Production n8n Workflows",
-                            "description": "Tested n8n JSON workflows for B2B lead enrichment, PDF-to-RAG chunking, site monitoring, competitor tracking, invoice audits, and CRM cleanup.",
+                            "description": "n8n JSON workflows for B2B lead enrichment, PDF-to-RAG chunking, site monitoring, competitor tracking, invoice audits, and CRM cleanup.",
                             "url": "https://store.tidybytetools.com/b/MbRrP",
                             "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
                             "offers": {
@@ -518,11 +595,11 @@ def build_home(lang: str) -> str:
               <span class="fc-price">$59</span>
             </div>
             <h3>Complete Developer &amp; AI Automation Bundle</h3>
-            <p>Both flagship kits in one instant ZIP download ($78 value). One-time payment, works offline or in cloud.</p>
+            <p>{e(c["bundle_desc"])}</p>
             <ul class="fc-bullets">
-              <li>16 AI coding rules + 12 workflows (Claude, Cursor, Codex, Windsurf)</li>
-              <li>6 tested n8n 2.x JSON workflows (15–25 nodes each)</li>
-              <li>One-command installer + 60-second verification script</li>
+              <li>{e(c["bundle_b1"])}</li>
+              <li>{e(c["bundle_b2"])}</li>
+              <li>{e(c["bundle_b3"])}</li>
             </ul>
           </div>
           <div class="fc-actions">
@@ -540,9 +617,9 @@ def build_home(lang: str) -> str:
             <h3>Multi-Agent AI Coding Kit</h3>
             <p>Stop repeating rules across editors. Sync one engineering rulebook into CLAUDE.md, Cursor .mdc, Windsurf, Codex &amp; Aider.</p>
             <ul class="fc-bullets">
-              <li>16 strict engineering &amp; anti-slop rules</li>
-              <li>12 repeatable dev workflows + safety checks</li>
-              <li>Zero-dependency bash installer &amp; verifier</li>
+              <li>{e(c["kit_b1"])}</li>
+              <li>{e(c["kit_b2"])}</li>
+              <li>{e(c["kit_b3"])}</li>
             </ul>
           </div>
           <div class="fc-actions">
@@ -554,7 +631,7 @@ def build_home(lang: str) -> str:
         <article class="flagship-card">
           <div>
             <div class="fc-top">
-              <span class="fc-pill">Payhip · n8n 2.x JSON</span>
+              <span class="fc-pill">{e(c["n8n_pill"])}</span>
               <span class="fc-price">$39</span>
             </div>
             <h3>6 Production n8n Workflows</h3>
@@ -809,8 +886,8 @@ Keep the previous artifact ready for 60-second rollback.</textarea>
       </div>
       <div class="faq-27">
         <details open>
-          <summary>How do Payhip kits, Apify actors, and free GitHub tools differ?</summary>
-          <p><strong>Payhip kits ($39–$59)</strong> are one-time instant ZIP downloads (rules, workflows, installers) you own forever. <strong>Apify actors</strong> run in the cloud on pay-per-use pricing with zero failed-item charges. <strong>GitHub lite tools</strong> are free, MIT-licensed local CLIs and MCP servers.</p>
+          <summary>{e(c["faq1_q"])}</summary>
+          <p>{c["faq1_a"]}</p>
         </details>
         <details>
           <summary>Do I need an account to try the API demos?</summary>
@@ -880,7 +957,7 @@ if "store.tidybytetools.com/b/8Ut4e" not in t_html:
       <div class="card-actions"><a class="btn btn-primary" href="https://store.tidybytetools.com/b/fhjGp">Get kit ($39)</a></div>
     </article>
     <article class="card" data-tool-card data-category="kits" data-search="6 production n8n workflows payhip 39 b2b lead enrichment rag pdf site monitoring invoices crm">
-      <div class="card-top"><span class="badge">Payhip · n8n 2.x JSON</span><span class="price">$39</span></div>
+      <div class="card-top"><span class="badge">Payhip · n8n JSON</span><span class="price">$39</span></div>
       <h3><a href="https://store.tidybytetools.com/b/MbRrP">6 Production n8n Workflows</a></h3>
       <p>6 sticky-noted n8n JSON workflows for B2B lead enrichment, PDF-to-RAG chunking, site monitoring, and invoice audits.</p>
       <div class="card-actions"><a class="btn btn-primary" href="https://store.tidybytetools.com/b/MbRrP">Get workflows ($39)</a></div>

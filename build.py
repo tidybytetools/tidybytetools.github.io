@@ -1444,7 +1444,8 @@ CF_BEACON = (
 
 
 def add_beacon(html_text: str) -> str:
-    """Cloudflare Web Analytics (free, no cookies). Only on the real tidybytetools.com build."""
+    """Disabled 2026-12-30: CF Insights CORS error on DNS-only Pages; site is 100% beacon-free."""
+    return html_text
     if "tidybytetools.com" not in BASE or "cloudflareinsights" in html_text or "</body>" not in html_text:
         return html_text
     i = html_text.rfind("</body>")
