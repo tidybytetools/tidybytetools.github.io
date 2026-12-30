@@ -2970,7 +2970,7 @@ Repeats and blank lines are free.""",
             "From json-to-csv-apify/tests/test_actor.py.",
         ),
         "versions": [
-            V("Apify", "Pay per use", "$0.0001 per row",
+            V("Apify", "Pay per use", "$0.0001 per row (rising to $0.40 per 1,000 on Jan 6, 2027)",
               "https://apify.com/tidybytetools/json-to-csv-flattener",
               cta="Try it on Apify"),
         ],

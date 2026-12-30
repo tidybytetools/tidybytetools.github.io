@@ -158,8 +158,8 @@ APIFY = [
         "actor": "json-to-csv-flattener",
         "blurb": "Turns nested JSON or JSON Lines into a flat CSV table for Excel and Google Sheets.",
         "who": "For people who have nested JSON and need a spreadsheet.",
-        "price": "$0.0001 per row.",
-        "price_short": "$0.0001 / row",
+        "price": "$0.0001 per row (rising to $0.40 per 1,000 on Jan 6, 2027).",
+        "price_short": "$0.0001 / row (to $0.0004 on Jan 6, 2027)",
         "url": "https://apify.com/tidybytetools/json-to-csv-flattener",
         "page": "/tools/json-to-csv/",
         "live": True,  # public in API; store page may still be catching up
@@ -460,10 +460,10 @@ TOOL_PAGES = {
         "title": "JSON to CSV Converter",
         "headline": "JSON to CSV Converter",
         "seo_title": "JSON to CSV Converter: flatten nested JSON on Apify",
-        "seo_desc": "Turn nested JSON or JSON Lines into a flat CSV table for Excel and Google Sheets. $0.0001 per row on Apify.",
+        "seo_desc": "Turn nested JSON or JSON Lines into a flat CSV table for Excel and Google Sheets. $0.0001 per row on Apify (rising to $0.40 per 1,000 on Jan 6, 2027).",
         "intro": "Flattens nested objects (for example user.name and user.address.city) into a flat table. It reads JSON, JSON Lines, and Apify dataset links. You can pick how lists are handled. Columns stay in the order they first show up.",
         "offers": [
-            ("Pay per use on Apify", "$0.0001 per row. Saves a CSV file and also puts rows in the dataset.", "$0.0001 / row", "https://apify.com/tidybytetools/json-to-csv-flattener", "Try on Apify"),
+            ("Pay per use on Apify", "$0.0001 per row (rising to $0.40 per 1,000 on Jan 6, 2027). Saves a CSV file and also puts rows in the dataset.", "$0.0001 / row (to $0.0004 on Jan 6, 2027)", "https://apify.com/tidybytetools/json-to-csv-flattener", "Try on Apify"),
         ],
         "limits": "Results come from the rules in the code. Very deep or unusual JSON may need you to pick the list option that fits your file.",
         "for": "People who have nested JSON and need a spreadsheet.",
