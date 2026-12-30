@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases</title>
+  <meta name="description" content="I tested 7 JSON repair and lenient JSON parsers (json-repair, jsonrepair npm, json-repair-lite, dirtyjson, demjson3, json5, and stdlib) on 25 broken LLM JSON cases. Full matrix, caveats, and commands to reproduce it.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  <link rel="canonical" href="https://tidybytetools.com/guides/json-repair-tools-compared/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases · Tidy Byte Tools">
+  <meta property="og:description" content="I tested 7 JSON repair and lenient JSON parsers (json-repair, jsonrepair npm, json-repair-lite, dirtyjson, demjson3, json5, and stdlib) on 25 broken LLM JSON cases. Full matrix, caveats, and commands to reproduce it.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/json-repair-tools-compared/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases · Tidy Byte Tools">
+  <meta name="twitter:description" content="I tested 7 JSON repair and lenient JSON parsers (json-repair, jsonrepair npm, json-repair-lite, dirtyjson, demjson3, json5, and stdlib) on 25 broken LLM JSON cases. Full matrix, caveats, and commands to reproduce it.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases", "description": "I tested 7 JSON repair and lenient JSON parsers (json-repair, jsonrepair npm, json-repair-lite, dirtyjson, demjson3, json5, and stdlib) on 25 broken LLM JSON cases. Full matrix, caveats, and commands to reproduce it.", "mainEntityOfPage": "https://tidybytetools.com/guides/json-repair-tools-compared/", "url": "https://tidybytetools.com/guides/json-repair-tools-compared/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases", "item": "https://tidybytetools.com/guides/json-repair-tools-compared/"}]}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/json-repair-tools-compared/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main" class="wrap guide-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>JSON Repair Tools Compared: 7 Libraries on 25 Broken LLM Cases</span></nav>
+  <article class="prose">
+    <h1>JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases</h1>
+    <p class="lead">Seven Python and Node JSON repair libraries tested on 25 real broken LLM JSON failure modes — trailing commas, prose fences, NDJSON, truncation, NaN/Infinity, and silent non-JSON bugs.</p>
+    <p class="meta">Published December 29, 2026 · Reproducible benchmark by Tidy Byte Tools</p>
+<p>Language models break JSON in predictable ways. They wrap objects in Markdown fences with polite prose before and after, leave trailing commas, emit Python <code>True</code>/<code>False</code>/<code>None</code>, drop commas between fields, or hit the max-token ceiling mid-string. Calling <code>json.loads()</code> on raw model output fails fast, so most teams reach for a repair library or a lenient parser.</p>
+<p>The catch is that these libraries disagree sharply on edge cases — and two of the most popular ones silently succeed on plain English prose that is not JSON at all.</p>
+<p><strong>Disclosure:</strong> I build Tidy Byte Tools, which maintains <code>json-repair-lite</code> (free, MIT, PyPI) and the hosted Tidy Byte Tools API on API.market. <code>json-repair-lite</code> wraps the open-source <code>json-repair</code> Python package to add NDJSON splitting, empty/non-JSON rejection, and a CLI/MCP interface — so it inherits <code>json-repair</code>&#x27;s parser bugs as well as its strengths. Every number below was measured on December 29, 2026, and the full 25-case benchmark script is at the end so you can re-run it yourself.</p>
+<h2>Method and test suite</h2>
+<p>Measured on December 29, 2026 on Linux x86-64 with Python 3.12 and Node.js. All seven tools were tested in-process on the same 25 inputs, grouped into four buckets:</p>
+<ol><li><strong>Valid controls (2 cases):</strong> A standard object (<code>valid_small</code>) and valid JSON with braces, quotes, backslashes, and Unicode escapes inside strings (<code>valid_tricky_strings</code>).</li><li><strong>Unambiguous repairs (16 cases):</strong> Trailing commas, single quotes, unquoted keys, Python <code>True/False/None</code>, missing comma, <code>//</code> and <code>/* */</code> comments, curly smart quotes, Markdown fence with surrounding prose, bare JSON with prose before and after, unescaped inner quotes, literal newline inside a string, two-object NDJSON, missing closing brace, extra closing brace, <code>=</code> instead of <code>:</code>, and semicolons instead of commas.</li><li><strong>Policy-dependent repairs (5 cases):</strong> Three truncated payloads (<code>truncated_in_array</code>, <code>truncated_after_key</code>, <code>truncated_mid_number_list</code>), hex and leading-zero numbers (<code>0xFF</code>, <code>007</code>), and <code>NaN</code>/<code>Infinity</code>. Because different callers want different repair policies here, a tool passes a policy case if it returns a parsed value that serializes as <strong>strict RFC 8259 JSON</strong> (<code>json.dumps(val, allow_nan=False)</code>).</li><li><strong>Negative controls (2 cases):</strong> Plain English prose (<code>&quot;The weather is nice today.&quot;</code>) and an empty string (<code>&quot;&quot;</code>). A tool passes by <strong>rejecting</strong> the input with an error rather than silently returning an empty string or wrapping the prose as a JSON string.</li></ol>
+<p>Timing is the mean per 25-case batch over 50 consecutive in-process runs (excluding interpreter startup).</p>
+<h2>Summary results</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool (version)</th><th>Valid (2)</th><th>Unambiguous (16)</th><th>Policy RFC 8259 (5)</th><th>Negative reject (2)</th><th>Total (25)</th><th>25-case batch</th><th>Package code size</th></tr></thead><tbody><tr><td><code>json-repair-lite</code> 1.1.1 (PyPI, ours)</td><td>2/2</td><td>15/16</td><td>4/5</td><td>2/2</td><td><strong>23/25</strong></td><td>1.46 ms</td><td>13 KB (+ <code>json-repair</code>)</td></tr><tr><td><code>json-repair</code> 0.64.11 (PyPI)</td><td>2/2</td><td>14/16</td><td>4/5</td><td>0/2</td><td><strong>20/25</strong></td><td>0.84 ms</td><td>181 KB</td></tr><tr><td><code>jsonrepair</code> 3.15.0 (npm)</td><td>2/2</td><td>12/16</td><td>5/5</td><td>1/2</td><td><strong>20/25</strong></td><td><strong>0.20 ms</strong></td><td>852 KB</td></tr><tr><td><code>dirtyjson</code> 1.0.8 (PyPI)</td><td>2/2</td><td>6/16</td><td>1/5</td><td>2/2</td><td><strong>11/25</strong></td><td>0.26 ms</td><td>43 KB</td></tr><tr><td><code>demjson3</code> 3.0.6 (PyPI)</td><td>2/2</td><td>4/16</td><td>1/5</td><td>2/2</td><td><strong>9/25</strong></td><td>5.99 ms</td><td>239 KB</td></tr><tr><td><code>json5</code> 0.18.0 (PyPI)</td><td>2/2</td><td>4/16</td><td>0/5</td><td>2/2</td><td><strong>8/25</strong></td><td>7.43 ms</td><td>99 KB</td></tr><tr><td><code>json.loads</code> (Python 3.12 stdlib)</td><td>2/2</td><td>0/16</td><td>0/5</td><td>2/2</td><td><strong>4/25</strong></td><td>0.10 ms</td><td>0 KB</td></tr></tbody></table></div>
+<h2>Full 25-case matrix</h2>
+<p>Legend: <strong>PASS</strong> = exact expected value; <strong>DIFF</strong> = parsed without error but wrong value; <strong>ERR</strong> = raised error; <strong>RFC_OK</strong> = valid strict RFC 8259 output; <strong>NON_RFC</strong> = parsed to Python <code>NaN</code>/<code>Infinity</code> (fails strict RFC 8259); <strong>REJ_OK</strong> = correctly rejected non-JSON; <strong>SILENT</strong> = silently returned a string on non-JSON input.</p>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th><code>json-repair</code> (PyPI)</th><th><code>jsonrepair</code> (npm)</th><th><code>json-repair-lite</code></th><th><code>demjson3</code></th><th><code>dirtyjson</code></th><th><code>json5</code></th><th><code>stdlib</code></th></tr></thead><tbody><tr><td><code>valid_small</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td></tr><tr><td><code>valid_tricky_strings</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td></tr><tr><td><code>trailing_commas</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td></tr><tr><td><code>single_quotes</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td></tr><tr><td><code>unquoted_keys</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td></tr><tr><td><code>python_literals</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>missing_comma</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>comments</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td></tr><tr><td><code>smart_quotes</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>fence_with_prose</code></td><td>PASS</td><td>DIFF</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>prose_before_after</code></td><td>PASS</td><td>ERR</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>unescaped_inner_quotes</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>literal_newline_in_string</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>PASS</td><td>ERR</td><td>ERR</td></tr><tr><td><code>ndjson_two_objects</code></td><td>DIFF</td><td>PASS</td><td>PASS</td><td>ERR</td><td>DIFF</td><td>ERR</td><td>ERR</td></tr><tr><td><code>missing_closing_brace</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>extra_closing</code></td><td>PASS</td><td>PASS</td><td>PASS</td><td>ERR</td><td>PASS</td><td>ERR</td><td>ERR</td></tr><tr><td><code>equals_sign</code></td><td>DIFF</td><td>ERR</td><td>DIFF</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>semicolons</code></td><td>PASS</td><td>DIFF</td><td>PASS</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>truncated_in_array</code></td><td>RFC_OK</td><td>RFC_OK</td><td>RFC_OK</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>truncated_after_key</code></td><td>RFC_OK</td><td>RFC_OK</td><td>RFC_OK</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>truncated_mid_number_list</code></td><td>RFC_OK</td><td>RFC_OK</td><td>RFC_OK</td><td>ERR</td><td>ERR</td><td>ERR</td><td>ERR</td></tr><tr><td><code>hex_and_leading_zero</code></td><td>RFC_OK</td><td>RFC_OK</td><td>RFC_OK</td><td>RFC_OK</td><td>RFC_OK</td><td>ERR</td><td>ERR</td></tr><tr><td><code>nan_infinity</code></td><td>NON_RFC</td><td>RFC_OK</td><td>NON_RFC</td><td>NON_RFC</td><td>NON_RFC</td><td>NON_RFC</td><td>NON_RFC</td></tr><tr><td><code>not_json_at_all</code></td><td>SILENT</td><td>SILENT</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td></tr><tr><td><code>empty</code></td><td>SILENT</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td><td>REJ_OK</td></tr></tbody></table></div>
+<h2>Four failure modes that bite production pipelines</h2>
+<h3>1. Silent success on non-JSON prose</h3>
+<p>When given <code>&quot;The weather is nice today.&quot;</code>, <code>json-repair</code> (PyPI) returns <code>&quot;&quot;</code> (an empty string) with no exception, and <code>jsonrepair</code> (npm) quotes it into the valid JSON string <code>&quot;The weather is nice today.&quot;</code>. On an empty input <code>&quot;&quot;</code>, <code>json-repair</code> (PyPI) again returns <code>&quot;&quot;</code>. If your pipeline only checks whether parsing threw an exception, a model refusal (&quot;I cannot answer that&quot;) turns into a silent empty string or bare string downstream. Always assert the expected root type (<code>isinstance(data, (dict, list))</code>) after repair.</p>
+<h3>2. Prose around Markdown code fences</h3>
+<p><code>jsonrepair</code> (npm) is designed for broken JSON syntax, not chatty LLM wrappers. On <code>prose_before_after</code> (<code>Sure! The result is {&quot;city&quot;: &quot;Paris&quot;, &quot;pop&quot;: 2102650}. Let me know...</code>), it throws an error. On <code>fence_with_prose</code>, it parses without error but packs the surrounding English sentences into an array alongside the object:</p>
+<pre><code class="language-json">[&quot;Here is the JSON:&quot;, {&quot;name&quot;: &quot;Ada&quot;, &quot;ok&quot;: true}, &quot;&quot;, &quot;
+Hope this helps!&quot;]</code></pre>
+<p>If you use <code>jsonrepair</code> (npm) on LLM output, extract the fenced block or first <code>{</code>/<code>[</code> span before calling <code>jsonrepair()</code>. <code>json-repair</code> (PyPI) handles both wrapper cases directly.</p>
+<h3>3. NDJSON (multiple objects on separate lines)</h3>
+<p>On <code>{&quot;a&quot;: 1} {&quot;a&quot;: 2}</code>:</p>
+<ul><li><code>jsonrepair</code> (npm) and <code>json-repair-lite</code> return <code>[{&quot;a&quot;: 1}, {&quot;a&quot;: 2}]</code>.</li><li><code>json-repair</code> (PyPI) silently drops the first object and returns <code>{&quot;a&quot;: 2}</code>.</li><li><code>dirtyjson</code> stops after the first object and returns <code>{&quot;a&quot;: 1}</code>.</li></ul>
+<p>If your model or log stream emits JSON Lines, split by line or use a tool that explicitly detects multi-document streams.</p>
+<h3>4. Truncation salvage and non-RFC <code>NaN</code>/<code>Infinity</code></h3>
+<p>All three full repairers close truncated payloads by keeping partial values:</p>
+<ul><li><code>{&quot;title&quot;: &quot;Q3 report&quot;, &quot;rows&quot;: [{&quot;region&quot;: &quot;North&quot;, &quot;sales&quot;: 4800}, {&quot;region&quot;: &quot;So</code> becomes <code>{&quot;title&quot;: &quot;Q3 report&quot;, &quot;rows&quot;: [{&quot;region&quot;: &quot;North&quot;, &quot;sales&quot;: 4800}, {&quot;region&quot;: &quot;So&quot;}]}</code>.</li><li><code>{&quot;scores&quot;: [10, 20, 3</code> becomes <code>{&quot;scores&quot;: [10, 20, 3]}</code> (even though <code>3</code> might have been <code>350</code>).</li></ul>
+<p>Closing a truncated payload is useful for UI previews, but dangerous for billing or database writes unless you also check a truncation flag or validate against a JSON Schema.</p>
+<p>On <code>{&quot;x&quot;: NaN, &quot;y&quot;: Infinity}</code>, <strong>every Python parser tested</strong> — including stdlib <code>json.loads</code>, <code>json-repair</code>, and <code>json-repair-lite</code> — produces Python <code>float(&#x27;nan&#x27;)</code> and <code>float(&#x27;inf&#x27;)</code>. Those values are <strong>not valid RFC 8259 JSON</strong> and will break strict JSON consumers (like PostgreSQL <code>jsonb</code> or JavaScript <code>JSON.parse</code>). Only <code>jsonrepair</code> (npm) converted them into strict RFC 8259 strings (<code>{&quot;x&quot;: &quot;NaN&quot;, &quot;y&quot;: &quot;Infinity&quot;}</code>). In Python, always re-serialize with <code>json.dumps(obj, allow_nan=False)</code> or replace non-finite floats with <code>None</code> before storing.</p>
+<h3>5. What broke every tool</h3>
+<p>None of the seven libraries repaired <code>{&quot;a&quot; = 1, &quot;b&quot; = 2}</code> (<code>equals_sign</code>). <code>json-repair</code> and <code>json-repair-lite</code> collapsed it into <code>{&quot;a\&quot; = 1, \&quot;b&quot;: 2}</code>; the other five raised an error.</p>
+<h2>Which tool should you pick?</h2>
+<ul><li><strong>Node.js / TypeScript backend:</strong> Use <strong><code>jsonrepair</code> (npm 3.15.0)</strong>. Fastest full repairer (0.20 ms/batch), strict RFC 8259 output, handles NDJSON cleanly. Add a 5-line fence/brace extractor before it if your LLM adds prose, and reject bare string roots.</li><li><strong>Python backend (lowest overhead):</strong> Use <strong><code>json-repair</code> (PyPI 0.64.11)</strong>. Best out-of-the-box handling of chatty LLM wrappers (0.84 ms/batch, 181 KB). Add explicit checks for empty output, expected root type, NDJSON, and <code>allow_nan=False</code>.</li><li><strong>Python CLI, NDJSON, MCP, or hosted REST API:</strong> <strong><code>json-repair-lite</code> (PyPI 1.1.1, MIT)</strong> adds NDJSON splitting, non-JSON rejection, and a <code>truncated</code> flag on top of <code>json-repair</code> (1.46 ms/batch; same <code>equals_sign</code> and <code>NaN</code> caveats). If you want a hosted REST endpoint with no install, our <a href="https://api.market/store/tidy-byte-tools/tidy-byte-tools-api">Tidy Byte Tools API on API.market</a> exposes <code>POST /json-repair</code> alongside 18 other data utilities.</li><li><strong>Human-edited config files (not LLM output):</strong> Use <strong><code>json5</code></strong> (strict JSON5 spec) or <strong><code>dirtyjson</code></strong> (0.26 ms/batch, handles hex literals like <code>0xFF -&gt; 255</code>). Do not use either for raw LLM responses — both score under 12/25 on LLM failure modes.</li></ul>
+<h2>Caveats</h2>
+<ul><li>This suite has 25 short synthetic cases designed to isolate specific failure modes, not multi-megabyte streaming payloads. Streaming throughput and memory usage at 50 MB+ will differ.</li><li><code>json-repair</code> (PyPI) offers a <code>strict=True</code> mode and <code>schema</code> parameter that were not enabled here; defaults were tested for every library.</li><li>Benchmark timings were measured on one Linux x86-64 machine; relative ratios are more portable than absolute milliseconds.</li></ul>
+<h2>Reproduce it</h2>
+<pre><code class="language-bash">python3 -m venv jr-bench &amp;&amp; source jr-bench/bin/activate
+pip install json-repair==0.64.11 json-repair-lite==1.1.1 dirtyjson==1.0.8 demjson3==3.0.6 json5==0.18.0
+mkdir -p npm-bench &amp;&amp; cd npm-bench &amp;&amp; npm init -y &amp;&amp; npm install jsonrepair@3.15.0</code></pre>
+<p>Run each parser over the 25 cases (valid controls, syntax slips, LLM wrappers, truncations, NDJSON, and negative controls) and check both exact equality against expected objects and strict RFC 8259 serialization with <code>json.dumps(value, allow_nan=False)</code>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free tools &amp; dataset)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="https://pypi.org/user/tidybytetools/">PyPI</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="https://x.com/tidybytetool">X (@tidybytetool)</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget</title>
+  <meta name="description" content="I benchmarked 5 Python Markdown splitters (LangChain, LlamaIndex, Chonkie, semantic-text-splitter, and md-chunk-lite) across 7 configs at a 256 cl100k_base token budget. Real numbers on code fences, tilde fences, tables, heading metadata, speed, and package size.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  <link rel="canonical" href="https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget · Tidy Byte Tools">
+  <meta property="og:description" content="I benchmarked 5 Python Markdown splitters (LangChain, LlamaIndex, Chonkie, semantic-text-splitter, and md-chunk-lite) across 7 configs at a 256 cl100k_base token budget. Real numbers on code fences, tilde fences, tables, heading metadata, speed, and package size.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget · Tidy Byte Tools">
+  <meta name="twitter:description" content="I benchmarked 5 Python Markdown splitters (LangChain, LlamaIndex, Chonkie, semantic-text-splitter, and md-chunk-lite) across 7 configs at a 256 cl100k_base token budget. Real numbers on code fences, tilde fences, tables, heading metadata, speed, and package size.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget", "description": "I benchmarked 5 Python Markdown splitters (LangChain, LlamaIndex, Chonkie, semantic-text-splitter, and md-chunk-lite) across 7 configs at a 256 cl100k_base token budget. Real numbers on code fences, tilde fences, tables, heading metadata, speed, and package size.", "mainEntityOfPage": "https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/", "url": "https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget", "item": "https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/"}]}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/markdown-chunking-for-rag-compared/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main" class="wrap guide-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>Markdown Chunking for RAG Compared: 5 Python Splitters Measured</span></nav>
+  <article class="prose">
+    <h1>Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget</h1>
+    <p class="lead">Five Python Markdown splitters (7 configurations) benchmarked at a 256-token cl100k_base budget across code fences, tilde fences, 16-row GFM tables, deep headings, and long prose.</p>
+    <p class="meta">Published December 29, 2026 · Reproducible benchmark by Tidy Byte Tools</p>
+<p>Most RAG tutorials treat Markdown chunking as a one-liner: pick a text splitter, pass <code>chunk_size=256</code>, and embed the output. In practice, Markdown has structure that plain text does not — fenced code blocks (with backticks or tildes), multi-row GFM tables, YAML frontmatter, and nested heading hierarchies. When a splitter ignores that structure, it slices code blocks in half, turns <code># comments</code> inside bash scripts into fake H1 headings, or leaves orphaned table rows without column headers.</p>
+<p>I benchmarked five Python Markdown splitters across seven configurations on the same 256-token (<code>cl100k_base</code>) budget to see what actually breaks.</p>
+<p><strong>Disclosure:</strong> I build Tidy Byte Tools, which maintains <code>md-chunk-lite</code> (free, MIT, PyPI) and the hosted Tidy Byte Tools API on API.market. I included <code>md-chunk-lite</code> alongside four widely used open-source splitters and report where it wins and where it loses (it is slower than Chonkie and <code>semantic-text-splitter</code>, handles Markdown only, and needs <code>tiktoken</code> installed for exact OpenAI token counts). Every number below was measured on December 29, 2026, and the corpus and commands are reproducible.</p>
+<h2>Corpus and method</h2>
+<p>Measured on December 29, 2026 on Linux x86-64, Python 3.12, using <code>tiktoken</code> 0.14.0 (<code>cl100k_base</code>) as the ground-truth token counter for every output chunk. Target budget: <strong>256 tokens</strong>, overlap <strong>0</strong>.</p>
+<p>The test corpus consists of 5 technical Markdown documents (<strong>10,691 characters, 2,288 <code>cl100k_base</code> tokens</strong>):</p>
+<div class="table-wrap"><table><thead><tr><th>Document</th><th>Size</th><th>Tokens</th><th>What it stress-tests</th></tr></thead><tbody><tr><td><code>api_code_fences.md</code></td><td>1,657 chars</td><td>406</td><td>Backtick Python &amp; bash code blocks containing <code># comments</code></td></tr><tr><td><code>error_table.md</code></td><td>2,405 chars</td><td>547</td><td>16-row GFM table that exceeds 256 tokens on its own</td></tr><tr><td><code>nested_guide.md</code></td><td>1,142 chars</td><td>230</td><td>Deep <code>H1 -&gt; H2 -&gt; H3 -&gt; H4</code> heading hierarchy</td></tr><tr><td><code>long_prose.md</code></td><td>4,309 chars</td><td>788</td><td>Six long paragraphs under one <code>##</code> heading (hard budget test)</td></tr><tr><td><code>mixed_readme.md</code></td><td>1,178 chars</td><td>317</td><td>YAML frontmatter, <code>~~~bash</code> tilde fence with <code># comment</code>, blockquote, list, table</td></tr></tbody></table></div>
+<p>For every configuration, I measured:</p>
+<ul><li><strong>Max tokens &amp; <code>&gt;256</code> violations:</strong> Actual <code>cl100k_base</code> token count of every emitted chunk.</li><li><strong>Broken fences (<code>BadFence</code>):</strong> Chunks containing an odd number of opening/closing ``<code> or </code>~~~` fence lines.</li><li><strong>Fake code headings (<code>CodeHdr</code>):</strong> Whether a <code># comment</code> inside a fenced code block was mistakenly treated as a Markdown heading.</li><li><strong>Broken tables (<code>BadTbl</code>):</strong> Chunks containing Markdown table rows (<code>| ... |</code>) without a table header separator (<code>| --- |</code>).</li><li><strong>Heading metadata (<code>HdrMeta</code>):</strong> Whether each chunk carries structured section/heading breadcrumb metadata.</li><li><strong>Speed:</strong> Median wall time in milliseconds across 15 full runs of all 5 documents (in-process).</li></ul>
+<h2>Benchmark results</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool (version)</th><th>Chunks</th><th>Max tok</th><th>&gt;256</th><th>Med tok</th><th>Min tok</th><th>BadFence</th><th>CodeHdr</th><th>BadTbl</th><th>HdrMeta</th><th>Median ms</th><th>Package code size</th></tr></thead><tbody><tr><td><code>md-chunk-lite</code> 1.2.2 (ours)</td><td>16</td><td>247</td><td><strong>0</strong></td><td>129.0</td><td>34</td><td><strong>0</strong></td><td>no</td><td><strong>0</strong></td><td>yes</td><td>4.21</td><td><strong>0.03 MB</strong> (29 KB)</td></tr><tr><td><code>LangChain</code> 1.2.0 (Header + Recursive)</td><td>26</td><td>224</td><td><strong>0</strong></td><td>61.0</td><td>17</td><td><strong>0</strong></td><td>no</td><td>2</td><td>yes</td><td>2.60</td><td>2.52 MB (+ deps)</td></tr><tr><td><code>LangChain</code> 1.2.0 (<code>MarkdownTextSplitter</code>)</td><td>15</td><td>243</td><td><strong>0</strong></td><td>128.0</td><td>37</td><td><strong>2</strong></td><td>no</td><td>1</td><td>no</td><td>2.18</td><td>2.52 MB (+ deps)</td></tr><tr><td><code>LlamaIndex</code> 0.14.26 (<code>MarkdownNodeParser</code> only)</td><td>24</td><td><strong>780</strong></td><td><strong>2</strong></td><td>38.5</td><td>3</td><td><strong>2</strong></td><td><strong>YES</strong></td><td>0</td><td>yes</td><td>1.10</td><td>22.28 MB (+ deps)</td></tr><tr><td><code>LlamaIndex</code> 0.14.26 (MD + <code>SentenceSplitter</code>)</td><td>28</td><td>256</td><td><strong>0</strong></td><td>41.0</td><td>3</td><td><strong>2</strong></td><td><strong>YES</strong></td><td>1</td><td>yes</td><td>5.35</td><td>22.28 MB (+ deps)</td></tr><tr><td><code>Chonkie</code> 1.7.0 (<code>RecursiveChunker</code>)</td><td>14</td><td>253</td><td><strong>0</strong></td><td>136.0</td><td>42</td><td><strong>0</strong></td><td>no</td><td>2</td><td>no</td><td><strong>0.14</strong></td><td>1.63 MB (+ deps)</td></tr><tr><td><code>semantic-text-splitter</code> 0.33.6 (Rust)</td><td>18</td><td>243</td><td><strong>0</strong></td><td>128.0</td><td>3</td><td><strong>0</strong></td><td>no</td><td>1</td><td>no</td><td>2.25</td><td>17.84 MB (Rust wheel)</td></tr></tbody></table></div>
+<p><em>Note on package code size: measured as on-disk code inside <code>site-packages</code> for the package itself (excluding shared transitive dependencies like <code>tiktoken</code>, <code>numpy</code>, or <code>pydantic</code>). <code>md-chunk-lite</code> has zero required dependencies; <code>tiktoken</code> is optional for exact OpenAI token counts.</em></p>
+<h2>Five findings that matter in production</h2>
+<h3>1. LlamaIndex <code>MarkdownNodeParser</code> misses <code>~~~</code> tilde code fences — and poisons <code>header_path</code></h3>
+<p>On <code>api_code_fences.md</code>, LlamaIndex 0.14.26 tracked triple-backtick fences correctly and ignored <code># comments</code> inside Python and bash blocks. On <code>mixed_readme.md</code>, however, the bash block used CommonMark-valid <code>~~~bash</code> tilde fences. <code>MarkdownNodeParser</code> did not track tilde fences, so <code># Dry run before writing anything</code> became a fake H1 heading:</p>
+<ul><li>Node 3 started with <code># Dry run before writing anything</code> and sliced the bash block in half (<code>BadFence = 2</code>).</li><li>Nodes 4 and 5 (<code>## Configuration Options</code> and <code>## Benchmarks</code>) inherited <code>header_path: &#x27;/Dry run before writing anything/&#x27;</code> instead of <code>/DataSync CLI/</code>.</li></ul>
+<h3>2. <code>MarkdownNodeParser</code> alone does not enforce a token limit</h3>
+<p>By itself, LlamaIndex&#x27;s <code>MarkdownNodeParser</code> splits only at heading boundaries. On <code>long_prose.md</code> (788 tokens under one <code>##</code> heading), it emitted a <strong>780-token chunk</strong> — more than 3x our 256-token budget. Always chain <code>SentenceSplitter(chunk_size=256, tokenizer=enc.encode)</code> after it if your embedding model has a hard ceiling.</p>
+<h3>3. LangChain&#x27;s single-stage <code>MarkdownTextSplitter</code> slices code blocks in half</h3>
+<p>Many developers reach for <code>MarkdownTextSplitter.from_tiktoken_encoder(...)</code> because it is one class. In this run, it respected the 256-token budget (<code>Max tok = 243</code>), but <strong>broke a fenced code block across two chunks</strong> (<code>BadFence = 2</code>) and emitted no heading metadata.</p>
+<p>Switching to LangChain&#x27;s two-stage recipe — <code>MarkdownHeaderTextSplitter</code> followed by <code>RecursiveCharacterTextSplitter.from_tiktoken_encoder</code> — fixed the broken fences (<code>BadFence = 0</code>) and attached heading metadata (<code>h1</code>, <code>h2</code>, <code>h3</code>, <code>h4</code>), though it produced more small chunks (26 chunks, median 61 tokens).</p>
+<h3>4. Splitting wide Markdown tables drops column headers on 6 of 7 configs</h3>
+<p><code>error_table.md</code> contains a 16-row GFM table (547 tokens total) that must be split to stay under 256 tokens. LangChain, LlamaIndex (two-stage), Chonkie, and <code>semantic-text-splitter</code> all split the table cleanly by token count, leaving continuation chunks with raw pipe rows (<code>| ERR_108 | 400 | ... |</code>) and no column header row.</p>
+<p><code>md-chunk-lite</code> detected the table boundary and automatically repeated <code>| Code | HTTP | Description | Retryable |</code> and <code>| --- | --- | --- | --- |</code> at the top of the continuation chunk (<code>BadTbl = 0</code>). For retrieval over API error tables or pricing matrices, keeping column headers on every table chunk directly helps embeddings and LLM readers.</p>
+<h3>5. Chonkie is 15x–35x faster — with one offline gotcha</h3>
+<p><code>Chonkie</code>&#x27;s <code>RecursiveChunker</code> processed all 5 documents in <strong>0.14 ms</strong> (compared to 2.18–5.35 ms for the other tools), stayed under 256 tokens, and broke zero code fences.</p>
+<p>One practical caveat we hit during setup: <code>RecursiveChunker.from_recipe(&quot;markdown&quot;)</code> calls <code>huggingface_hub.hf_hub_download</code> to fetch the recipe over the network and raises <code>ModuleNotFoundError: No module named &#x27;huggingface_hub&#x27;</code> in a minimal offline install. Using <code>RecursiveChunker(tokenizer=enc, chunk_size=256)</code> works completely offline with zero extra packages, though without heading metadata or table header repetition.</p>
+<h2>Which splitter should you pick?</h2>
+<ul><li><strong>Raw speed at scale (millions of docs):</strong> <strong><code>Chonkie</code> 1.7.0</strong> (<code>RecursiveChunker</code>, 0.14 ms) or <strong><code>semantic-text-splitter</code> 0.33.6</strong> (Rust CommonMark parser, 2.25 ms, zero broken fences). Note that <code>semantic-text-splitter</code> turned the <code>---</code> YAML frontmatter marker into a 3-token chunk, so strip frontmatter first.</li><li><strong>Already inside LangChain:</strong> Use the <strong>two-stage <code>MarkdownHeaderTextSplitter</code> + <code>RecursiveCharacterTextSplitter.from_tiktoken_encoder</code></strong> recipe, never <code>MarkdownTextSplitter</code> alone.</li><li><strong>Already inside LlamaIndex:</strong> Chain <code>MarkdownNodeParser</code> with <code>SentenceSplitter</code>, and normalize <code>~~~</code> tilde fences to ``<code> before parsing so comments inside tilde blocks do not corrupt </code>header_path`.</li><li><strong>Table-heavy docs, heading breadcrumbs, and tiny install footprint:</strong> <strong><code>md-chunk-lite</code> 1.2.2 (MIT, 29 KB, zero required deps)</strong> was the only tool in this test with 0 over-budget chunks, 0 broken fences, 0 fake code headings, 0 headerless table splits, and full <code>heading_path</code> metadata. Tradeoffs: it is pure Python (4.21 ms — ~30x slower than Chonkie), handles Markdown only (not PDFs or semantic embeddings), and requires <code>pip install tiktoken</code> if you want exact <code>cl100k_base</code> token counts instead of its built-in character heuristic. If you prefer a hosted REST endpoint over a Python install, our <a href="https://api.market/store/tidy-byte-tools/tidy-byte-tools-api">Tidy Byte Tools API on API.market</a> exposes <code>POST /markdown-chunk</code>.</li></ul>
+<h2>Caveats</h2>
+<ul><li>All tools were tested with <code>chunk_overlap=0</code> at a 256-token <code>cl100k_base</code> budget. Larger budgets (e.g., 1,024 tokens) reduce how often tables and code blocks need splitting.</li><li><code>Chonkie</code> was tested with its offline <code>RecursiveChunker</code> rather than <code>from_recipe(&quot;markdown&quot;)</code> because <code>huggingface_hub</code> was not installed; the Hub markdown recipe may improve heading alignment when network access and <code>huggingface_hub</code> are available.</li><li>Retrieval accuracy (MRR/nDCG) depends on your embedding model and query distribution; this benchmark measures structural integrity, token-budget compliance, speed, and package footprint.</li></ul>
+<h2>Reproduce it</h2>
+<pre><code class="language-bash">python3 -m venv ch-bench &amp;&amp; source ch-bench/bin/activate
+pip install tiktoken==0.14.0 md-chunk-lite==1.2.2 langchain-text-splitters==1.2.0 \
+  llama-index-core==0.14.26 chonkie==1.7.0 semantic-text-splitter==0.33.6</code></pre>
+<p>Create the five Markdown test files (backtick code blocks with <code># comments</code>, a 16-row GFM table, a 4-level heading tree, a 6-paragraph ~780-token prose section, and a README with YAML frontmatter plus a <code>~~~bash</code> tilde fence), run each splitter at <code>chunk_size=256</code> with <code>cl100k_base</code>, and verify every chunk&#x27;s actual <code>tiktoken</code> length, fence parity, table header presence, and <code>header_path</code> metadata.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-ai-devtool-llms-txt-audit-2026">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free tools &amp; dataset)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="https://pypi.org/user/tidybytetools/">PyPI</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="https://x.com/tidybytetool">X (@tidybytetool)</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

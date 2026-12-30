@@ -8,6 +8,24 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Markdown Chunking for RAG Compared: 5 Python Splitters Measured at a 256-Token Budget</title>
+      <link>https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/markdown-chunking-for-rag-compared/</guid>
+      <pubDate>Tue, 29 Dec 2026 19:55:00 -0600</pubDate>
+      <description>I benchmarked 5 Python Markdown splitters (LangChain, LlamaIndex, Chonkie, semantic-text-splitter, and md-chunk-lite) across 7 configs at a 256 cl100k_base token budget. Real numbers on code fences, tilde fences, tables, heading metadata, speed, and package size.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
+      <title>JSON Repair Tools Compared: 7 Python and Node Libraries on 25 Broken LLM Cases</title>
+      <link>https://tidybytetools.com/guides/json-repair-tools-compared/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/json-repair-tools-compared/</guid>
+      <pubDate>Tue, 29 Dec 2026 19:50:00 -0600</pubDate>
+      <description>I tested 7 JSON repair and lenient JSON parsers (json-repair, jsonrepair npm, json-repair-lite, dirtyjson, demjson3, json5, and stdlib) on 25 broken LLM JSON cases. Full matrix, caveats, and commands to reproduce it.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools</title>
       <link>https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/</guid>
