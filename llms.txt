@@ -1,6 +1,6 @@
 # Tidy Byte Tools
 
-> MCP, AI agent, and data developer tools: mcp-tool-lint, 7 free Hugging Face browser tools, open 2027 MCP & llms.txt benchmark datasets, PDF table & RAG CLIs on GitHub/PyPI, public Worker API/MCP, and Apify Actors.
+> MCP, AI agent, and data developer tools from Tidy Byte Tools: mcp-tool-lint, JSON repair, PDF table and RAG CLIs on GitHub/PyPI, a free public JSON API and remote MCP server (api.tidybytetools.com and mcp.tidybytetools.com), an AI visibility checker, 7 free Hugging Face browser tools, open 2027 MCP and llms.txt benchmark datasets, pay-per-use Apify actors, and one-time AI coding and n8n kits.
 
 Official homepage: https://tidybytetools.com
 
@@ -27,6 +27,21 @@ Every main tool has a free version you run on your own computer (PyPI, GitHub, M
   - Use when: You clean a list before a send and want to drop bad syntax, dead domains, throwaway domains and typos like gmial.com.
   - Do not use when: You need proof that one mailbox exists. It does no SMTP probing, so it cannot confirm a single inbox.
   - Paid only: https://apify.com/tidybytetools/email-verifier
+
+## Hosted API, remote MCP and AI visibility checker
+- [API and MCP docs](https://tidybytetools.com/api/): how to call the free JSON API and the remote MCP server.
+- [API landing page](https://api.tidybytetools.com/): 19 pure-compute tools over HTTPS. Free: 50 calls per IP or 200 calls per free API key, each UTC day. Paid per-call billing is not live.
+- [Remote MCP server](https://mcp.tidybytetools.com/): the same tools over Streamable HTTP at https://api.tidybytetools.com/mcp. Official MCP Registry name com.tidybytetools/api.
+- [OpenAPI spec](https://api.tidybytetools.com/openapi.json) and [API llms.txt](https://api.tidybytetools.com/llms.txt).
+- [AI Visibility Checker](https://audit.tidybytetools.com/): free 1-page score of whether AI crawlers can read and cite a site. A $29 one-time code unlocks a crawl of up to 25 pages, a comparison with up to 2 competitors, a fix plan and a fix pack.
+- [Tidy Byte Tools on API.market](https://api.market/store/tidy-byte-tools): our API provider page.
+
+## Paid kits (one-time purchase on Payhip)
+Each kit has a details page on tidybytetools.com that links to its Payhip checkout.
+- [Multi-Agent AI Coding Kit](https://tidybytetools.com/tools/multi-agent-ai-coding-kit/): $39. 16 engineering rules and 12 written workflows for Claude Code, Cursor, Windsurf, Codex and Aider, generated with node cli/agent-kit-sync.mjs. Node.js 18+.
+- [6 Production n8n Workflows](https://tidybytetools.com/tools/production-n8n-workflows/): $39. B2B lead enrichment, PDF/DOCX to RAG Markdown, site monitoring, competitor tracking, AP invoice checks and CRM cleanup. n8n v1.60+.
+- [Complete Developer & AI Automation Bundle](https://tidybytetools.com/tools/ai-coding-n8n-bundle/): $59 for both kits ($78 bought separately).
+- [Pricing](https://tidybytetools.com/pricing/): free tools, Apify pay-per-event actors, and one-time packs.
 
 ## Free lite tools (CLI, Python, MCP servers)
 In the official MCP Registry as com.tidybytetools/<name>: json-repair-lite, md-chunk-lite, doc2md-lite, pdf-table-pull-lite, json-shaper-lite, link-check-lite, redirect-check-lite, schema-guess-lite, base64-lite, hash-lite, n8n-lint, production-readiness-lite, agent-safety-lite, tidy-byte-tools.
