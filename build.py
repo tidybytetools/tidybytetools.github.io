@@ -3231,12 +3231,39 @@ def remove_hidden_tool_pages() -> None:
         print("hidden tool page stub", slug)
 
 
+
+HUGGINGFACE_CARDS = [
+    {"name": "7 Free Browser Tools on Hugging Face", "url": "https://huggingface.co/tidybytetools", "category": "ai"},
+]
+
+def load_hand_added_guides(existing_slugs: set[str]) -> list[dict]:
+    """Scan live guides/*/index.html so rebuilds never drop hand-added guides."""
+    found = []
+    gdir = OUT / "guides"
+    if not gdir.is_dir():
+        return found
+    for sub in sorted(gdir.iterdir()):
+        idx = sub / "index.html"
+        if not sub.is_dir() or not idx.is_file() or sub.name in existing_slugs:
+            continue
+        txt = idx.read_text(encoding="utf-8", errors="ignore")
+        tm = re.search(r"<title>(.*?)</title>", txt, re.S)
+        dm = re.search(r'<meta name="description" content="([^"]*)"', txt)
+        found.append({
+            "slug": sub.name,
+            "title": html.unescape(tm.group(1)).replace(" — Tidy Byte Tools", "").strip() if tm else sub.name,
+            "description": html.unescape(dm.group(1)).strip() if dm else "",
+            "hand_added": True,
+        })
+    return found
+
 def build_site() -> list[dict]:
     tryit.bind(sys.modules[__name__])
     trust.bind(sys.modules[__name__])
     print("Building Tidy Byte Tools website…", "BASE=", BASE, "OUT=", OUT)
     tools = live_tools()
     guides = load_search_pages(SEARCH_PAGES_DIR) + load_guides(GUIDES_DIR)
+    guides += load_hand_added_guides({g['slug'] for g in guides if 'slug' in g})
     subset_fonts()
     generate_missing_art(tools)
     copy_brand_assets(tools)

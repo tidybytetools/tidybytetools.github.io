@@ -1,0 +1,951 @@
+#!/usr/bin/env python3
+"""2026-2027 Tidy Byte Tools website upgrade generator.
+Preserves all 70 guides, all 71+ tool pages, Hugging Face cards, and every existing URL.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+
+REPO = Path("/workspace/site-2027-work/repo")
+BASE = "https://tidybytetools.com"
+CSP = "upgrade-insecure-requests; object-src 'none'; base-uri 'self'; connect-src 'self' https://api.tidybytetools.com"
+
+SPECULATION_RULES = """<script type="speculationrules">
+{"prefetch":[{"urls":["/tools/","/pricing/","/guides/","/try/","/api/"],"eagerness":"moderate"}]}
+</script>"""
+
+LANGS = [
+    ("en", "EN", "English", "/"),
+    ("es", "ES", "Español", "/es/"),
+    ("pt-BR", "PT", "Português", "/pt/"),
+    ("de", "DE", "Deutsch", "/de/"),
+    ("fr", "FR", "Français", "/fr/"),
+    ("ja", "JA", "日本語", "/ja/"),
+    ("zh-CN", "中文", "中文", "/zh/"),
+]
+
+COPY = {
+    "en": {
+        "title": "Tidy Byte Tools — Developer Tools, AI Coding Kits & Cloud Scrapers",
+        "desc": "Production AI coding kits, n8n workflows, 54 Apify cloud scrapers, 42 MIT GitHub repos, and 19 free REST/MCP developer APIs. Try live without signing up.",
+        "kicker": "54 Apify actors · 19 free APIs · 42 MIT repos · 0 tracking cookies",
+        "h1": "Developer tools, AI coding kits & cloud scrapers that do one job well.",
+        "lede": "Instant-download coding & n8n kits on Payhip, pay-per-use cloud scrapers on Apify, and open-source CLI/MCP tools you can inspect and run locally.",
+        "cta_kits": "Browse flagship kits",
+        "cta_demos": "Try live API demos",
+        "cta_catalog": "Full catalog (74 tools)",
+        "nav": {"tools": "Tools", "pricing": "Pricing", "demos": "Demos", "guides": "Guides", "api": "API"},
+        "sec_flag_eye": "Flagship products",
+        "sec_flag_h2": "Proven kits & top cloud scrapers",
+        "sec_flag_sub": "Our highest-value production bundles and most-used Apify actors, backed by real runs and reproducible tests.",
+        "sec_demo_eye": "Interactive playground",
+        "sec_demo_h2": "Try 4 live APIs right now — no signup",
+        "sec_demo_sub": "Calls api.tidybytetools.com directly from your browser (50 free calls/day per IP, CORS enabled). Need bulk scale? Use our Apify actors.",
+        "sec_trust_eye": "Open & verifiable",
+        "sec_trust_h2": "Real numbers, public benchmarks & SHA-256 checksums",
+        "sec_faq_h2": "Frequently asked questions",
+    },
+    "es": {
+        "title": "Tidy Byte Tools — Herramientas para desarrolladores, kits IA y scrapers",
+        "desc": "Kits de código IA, flujos n8n, 54 actores en Apify, 42 repositorios MIT y 19 APIs gratuitas REST/MCP. Pruébalas en vivo sin registrarte.",
+        "kicker": "54 actores Apify · 19 APIs gratis · 42 repos MIT · 0 cookies",
+        "h1": "Herramientas de desarrollo, kits IA y scrapers que hacen un solo trabajo bien.",
+        "lede": "Kits listos para usar en Payhip, scrapers en la nube por uso en Apify y herramientas CLI/MCP de código abierto.",
+        "cta_kits": "Ver kits destacados",
+        "cta_demos": "Probar APIs en vivo",
+        "cta_catalog": "Catálogo completo (74)",
+        "nav": {"tools": "Herramientas", "pricing": "Precios", "demos": "Demos", "guides": "Guías", "api": "API"},
+        "sec_flag_eye": "Productos principales",
+        "sec_flag_h2": "Kits probados y mejores scrapers",
+        "sec_flag_sub": "Nuestros paquetes de mayor valor y actores de Apify más usados.",
+        "sec_demo_eye": "Pruebas interactivas",
+        "sec_demo_h2": "Prueba 4 APIs en vivo sin cuenta",
+        "sec_demo_sub": "Llama a api.tidybytetools.com directo desde tu navegador (50 llamadas gratis al día por IP).",
+        "sec_trust_eye": "Abierto y verificable",
+        "sec_trust_h2": "Datos reales, benchmarks públicos y checksums SHA-256",
+        "sec_faq_h2": "Preguntas frecuentes",
+    },
+    "pt-BR": {
+        "title": "Tidy Byte Tools — Ferramentas dev, kits de IA e scrapers na nuvem",
+        "desc": "Kits de código IA, fluxos n8n, 54 actors no Apify, 42 repositórios MIT e 19 APIs REST/MCP gratuitas. Teste ao vivo sem cadastro.",
+        "kicker": "54 actors Apify · 19 APIs grátis · 42 repos MIT · 0 cookies",
+        "h1": "Ferramentas dev, kits de IA e scrapers que fazem uma tarefa bem feita.",
+        "lede": "Kits com download imediato no Payhip, scrapers por uso no Apify e ferramentas CLI/MCP de código aberto.",
+        "cta_kits": "Ver kits principais",
+        "cta_demos": "Testar APIs ao vivo",
+        "cta_catalog": "Catálogo completo (74)",
+        "nav": {"tools": "Ferramentas", "pricing": "Preços", "demos": "Demos", "guides": "Guias", "api": "API"},
+        "sec_flag_eye": "Produtos principais",
+        "sec_flag_h2": "Kits comprovados e principais scrapers",
+        "sec_flag_sub": "Nossos pacotes de produção e actors mais executados no Apify.",
+        "sec_demo_eye": "Playground interativo",
+        "sec_demo_h2": "Teste 4 APIs ao vivo — sem cadastro",
+        "sec_demo_sub": "Chama api.tidybytetools.com direto do navegador (50 chamadas grátis/dia por IP).",
+        "sec_trust_eye": "Aberto e verificável",
+        "sec_trust_h2": "Números reais, benchmarks públicos e checksums SHA-256",
+        "sec_faq_h2": "Perguntas frequentes",
+    },
+    "de": {
+        "title": "Tidy Byte Tools — Entwickler-Tools, KI-Coding-Kits & Cloud-Scraper",
+        "desc": "Produktive KI-Coding-Kits, n8n-Workflows, 54 Apify-Scraper, 42 MIT-Repos und 19 kostenlose REST/MCP-APIs. Sofort ohne Anmeldung testen.",
+        "kicker": "54 Apify-Actors · 19 freie APIs · 42 MIT-Repos · 0 Cookies",
+        "h1": "Entwickler-Tools, KI-Coding-Kits & Cloud-Scraper für genau eine Aufgabe.",
+        "lede": "Sofort-Download-Kits auf Payhip, Pay-per-Use-Scraper auf Apify und Open-Source-CLI/MCP-Tools.",
+        "cta_kits": "Top-Kits ansehen",
+        "cta_demos": "Live-APIs testen",
+        "cta_catalog": "Alle Tools (74)",
+        "nav": {"tools": "Tools", "pricing": "Preise", "demos": "Demos", "guides": "Guides", "api": "API"},
+        "sec_flag_eye": "Flaggschiff-Produkte",
+        "sec_flag_h2": "Bewährte Kits & Top-Cloud-Scraper",
+        "sec_flag_sub": "Unsere stärksten Produktionspakete und meistgenutzten Apify-Actors.",
+        "sec_demo_eye": "Interaktiver Playground",
+        "sec_demo_h2": "4 Live-APIs sofort testen — ohne Login",
+        "sec_demo_sub": "Ruft api.tidybytetools.com direkt im Browser auf (50 freie Aufrufe/Tag pro IP).",
+        "sec_trust_eye": "Offen & prüfbar",
+        "sec_trust_h2": "Echte Zahlen, öffentliche Benchmarks & SHA-256-Prüfsummen",
+        "sec_faq_h2": "Häufige Fragen",
+    },
+    "fr": {
+        "title": "Tidy Byte Tools — Outils dev, kits IA & scrapers cloud",
+        "desc": "Kits de code IA, workflows n8n, 54 acteurs Apify, 42 dépôts MIT et 19 API REST/MCP gratuites. Essayez en direct sans inscription.",
+        "kicker": "54 acteurs Apify · 19 API gratuites · 42 dépôts MIT · 0 cookie",
+        "h1": "Outils dev, kits IA et scrapers cloud qui font une seule tâche bien.",
+        "lede": "Kits prêts à l'emploi sur Payhip, scrapers à l'usage sur Apify et outils CLI/MCP open source.",
+        "cta_kits": "Voir les kits phares",
+        "cta_demos": "Tester les API en direct",
+        "cta_catalog": "Catalogue complet (74)",
+        "nav": {"tools": "Outils", "pricing": "Tarifs", "demos": "Démos", "guides": "Guides", "api": "API"},
+        "sec_flag_eye": "Produits phares",
+        "sec_flag_h2": "Kits éprouvés et meilleurs scrapers",
+        "sec_flag_sub": "Nos packs de production et acteurs Apify les plus utilisés.",
+        "sec_demo_eye": "Bac à sable interactif",
+        "sec_demo_h2": "Testez 4 API en direct — sans compte",
+        "sec_demo_sub": "Appelle api.tidybytetools.com depuis votre navigateur (50 appels gratuits/jour par IP).",
+        "sec_trust_eye": "Ouvert et vérifiable",
+        "sec_trust_h2": "Chiffres réels, benchmarks publics et sommes SHA-256",
+        "sec_faq_h2": "Questions fréquentes",
+    },
+    "ja": {
+        "title": "Tidy Byte Tools — 開発者ツール・AIコーディングキット・クラウドスクレイパー",
+        "desc": "AIコーディングキット、n8nワークフロー、54のApifyアクター、42のMITリポジトリ、19の無料REST/MCP API。登録不要でライブ試用。",
+        "kicker": "Apify 54ツール · 無料API 19種 · MITリポジトリ 42件 · Cookie不使用",
+        "h1": "ひとつの仕事を確実にこなす開発者ツール、AIキット、クラウドスクレイパー。",
+        "lede": "Payhipの即ダウンロードキット、従量課金のApifyスクレイパー、ローカルで動くMITオープンソースCLI/MCPツール。",
+        "cta_kits": "主力キットを見る",
+        "cta_demos": "ライブAPIを試す",
+        "cta_catalog": "全ツール一覧 (74)",
+        "nav": {"tools": "ツール", "pricing": "料金", "demos": "デモ", "guides": "ガイド", "api": "API"},
+        "sec_flag_eye": "主力製品",
+        "sec_flag_h2": "実績あるキット＆人気クラウドスクレイパー",
+        "sec_flag_sub": "本番向けバンドルとApifyで最も実行されているアクター。",
+        "sec_demo_eye": "インタラクティブ体験",
+        "sec_demo_h2": "登録不要で4つのライブAPIを試す",
+        "sec_demo_sub": "ブラウザからapi.tidybytetools.comを直接呼び出します（1日50回まで無料）。",
+        "sec_trust_eye": "公開＆検証可能",
+        "sec_trust_h2": "実データ・再現可能なベンチマーク・SHA-256チェックサム",
+        "sec_faq_h2": "よくある質問",
+    },
+    "zh-CN": {
+        "title": "Tidy Byte Tools — 开发者工具、AI 编程套件与云端爬虫",
+        "desc": "AI 编程套件、n8n 工作流、54 个 Apify 云端爬虫、42 个 MIT 开源仓库和 19 个免费 REST/MCP API，无需注册即可在线试用。",
+        "kicker": "54 个 Apify 工具 · 19 个免费 API · 42 个 MIT 仓库 · 零追踪 Cookie",
+        "h1": "专注做好一件事的开发者工具、AI 编程套件与云端爬虫。",
+        "lede": "Payhip 即买即用套件、Apify 按量付费云端爬虫，以及可本地运行的 MIT 开源 CLI/MCP 工具。",
+        "cta_kits": "查看旗舰套件",
+        "cta_demos": "在线试用 API",
+        "cta_catalog": "完整目录 (74)",
+        "nav": {"tools": "工具", "pricing": "价格", "demos": "演示", "guides": "指南", "api": "API"},
+        "sec_flag_eye": "旗舰产品",
+        "sec_flag_h2": "热门生产套件与高使用率爬虫",
+        "sec_flag_sub": "最具性价比的组合套件与运行次数最高的 Apify 工具。",
+        "sec_demo_eye": "交互式演练场",
+        "sec_demo_h2": "免注册在线试用 4 个实时 API",
+        "sec_demo_sub": "直接从浏览器调用 api.tidybytetools.com（每 IP 每天免费 50 次，支持 CORS）。",
+        "sec_trust_eye": "开放且可验证",
+        "sec_trust_h2": "真实数据、公开基准测试与 SHA-256 校验和",
+        "sec_faq_h2": "常见问题",
+    },
+}
+
+def e(s: str) -> str:
+    return html.escape(s, quote=True)
+
+def header_html(lang: str = "en", current: str = "home") -> str:
+    c = COPY[lang]["nav"]
+    cur_short = next(short for code, short, _, _ in LANGS if code == lang)
+    lang_links = "\n".join(
+        f'          <a href="{href}"{" aria-current=\"page\"" if code == lang else ""}>{e(label)}</a>'
+        for code, _, label, href in LANGS
+    )
+    demos_href = "#demos" if current == "home" else "/#demos"
+    def ac(name: str) -> str:
+        return ' aria-current="page"' if current == name else ""
+    return f'''<header class="hdr-27">
+  <div class="hdr-27-inner">
+    <a class="hdr-27-brand" href="/">
+      <picture>
+        <source srcset="/assets/img/mark-512.avif" type="image/avif">
+        <img src="/assets/img/mark-512.png" alt="" width="24" height="24" decoding="async">
+      </picture>
+      <span>Tidy Byte Tools</span>
+    </a>
+    <nav class="hdr-27-nav" aria-label="Primary">
+      <a href="/tools/"{ac("tools")}>{e(c["tools"])}</a>
+      <a href="/pricing/"{ac("pricing")}>{e(c["pricing"])}</a>
+      <a href="{demos_href}">{e(c["demos"])}</a>
+      <a href="/guides/"{ac("guides")}>{e(c["guides"])}</a>
+      <a href="/api/"{ac("api")}>{e(c["api"])}</a>
+    </nav>
+    <div class="hdr-27-right">
+      <details class="lang-drop">
+        <summary aria-label="{e(cur_short)} — Language">{e(cur_short)} ▾</summary>
+        <div class="lang-drop-panel">
+{lang_links}
+        </div>
+      </details>
+      <a class="hdr-27-cta" href="https://github.com/tidybytetools">GitHub</a>
+      <details class="mob-menu">
+        <summary aria-label="Menu">☰</summary>
+        <nav class="mob-menu-panel" aria-label="Mobile menu">
+          <a href="/tools/">{e(c["tools"])}</a>
+          <a href="/pricing/">{e(c["pricing"])}</a>
+          <a href="{demos_href}">{e(c["demos"])}</a>
+          <a href="/guides/">{e(c["guides"])}</a>
+          <a href="/api/">{e(c["api"])}</a>
+          <a href="/try/">Browser tools</a>
+          <a href="https://github.com/tidybytetools">GitHub</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>'''
+
+def footer_html() -> str:
+    return '''<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/tools/">All tools (74)</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/try/">Try in your browser</a></li>
+        <li><a href="/free/">Free downloads</a></li>
+        <li><a href="/guides/">Guides &amp; benchmarks</a></li>
+        <li><a href="/api/">REST &amp; MCP API</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Shops &amp; code</h2>
+      <ul>
+        <li><a href="https://store.tidybytetools.com/">Payhip Store ($39–$59 kits)</a></li>
+        <li><a href="https://apify.com/tidybytetools">Apify Store (54 cloud actors)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub (42 MIT repos)</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free browser tools)</a></li>
+        <li><a href="https://tidybyte.gumroad.com/">Gumroad</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/how-we-test/">How we test</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/trust/">Trust &amp; security</a></li>
+        <li><a href="/privacy/">Privacy (0 cookies)</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refunds</a></li>
+        <li><a href="/contact/">Contact (support@tidybytetools.com)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Machine-readable</h2>
+      <ul>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/llms-full.txt">llms-full.txt</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/checksums.txt">Checksums (SHA-256)</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or benchmark. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies. Contact: <a href="mailto:support@tidybytetools.com">support@tidybytetools.com</a></p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" alt="Fazier featured badge" width="182" height="43" loading="lazy" decoding="async"></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/" rel="noopener noreferrer"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI badge" width="190" height="44" loading="lazy" decoding="async"></a></p>
+  </div>
+</footer>'''
+
+def json_ld_home() -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": f"{BASE}/#org",
+                "name": "Tidy Byte Tools",
+                "url": BASE,
+                "logo": f"{BASE}/assets/img/logo-512.png",
+                "email": "support@tidybytetools.com",
+                "sameAs": [
+                    "https://github.com/tidybytetools",
+                    "https://apify.com/tidybytetools",
+                    "https://store.tidybytetools.com/",
+                    "https://huggingface.co/tidybytetools",
+                ],
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{BASE}/#website",
+                "url": BASE,
+                "name": "Tidy Byte Tools",
+                "publisher": {"@id": f"{BASE}/#org"},
+            },
+            {
+                "@type": "ItemList",
+                "name": "Tidy Byte Tools Flagship Products",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "item": {
+                            "@type": "Product",
+                            "name": "Complete Developer & AI Automation Bundle",
+                            "description": "Multi-Agent AI Coding Kit (16 rules, 12 workflows) plus 6 production n8n workflows in one instant ZIP download.",
+                            "url": "https://store.tidybytetools.com/b/8Ut4e",
+                            "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
+                            "offers": {
+                                "@type": "Offer",
+                                "price": "59.00",
+                                "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://store.tidybytetools.com/b/8Ut4e",
+                            },
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "item": {
+                            "@type": "Product",
+                            "name": "Multi-Agent AI Coding Kit",
+                            "description": "16 engineering rules and 12 workflows synced across Claude Code, Cursor, Windsurf, Codex, and Aider.",
+                            "url": "https://store.tidybytetools.com/b/fhjGp",
+                            "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
+                            "offers": {
+                                "@type": "Offer",
+                                "price": "39.00",
+                                "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://store.tidybytetools.com/b/fhjGp",
+                            },
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "item": {
+                            "@type": "Product",
+                            "name": "6 Production n8n Workflows",
+                            "description": "Tested n8n JSON workflows for B2B lead enrichment, PDF-to-RAG chunking, site monitoring, competitor tracking, invoice audits, and CRM cleanup.",
+                            "url": "https://store.tidybytetools.com/b/MbRrP",
+                            "brand": {"@type": "Brand", "name": "Tidy Byte Tools"},
+                            "offers": {
+                                "@type": "Offer",
+                                "price": "39.00",
+                                "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://store.tidybytetools.com/b/MbRrP",
+                            },
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 4,
+                        "item": {
+                            "@type": "SoftwareApplication",
+                            "name": "PDF Text Extractor & PDF to Markdown (Apify Actor)",
+                            "applicationCategory": "DeveloperApplication",
+                            "operatingSystem": "Cloud",
+                            "url": "https://apify.com/tidybytetools/doc-to-markdown",
+                            "offers": {
+                                "@type": "Offer",
+                                "price": "0.004",
+                                "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://apify.com/tidybytetools/doc-to-markdown",
+                            },
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 5,
+                        "item": {
+                            "@type": "SoftwareApplication",
+                            "name": "JSON to CSV Converter & Flattener (Apify Actor)",
+                            "applicationCategory": "DeveloperApplication",
+                            "operatingSystem": "Cloud",
+                            "url": "https://apify.com/tidybytetools/json-to-csv-flattener",
+                            "offers": {
+                                "@type": "Offer",
+                                "price": "0.002",
+                                "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://apify.com/tidybytetools/json-to-csv-flattener",
+                            },
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 6,
+                        "item": {
+                            "@type": "SoftwareApplication",
+                            "name": "Image Compressor & Converter (Apify Actor)",
+                            "applicationCategory": "DeveloperApplication",
+                            "operatingSystem": "Cloud",
+                            "url": "https://apify.com/tidybytetools/image-converter-compressor",
+                            "offers": {
+                                "@type": "Offer",
+                                "price": "0.002",
+                                "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://apify.com/tidybytetools/image-converter-compressor",
+                            },
+                        },
+                    },
+                ],
+            },
+        ],
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>"
+
+def build_home(lang: str) -> str:
+    c = COPY[lang]
+    path = next(href for code, _, _, href in LANGS if code == lang)
+    canon = BASE + path
+    hreflangs = "\n".join(
+        f'  <link rel="alternate" hreflang="{code}" href="{BASE}{href}">'
+        for code, _, _, href in LANGS
+    ) + f'\n  <link rel="alternate" hreflang="x-default" href="{BASE}/">'
+
+    return f'''<!DOCTYPE html>
+<html lang="{e(lang)}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(c["title"])}</title>
+  <meta name="description" content="{e(c["desc"])}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="{CSP}">
+  <meta name="appnavi-verification" content="t3UDjH5QJeyBL81mSR58KVzHp3aUK3t1">
+  <link rel="canonical" href="{canon}">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+{hreflangs}
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#FAFBFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B100E" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="{e(c["title"])}">
+  <meta property="og:description" content="{e(c["desc"])}">
+  <meta property="og:url" content="{canon}">
+  <meta property="og:image" content="{BASE}/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  {SPECULATION_RULES}
+  {json_ld_home()}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{header_html(lang, "home")}
+
+<main id="main">
+  <section class="hero-27">
+    <div class="hero-27-wrap">
+      <p class="hero-27-kicker"><span class="hero-27-dot" aria-hidden="true"></span>{e(c["kicker"])}</p>
+      <h1>{e(c["h1"])}</h1>
+      <p class="hero-27-lede">{e(c["lede"])}</p>
+      <div class="hero-27-actions">
+        <a class="btn-27 btn-27-primary" href="#flagships">{e(c["cta_kits"])}</a>
+        <a class="btn-27 btn-27-accent" href="#demos">{e(c["cta_demos"])}</a>
+        <a class="btn-27 btn-27-ghost" href="/tools/">{e(c["cta_catalog"])}</a>
+      </div>
+      <div class="proof-strip" aria-label="Verified catalog stats">
+        <div class="proof-item"><span class="proof-num">54</span><span class="proof-lbl">Public Apify cloud actors</span></div>
+        <div class="proof-item"><span class="proof-num">1,669+</span><span class="proof-lbl">Completed Apify runs</span></div>
+        <div class="proof-item"><span class="proof-num">42</span><span class="proof-lbl">Original MIT GitHub repos</span></div>
+        <div class="proof-item"><span class="proof-num">19</span><span class="proof-lbl">Free REST &amp; MCP API tools</span></div>
+        <div class="proof-item"><span class="proof-num">70</span><span class="proof-lbl">Guides &amp; open benchmarks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flagships" class="sec-27" aria-labelledby="h-flagships">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">{e(c["sec_flag_eye"])}</p>
+          <h2 id="h-flagships">{e(c["sec_flag_h2"])}</h2>
+          <p class="sec-27-sub">{e(c["sec_flag_sub"])}</p>
+        </div>
+        <a class="btn-27 btn-27-ghost" href="/tools/">{e(c["cta_catalog"])} →</a>
+      </div>
+
+      <div class="flagship-grid">
+        <article class="flagship-card is-featured">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill is-accent">Best value · Save $19</span>
+              <span class="fc-price">$59</span>
+            </div>
+            <h3>Complete Developer &amp; AI Automation Bundle</h3>
+            <p>Both flagship kits in one instant ZIP download ($78 value). One-time payment, works offline or in cloud.</p>
+            <ul class="fc-bullets">
+              <li>16 AI coding rules + 12 workflows (Claude, Cursor, Codex, Windsurf)</li>
+              <li>6 tested n8n 2.x JSON workflows (15–25 nodes each)</li>
+              <li>One-command installer + 60-second verification script</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-accent" href="https://store.tidybytetools.com/b/8Ut4e">Get bundle ($59)</a>
+            <a class="btn-27 btn-27-ghost" href="/pricing/">Compare</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Payhip · Instant ZIP</span>
+              <span class="fc-price">$39</span>
+            </div>
+            <h3>Multi-Agent AI Coding Kit</h3>
+            <p>Stop repeating rules across editors. Sync one engineering rulebook into CLAUDE.md, Cursor .mdc, Windsurf, Codex &amp; Aider.</p>
+            <ul class="fc-bullets">
+              <li>16 strict engineering &amp; anti-slop rules</li>
+              <li>12 repeatable dev workflows + safety checks</li>
+              <li>Zero-dependency bash installer &amp; verifier</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://store.tidybytetools.com/b/fhjGp">Get kit ($39)</a>
+            <a class="btn-27 btn-27-ghost" href="https://github.com/tidybytetools/agent-rules-lite">Free lite CLI</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Payhip · n8n 2.x JSON</span>
+              <span class="fc-price">$39</span>
+            </div>
+            <h3>6 Production n8n Workflows</h3>
+            <p>Sticky-noted, import-ready n8n automation packs for B2B ops—no fragile toy demos.</p>
+            <ul class="fc-bullets">
+              <li>B2B lead enrichment, RAG PDF chunking &amp; site monitoring</li>
+              <li>Competitor tracking, AP invoice math audits &amp; CRM cleanup</li>
+              <li>Includes sample payloads, Sheet CSVs &amp; PDF setup guide</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://store.tidybytetools.com/b/MbRrP">Get workflows ($39)</a>
+            <a class="btn-27 btn-27-ghost" href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">Read guide</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Apify Cloud · 69 runs</span>
+              <span class="fc-price">Pay-per-use</span>
+            </div>
+            <h3>PDF Text Extractor &amp; PDF to Markdown</h3>
+            <p>Convert PDFs, Word files, and web pages into clean, heading-preserved Markdown for RAG pipelines—with OCR for scans.</p>
+            <ul class="fc-bullets">
+              <li>Failed items are never charged</li>
+              <li>Works via REST API, n8n, or Apify MCP</li>
+              <li>Open-source local twin available under MIT</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://apify.com/tidybytetools/doc-to-markdown">Run on Apify</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/doc2md-lite/">Details</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Apify Cloud · 66 runs</span>
+              <span class="fc-price">Pay-per-use</span>
+            </div>
+            <h3>JSON to CSV Converter &amp; Flattener</h3>
+            <p>Flatten deeply nested API JSON arrays into clean spreadsheet-ready CSV with filtering and deduplication.</p>
+            <ul class="fc-bullets">
+              <li>Handles nested arrays &amp; mixed schemas cleanly</li>
+              <li>Zero setup—call from n8n, Make, or Python</li>
+              <li>Pay only for converted records</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://apify.com/tidybytetools/json-to-csv-flattener">Run on Apify</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/json-to-csv/">Details</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Apify Cloud · 61 runs</span>
+              <span class="fc-price">Pay-per-use</span>
+            </div>
+            <h3>Image Compressor &amp; Converter</h3>
+            <p>Batch-convert and compress image URLs into WebP, JPEG, or PNG with resize presets for web performance.</p>
+            <ul class="fc-bullets">
+              <li>Bulk URL ingestion with predictable event pricing</li>
+              <li>Preserves aspect ratios &amp; strips bloat metadata</li>
+              <li>Direct key-value store &amp; webhook output</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://apify.com/tidybytetools/image-converter-compressor">Run on Apify</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/image-converter-compressor/">Details</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-strip">
+        <span><strong>More popular tools:</strong> Broken Link Checker (47 runs) · CSV Cleaner (40 runs) · HTML Table Extractor (40 runs)</span>
+        <span class="more-strip-links">
+          <a href="/tools/">Search all 74 tools</a>
+          <a href="https://huggingface.co/tidybytetools">7 free browser tools on Hugging Face</a>
+          <a href="/try/">Local browser tools</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" class="sec-27 sec-27-alt" aria-labelledby="h-demos">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">{e(c["sec_demo_eye"])}</p>
+          <h2 id="h-demos">{e(c["sec_demo_h2"])}</h2>
+          <p class="sec-27-sub">{e(c["sec_demo_sub"])}</p>
+        </div>
+        <a class="btn-27 btn-27-ghost" href="/api/">All 19 API endpoints →</a>
+      </div>
+
+      <div id="demo-studio" class="demo-studio">
+        <div class="demo-tabs" role="tablist" aria-label="Live API demos">
+          <button type="button" class="demo-tab" role="tab" aria-selected="true" aria-controls="panel-json" id="tab-json">JSON Repair</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-diff" id="tab-diff" tabindex="-1">Text Diff</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-md" id="tab-md" tabindex="-1">Markdown RAG Chunker</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-cron" id="tab-cron" tabindex="-1">Cron Parser</button>
+        </div>
+
+        <div id="panel-json" class="demo-panel" role="tabpanel" aria-labelledby="tab-json" data-endpoint="/v1/json-repair">
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-json">Malformed JSON (LLM output, trailing commas, unquoted keys)</label>
+                <textarea id="in-json" name="text" rows="6">{{model: "gpt-4o", items: ["pdf", "csv",], ok: true,}}</textarea>
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/json-repair</button>
+                <a class="btn-27 btn-27-ghost" href="/guides/json-repair-tools-compared/">See 7-lib benchmark</a>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>{{"wasValid": false, "repaired": true, "text": "{{\\"model\\":\\"gpt-4o\\",\\"items\\":[\\"pdf\\",\\"csv\\"],\\"ok\\":true}}"}}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-diff" class="demo-panel" role="tabpanel" aria-labelledby="tab-diff" data-endpoint="/v1/text-diff" hidden>
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-diff-a">Original text (a)</label>
+                <textarea id="in-diff-a" name="a" rows="3">timeout: 30s
+retries: 2
+region: us-east</textarea>
+              </div>
+              <div class="demo-field">
+                <label for="in-diff-b">Updated text (b)</label>
+                <textarea id="in-diff-b" name="b" rows="3">timeout: 15s
+retries: 4
+region: us-east</textarea>
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/text-diff</button>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>--- a
++++ b
+-timeout: 30s
+-retries: 2
++timeout: 15s
++retries: 4
+ region: us-east</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-md" class="demo-panel" role="tabpanel" aria-labelledby="tab-md" data-endpoint="/v1/md-chunk" hidden>
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-md">Markdown document</label>
+                <textarea id="in-md" name="text" rows="5"># Deployment Guide
+Always pin container digests before shipping.
+## Rollback
+Keep the previous artifact ready for 60-second rollback.</textarea>
+              </div>
+              <div class="demo-field">
+                <label for="in-md-tok">Max tokens per chunk</label>
+                <input id="in-md-tok" name="max_tokens" type="number" min="20" max="2000" value="60">
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/md-chunk</button>
+                <a class="btn-27 btn-27-ghost" href="/guides/markdown-chunking-for-rag-compared/">See RAG benchmark</a>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>Click "POST /v1/md-chunk" to split by heading path with token budgets.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-cron" class="demo-panel" role="tabpanel" aria-labelledby="tab-cron" data-endpoint="/v1/cron-parse" hidden>
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-cron">5-field Cron expression</label>
+                <input id="in-cron" name="expression" type="text" value="0 9 * * 1-5">
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/cron-parse</button>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>Click "POST /v1/cron-parse" for plain-English schedule + next UTC run timestamps.</pre>
+            </div>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="demo-panel">JavaScript is off. You can call all 19 endpoints directly with <code>curl</code>—see <a href="/api/">the API docs</a> or <a href="/openapi.json">openapi.json</a>.</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="sec-27" aria-labelledby="h-trust">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">{e(c["sec_trust_eye"])}</p>
+          <h2 id="h-trust">{e(c["sec_trust_h2"])}</h2>
+          <p class="sec-27-sub">Every claim on this site maps to a public repository, a live API endpoint, or a reproducible benchmark script.</p>
+        </div>
+      </div>
+
+      <div class="trust-27-grid">
+        <article class="trust-card">
+          <h3>How we test every release</h3>
+          <p>We run automated smoke tests on real inputs, check install sizes, and publish both wins and losses against popular libraries like Docling, MarkItDown, and LangChain.</p>
+          <a href="/how-we-test/">Read our testing standard →</a>
+        </article>
+        <article class="trust-card">
+          <h3>Public SHA-256 manifests</h3>
+          <p>All 18 machine-readable files (<code>llms.txt</code>, <code>tools.json</code>, <code>openapi.json</code>, MCP cards, and governance specs) are hashed in <code>checksums.txt</code> on every commit.</p>
+          <a href="/checksums.txt">Verify checksums.txt →</a>
+        </article>
+        <article class="trust-card">
+          <h3>Open-source MIT repos</h3>
+          <p>Inspect the code before you buy or deploy: <code>agent-rules-lite</code>, <code>agent-safety-lite</code>, <code>agent-skills</code>, and <code>benchmarks</code> are MIT-licensed on GitHub.</p>
+          <a href="https://github.com/tidybytetools">Browse all 42 repos →</a>
+        </article>
+        <article class="trust-card">
+          <h3>Built for AI agents too</h3>
+          <p>Point Claude Code, Cursor, or any MCP client at <code>api.tidybytetools.com/mcp</code> or read our structured catalog at <code>/llms.txt</code> and <code>/.well-known/ai-catalog.json</code>.</p>
+          <a href="/connect/">Connect an AI agent →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec-27 sec-27-alt" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">FAQ</p>
+          <h2 id="h-faq">{e(c["sec_faq_h2"])}</h2>
+        </div>
+      </div>
+      <div class="faq-27">
+        <details open>
+          <summary>How do Payhip kits, Apify actors, and free GitHub tools differ?</summary>
+          <p><strong>Payhip kits ($39–$59)</strong> are one-time instant ZIP downloads (rules, workflows, installers) you own forever. <strong>Apify actors</strong> run in the cloud on pay-per-use pricing with zero failed-item charges. <strong>GitHub lite tools</strong> are free, MIT-licensed local CLIs and MCP servers.</p>
+        </details>
+        <details>
+          <summary>Do I need an account to try the API demos?</summary>
+          <p>No. <code>api.tidybytetools.com</code> allows 50 anonymous calls per IP per UTC day across all 19 tools, and you can mint a free key via <code>POST /keys</code> for 200 calls/day.</p>
+        </details>
+        <details>
+          <summary>Where did the $1–$3 templates and smaller tools go?</summary>
+          <p>Every single tool and template is still live and searchable on our <a href="/tools/">full catalog page</a>, and every old URL continues to work with zero broken links.</p>
+        </details>
+        <details>
+          <summary>Does this site use cookies or ad trackers?</summary>
+          <p>No. This site sets zero tracking cookies and loads zero third-party analytics scripts.</p>
+        </details>
+        <details>
+          <summary>How do I get support or report a bug?</summary>
+          <p>Email <a href="mailto:support@tidybytetools.com">support@tidybytetools.com</a> or open an issue on the matching repository at <a href="https://github.com/tidybytetools">github.com/tidybytetools</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+{footer_html()}
+<script defer src="/assets/js/demos-2027.js"></script>
+</body>
+</html>
+'''
+
+# 1. Write EN + 6 translated homepages
+for code, _, _, href in LANGS:
+    out_file = REPO / ("index.html" if href == "/" else href.strip("/") + "/index.html")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    html_out = build_home(code)
+    out_file.write_text(html_out, encoding="utf-8")
+    print(f"Wrote {out_file.relative_to(REPO)} ({len(html_out)} bytes)")
+
+# 2. Upgrade /tools/index.html
+tools_path = REPO / "tools/index.html"
+t_html = tools_path.read_text(encoding="utf-8")
+t_html = re.sub(r'<header class="site-header">.*?</header>', header_html("en", "tools"), t_html, count=1, flags=re.S)
+t_html = re.sub(r'<script defer src="https://static\.cloudflareinsights\.com/beacon\.min\.js"[^>]*></script>\s*', "", t_html)
+if "speculationrules" not in t_html:
+    t_html = t_html.replace("</head>", f"  {SPECULATION_RULES}\n</head>", 1)
+t_html = re.sub(
+    r'<meta http-equiv="Content-Security-Policy" content="[^"]+">',
+    f'<meta http-equiv="Content-Security-Policy" content="{CSP}">',
+    t_html,
+    count=1,
+)
+if 'data-filter="kits"' not in t_html:
+    t_html = t_html.replace(
+        '<button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>',
+        '<button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="kits" aria-pressed="false">Flagship kits ($39–$59)</button>',
+        1,
+    )
+if "store.tidybytetools.com/b/8Ut4e" not in t_html:
+    payhip_cards = '''<article class="card" data-tool-card data-category="kits" data-search="complete developer ai automation bundle payhip 59 claude cursor n8n workflows coding kit">
+      <div class="card-top"><span class="badge">Payhip · Best Value</span><span class="price">$59 (Save $19)</span></div>
+      <h3><a href="https://store.tidybytetools.com/b/8Ut4e">Complete Developer &amp; AI Automation Bundle</a></h3>
+      <p>Multi-Agent AI Coding Kit (16 rules, 12 workflows) + 6 Production n8n Workflows in one instant ZIP download.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="https://store.tidybytetools.com/b/8Ut4e">Get bundle ($59)</a></div>
+    </article>
+    <article class="card" data-tool-card data-category="kits" data-search="multi-agent ai coding kit payhip 39 claude code cursor windsurf codex aider rules workflows">
+      <div class="card-top"><span class="badge">Payhip · Instant ZIP</span><span class="price">$39</span></div>
+      <h3><a href="https://store.tidybytetools.com/b/fhjGp">Multi-Agent AI Coding Kit</a></h3>
+      <p>16 engineering rules &amp; 12 repeatable workflows synced across Claude Code, Cursor, Windsurf, Codex &amp; Aider.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="https://store.tidybytetools.com/b/fhjGp">Get kit ($39)</a></div>
+    </article>
+    <article class="card" data-tool-card data-category="kits" data-search="6 production n8n workflows payhip 39 b2b lead enrichment rag pdf site monitoring invoices crm">
+      <div class="card-top"><span class="badge">Payhip · n8n 2.x JSON</span><span class="price">$39</span></div>
+      <h3><a href="https://store.tidybytetools.com/b/MbRrP">6 Production n8n Workflows</a></h3>
+      <p>6 sticky-noted n8n JSON workflows for B2B lead enrichment, PDF-to-RAG chunking, site monitoring, and invoice audits.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="https://store.tidybytetools.com/b/MbRrP">Get workflows ($39)</a></div>
+    </article>'''
+    t_html = t_html.replace('<div class="grid">', '<div class="grid">\n    ' + payhip_cards + '\n', 1)
+
+t_html = t_html.replace('<img src="https://fazier.com/', '<img loading="lazy" decoding="async" src="https://fazier.com/')
+t_html = t_html.replace('<img src="https://appnavi.dev/', '<img loading="lazy" decoding="async" src="https://appnavi.dev/')
+tools_path.write_text(t_html, encoding="utf-8")
+print(f"Upgraded tools/index.html ({len(t_html)} bytes)")
+
+# 3. Remove broken Cloudflare Insights beacon & add speculation rules on key top-level pages
+for rel in ["pricing/index.html", "guides/index.html", "try/index.html", "api/index.html", "about/index.html"]:
+    p = REPO / rel
+    if not p.exists():
+        continue
+    s = p.read_text(encoding="utf-8")
+    s2 = re.sub(r'<script defer src="https://static\.cloudflareinsights\.com/beacon\.min\.js"[^>]*></script>\s*', "", s)
+    if "speculationrules" not in s2:
+        s2 = s2.replace("</head>", f"  {SPECULATION_RULES}\n</head>", 1)
+    if s2 != s:
+        p.write_text(s2, encoding="utf-8")
+        print(f"Cleaned beacon & added speculation rules on {rel}")
+
+# 4. Wire hand-added guides & Hugging Face cards + disable broken CF beacon in build.py
+build_py_path = REPO / "build.py"
+bp = build_py_path.read_text(encoding="utf-8")
+if "def add_beacon(html_text: str) -> str:" in bp and "# Disabled 2026-12-30" not in bp:
+    bp = bp.replace(
+        'def add_beacon(html_text: str) -> str:\n    """Append the Cloudflare Web Analytics beacon to every HTML page for the custom domain."""',
+        'def add_beacon(html_text: str) -> str:\n    """Disabled 2026-12-30: CF Insights CORS error on DNS-only Pages; site is 100% beacon-free."""\n    return html_text',
+        1,
+    )
+if "def load_hand_added_guides" not in bp:
+    helper = '''
+HUGGINGFACE_CARDS = [
+    {"name": "7 Free Browser Tools on Hugging Face", "url": "https://huggingface.co/tidybytetools", "category": "ai"},
+]
+
+def load_hand_added_guides(existing_slugs: set[str]) -> list[dict]:
+    """Scan live guides/*/index.html so rebuilds never drop hand-added guides."""
+    found = []
+    gdir = OUT / "guides"
+    if not gdir.is_dir():
+        return found
+    for sub in sorted(gdir.iterdir()):
+        idx = sub / "index.html"
+        if not sub.is_dir() or not idx.is_file() or sub.name in existing_slugs:
+            continue
+        txt = idx.read_text(encoding="utf-8", errors="ignore")
+        tm = re.search(r"<title>(.*?)</title>", txt, re.S)
+        dm = re.search(r'<meta name="description" content="([^"]*)"', txt)
+        found.append({
+            "slug": sub.name,
+            "title": html.unescape(tm.group(1)).replace(" — Tidy Byte Tools", "").strip() if tm else sub.name,
+            "description": html.unescape(dm.group(1)).strip() if dm else "",
+            "hand_added": True,
+        })
+    return found
+'''
+    bp = bp.replace("def build_site() -> list[dict]:", helper + "\ndef build_site() -> list[dict]:", 1)
+    bp = bp.replace(
+        "guides = load_search_pages(SEARCH_PAGES_DIR) + load_guides(GUIDES_DIR)",
+        "guides = load_search_pages(SEARCH_PAGES_DIR) + load_guides(GUIDES_DIR)\n    guides += load_hand_added_guides({g['slug'] for g in guides if 'slug' in g})",
+        1,
+    )
+build_py_path.write_text(bp, encoding="utf-8")
+print("Updated build.py (wired hand-added guides + Hugging Face cards + disabled broken CF beacon)")

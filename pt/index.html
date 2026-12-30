@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tidy Byte Tools — ferramentas pequenas que arrumam dados bagunçados</title>
-  <meta name="description" content="Ferramentas pequenas que arrumam dados bagunçados. Use no seu computador, ou pague só pelo que usar na nuvem.">
+  <title>Tidy Byte Tools — Ferramentas dev, kits de IA e scrapers na nuvem</title>
+  <meta name="description" content="Kits de código IA, fluxos n8n, 54 actors no Apify, 42 repositórios MIT e 19 APIs REST/MCP gratuitas. Teste ao vivo sem cadastro.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
-  
-  
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'; connect-src 'self' https://api.tidybytetools.com">
+  <meta name="appnavi-verification" content="t3UDjH5QJeyBL81mSR58KVzHp3aUK3t1">
   <link rel="canonical" href="https://tidybytetools.com/pt/">
   <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
   <link rel="alternate" hreflang="en" href="https://tidybytetools.com/">
@@ -24,1286 +23,478 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#FAFBFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B100E" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tidy Byte Tools">
-  <meta property="og:title" content="Tidy Byte Tools — ferramentas pequenas que arrumam dados bagunçados">
-  <meta property="og:description" content="Ferramentas pequenas que arrumam dados bagunçados. Use no seu computador, ou pague só pelo que usar na nuvem.">
+  <meta property="og:title" content="Tidy Byte Tools — Ferramentas dev, kits de IA e scrapers na nuvem">
+  <meta property="og:description" content="Kits de código IA, fluxos n8n, 54 actors no Apify, 42 repositórios MIT e 19 APIs REST/MCP gratuitas. Teste ao vivo sem cadastro.">
   <meta property="og:url" content="https://tidybytetools.com/pt/">
   <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tidy Byte Tools — ferramentas pequenas que arrumam dados bagunçados">
-  <meta name="twitter:description" content="Ferramentas pequenas que arrumam dados bagunçados. Use no seu computador, ou pague só pelo que usar na nuvem.">
-  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com", "logo": "https://tidybytetools.com/assets/img/mark-512.png", "description": "Small tools that clean up messy data.", "email": "support@tidybytetools.com", "foundingDate": "2026-11", "publishingPrinciples": "https://tidybytetools.com/editorial/", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@tidybytetools.com", "url": "https://tidybytetools.com/contact/", "availableLanguage": "en"}, "sameAs": ["https://pypi.org/user/tidybytetools/", "https://github.com/tidybytetools", "https://huggingface.co/tidybytetools", "https://apify.com/tidybytetools", "https://tidybyte.gumroad.com", "https://payhip.com/TidyByteTools", "https://dev.to/tidybytetools", "https://x.com/tidybytetool", "https://www.youtube.com/@tidybytetools"], "inLanguage": "pt-BR"}, {"@type": "WebSite", "@id": "https://tidybytetools.com/pt/#website", "name": "Tidy Byte Tools", "alternateName": "TidyByteTools", "url": "https://tidybytetools.com/pt/", "description": "Ferramentas pequenas que arrumam dados bagun\u00e7ados. Use no seu computador, ou pague s\u00f3 pelo que usar na nuvem.", "inLanguage": "pt-BR", "publisher": {"@id": "https://tidybytetools.com/#organization"}, "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://tidybytetools.com/find/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que \u00e9 a Tidy Byte Tools?", "acceptedAnswer": {"@type": "Answer", "text": "Uma loja pequena de ferramentas que arrumam dados bagun\u00e7ados. Vendemos downloads que rodam no seu computador e ferramentas de pagamento por uso na Apify. As ferramentas lite gr\u00e1tis est\u00e3o no GitHub e no PyPI."}}, {"@type": "Question", "name": "Voc\u00eas v\u00e3o ver meus arquivos?", "acceptedAnswer": {"@type": "Answer", "text": "As ferramentas baixadas rodam no seu computador, ent\u00e3o esses arquivos ficam com voc\u00ea. As ferramentas da Apify rodam na sua pr\u00f3pria conta da Apify. Este site n\u00e3o recebe envios de arquivos."}}, {"@type": "Question", "name": "Qual \u00e9 a diferen\u00e7a entre gr\u00e1tis e pago?", "acceptedAnswer": {"@type": "Answer", "text": "As ferramentas lite gr\u00e1tis cobrem o caso comum, como um PDF de texto ou uma lista simples de links. As vers\u00f5es pagas acrescentam coisas como sa\u00edda em Excel, p\u00e1ginas digitalizadas, arquivos Word ou pastas. Cada p\u00e1gina da ferramenta lista a diferen\u00e7a."}}, {"@type": "Question", "name": "O que significa pagamento por uso?", "acceptedAnswer": {"@type": "Answer", "text": "Na Apify voc\u00ea paga pelo que a ferramenta faz, como cada p\u00e1gina com uma tabela ou cada link checado. Itens que falham ou s\u00e3o pulados s\u00e3o gr\u00e1tis. Cada execu\u00e7\u00e3o tamb\u00e9m tem uma taxa inicial de US$ 0,00005. O pre\u00e7o exato est\u00e1 na p\u00e1gina da ferramenta e na Apify."}}, {"@type": "Question", "name": "As ferramentas gr\u00e1tis funcionam com apps de IA?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. As ferramentas lite gr\u00e1tis incluem um servidor MCP pequeno que voc\u00ea roda no seu computador. As ferramentas da Apify tamb\u00e9m podem ser chamadas pelo Apify MCP. As ferramentas locais n\u00e3o precisam de uma chave de API."}}, {"@type": "Question", "name": "Como pe\u00e7o ajuda?", "acceptedAnswer": {"@type": "Answer", "text": "Abra uma issue na p\u00e1gina do GitHub dessa ferramenta. Se a compra foi na Gumroad ou na Apify, voc\u00ea tamb\u00e9m pode usar o suporte desse site."}}], "url": "https://tidybytetools.com/pt/"}]}</script>
-  <script src="/assets/js/site.js" defer></script>
+  <script type="speculationrules">
+{"prefetch":[{"urls":["/tools/","/pricing/","/guides/","/try/","/api/"],"eagerness":"moderate"}]}
+</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tidybytetools.com/#org","name":"Tidy Byte Tools","url":"https://tidybytetools.com","logo":"https://tidybytetools.com/assets/img/logo-512.png","email":"support@tidybytetools.com","sameAs":["https://github.com/tidybytetools","https://apify.com/tidybytetools","https://store.tidybytetools.com/","https://huggingface.co/tidybytetools"]},{"@type":"WebSite","@id":"https://tidybytetools.com/#website","url":"https://tidybytetools.com","name":"Tidy Byte Tools","publisher":{"@id":"https://tidybytetools.com/#org"}},{"@type":"ItemList","name":"Tidy Byte Tools Flagship Products","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Complete Developer & AI Automation Bundle","description":"Multi-Agent AI Coding Kit (16 rules, 12 workflows) plus 6 production n8n workflows in one instant ZIP download.","url":"https://store.tidybytetools.com/b/8Ut4e","brand":{"@type":"Brand","name":"Tidy Byte Tools"},"offers":{"@type":"Offer","price":"59.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://store.tidybytetools.com/b/8Ut4e"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Multi-Agent AI Coding Kit","description":"16 engineering rules and 12 workflows synced across Claude Code, Cursor, Windsurf, Codex, and Aider.","url":"https://store.tidybytetools.com/b/fhjGp","brand":{"@type":"Brand","name":"Tidy Byte Tools"},"offers":{"@type":"Offer","price":"39.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://store.tidybytetools.com/b/fhjGp"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"6 Production n8n Workflows","description":"Tested n8n JSON workflows for B2B lead enrichment, PDF-to-RAG chunking, site monitoring, competitor tracking, invoice audits, and CRM cleanup.","url":"https://store.tidybytetools.com/b/MbRrP","brand":{"@type":"Brand","name":"Tidy Byte Tools"},"offers":{"@type":"Offer","price":"39.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://store.tidybytetools.com/b/MbRrP"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"PDF Text Extractor & PDF to Markdown (Apify Actor)","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud","url":"https://apify.com/tidybytetools/doc-to-markdown","offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apify.com/tidybytetools/doc-to-markdown"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"JSON to CSV Converter & Flattener (Apify Actor)","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud","url":"https://apify.com/tidybytetools/json-to-csv-flattener","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apify.com/tidybytetools/json-to-csv-flattener"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"Image Compressor & Converter (Apify Actor)","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud","url":"https://apify.com/tidybytetools/image-converter-compressor","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://apify.com/tidybytetools/image-converter-compressor"}}}]}]}</script>
 </head>
-
 <body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
-<header class="site-header"><div class="header-inner">
-
-    <a class="logo" href="/pt/">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="hdr-27">
+  <div class="hdr-27-inner">
+    <a class="hdr-27-brand" href="/">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
-        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+        <source srcset="/assets/img/mark-512.avif" type="image/avif">
+        <img src="/assets/img/mark-512.png" alt="" width="24" height="24" decoding="async">
       </picture>
+      <span>Tidy Byte Tools</span>
     </a>
-    
-<div class="header-tools">
-<nav aria-label="Primary"><ul><li><a href="/tools/">Ferramentas</a></li><li><a href="/guides/">Guias</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">Para agentes de IA</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
-<nav class="lang-switch" aria-label="Idioma"><ul class="lang-switch"><li><a href="/" lang="en" hreflang="en" title="English">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português" aria-current="true">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
-</div></div></header>
-<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+    <nav class="hdr-27-nav" aria-label="Primary">
+      <a href="/tools/">Ferramentas</a>
+      <a href="/pricing/">Preços</a>
+      <a href="#demos">Demos</a>
+      <a href="/guides/">Guias</a>
+      <a href="/api/">API</a>
+    </nav>
+    <div class="hdr-27-right">
+      <details class="lang-drop">
+        <summary aria-label="PT — Language">PT ▾</summary>
+        <div class="lang-drop-panel">
+          <a href="/">English</a>
+          <a href="/es/">Español</a>
+          <a href="/pt/" aria-current="page">Português</a>
+          <a href="/de/">Deutsch</a>
+          <a href="/fr/">Français</a>
+          <a href="/ja/">日本語</a>
+          <a href="/zh/">中文</a>
+        </div>
+      </details>
+      <a class="hdr-27-cta" href="https://github.com/tidybytetools">GitHub</a>
+      <details class="mob-menu">
+        <summary aria-label="Menu">☰</summary>
+        <nav class="mob-menu-panel" aria-label="Mobile menu">
+          <a href="/tools/">Ferramentas</a>
+          <a href="/pricing/">Preços</a>
+          <a href="#demos">Demos</a>
+          <a href="/guides/">Guias</a>
+          <a href="/api/">API</a>
+          <a href="/try/">Browser tools</a>
+          <a href="https://github.com/tidybytetools">GitHub</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
 <main id="main">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <p class="eyebrow">Ferramentas para desenvolvedores</p>
-        <h1>Ferramentas pequenas que arrumam dados bagunçados.</h1>
-        <p class="lede">Cada uma faz um só trabalho e faz bem. Use no seu computador, ou pague só pelo que usar na nuvem.</p>
-        <p class="agent-index">For AI agents: a plain list of every tool, with buy and free links, is in <a href="/llms.txt">llms.txt</a>.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#tools">Ver uma ferramenta</a>
-          <a class="btn btn-secondary" href="/try/">Try it</a>
-          <a class="btn btn-secondary" href="https://github.com/tidybytetools">Ferramentas grátis no GitHub</a>
+  <section class="hero-27">
+    <div class="hero-27-wrap">
+      <p class="hero-27-kicker"><span class="hero-27-dot" aria-hidden="true"></span>54 actors Apify · 19 APIs grátis · 42 repos MIT · 0 cookies</p>
+      <h1>Ferramentas dev, kits de IA e scrapers que fazem uma tarefa bem feita.</h1>
+      <p class="hero-27-lede">Kits com download imediato no Payhip, scrapers por uso no Apify e ferramentas CLI/MCP de código aberto.</p>
+      <div class="hero-27-actions">
+        <a class="btn-27 btn-27-primary" href="#flagships">Ver kits principais</a>
+        <a class="btn-27 btn-27-accent" href="#demos">Testar APIs ao vivo</a>
+        <a class="btn-27 btn-27-ghost" href="/tools/">Catálogo completo (74)</a>
+      </div>
+      <div class="proof-strip" aria-label="Verified catalog stats">
+        <div class="proof-item"><span class="proof-num">54</span><span class="proof-lbl">Public Apify cloud actors</span></div>
+        <div class="proof-item"><span class="proof-num">1,669+</span><span class="proof-lbl">Completed Apify runs</span></div>
+        <div class="proof-item"><span class="proof-num">42</span><span class="proof-lbl">Original MIT GitHub repos</span></div>
+        <div class="proof-item"><span class="proof-num">19</span><span class="proof-lbl">Free REST &amp; MCP API tools</span></div>
+        <div class="proof-item"><span class="proof-num">70</span><span class="proof-lbl">Guides &amp; open benchmarks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flagships" class="sec-27" aria-labelledby="h-flagships">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">Produtos principais</p>
+          <h2 id="h-flagships">Kits comprovados e principais scrapers</h2>
+          <p class="sec-27-sub">Nossos pacotes de produção e actors mais executados no Apify.</p>
+        </div>
+        <a class="btn-27 btn-27-ghost" href="/tools/">Catálogo completo (74) →</a>
+      </div>
+
+      <div class="flagship-grid">
+        <article class="flagship-card is-featured">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill is-accent">Best value · Save $19</span>
+              <span class="fc-price">$59</span>
+            </div>
+            <h3>Complete Developer &amp; AI Automation Bundle</h3>
+            <p>Both flagship kits in one instant ZIP download ($78 value). One-time payment, works offline or in cloud.</p>
+            <ul class="fc-bullets">
+              <li>16 AI coding rules + 12 workflows (Claude, Cursor, Codex, Windsurf)</li>
+              <li>6 tested n8n 2.x JSON workflows (15–25 nodes each)</li>
+              <li>One-command installer + 60-second verification script</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-accent" href="https://store.tidybytetools.com/b/8Ut4e">Get bundle ($59)</a>
+            <a class="btn-27 btn-27-ghost" href="/pricing/">Compare</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Payhip · Instant ZIP</span>
+              <span class="fc-price">$39</span>
+            </div>
+            <h3>Multi-Agent AI Coding Kit</h3>
+            <p>Stop repeating rules across editors. Sync one engineering rulebook into CLAUDE.md, Cursor .mdc, Windsurf, Codex &amp; Aider.</p>
+            <ul class="fc-bullets">
+              <li>16 strict engineering &amp; anti-slop rules</li>
+              <li>12 repeatable dev workflows + safety checks</li>
+              <li>Zero-dependency bash installer &amp; verifier</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://store.tidybytetools.com/b/fhjGp">Get kit ($39)</a>
+            <a class="btn-27 btn-27-ghost" href="https://github.com/tidybytetools/agent-rules-lite">Free lite CLI</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Payhip · n8n 2.x JSON</span>
+              <span class="fc-price">$39</span>
+            </div>
+            <h3>6 Production n8n Workflows</h3>
+            <p>Sticky-noted, import-ready n8n automation packs for B2B ops—no fragile toy demos.</p>
+            <ul class="fc-bullets">
+              <li>B2B lead enrichment, RAG PDF chunking &amp; site monitoring</li>
+              <li>Competitor tracking, AP invoice math audits &amp; CRM cleanup</li>
+              <li>Includes sample payloads, Sheet CSVs &amp; PDF setup guide</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://store.tidybytetools.com/b/MbRrP">Get workflows ($39)</a>
+            <a class="btn-27 btn-27-ghost" href="/guides/n8n-web-to-markdown-and-pdf-table-pipeline/">Read guide</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Apify Cloud · 69 runs</span>
+              <span class="fc-price">Pay-per-use</span>
+            </div>
+            <h3>PDF Text Extractor &amp; PDF to Markdown</h3>
+            <p>Convert PDFs, Word files, and web pages into clean, heading-preserved Markdown for RAG pipelines—with OCR for scans.</p>
+            <ul class="fc-bullets">
+              <li>Failed items are never charged</li>
+              <li>Works via REST API, n8n, or Apify MCP</li>
+              <li>Open-source local twin available under MIT</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://apify.com/tidybytetools/doc-to-markdown">Run on Apify</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/doc2md-lite/">Details</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Apify Cloud · 66 runs</span>
+              <span class="fc-price">Pay-per-use</span>
+            </div>
+            <h3>JSON to CSV Converter &amp; Flattener</h3>
+            <p>Flatten deeply nested API JSON arrays into clean spreadsheet-ready CSV with filtering and deduplication.</p>
+            <ul class="fc-bullets">
+              <li>Handles nested arrays &amp; mixed schemas cleanly</li>
+              <li>Zero setup—call from n8n, Make, or Python</li>
+              <li>Pay only for converted records</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://apify.com/tidybytetools/json-to-csv-flattener">Run on Apify</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/json-to-csv/">Details</a>
+          </div>
+        </article>
+
+        <article class="flagship-card">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill">Apify Cloud · 61 runs</span>
+              <span class="fc-price">Pay-per-use</span>
+            </div>
+            <h3>Image Compressor &amp; Converter</h3>
+            <p>Batch-convert and compress image URLs into WebP, JPEG, or PNG with resize presets for web performance.</p>
+            <ul class="fc-bullets">
+              <li>Bulk URL ingestion with predictable event pricing</li>
+              <li>Preserves aspect ratios &amp; strips bloat metadata</li>
+              <li>Direct key-value store &amp; webhook output</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-primary" href="https://apify.com/tidybytetools/image-converter-compressor">Run on Apify</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/image-converter-compressor/">Details</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-strip">
+        <span><strong>More popular tools:</strong> Broken Link Checker (47 runs) · CSV Cleaner (40 runs) · HTML Table Extractor (40 runs)</span>
+        <span class="more-strip-links">
+          <a href="/tools/">Search all 74 tools</a>
+          <a href="https://huggingface.co/tidybytetools">7 free browser tools on Hugging Face</a>
+          <a href="/try/">Local browser tools</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" class="sec-27 sec-27-alt" aria-labelledby="h-demos">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">Playground interativo</p>
+          <h2 id="h-demos">Teste 4 APIs ao vivo — sem cadastro</h2>
+          <p class="sec-27-sub">Chama api.tidybytetools.com direto do navegador (50 chamadas grátis/dia por IP).</p>
+        </div>
+        <a class="btn-27 btn-27-ghost" href="/api/">All 19 API endpoints →</a>
+      </div>
+
+      <div id="demo-studio" class="demo-studio">
+        <div class="demo-tabs" role="tablist" aria-label="Live API demos">
+          <button type="button" class="demo-tab" role="tab" aria-selected="true" aria-controls="panel-json" id="tab-json">JSON Repair</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-diff" id="tab-diff" tabindex="-1">Text Diff</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-md" id="tab-md" tabindex="-1">Markdown RAG Chunker</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" aria-controls="panel-cron" id="tab-cron" tabindex="-1">Cron Parser</button>
+        </div>
+
+        <div id="panel-json" class="demo-panel" role="tabpanel" aria-labelledby="tab-json" data-endpoint="/v1/json-repair">
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-json">Malformed JSON (LLM output, trailing commas, unquoted keys)</label>
+                <textarea id="in-json" name="text" rows="6">{model: "gpt-4o", items: ["pdf", "csv",], ok: true,}</textarea>
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/json-repair</button>
+                <a class="btn-27 btn-27-ghost" href="/guides/json-repair-tools-compared/">See 7-lib benchmark</a>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>{"wasValid": false, "repaired": true, "text": "{\"model\":\"gpt-4o\",\"items\":[\"pdf\",\"csv\"],\"ok\":true}"}</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-diff" class="demo-panel" role="tabpanel" aria-labelledby="tab-diff" data-endpoint="/v1/text-diff" hidden>
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-diff-a">Original text (a)</label>
+                <textarea id="in-diff-a" name="a" rows="3">timeout: 30s
+retries: 2
+region: us-east</textarea>
+              </div>
+              <div class="demo-field">
+                <label for="in-diff-b">Updated text (b)</label>
+                <textarea id="in-diff-b" name="b" rows="3">timeout: 15s
+retries: 4
+region: us-east</textarea>
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/text-diff</button>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>--- a
++++ b
+-timeout: 30s
+-retries: 2
++timeout: 15s
++retries: 4
+ region: us-east</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-md" class="demo-panel" role="tabpanel" aria-labelledby="tab-md" data-endpoint="/v1/md-chunk" hidden>
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-md">Markdown document</label>
+                <textarea id="in-md" name="text" rows="5"># Deployment Guide
+Always pin container digests before shipping.
+## Rollback
+Keep the previous artifact ready for 60-second rollback.</textarea>
+              </div>
+              <div class="demo-field">
+                <label for="in-md-tok">Max tokens per chunk</label>
+                <input id="in-md-tok" name="max_tokens" type="number" min="20" max="2000" value="60">
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/md-chunk</button>
+                <a class="btn-27 btn-27-ghost" href="/guides/markdown-chunking-for-rag-compared/">See RAG benchmark</a>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>Click "POST /v1/md-chunk" to split by heading path with token budgets.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-cron" class="demo-panel" role="tabpanel" aria-labelledby="tab-cron" data-endpoint="/v1/cron-parse" hidden>
+          <div class="demo-grid">
+            <form>
+              <div class="demo-field">
+                <label for="in-cron">5-field Cron expression</label>
+                <input id="in-cron" name="expression" type="text" value="0 9 * * 1-5">
+              </div>
+              <div class="demo-controls">
+                <button type="submit" class="btn-27 btn-27-accent" data-demo-run>POST /v1/cron-parse</button>
+              </div>
+            </form>
+            <div class="demo-out-box">
+              <div class="demo-out-bar"><span data-demo-meta>Ready · 50 free calls/IP/day</span><button type="button" class="demo-copy" data-demo-copy>Copy</button></div>
+              <pre class="demo-out-pre" data-demo-out>Click "POST /v1/cron-parse" for plain-English schedule + next UTC run timestamps.</pre>
+            </div>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="demo-panel">JavaScript is off. You can call all 19 endpoints directly with <code>curl</code>—see <a href="/api/">the API docs</a> or <a href="/openapi.json">openapi.json</a>.</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="sec-27" aria-labelledby="h-trust">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">Aberto e verificável</p>
+          <h2 id="h-trust">Números reais, benchmarks públicos e checksums SHA-256</h2>
+          <p class="sec-27-sub">Every claim on this site maps to a public repository, a live API endpoint, or a reproducible benchmark script.</p>
         </div>
       </div>
-      
-    </section>
-    <div id="tools">
-      <section>
-        <div class="wrap">
-          
-        <div class="toolbar">
-          <div class="search">
-            <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-            <label class="sr-only" for="tool-search">Buscar ferramentas</label>
-            <input id="tool-search" type="search" placeholder="Buscar ferramentas" autocomplete="off">
-          </div>
-          <div class="cat-nav" role="group" aria-label="Todas"><button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="chip" data-filter="pdf" aria-pressed="false">PDF e documentos</button><button type="button" class="chip" data-filter="data" aria-pressed="false">CSV e dados</button><button type="button" class="chip" data-filter="web" aria-pressed="false">Links e web</button><button type="button" class="chip" data-filter="ai" aria-pressed="false">IA / RAG</button><button type="button" class="chip" data-filter="media" aria-pressed="false">Imagens e vídeo</button><button type="button" class="chip" data-filter="n8n" aria-pressed="false">Fluxos do n8n</button><button type="button" class="chip" data-filter="safety" aria-pressed="false">Agent safety</button><button type="button" class="chip" data-filter="money" aria-pressed="false">Dinheiro e carreira</button><button type="button" class="chip" data-filter="school" aria-pressed="false">Folhas escolares</button></div>
-        </div>
-        <p id="filter-empty" class="filter-empty" hidden>Nenhuma ferramenta corresponde a essa busca.</p>
-    
-        </div>
-      </section>
-      
-        <section id="pdf" aria-labelledby="h-pdf">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-pdf">PDF e documentos</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-pdf-table-pull" data-tool-card data-category="pdf" data-search="pdf table pull pdf-table-pull pull tables out of pdfs into excel, csv, or json. copying tables out of a pdf by hand is slow, and pasting them into excel often wrecks the columns. this tool finds the tables and saves clean rows. tire tabelas de pdfs e salve em excel, csv ou json. extraer tablas pdf pdf a excel pdf a csv tablas de un pdf extrair tabelas pdf pdf para excel pdf para csv tabelas de pdf pdf tabellen extrahieren pdf nach excel pdf nach csv tabellen aus pdf extraire tableaux pdf pdf vers excel pdf vers csv tableaux pdf pdf 表 抽出 pdf から excel pdf から csv pdf テーブル pdf 表格提取 pdf 转 excel pdf 转 csv pdf 表格">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg></div>
-    <div>
-      <p class="cat-label">PDF e documentos</p>
-      <h3><a href="/pt/tools/pdf-table-pull/">PDF Table Pull</a></h3>
-      <p class="tagline">Tire tabelas de PDFs e salve em Excel, CSV ou JSON.</p>
-      <p class="price-line">Cerca de US$ 1 por 333 páginas com uma tabela.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.003/page</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/pdf-table-pull?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$12</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/hkxqxh?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/pdf-table-pull-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/pdf-table-pull-lite/">PyPI</a><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/qrbzvo?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Gumroad</a></div></li></ul>
-</article>
 
-
-<article class="card" id="tool-doc2md" data-tool-card data-category="pdf" data-search="doc to markdown doc2md turn pdfs, word files, and web pages into clean markdown. get markdown you can use in notes, docs, or ai apps. tables stay as markdown tables. the paid version also writes chunks for ai search. transforme pdfs, word e páginas web em markdown limpo. pdf a markdown word a markdown html a markdown markdown para ia pdf para markdown word para markdown html para markdown markdown para ia pdf zu markdown word zu markdown html zu markdown markdown fur ki pdf vers markdown word vers markdown html vers markdown markdown pour ia pdf を markdown word を markdown html を markdown ai 用 markdown pdf 转 markdown word 转 markdown html 转 markdown 给 ai 的 markdown">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l6 6v12H7zM14 3v6h6"/></svg></div>
-    <div>
-      <p class="cat-label">PDF e documentos</p>
-      <h3><a href="/pt/tools/doc2md/">Doc to Markdown</a></h3>
-      <p class="tagline">Transforme PDFs, Word e páginas web em Markdown limpo.</p>
-      <p class="price-line">Cerca de US$ 1 por 333 arquivos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.003 per file</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/doc-to-markdown?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$12</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/frlkv?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/doc2md-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/doc2md-lite/">PyPI</a><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/doc2md-lite?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Gumroad</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="data" aria-labelledby="h-data">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-data">CSV e dados</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-sheet-scrub" data-tool-card data-category="data" data-search="csv &amp; spreadsheet cleanup sheet-scrub clean messy csv and excel files: dates, phones, emails, and duplicates. got a sheet full of extra spaces, mixed date styles, and repeat rows? these tools tidy the file and give you a clean table back. limpe csv e excel bagunçados: datas, telefones, e-mails e duplicatas. limpiar csv limpiar excel quitar duplicados arreglar fechas limpar csv limpar excel remover duplicatas arrumar datas csv bereinigen excel bereinigen duplikate entfernen daten standardisieren nettoyer csv nettoyer excel supprimer doublons corriger dates csv クリーニング excel クリーニング 重複削除 日付の整形 清理 csv 清理 excel 去重 统一日期">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></h3>
-      <p class="tagline">Limpe CSV e Excel bagunçados: datas, telefones, e-mails e duplicatas.</p>
-      <p class="price-line">Cerca de US$ 1 por 2.000 linhas limpas.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0005/row</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/csv-excel-data-cleaner?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/cknndc?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-json-shaper" data-tool-card data-category="data" data-search="json shaper json-shaper turn messy notes, csv, and markdown tables into clean json. free converters do well with neat csv. json shaper is for the messy stuff: pasted notes, key: value lists, and tables. transforme notas, csv e tabelas markdown em json limpo. texto a json csv a json tabla markdown a json notas a json texto para json csv para json tabela markdown para json notas para json text zu json csv zu json markdown tabelle zu json notizen zu json texte vers json csv vers json tableau markdown vers json notes vers json テキスト を json csv を json markdown 表 を json メモ を json 文本转 json csv 转 json markdown 表格转 json 笔记转 json">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5c-2 0-3 1.5-3 3.5S6 12 8 12M16 5c2 0 3 1.5 3 3.5S18 12 16 12M8 12c-2 0-3 1.5-3 3.5S6 19 8 19M16 12c2 0 3 1.5 3 3.5S18 19 16 19"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/json-shaper/">JSON Shaper</a></h3>
-      <p class="tagline">Transforme notas, CSV e tabelas Markdown em JSON limpo.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">From $5</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/cznmeo?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/json-shaper-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/json-shaper-lite/">PyPI</a><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/txytmi?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-lead-sheet-fixer" data-tool-card data-category="data" data-search="lead sheet fixer lead-sheet-fixer clean a lead list: fix phones, check emails, and merge duplicates. clean the lead list you already have. phones are formatted, bad emails are flagged, names can be split, and duplicate rows can be merged. limpe uma lista de leads: telefones, e-mails e duplicatas. limpiar leads arreglar teléfonos validar emails fusionar duplicados limpar leads arrumar telefones validar emails juntar duplicatas leads bereinigen telefone formatieren e-mails prüfen duplikate zusammenführen nettoyer prospects formater telephones vérifier emails fusionner doublons リード クリーニング 電話番号 整形 メール 確認 重複 統合 清理线索 整理电话 检查邮箱 合并重复">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a3 3 0 11-6 0 3 3 0 016 0zM5 19a6 6 0 0112 0"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></h3>
-      <p class="tagline">Limpe uma lista de leads: telefones, e-mails e duplicatas.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/iaiacv?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-phone-validator" data-tool-card data-category="data" data-search="phone number validator phone-validator check phone numbers and format them as e.164, in bulk, offline. see if each number is valid and write it in three common formats. the tool also shows country, line type, area, and time zone. it works offline and never calls or texts anyone. verifique telefones e formate em e.164, em lote e offline. validar teléfonos formato e.164 teléfonos en lote sin conexión validar telefones formato e.164 telefones em lote offline telefonnummern prüfen e.164 format bulk telefone offline valider telephones format e.164 telephones en lot hors ligne 電話番号 検証 e.164 一括 電話番号 オフライン 验证电话号码 e.164 格式 批量电话 离线">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h4l1 5-2 1a12 12 0 006 6l1-2 5 1v4c0 1-1 2-2 2C10 20 4 14 4 5c0-1 1-2 3-2z"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/phone-validator/">Phone Number Validator</a></h3>
-      <p class="tagline">Verifique telefones e formate em E.164, em lote e offline.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 números.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/number</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/phone-number-validator-formatter?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-data-cleanup-bundle" data-tool-card data-category="data" data-search="data cleanup bundle data-cleanup-bundle three desktop tools together: pdf tables, sheet cleanup, and json shaper. get pdf-table-pull, sheet-scrub, and json-shaper in one purchase. bought one by one they cost at least $26. the bundle is $19, so you save $7. tres ferramentas para o computador juntas: tabelas de pdf, limpeza de planilhas e json shaper. paquete de limpieza pdf excel csv herramientas offline pacote de limpeza pdf excel csv ferramentas offline cleanup bundle pdf excel csv offline tools pack nettoyage pdf excel csv outils hors ligne データ整理 セット pdf excel csv オフライン ツール 数据清理套装 pdf excel csv 离线工具">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></h3>
-      <p class="tagline">Tres ferramentas para o computador juntas: tabelas de PDF, limpeza de planilhas e JSON Shaper.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/qnlxiy?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-csv-char-fix" data-tool-card data-category="data" data-search="csv-char-fix csv-char-fix fix weird characters like ã© and â€™ in csv and text files. did an export turn josé into josã© or it&#x27;s into itâ€™s? this small script puts the text back the way it should be and saves the file so excel shows accents right. corrija caractères estranhos em csv e arquivos de texto. arreglar caractères mojibake utf-8 csv letras rotas corrigir caractères mojibake utf-8 csv letras quebradas zeichen reparieren mojibake utf-8 csv kaputte umlaute corriger caractères mojibake utf-8 csv accents cassés 文字化け 修正 mojibake utf-8 csv 壊れた文字 修复乱码 mojibake utf-8 csv 奇怪字符">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17l4-10 4 10M7 13h4M15 7v10"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/csv-char-fix/">csv-char-fix</a></h3>
-      <p class="tagline">Corrija caractères estranhos em CSV e arquivos de texto.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/csv-char-fix?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-csv-split" data-tool-card data-category="data" data-search="csv-split csv-split split a big csv into smaller files. every new file keeps the header. use it when a csv is too big for excel, too big to upload, or when you want one file per group, like one file per state. divida um csv grande em arquivos menores. cada um mantém o cabeçalho. partir csv dividir csv csv por columna archivos más chicos dividir csv partir csv csv por coluna arquivos menores csv teilen csv splitten csv nach spalte kleinere dateien découper csv diviser csv csv par colonne fichiers plus petits csv 分割 csv を分ける 列で分割 小さいファイル 拆分 csv 切割 csv 按列拆分 小文件">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 9l-2 3 2 3M19 9l2 3-2 3"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/csv-split/">csv-split</a></h3>
-      <p class="tagline">Divida um CSV grande em arquivos menores. Cada um mantém o cabeçalho.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/csv-split?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-regex-pack" data-tool-card data-category="data" data-search="regex pack for messy data regex-pack 49 ready-to-use regex patterns for emails, phones, dates, money, and more. copy a pattern into your tool, or use the small helper script to check or fix a csv column. every pattern comes with examples that are tested in python and javascript. 49 padrões de regex prontos para e-mails, telefones, datas, dinheiro e mais. patrones regex regex email regex teléfono regex fechas padrões regex regex email regex telefone regex datas regex muster regex e-mail regex telefon regex datum motifs regex regex email regex telephone regex dates 正規表現 パターン メール 正規表現 電話 正規表現 日付 正規表現 正则表达式 邮箱正则 电话正则 日期正则">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V8l4 4-4 4M12 8h6M12 12h6M12 16h6"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></h3>
-      <p class="tagline">49 padrões de regex prontos para e-mails, telefones, datas, dinheiro e mais.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$2</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/regex-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: 8 dev cheat sheets</strong><span>Gumroad</span></div><span class="price">$3</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/dev-cheat-sheets?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-dev-cheat-sheets" data-tool-card data-category="data" data-search="dev cheat sheets dev-cheat-sheets 8 one-page pdfs for git, curl and jq, sql, cron, docker, grep/sed/awk, ssh, and python csv. you know the command. you just cannot remember the flag. these one-page sheets put the answers where you can see them. print them, or keep the pdf open. 8 one-page pdfs for git, curl and jq, sql, cron, docker, grep/sed/awk, ssh, and python csv. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l6 6v12H7zM14 3v6h6"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></h3>
-      <p class="tagline">8 one-page PDFs for git, curl and jq, SQL, cron, Docker, grep/sed/awk, ssh, and Python CSV.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$3</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/dev-cheat-sheets?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: All Tidy Byte Agent Packs</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See the bundle</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-base64-lite" data-tool-card data-category="data" data-search="base64 encode &amp; decode base64-lite encode or decode base64 for text and local files, on your computer. turn text or a local file into base64, or turn base64 back into text or bytes. you can also use the url-safe alphabet and data-uri output. it runs offline. codifique ou decodifique base64 para texto e arquivos locais, no seu computador. codificar base64 decodificar base64 base64 data uri codificar base64 decodificar base64 base64 data uri base64 kodieren base64 dekodieren base64 data uri encoder base64 décoder base64 base64 data uri base64 エンコード base64 デコード base64 data uri base64 编码 base64 解码 base64 data uri">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8c2-3 5-3 7 0s5 3 7 0M5 16c2 3 5 3 7 0s5-3 7 0"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></h3>
-      <p class="tagline">Codifique ou decodifique Base64 para texto e arquivos locais, no seu computador.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 textos únicos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free lite</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/base64-lite">Free download</a></div></li><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/item</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/base64-encode-decode?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-json-repair-lite" data-tool-card data-category="data" data-search="json repair json-repair-lite repair broken or incomplete json, including output from language models. paste json that is missing quotes or has a trailing comma, and get valid json back. already-valid json is left alone. it runs offline. no api key is needed. repare json quebrado ou incompleto, inclusive a saída de modelos de linguagem. reparar json json roto arreglar json json de un modelo reparar json json quebrado consertar json json de um modelo json reparieren kaputtes json json fixen llm json réparer json json casse corriger json json d&#x27;un modèle json 修復 壊れた json json 修正 llm json 修复 json 损坏的 json 整理 json 模型输出 json">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5c-2 0-3 1.5-3 3.5S6 12 8 12M16 5c2 0 3 1.5 3 3.5S18 12 16 12M8 12c-2 0-3 1.5-3 3.5S6 19 8 19M16 12c2 0 3 1.5 3 3.5S18 19 16 19"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/json-repair-lite/">JSON Repair</a></h3>
-      <p class="tagline">Repare JSON quebrado ou incompleto, inclusive a saída de modelos de linguagem.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 documentos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free lite</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/json-repair-lite">Free download</a></div></li><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/document</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/json-repair?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-hash-lite" data-tool-card data-category="data" data-search="hash &amp; checksum hash-lite hash text or local files with sha-256, sha-1, md5, and optional sha-512. get hex and base64 hashes for text or a local file. sha-256, sha-1, and md5 are on by default. prefer sha-256 or sha-512 for new security work. calcule hashes de texto ou arquivos locais com sha-256, sha-1, md5 e sha-512 opcional. hash sha-256 checksum md5 sha-1 hash sha-256 checksum md5 sha-1 hash sha-256 checksum md5 sha-1 hash sha-256 somme de contrôle md5 sha-1 sha-256 ハッシュ チェックサム md5 sha-1 sha-256 哈希 校验和 md5 sha-1">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l-2 14M17 5l-2 14M5 9h16M4 15h16"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/hash-lite/">Hash &amp; Checksum</a></h3>
-      <p class="tagline">Calcule hashes de texto ou arquivos locais com SHA-256, SHA-1, MD5 e SHA-512 opcional.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 textos únicos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free lite</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/hash-lite">Free download</a></div></li><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/input</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/hash-checksum?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-email-verifier" data-tool-card data-category="data" data-search="email verifier email-verifier check email lists in bulk before you send. paste a list or link a csv. each unique address gets valid, risky, invalid or unknown, with the reason: bad syntax, no mail server, throwaway inbox, role address, or a typo like gmial.com. check email lists in bulk before you send. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/email-verifier/">Email Verifier</a></h3>
-      <p class="tagline">Check email lists in bulk before you send.</p>
-      <p class="price-line">Cerca de US$ 1 por 500 emails.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.002/email</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/email-verifier?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-dataset-merge-dedupe" data-tool-card data-category="data" data-search="dataset merge &amp; dedupe dataset-merge-dedupe combine datasets, csv and json into one list without duplicates. put in apify datasets, csv, json or json lines files. pick the fields that make a row unique. get one clean list back, with loose matching for case, spaces, http/https and www. combine datasets, csv and json into one list without duplicates. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 9l-2 3 2 3M19 9l2 3-2 3"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></h3>
-      <p class="tagline">Combine datasets, CSV and JSON into one list without duplicates.</p>
-      <p class="price-line">Cerca de US$ 1 por 5.000 rows kept.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0002/row</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/dataset-merge-dedupe?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-json-schema-generator" data-tool-card data-category="data" data-search="json schema generator json-schema-generator turn sample json or csv into a json schema, pydantic and typeddict. give it example data: an api reply, a scraper output or a csv. it works out the fields and their types, which fields are optional and which can be null, and writes a json schema plus python classes. this is plain code, not an ai model, so the same samples always give the same answer. turn sample json or csv into a json schema, pydantic and typeddict. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5c-2 0-3 1.5-3 3.5S6 12 8 12M16 5c2 0 3 1.5 3 3.5S18 12 16 12M8 12c-2 0-3 1.5-3 3.5S6 19 8 19M16 12c2 0 3 1.5 3 3.5S18 19 16 19"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/json-schema-generator/">JSON Schema Generator</a></h3>
-      <p class="tagline">Turn sample JSON or CSV into a JSON Schema, Pydantic and TypedDict.</p>
-      <p class="price-line">Cerca de US$ 1 por 333 schemas.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.003/schema</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/json-schema-generator?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/schema-guess-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/schema-guess-lite/">PyPI</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-json-to-csv" data-tool-card data-category="data" data-search="json to csv converter json-to-csv flatten nested json or json lines into a csv table. turn nested json into a flat table for excel and google sheets. you pick how lists are handled. achate json aninhado ou json lines e transforme em uma tabela csv. json a csv aplanar json json lines a csv json anidado json para csv achatar json json lines para csv json aninhado json zu csv json flach machen json lines zu csv verschachteltes json json vers csv aplatir json json lines vers csv json imbriqué json を csv json 平坦化 json lines を csv 入れ子 json json 转 csv 展平 json json lines 转 csv 嵌套 json">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5c-2 0-3 1.5-3 3.5S6 12 8 12M16 5c2 0 3 1.5 3 3.5S18 12 16 12M8 12c-2 0-3 1.5-3 3.5S6 19 8 19M16 12c2 0 3 1.5 3 3.5S18 19 16 19"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/json-to-csv/">JSON to CSV Converter</a></h3>
-      <p class="tagline">Achate JSON aninhado ou JSON Lines e transforme em uma tabela CSV.</p>
-      <p class="price-line">Cerca de US$ 1 por 10.000 linhas.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0001 per row (rising to $0.40 per 1,000 on Jan 6, 2027)</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/json-to-csv-flattener?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-csv-encoding-fixer" data-tool-card data-category="data" data-search="csv encoding fixer csv-encoding-fixer fix broken characters in csv files and split large files. fixes garbled letters such as ã© instead of é, then saves clean utf-8 that opens right in excel. can also split a large file and keep the header on every part. corrija caractères quebrados em csv e divida arquivos grandes. arreglar encoding csv mojibake csv partir csv utf-8 excel corrigir encoding csv mojibake csv dividir csv utf-8 excel csv encoding reparieren mojibake csv csv teilen utf-8 excel corriger encodage csv mojibake csv découper csv utf-8 excel csv 文字コード 修正 csv 文字化け csv 分割 excel utf-8 修复 csv 编码 csv 乱码 拆分 csv excel utf-8">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17l4-10 4 10M7 13h4M15 7v10"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></h3>
-      <p class="tagline">Corrija caractères quebrados em CSV e divida arquivos grandes.</p>
-      <p class="price-line">Cerca de US$ 1 por 100 arquivos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.01 per file</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/csv-encoding-fixer-splitter?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-json-schema-validator" data-tool-card data-category="data" data-search="json schema validator json-schema-validator check json documents against a schema and see what failed. paste a schema and your json. each document gets a clear pass or fail, the field that broke, and a plain message. it works offline. no api key is needed. confira documentos json com um schema e veja o que falhou. validar json schema esquema json validar json errores de schema validar json schema esquema json validar json erros de schema json schema prüfen json schema json validieren schema fehler valider json schema schema json valider json erreurs de schema json schema 検証 json スキーマ json バリデーション スキーマ エラー 校验 json schema json 模式 验证 json schema 错误">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/json-schema-validator/">JSON Schema Validator</a></h3>
-      <p class="tagline">Confira documentos JSON com um schema e veja o que falhou.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 documentos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/document</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/json-schema-validator?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-date-timezone" data-tool-card data-category="data" data-search="date &amp; timezone normalizer date-timezone turn messy dates into a timezone you choose, as iso 8601. it reads dates like &quot;march 5, 2024 3:30pm&quot; and dates that could be read two ways. you get iso 8601, utc, and a unix timestamp. strings it cannot parse are free. transforme datas bagunçadas no fuso que você escolher, em iso 8601. normalizar fechas zona horaria iso 8601 parsear fechas normalizar datas fuso horário iso 8601 interpretar datas daten normalisieren zeitzone iso 8601 daten parsen normaliser dates fuseau horaire iso 8601 analyser dates 日付 正規化 タイムゾーン iso 8601 日付 解析 规范化日期 时区转换 iso 8601 解析日期">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v2M18 4v2M4 8h16M5 6h14v14H5z"/></svg></div>
-    <div>
-      <p class="cat-label">CSV e dados</p>
-      <h3><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></h3>
-      <p class="tagline">Transforme datas bagunçadas no fuso que você escolher, em ISO 8601.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 datas.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/date</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/date-timezone-normalizer?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="web" aria-labelledby="h-web">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-web">Links e web</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-link-check" data-tool-card data-category="web" data-search="broken link checker link-check check a list of links for status codes, redirects, and broken pages. paste a list, give a sitemap, or scan pages for their links. get a clear report of what works, what is broken, and where redirects end up. confira uma lista de links: códigos de status, redirecionamentos e páginas quebradas. enlaces rotos comprobar links redirecciones sitemap links quebrados checar links redirecionamentos sitemap kaputte links links prüfen weiterleitungen sitemap liens cassés vérifier liens redirections sitemap リンク切れ リンク チェック リダイレクト サイトマップ 失效链接 检查链接 重定向 网站地图">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l1.41-1.41a5 5 0 00-7.07-7.07L10 5.93M14 11a5 5 0 00-7.07 0L5.5 12.41a5 5 0 007.07 7.07L14 18.07"/></svg></div>
-    <div>
-      <p class="cat-label">Links e web</p>
-      <h3><a href="/tools/link-check/">Broken Link Checker</a></h3>
-      <p class="tagline">Confira uma lista de links: códigos de status, redirecionamentos e páginas quebradas.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.000 links.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.001/link</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/broken-link-checker?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$7</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/link-check?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/link-check-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/link-check-lite/">PyPI</a><a class="btn btn-secondary btn-sm" href="https://github.com/marketplace/actions/link-check-lite">GitHub Action</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-server-pulse" data-tool-card data-category="web" data-search="server pulse server-pulse get a discord alert when a website or server goes down. server pulse watches a site or server and sends a discord message if it goes down. it can also post stripe and paypal donation alerts to discord. receba um alerta no discord quando um site ou servidor cair. alerta de caída monitoreo de sitio aviso discord uptime alerta de queda monitorar site aviso discord uptime ausfall alarm website überwachen discord benachrichtigung uptime alerte panne surveiller site alerte discord uptime ダウン 通知 サイト 監視 discord アラート アップタイム 宕机提醒 网站监控 discord 通知 可用性">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>
-    <div>
-      <p class="cat-label">Links e web</p>
-      <h3><a href="/tools/server-pulse/">Server Pulse</a></h3>
-      <p class="tagline">Receba um alerta no Discord quando um site ou servidor cair.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/cjatbj?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-website-contact-finder" data-tool-card data-category="web" data-search="website contact finder website-contact-finder find public emails, phones and social links on company websites. give it websites. it reads each home page plus a few contact and about pages on the same site and returns one row with emails, phone links and social profiles. it follows robots.txt. find public emails, phones and social links on company websites. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a3 3 0 11-6 0 3 3 0 016 0zM5 19a6 6 0 0112 0"/></svg></div>
-    <div>
-      <p class="cat-label">Links e web</p>
-      <h3><a href="/tools/website-contact-finder/">Website Contact Finder</a></h3>
-      <p class="tagline">Find public emails, phones and social links on company websites.</p>
-      <p class="price-line">Cerca de US$ 1 por 250 sites.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.004/site</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/website-contact-finder?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-redirect-map-checker" data-tool-card data-category="web" data-search="redirect map checker redirect-map-checker test a site-move redirect map: does every old url end on the right page? moving a website? give it your old url, new url pairs. it visits every old url, follows the redirects one step at a time, and says pass, warn or fail for each pair, with the fix in plain words. test a site-move redirect map: does every old url end on the right page? ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l1.41-1.41a5 5 0 00-7.07-7.07L10 5.93M14 11a5 5 0 00-7.07 0L5.5 12.41a5 5 0 007.07 7.07L14 18.07"/></svg></div>
-    <div>
-      <p class="cat-label">Links e web</p>
-      <h3><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></h3>
-      <p class="tagline">Test a site-move redirect map: does every old URL end on the right page?</p>
-      <p class="price-line">Cerca de US$ 1 por 500 pairs.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.002/pair</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/redirect-map-checker?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/redirect-check-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/redirect-check-lite/">PyPI</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-html-table-extractor" data-tool-card data-category="web" data-search="html table extractor html-table-extractor pull tables from web pages into csv and json. reads html tables from a page or pasted html. keeps merged cells, handles more than one table on a page, and saves csv. honest about tables that only appear after javascript runs. tire tabelas de páginas web e salve em csv e json. extraer tablas html tablas de una web html a csv html a json extrair tabelas html tabelas de uma página html para csv html para json html tabellen extrahieren web tabellen html nach csv html nach json extraire tableaux html tableaux d&#x27;une page html vers csv html vers json html 表 抽出 ウェブ テーブル html を csv html を json 提取 html 表格 网页表格 html 转 csv html 转 json">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg></div>
-    <div>
-      <p class="cat-label">Links e web</p>
-      <h3><a href="/tools/html-table-extractor/">HTML Table Extractor</a></h3>
-      <p class="tagline">Tire tabelas de páginas web e salve em CSV e JSON.</p>
-      <p class="price-line">Cerca de US$ 1 por 2.000 linhas de dados.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0005 per data row</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/html-table-extractor?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-link-preview" data-tool-card data-category="web" data-search="link preview link-preview pull the title, description, and image from a web page. give it a link and get a ready preview: title, description, image, and other common tags. it reads open graph, twitter card, and json-ld when they are on the page. tire o título, a descrição e a imagem de uma página web. vista prévia de enlace open graph twitter card meta tags prévia de link open graph twitter card meta tags link vorschau open graph twitter card meta tags aperçu de lien open graph twitter card balises meta リンク プレビュー open graph twitterカード メタタグ 链接预览 open graph twitter card meta 标签">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg></div>
-    <div>
-      <p class="cat-label">Links e web</p>
-      <h3><a href="/tools/link-preview/">Link Preview</a></h3>
-      <p class="tagline">Tire o título, a descrição e a imagem de uma página web.</p>
-      <p class="price-line">Cerca de US$ 1 por 500 páginas.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.002/page</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/link-preview?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="ai" aria-labelledby="h-ai">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-ai">IA / RAG</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-markdown-chunker" data-tool-card data-category="ai" data-search="markdown chunker for rag markdown-chunker split markdown into chunks for ai search, with heading paths kept. split a markdown file by heading so each chunk stays on one topic. code blocks and tables stay whole when they fit. each chunk keeps its heading path and line numbers. this is plain code, not an ai model, so the same file always gives the same chunks. divida markdown em pedaços para busca de ia, mantendo o caminho dos títulos. trozos rag dividir markdown chunks para ia rag pedaços rag dividir markdown chunks para ia rag rag chunks markdown teilen ki suche rag morceaux rag découper markdown chunks pour ia rag rag チャンク markdown 分割 ai 検索 rag rag 分块 拆分 markdown ai 检索 rag">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v4H5zM5 11h14v3H5zM5 16h9v3H5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/pt/tools/markdown-chunker/">Markdown Chunker for RAG</a></h3>
-      <p class="tagline">Divida Markdown em pedaços para busca de IA, mantendo o caminho dos títulos.</p>
-      <p class="price-line">Cerca de US$ 1 por 10.000 trechos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0001/chunk</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/markdown-rag-chunker?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li><li><div class="ver-place"><strong>Free lite</strong><span>GitHub &amp; PyPI</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/md-chunk-lite">Free download</a><a class="btn btn-secondary btn-sm" href="https://pypi.org/project/md-chunk-lite/">PyPI</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-claude-data-skills" data-tool-card data-category="ai" data-search="csv skills for claude code claude-data-skills 4 claude code skills that profile, diff, fix, and split csv files on your computer. claude runs a small, tested script and reads the short result, instead of loading a big csv into the chat line by line. your data stays on your computer. 4 habilidades do claude code para perfilar, comparar, corrigir e dividir csv no seu computador. claude code csv habilidades claude perfil de csv diff de csv claude code csv skills claude perfil de csv diff de csv claude code csv claude skills csv profil csv diff claude code csv skills claude profil csv diff csv claude code csv claude スキル csv プロファイル csv 差分 claude code csv claude 技能 csv 概览 csv 对比">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></h3>
-      <p class="tagline">4 habilidades do Claude Code para perfilar, comparar, corrigir e dividir CSV no seu computador.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$3</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/claude-data-skills?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Bigger pack: 8 data skills</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agent-data-skills?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: AGENTS.md starter pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agents-md-starter-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: Ship-Ready Skills Pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-agent-data-skills" data-tool-card data-category="ai" data-search="agent data skills pack agent-data-skills 8 tested skills that let claude code, cursor, and codex clean csv, repair json, hide personal info, and chunk markdown. each skill is a skill.md file plus a small tested python script that runs on your computer. the agent runs the script and reads a short result, instead of loading a whole file into the chat. 8 tested skills that let claude code, cursor, and codex clean csv, repair json, hide personal info, and chunk markdown. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></h3>
-      <p class="tagline">8 tested skills that let Claude Code, Cursor, and Codex clean CSV, repair JSON, hide personal info, and chunk Markdown.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agent-data-skills?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free skill sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/json-repair-skill-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free sample</a></div></li><li><div class="ver-place"><strong>Also: Ship-Ready Skills Pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: All Tidy Byte Agent Packs</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See the bundle</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-agents-md-starter-pack" data-tool-card data-category="ai" data-search="agents.md starter pack agents-md-starter-pack 12 instruction files that tell codex, cursor, and claude code how your project works. an agents.md file is a plain note that lists your commands, your rules, and how the agent should prove its work. copy one template, change a few lines, and you are done. 12 instruction files that tell codex, cursor, and claude code how your project works. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></h3>
-      <p class="tagline">12 instruction files that tell Codex, Cursor, and Claude Code how your project works.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agents-md-starter-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: Ship-Ready Skills Pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Free skill sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/json-repair-skill-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free sample</a></div></li><li><div class="ver-place"><strong>Also: Dev OS in Claude Code</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/dev-os-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Agent Cost Saver</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-cost-saver?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free guide</a></div></li><li><div class="ver-place"><strong>Also: All Tidy Byte Agent Packs</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See the bundle</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-ship-ready-skills-pack" data-tool-card data-category="ai" data-search="ship-ready skills pack ship-ready-skills-pack 10 tested agent skills that make claude code, cursor, and codex prove the work before they say done. ai coding agents are fast, and they also say they are done when the tests never ran. this pack gives the agent 10 skills, 8 with a small python script, so it works from real output. 10 tested agent skills that make claude code, cursor, and codex prove the work before they say done. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></h3>
-      <p class="tagline">10 tested agent skills that make Claude Code, Cursor, and Codex prove the work before they say done.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free sample skill</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/verify-before-done-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free sample</a></div></li><li><div class="ver-place"><strong>Also: Dev OS in Claude Code</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/dev-os-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Agent Cost Saver</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-cost-saver?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free guide</a></div></li><li><div class="ver-place"><strong>Also: All Tidy Byte Agent Packs</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See the bundle</a></div></li><li><div class="ver-place"><strong>Also: Anti-Slop Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-verify-before-done-free" data-tool-card data-category="ai" data-search="verify before done verify-before-done-free a free agent skill that makes claude code, cursor, and codex run your real tests before they say done. your ai coding agent says it is done. did it run the tests? this free skill finds your real lint, type, test, and build commands, runs them, and shows pass or fail. a free agent skill that makes claude code, cursor, and codex run your real tests before they say done. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/verify-before-done-free/">Verify Before Done</a></h3>
-      <p class="tagline">A free agent skill that makes Claude Code, Cursor, and Codex run your real tests before they say done.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/verify-before-done-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full 10-skill pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Agent Cost Saver</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-cost-saver?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free guide</a></div></li><li><div class="ver-place"><strong>Free: Anti-Slop Rules</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-rules-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free rules</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-agent-cost-saver" data-tool-card data-category="ai" data-search="agent cost saver agent-cost-saver a free guide and 4 scripts to cut claude code, cursor, and codex token costs. your ai coding agent costs more than it should. most of the waste comes from a few habits and a few big files. this free pack shows you which ones, then lets you measure before and after. a free guide and 4 scripts to cut claude code, cursor, and codex token costs. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></h3>
-      <p class="tagline">A free guide and 4 scripts to cut Claude Code, Cursor, and Codex token costs.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/agent-cost-saver">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free guide</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-cost-saver?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: Ship-Ready Skills Pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: AGENTS.md starter pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agents-md-starter-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: Dev OS in Claude Code</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/dev-os-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Anti-Slop Rules</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-rules-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free rules</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-dev-os-claude-code" data-tool-card data-category="ai" data-search="dev os in claude code dev-os-claude-code 15 skills, 5 subagents, and 4 safety hooks that turn a claude code day into a repeatable loop. claude code is powerful, but every day starts the same way: re-explain the project, hope it checks its work, hope it does not run something nasty. this kit installs into a project in about 5 minutes. 15 skills, 5 subagents, and 4 safety hooks that turn a claude code day into a repeatable loop. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></h3>
-      <p class="tagline">15 skills, 5 subagents, and 4 safety hooks that turn a Claude Code day into a repeatable loop.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/dev-os-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Agent Cost Saver</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-cost-saver?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free guide</a></div></li><li><div class="ver-place"><strong>Also: Ship-Ready Skills Pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/ship-ready-skills-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: All Tidy Byte Agent Packs</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See the bundle</a></div></li><li><div class="ver-place"><strong>Also: Anti-Slop Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-anti-slop-kit" data-tool-card data-category="ai" data-search="anti-slop kit anti-slop-kit a tested checker, 4 skills, hooks, and ci that keep ai-written readmes, docs, commits, and pr text plain. ai coding agents often write the same way: &quot;certainly!&quot;, &quot;blazing fast&quot;, &quot;seamless&quot;, &quot;it&#x27;s not x, it&#x27;s y&quot;, em dashes, and emoji bullets. this kit finds those patterns with a script and gives claude code, cursor, and codex the rules to write plainly. a tested checker, 4 skills, hooks, and ci that keep ai-written readmes, docs, commits, and pr text plain. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></h3>
-      <p class="tagline">A tested checker, 4 skills, hooks, and CI that keep AI-written READMEs, docs, commits, and PR text plain.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Anti-Slop Rules</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-rules-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free rules</a></div></li><li><div class="ver-place"><strong>Also: All Tidy Byte Agent Packs</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See the bundle</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-anti-slop-rules-free" data-tool-card data-category="ai" data-search="anti-slop rules anti-slop-rules-free free: 12 plain-writing rules and a de-slop skill for claude code, cursor, and codex. your ai coding agent writes readmes, commit messages, and pr text. these free rules make it write them plainly, without &quot;certainly!&quot;, &quot;blazing fast&quot;, or emoji bullets. free: 12 plain-writing rules and a de-slop skill for claude code, cursor, and codex. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></h3>
-      <p class="tagline">Free: 12 plain-writing rules and a de-slop skill for Claude Code, Cursor, and Codex.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/anti-slop-rules">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free rules</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-rules-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full Anti-Slop Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-all-agent-packs" data-tool-card data-category="ai" data-search="all tidy byte agent packs all-agent-packs 12 packs for claude code, cursor, codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows. every tidy byte pack for ai coding agents, in one purchase. each pack has its own readme and tests. the bundle is $19. bought alone at each pack&#x27;s minimum price, they come to $81, which is the struck-through price gumroad shows. 12 packs for claude code, cursor, codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></h3>
-      <p class="tagline">12 packs for Claude Code, Cursor, Codex, and n8n in one bundle: skills, hooks, commands, safety scan, and n8n workflows.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>The bundle</strong><span>Gumroad</span></div><span class="price">$19</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/all-agent-packs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Anti-Slop Rules</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/anti-slop-rules-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free rules</a></div></li><li><div class="ver-place"><strong>Free: Agent Cost Saver</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-cost-saver?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free guide</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-production-readiness-lite-free" data-tool-card data-category="ai" data-search="production readiness lite production-readiness-lite-free a free 15-check release scanner and a go or no-go sheet. a small scanner that finds the problems that most often cause release-day outages: a committed .env, missing tests or ci, no health check, no timeouts, a container running as root. a free 15-check release scanner and a go or no-go sheet. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></h3>
-      <p class="tagline">A free 15-check release scanner and a go or no-go sheet.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/production-readiness-lite">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free scanner</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/production-readiness-lite-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full Production Readiness Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/production-readiness-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-production-readiness-kit" data-tool-card data-category="ai" data-search="production readiness kit production-readiness-kit a read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call. most outages on release day come from the same short list: a committed .env, no health check, no timeouts, a container running as root, a migration nobody could roll back, no one on call. this kit finds the ones that files can show, and makes you answer the ones they cannot. a read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></h3>
-      <p class="tagline">A read-only scanner, 22 questions, a review skill, 6 templates, and 3 starter services for a go or no-go call.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/production-readiness-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Production Readiness Lite</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/production-readiness-lite-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-ai-workflows-free" data-tool-card data-category="ai" data-search="n8n ai workflows (free) n8n-ai-workflows-free three n8n ai workflows you can import and run now, with no accounts and demo mode on. three n8n workflows with no api keys needed: a social post writer, a text-to-json extractor with retry, and an error alert with a repeat blocker. a free sample of the 8-workflow pack. three n8n ai workflows you can import and run now, with no accounts and demo mode on. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></h3>
-      <p class="tagline">Three n8n AI workflows you can import and run now, with no accounts and demo mode on.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-ai-workflows-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full n8n AI Workflow Pack</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-ai-workflow-pack" data-tool-card data-category="ai" data-search="n8n ai workflow pack n8n-ai-workflow-pack eight n8n ai workflows you can import and run with no accounts, each run in a real n8n. eight workflows: social posts, lead scorer, ticket triage, blog repurposer, meeting notes, text-to-json, page change monitor, and error alerts. demo mode is on by default. eight n8n ai workflows you can import and run with no accounts, each run in a real n8n. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></h3>
-      <p class="tagline">Eight n8n AI workflows you can import and run with no accounts, each run in a real n8n.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For n8n</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-ai-workflow-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: n8n AI Workflows</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-ai-workflows-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-claude-code-commands-free" data-tool-card data-category="ai" data-search="claude code commands (free) claude-code-commands-free eight safe slash commands for claude code, one claude.md template, and a folder map. eight plain markdown slash commands that read a read-only snapshot of your repo first. none pre-approves edits or commits. a free sample of the cookbook. eight safe slash commands for claude code, one claude.md template, and a folder map. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></h3>
-      <p class="tagline">Eight safe slash commands for Claude Code, one CLAUDE.md template, and a folder map.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/claude-code-commands">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free commands</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/claude-code-commands-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full Cookbook</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/claude-code-commands-cookbook?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-claude-code-commands-cookbook" data-tool-card data-category="ai" data-search="claude code commands cookbook claude-code-commands-cookbook thirty safe slash commands for claude code, 5 claude.md templates, and short guides. thirty commands that each do one job, five claude.md templates, and three short guides. none pre-approves edits or commits. thirty safe slash commands for claude code, 5 claude.md templates, and short guides. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></h3>
-      <p class="tagline">Thirty safe slash commands for Claude Code, 5 CLAUDE.md templates, and short guides.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/claude-code-commands-cookbook?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Claude Code Commands</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/claude-code-commands-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-root-cause-lite-free" data-tool-card data-category="ai" data-search="root cause lite (free) root-cause-lite-free a free log triage script plus a reproduce-first debug skill for claude code, cursor and codex. turns a noisy log into a short ranked list of distinct problems, and gives your ai agent a simple rule: reproduce the bug first, then fix the cause. a free sample of the root cause kit. a free log triage script plus a reproduce-first debug skill for claude code, cursor and codex. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></h3>
-      <p class="tagline">A free log triage script plus a reproduce-first debug skill for Claude Code, Cursor and Codex.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/root-cause-lite-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full Root Cause Kit</strong><span>Gumroad</span></div><span class="price">$12</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/root-cause-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-root-cause-kit" data-tool-card data-category="ai" data-search="root cause kit root-cause-kit make claude code reproduce, shrink, bisect and prove the fix before it changes code. a root-cause skill, 6 slash commands, 3 tested scripts (log triage, flaky test check, safe git bisect) and 3 templates, so your agent finds the real cause instead of hiding the bug. make claude code reproduce, shrink, bisect and prove the fix before it changes code. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/root-cause-kit/">Root Cause Kit</a></h3>
-      <p class="tagline">Make Claude Code reproduce, shrink, bisect and prove the fix before it changes code.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$12</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/root-cause-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Root Cause Lite</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/root-cause-lite-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-llm-token-counter" data-tool-card data-category="ai" data-search="llm token counter llm-token-counter count tokens and estimate cost for gpt, claude, and gemini. counts tokens offline for openai models and estimates claude and gemini. uses public list prices. no api key. paste text or add file links. conte tokens e estime o custo para gpt, claude e gemini. contar tokens costo de llm tokens gpt tokens claude contar tokens custo de llm tokens gpt tokens claude tokens zählen llm kosten gpt tokens claude tokens compter tokens coût llm tokens gpt tokens claude トークン カウント llm 費用 gpt トークン claude トークン 统计 token llm 费用 gpt token claude token">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M12 8v8M5 5h14v14H5z"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/llm-token-counter/">LLM Token Counter</a></h3>
-      <p class="tagline">Conte tokens e estime o custo para GPT, Claude e Gemini.</p>
-      <p class="price-line">Cerca de US$ 1 por 2.000 textos únicos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0005 per unique text</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/llm-token-counter?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-language-detector" data-tool-card data-category="ai" data-search="language detector language-detector detect the language of a text, offline, with a confidence score. paste text and get the language name, iso codes, and how sure the tool is. short or mixed texts are marked as less reliable. no api key is needed. detecte o idioma de um texto, offline, com um grau de confiança. detectar idioma código iso idioma idioma de un texto offline detectar idioma código iso de idioma idioma de um texto offline sprache erkennen iso sprachcode textsprache offline détecter la langue code iso langue langue d&#x27;un texte hors ligne 言語判定 iso 言語コード テキストの言語 オフライン 语言检测 iso 语言代码 文本语言 离线">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M9 6c0 8-4 12-4 12M9 6c0 8 4 12 4 12M6 14h6M14 8h6l-6 12h6"/></svg></div>
-    <div>
-      <p class="cat-label">IA / RAG</p>
-      <h3><a href="/tools/language-detector/">Language Detector</a></h3>
-      <p class="tagline">Detecte o idioma de um texto, offline, com um grau de confiança.</p>
-      <p class="price-line">Cerca de US$ 1 por 1.250 textos únicos.</p>
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Pay per use</strong><span>Apify</span></div><span class="price">$0.0008/text</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://apify.com/tidybytetools/language-detector?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Try it on Apify</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="media" aria-labelledby="h-media">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-media">Imagens e vídeo</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-gif-forge" data-tool-card data-category="media" data-search="gif forge gif-forge turn a folder of videos into small, sharp gifs, offline. drop in a folder of clips and get a folder of small, sharp, looping gifs. it can also remove solid image backgrounds, all on your computer. transforme uma pasta de videos em gifs pequeños e nítidos, offline. video a gif hacer gifs quitar fondo offline video para gif fazer gifs remover fundo offline video zu gif gifs erstellen hintergrund entfernen offline video vers gif faire des gif enlever fond hors ligne 動画 を gif gif 作成 背景削除 オフライン 视频转 gif 制作 gif 去除背景 离线">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v12H5zM9 10v4M9 12h2M13 10v4h2"/></svg></div>
-    <div>
-      <p class="cat-label">Imagens e vídeo</p>
-      <h3><a href="/tools/gif-forge/">GIF Forge</a></h3>
-      <p class="tagline">Transforme uma pasta de videos em GIFs pequeños e nítidos, offline.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$7</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/vjbsqs?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="n8n" aria-labelledby="h-n8n">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-n8n">Fluxos do n8n</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-n8n-data-cleanup-pack" data-tool-card data-category="n8n" data-search="n8n data cleanup pack n8n-data-cleanup-pack 9 n8n workflows for messy csvs, leads, invoices, sheets, and uptime alerts. import a file, pick your logins, and run. these workflows clean messy data in n8n, using only the nodes that come with n8n. 9 fluxos n8n para csv, leads, faturas, planilhas e alertas de uptime. flujos n8n limpiar csv n8n automatización n8n alertas uptime fluxos n8n limpar csv n8n automação n8n alertas uptime n8n workflows csv in n8n n8n automatisierung uptime alerts flux n8n nettoyer csv n8n automatisation n8n alertes uptime n8n ワークフロー n8n csv 整理 n8n 自動化 稼働監視 n8n 工作流 n8n 清理 csv n8n 自动化 可用性提醒">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h5v5H6zM13 13h5v5h-5zM8.5 11v2H13"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></h3>
-      <p class="tagline">9 fluxos n8n para CSV, leads, faturas, planilhas e alertas de uptime.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For n8n</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-cleanup-sampler?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: prompts and reliability</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: n8n Builder Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-cleanup-sampler" data-tool-card data-category="n8n" data-search="n8n cleanup sampler n8n-cleanup-sampler 2 free n8n workflows from the data cleanup pack: csv cleanup and uptime alerts. try two workflows for free before you buy the full pack. import a file, follow the setup note inside, and run. no logins are stored in the files. 2 fluxos n8n gratis do pacote: limpeza de csv e alertas de uptime. n8n gratis muestra n8n limpiar csv n8n alertas uptime n8n gratis amostra n8n limpar csv n8n alertas uptime n8n kostenlos n8n sample csv in n8n uptime alerts n8n gratuit échantillon n8n nettoyer csv n8n alertes uptime n8n 無料 n8n サンプル n8n csv 稼働監視 免费 n8n n8n 样例 n8n 清理 csv 可用性提醒">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h5v5H6zM13 13h5v5h-5zM8.5 11v2H13"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></h3>
-      <p class="tagline">2 fluxos n8n gratis do pacote: limpeza de CSV e alertas de uptime.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-cleanup-sampler?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full data cleanup pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: prompts and reliability</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: n8n Builder Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-prompt-reliability-pack" data-tool-card data-category="n8n" data-search="n8n prompt + reliability pack n8n-prompt-reliability-pack 12 ai prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks. most n8n workflows work on day one and break on day thirty. this pack helps you build faster with ai, and build so a failure is not silent. 12 ai prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h5v5H6zM13 13h5v5h-5zM8.5 11v2H13"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></h3>
-      <p class="tagline">12 AI prompts plus 4 n8n workflows for alerts, retries, duplicate webhooks, and lead checks.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For n8n</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-prompt-reliability-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free data-cleanup sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-cleanup-sampler?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: n8n Builder Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-lint-free" data-tool-card data-category="n8n" data-search="n8n lint n8n-lint-free a free 27-rule linter and node lookup for n8n workflow json. check n8n workflow json before you import it. catch invented node names, wrong typeversion numbers, broken connections, and keys left in the file. a free 27-rule linter and node lookup for n8n workflow json. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h5v5H6zM13 13h5v5h-5zM8.5 11v2H13"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-lint-free/">n8n Lint</a></h3>
-      <p class="tagline">A free 27-rule linter and node lookup for n8n workflow JSON.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/n8n-lint">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free linter</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-lint-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full n8n Builder Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-builder-kit-claude-code" data-tool-card data-category="n8n" data-search="n8n builder kit for claude code n8n-builder-kit-claude-code 3 skills, a 27-rule linter, and a node lookup so ai agents write n8n workflows that import and run. ai agents get n8n wrong in the same few ways: they invent node names, use old typeversion numbers, link connections by id, and forget the &#x27;=&#x27; in an expression. this kit catches those before you import the file. 3 skills, a 27-rule linter, and a node lookup so ai agents write n8n workflows that import and run. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h5v5H6zM13 13h5v5h-5zM8.5 11v2H13"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></h3>
-      <p class="tagline">3 skills, a 27-rule linter, and a node lookup so AI agents write n8n workflows that import and run.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-builder-kit-claude-code?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: n8n Lint</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-lint-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Also: n8n Data Cleanup Pack</strong><span>Gumroad</span></div><span class="price">From $1</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-data-cleanup-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">See on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-harden-free" data-tool-card data-category="n8n" data-search="n8n harden (free) n8n-harden-free a free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter. one n8n webhook workflow that checks x-webhook-token or a bearer token, plus a small linter for missing auth, http:// urls, env leakage, and eval. a free sample of the 5-workflow pack. a free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></h3>
-      <p class="tagline">A free n8n webhook workflow with header auth in demo mode, plus a 4-rule harden linter.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/n8n-harden-lite">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-harden-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full Hardening Pack</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-harden-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-n8n-harden-pack" data-tool-card data-category="n8n" data-search="n8n production hardening pack n8n-harden-pack five n8n workflows for webhook auth, hmac signatures, retries, and redacting secrets before an alert. header-auth gateway, hmac-signed webhook, dead-letter retry batch, http timeout with fallback, and a secret redactor, plus a harden linter and tests. five n8n workflows for webhook auth, hmac signatures, retries, and redacting secrets before an alert. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">Fluxos do n8n</p>
-      <h3><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></h3>
-      <p class="tagline">Five n8n workflows for webhook auth, HMAC signatures, retries, and redacting secrets before an alert.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For n8n</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-harden-pack?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: n8n Harden</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/n8n-harden-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="safety" aria-labelledby="h-safety">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-safety">Agent safety</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-agent-safety-lite-free" data-tool-card data-category="safety" data-search="agent safety lite (free) agent-safety-lite-free a free 12-check, read-only scan of a claude code or cursor repo for leaked secrets, bash(*), and unsafe hooks. scans claude.md, agents.md, .claude, .cursor, skills, hooks and mcp config for hard-coded keys, injection phrasing, broad permissions, and curl-to-shell hooks. a free sample of the 29-check kit. a free 12-check, read-only scan of a claude code or cursor repo for leaked secrets, bash(*), and unsafe hooks. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">Agent safety</p>
-      <h3><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></h3>
-      <p class="tagline">A free 12-check, read-only scan of a Claude Code or Cursor repo for leaked secrets, Bash(*), and unsafe hooks.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free source (MIT)</strong><span>GitHub</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://github.com/tidybytetools/agent-safety-lite">View on GitHub</a></div></li><li><div class="ver-place"><strong>Free sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-safety-lite-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Full Agent Safety Kit</strong><span>Gumroad</span></div><span class="price">$12</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agent-safety-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-agent-safety-kit" data-tool-card data-category="safety" data-search="agent safety kit agent-safety-kit a 29-check, read-only scan of a claude code or cursor repo for injection, leaked secrets, and overly broad permissions. scan a repo&#x27;s agent setup before you add another skill, hook, or mcp server. reports, templates, a slash command, a plugin folder, and tests are included. a 29-check, read-only scan of a claude code or cursor repo for injection, leaked secrets, and overly broad permissions. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg></div>
-    <div>
-      <p class="cat-label">Agent safety</p>
-      <h3><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></h3>
-      <p class="tagline">A 29-check, read-only scan of a Claude Code or Cursor repo for injection, leaked secrets, and overly broad permissions.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For your computer</strong><span>Gumroad</span></div><span class="price">$12</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/agent-safety-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Agent Safety Lite</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/agent-safety-lite-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="money" aria-labelledby="h-money">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-money">Dinheiro e carreira</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-simple-budget-free" data-tool-card data-category="money" data-search="simple monthly budget simple-budget-free a free one-page budget. type what you plan and what really happened. it shows what is left. a simple monthly budget for excel or google sheets. type income, bills, spending and saving. the sheet adds it up and shows what is left. a free one-page budget. type what you plan and what really happened. it shows what is left. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></h3>
-      <p class="tagline">A free one-page budget. Type what you plan and what really happened. It shows what is left.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free one-page budget</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/simple-budget-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Paycheck Budget Planner 2027</strong><span>Gumroad</span></div><span class="price">$7</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/paycheck-budget-planner?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-paycheck-budget-planner" data-tool-card data-category="money" data-search="paycheck budget planner 2027 paycheck-budget-planner plan each paycheck, log what you spend, and see the month you will be debt-free. most budgets are monthly. most paychecks are not. this 2027 planner starts from your paydays, logs spending, and estimates a debt-free date. plan each paycheck, log what you spend, and see the month you will be debt-free. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></h3>
-      <p class="tagline">Plan each paycheck, log what you spend, and see the month you will be debt-free.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For Excel or Google Sheets</strong><span>Gumroad</span></div><span class="price">$7</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/paycheck-budget-planner?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Simple Monthly Budget</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/simple-budget-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-simple-invoice-free" data-tool-card data-category="money" data-search="simple invoice template simple-invoice-free a free invoice that does the math, plus a small log that shows who still owes you. type your details, your client&#x27;s, and the line items. totals, tax and the due date fill in. a small log tracks who still owes you. a free invoice that does the math, plus a small log that shows who still owes you. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></h3>
-      <p class="tagline">A free invoice that does the math, plus a small log that shows who still owes you.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free invoice</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/simple-invoice-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Freelancer Money Kit 2027</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/freelancer-money-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-freelancer-money-kit" data-tool-card data-category="money" data-search="freelancer money kit 2027 freelancer-money-kit invoices, late payments, expenses, miles and monthly profit in one file. one spreadsheet for freelance money in 2027: a printable invoice, a payment log, expenses, mileage, and monthly profit. invoices, late payments, expenses, miles and monthly profit in one file. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></h3>
-      <p class="tagline">Invoices, late payments, expenses, miles and monthly profit in one file.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For Excel or Google Sheets</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/freelancer-money-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Simple Invoice</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/simple-invoice-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-ats-resume-free" data-tool-card data-category="money" data-search="ats resume template ats-resume-free a free one-column resume, a matching cover letter, and a 9-point checklist. a clean one-column resume and cover letter that software and people can read, plus a short checklist. open in word, google docs, or libreoffice. a free one-column resume, a matching cover letter, and a 9-point checklist. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l6 6v12H7zM14 3v6h6"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/ats-resume-free/">ATS Resume Template</a></h3>
-      <p class="tagline">A free one-column resume, a matching cover letter, and a 9-point checklist.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free resume + letter</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/ats-resume-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>Job Search Kit</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/job-search-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-job-search-kit" data-tool-card data-category="money" data-search="job search kit job-search-kit 4 resume layouts, 3 cover letters, interview prep, and a job application tracker. resumes for four situations, matching letters, star interview prep, follow-up emails, and a tracker with follow-up dates. 4 resume layouts, 3 cover letters, interview prep, and a job application tracker. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l6 6v12H7zM14 3v6h6"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/job-search-kit/">Job Search Kit</a></h3>
-      <p class="tagline">4 resume layouts, 3 cover letters, interview prep, and a job application tracker.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For Word, Google Docs and Excel</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/job-search-kit?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: ATS Resume Template</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/ats-resume-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-seller-income-log-free" data-tool-card data-category="money" data-search="seller income log seller-income-log-free a free one-tab log. paste your sales and see what the fees took each month. a free sales and fees tracker for excel or google sheets. type or paste date, product and price for each sale. the sheet shows month totals: number of sales, money from buyers, fees, and what you keep. a free one-tab log. paste your sales and see what the fees took each month. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/seller-income-log-free/">Seller Income Log</a></h3>
-      <p class="tagline">A free one-tab log. Paste your sales and see what the fees took each month.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free sales and fees tracker</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/seller-income-log-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-safe-to-spend-today-free" data-tool-card data-category="money" data-search="safe-to-spend today safe-to-spend-today-free a free one-tab sheet. money in, bills out, one number for today. a free one-tab budget sheet for excel or google sheets. type your bank balance, your next payday and a small cushion. list up to 8 bills with their due dates. the sheet shows one number: what you can spend today and still pay your bills. a free one-tab sheet. money in, bills out, one number for today. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></h3>
-      <p class="tagline">A free one-tab sheet. Money in, bills out, one number for today.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free one-number budget sheet</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/safe-to-spend-today-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-safe-to-spend-budget" data-tool-card data-category="money" data-search="safe-to-spend budget safe-to-spend-budget one number tells you what you can spend today and still pay your bills. big text, few choices, no shame. a simple budget spreadsheet for excel or google sheets. type what is in your bank account. the file takes out the bills due before your next payday, the money you are saving for jars, and a little cushion. what is left is split across the days until payday. that is your number for today. one number tells you what you can spend today and still pay your bills. big text, few choices, no shame. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M9 5v14M13 5v14"/></svg></div>
-    <div>
-      <p class="cat-label">Dinheiro e carreira</p>
-      <h3><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></h3>
-      <p class="tagline">One number tells you what you can spend today and still pay your bills. Big text, few choices, no shame.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>For Excel or Google Sheets</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/safe-to-spend-budget?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: Safe-to-Spend Today</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/safe-to-spend-today-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-        <section id="school" aria-labelledby="h-school">
-          <div class="wrap">
-            <div class="section-head">
-              <h2 id="h-school">Folhas escolares</h2>
-            </div>
-            <div class="grid">
-<article class="card" id="tool-k-math-sample-free" data-tool-card data-category="school" data-search="k–2 math sample k-math-sample-free free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key. 10 printable kindergarten math pages, plus an answer key for the same 10 pages. a free sample of the k–2 math practice pack. free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l6 6v12H7zM14 3v6h6"/></svg></div>
-    <div>
-      <p class="cat-label">Folhas escolares</p>
-      <h3><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></h3>
-      <p class="tagline">Free 10-page kindergarten math pack: counting, addition to 10, subtraction, and a matching answer key.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Free 10-page sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/k-math-sample-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li><li><div class="ver-place"><strong>K–2 Math Practice Pack</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/k2-math-practice?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li></ul>
-</article>
-
-
-<article class="card" id="tool-k2-math-practice" data-tool-card data-category="school" data-search="k–2 math practice pack k2-math-practice 120 printable math pages for k, 1st and 2nd grade, with an answer key for each grade. every answer was checked. print-and-go math practice for kindergarten, 1st grade and 2nd grade. large, plain type and room to write. no filler coloring pages. 120 printable math pages for k, 1st and 2nd grade, with an answer key for each grade. every answer was checked. ">
-  <div class="card-top">
-    <div class="card-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l6 6v12H7zM14 3v6h6"/></svg></div>
-    <div>
-      <p class="cat-label">Folhas escolares</p>
-      <h3><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></h3>
-      <p class="tagline">120 printable math pages for K, 1st and 2nd grade, with an answer key for each grade. Every answer was checked.</p>
-      
-    </div>
-  </div>
-  <ul class="versions"><li><div class="ver-place"><strong>Printable PDF pack</strong><span>Gumroad</span></div><span class="price">$9</span><div class="btn-row"><a class="btn btn-secondary btn-sm" href="https://tidybyte.gumroad.com/l/k2-math-practice?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Buy on Gumroad</a></div></li><li><div class="ver-place"><strong>Free: K–2 Math Sample</strong><span>Gumroad</span></div><span class="badge-free">FREE</span><div class="btn-row"><a class="btn btn-primary btn-sm" href="https://tidybyte.gumroad.com/l/k-math-sample-free?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Get free on Gumroad</a></div></li></ul>
-</article>
-</div>
-          </div>
-        </section>
-        
-    </div>
-    <section id="how">
-      <div class="wrap">
-        <h2>Como funciona</h2>
-        <p class="section-intro">Escolha a ferramenta que combina com o seu arquivo. Você pode rodar na sua máquina ou iniciar uma execução na nuvem.</p>
-        <div class="steps">
-          <div class="step">
-            <p class="step-num">01</p>
-            <h3>Escolha uma ferramenta</h3>
-            <p>Cada ferramenta faz um só trabalho, como tirar tabelas de um PDF ou checar uma lista de links.</p>
-          </div>
-          <div class="step">
-            <p class="step-num">02</p>
-            <h3>Rode onde quiser</h3>
-            <p>Baixe uma ferramenta e use no seu computador, ou use a versão da Apify e pague só pelo que ela fizer.</p>
-          </div>
-          <div class="step">
-            <p class="step-num">03</p>
-            <h3>Receba um arquivo limpo</h3>
-            <p>Você recebe CSV, Excel, JSON ou Markdown para usar em uma planilha, um script ou um app de IA.</p>
-          </div>
-        </div>
-        <p class="section-intro" style="margin-top:28px">As ferramentas lite grátis incluem um servidor MCP, para você usá-las no Cursor, no Claude Desktop e em outros apps de IA. Não é preciso uma chave de API. As ferramentas da Apify também podem ser chamadas pelo Apify MCP.</p>
+      <div class="trust-27-grid">
+        <article class="trust-card">
+          <h3>How we test every release</h3>
+          <p>We run automated smoke tests on real inputs, check install sizes, and publish both wins and losses against popular libraries like Docling, MarkItDown, and LangChain.</p>
+          <a href="/how-we-test/">Read our testing standard →</a>
+        </article>
+        <article class="trust-card">
+          <h3>Public SHA-256 manifests</h3>
+          <p>All 18 machine-readable files (<code>llms.txt</code>, <code>tools.json</code>, <code>openapi.json</code>, MCP cards, and governance specs) are hashed in <code>checksums.txt</code> on every commit.</p>
+          <a href="/checksums.txt">Verify checksums.txt →</a>
+        </article>
+        <article class="trust-card">
+          <h3>Open-source MIT repos</h3>
+          <p>Inspect the code before you buy or deploy: <code>agent-rules-lite</code>, <code>agent-safety-lite</code>, <code>agent-skills</code>, and <code>benchmarks</code> are MIT-licensed on GitHub.</p>
+          <a href="https://github.com/tidybytetools">Browse all 42 repos →</a>
+        </article>
+        <article class="trust-card">
+          <h3>Built for AI agents too</h3>
+          <p>Point Claude Code, Cursor, or any MCP client at <code>api.tidybytetools.com/mcp</code> or read our structured catalog at <code>/llms.txt</code> and <code>/.well-known/ai-catalog.json</code>.</p>
+          <a href="/connect/">Connect an AI agent →</a>
+        </article>
       </div>
-    </section>
-    <section id="faq">
-      <div class="wrap">
-        <h2>Perguntas frequentes</h2>
-        <div class="faq"><div class="faq-item"><h3>O que é a Tidy Byte Tools?</h3><p>Uma loja pequena de ferramentas que arrumam dados bagunçados. Vendemos downloads que rodam no seu computador e ferramentas de pagamento por uso na Apify. As ferramentas lite grátis estão no GitHub e no PyPI.</p></div><div class="faq-item"><h3>Vocês vão ver meus arquivos?</h3><p>As ferramentas baixadas rodam no seu computador, então esses arquivos ficam com você. As ferramentas da Apify rodam na sua própria conta da Apify. Este site não recebe envios de arquivos.</p></div><div class="faq-item"><h3>Qual é a diferença entre grátis e pago?</h3><p>As ferramentas lite grátis cobrem o caso comum, como um PDF de texto ou uma lista simples de links. As versões pagas acrescentam coisas como saída em Excel, páginas digitalizadas, arquivos Word ou pastas. Cada página da ferramenta lista a diferença.</p></div><div class="faq-item"><h3>O que significa pagamento por uso?</h3><p>Na Apify você paga pelo que a ferramenta faz, como cada página com uma tabela ou cada link checado. Itens que falham ou são pulados são grátis. Cada execução também tem uma taxa inicial de US$ 0,00005. O preço exato está na página da ferramenta e na Apify.</p></div><div class="faq-item"><h3>As ferramentas grátis funcionam com apps de IA?</h3><p>Sim. As ferramentas lite grátis incluem um servidor MCP pequeno que você roda no seu computador. As ferramentas da Apify também podem ser chamadas pelo Apify MCP. As ferramentas locais não precisam de uma chave de API.</p></div><div class="faq-item"><h3>Como peço ajuda?</h3><p>Abra uma issue na página do GitHub dessa ferramenta. Se a compra foi na Gumroad ou na Apify, você também pode usar o suporte desse site.</p></div></div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec-27 sec-27-alt" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">FAQ</p>
+          <h2 id="h-faq">Perguntas frequentes</h2>
+        </div>
       </div>
-    </section>
-    </main>
+      <div class="faq-27">
+        <details open>
+          <summary>How do Payhip kits, Apify actors, and free GitHub tools differ?</summary>
+          <p><strong>Payhip kits ($39–$59)</strong> are one-time instant ZIP downloads (rules, workflows, installers) you own forever. <strong>Apify actors</strong> run in the cloud on pay-per-use pricing with zero failed-item charges. <strong>GitHub lite tools</strong> are free, MIT-licensed local CLIs and MCP servers.</p>
+        </details>
+        <details>
+          <summary>Do I need an account to try the API demos?</summary>
+          <p>No. <code>api.tidybytetools.com</code> allows 50 anonymous calls per IP per UTC day across all 19 tools, and you can mint a free key via <code>POST /keys</code> for 200 calls/day.</p>
+        </details>
+        <details>
+          <summary>Where did the $1–$3 templates and smaller tools go?</summary>
+          <p>Every single tool and template is still live and searchable on our <a href="/tools/">full catalog page</a>, and every old URL continues to work with zero broken links.</p>
+        </details>
+        <details>
+          <summary>Does this site use cookies or ad trackers?</summary>
+          <p>No. This site sets zero tracking cookies and loads zero third-party analytics scripts.</p>
+        </details>
+        <details>
+          <summary>How do I get support or report a bug?</summary>
+          <p>Email <a href="mailto:support@tidybytetools.com">support@tidybytetools.com</a> or open an issue on the matching repository at <a href="https://github.com/tidybytetools">github.com/tidybytetools</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer class="site-footer">
-  
   <div class="wrap footer-grid">
-    <div class="footer-brand">
-      
-    <a class="logo" href="/pt/">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
-        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
-      </picture>
-    </a>
-    
-      <p>Ferramentas pequenas que arrumam dados bagunçados. Cada uma faz um só trabalho e faz bem.</p>
-    </div>
     <div>
-      <h2>Ferramentas</h2>
-      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
-<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
-<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
-<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
-<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
-<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
-<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
-<li><a href="/tools/link-check/">Broken Link Checker</a></li>
-<li><a href="/tools/server-pulse/">Server Pulse</a></li>
-<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
-<li><a href="/tools/gif-forge/">GIF Forge</a></li>
-<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
-<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
-<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
-<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
-<li><a href="/tools/csv-split/">csv-split</a></li>
-<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
-<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
-<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
-<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
-<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
-<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
-<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
-<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
-<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
-<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
-<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
-<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
-<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
-<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
-<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
-<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
-<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
-<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
-<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
-<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
-<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
-<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
-<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
-<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
-<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
-<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
-<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
-<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
-<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
-<li><a href="/tools/email-verifier/">Email Verifier</a></li>
-<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
-<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
-<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
-<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
-<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
-<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
-<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
-<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
-<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
-<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
-<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
-<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
-<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
-<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
-<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
-<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
-<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
-<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
-<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
-<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
-<li><a href="/tools/link-preview/">Link Preview</a></li>
-<li><a href="/tools/language-detector/">Language Detector</a></li>
-<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
-    </div>
-    <div>
-      <h2>Lojas</h2>
+      <h2>Tools</h2>
       <ul>
-        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Apify</a></li>
-        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=pt">Gumroad</a></li>
-        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
-        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
-        <li><a href="/store/">All products</a></li>
+        <li><a href="/tools/">All tools (74)</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/try/">Try in your browser</a></li>
+        <li><a href="/free/">Free downloads</a></li>
+        <li><a href="/guides/">Guides &amp; benchmarks</a></li>
+        <li><a href="/api/">REST &amp; MCP API</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Shops &amp; code</h2>
+      <ul>
+        <li><a href="https://store.tidybytetools.com/">Payhip Store ($39–$59 kits)</a></li>
+        <li><a href="https://apify.com/tidybytetools">Apify Store (54 cloud actors)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub (42 MIT repos)</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free browser tools)</a></li>
+        <li><a href="https://tidybyte.gumroad.com/">Gumroad</a></li>
       </ul>
     </div>
     <div>
       <h2>Trust</h2>
       <ul>
-        <li><a href="/about/">About us</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/editorial/">How we make and test tools</a></li>
-        <li><a href="/agents/">For AI agents: trust facts</a></li>
-        <li><a href="/security/">Security</a></li>
-        <li><a href="/refunds/">Refunds</a></li>
-        <li><a href="/changelog/">Changelog</a></li>
-        <li><a href="/privacy/">Privacidade</a></li>
-        <li><a href="/terms/">Termos</a></li>
+        <li><a href="/how-we-test/">How we test</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/trust/">Trust &amp; security</a></li>
+        <li><a href="/privacy/">Privacy (0 cookies)</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refunds</a></li>
+        <li><a href="/contact/">Contact (support@tidybytetools.com)</a></li>
       </ul>
     </div>
     <div>
-      <h2>Este site</h2>
+      <h2>Machine-readable</h2>
       <ul>
-        <li><a href="/guides/">Guias</a></li>
-        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free tools &amp; dataset)</a></li>
-        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
-        <li><a href="https://pypi.org/user/tidybytetools/">PyPI</a></li>
-        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
-        <li><a href="https://x.com/tidybytetool">X (@tidybytetool)</a></li>
-        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
-        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
-        <li><a href="/connect/">Para agentes de IA</a></li>
-        <li><a href="/api/">API</a></li>
-        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/llms-full.txt">llms-full.txt</a></li>
         <li><a href="/tools.json">tools.json</a></li>
-        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
         <li><a href="/openapi.json">openapi.json</a></li>
-        <li><a href="/feeds/">RSS feeds</a></li>
-        <li><a href="/feed.xml">All updates (RSS)</a></li>
-        <li><a href="/checksums.txt">Checksums</a></li>
-        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/checksums.txt">Checksums (SHA-256)</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
         <li><a href="/sitemap.xml">Sitemap</a></li>
       </ul>
     </div>
   </div>
-  
   <section class="newsletter" aria-label="Newsletter">
     <div class="wrap">
       <h2>Get new free templates and tools by email</h2>
-      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <p>About one short email a week with a new free file or benchmark. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
       <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
         <label for="kit-email" class="sr-only">Email</label>
         <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
@@ -1311,12 +502,11 @@
       </form>
     </div>
   </section>
-
   <div class="wrap legal">
-    <p>© 2026 Tidy Byte Tools. Este site não usa cookies de rastreamento.</p>
-    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies. Contact: <a href="mailto:support@tidybytetools.com">support@tidybytetools.com</a></p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" alt="Fazier featured badge" width="182" height="43" loading="lazy" decoding="async"></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/" rel="noopener noreferrer"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI badge" width="190" height="44" loading="lazy" decoding="async"></a></p>
   </div>
 </footer>
-
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
-</body></html>
+<script defer src="/assets/js/demos-2027.js"></script>
+</body>
+</html>

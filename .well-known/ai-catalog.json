@@ -4,12 +4,19 @@
     {
       "identifier": "urn:air:tidybytetools.com:mcp:api",
       "type": "application/mcp-server-card+json",
+      "representativeQueries": [
+        "repair malformed JSON from LLM output via MCP",
+        "chunk Markdown documents by heading for RAG pipelines",
+        "parse cron expressions and normalize ISO timestamps",
+        "diff two text snippets or sanitize HTML via REST API or MCP",
+        "convert YAML to JSON or format SQL queries with Tidy Byte Tools"
+      ],
       "data": {
         "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
         "name": "com.tidybytetools/api",
         "title": "Tidy Byte Tools API",
         "version": "1.0.0",
-        "description": "Remote MCP for JSON repair, hashing, formatting, IDs, dates, units, and other small text tools.",
+        "description": "Remote MCP for JSON repair, Markdown RAG chunking, text diffing, cron parsing, hashing, formatting, IDs, dates, units, and other small developer tools.",
         "websiteUrl": "https://tidybytetools.com/api/",
         "remotes": [
           {
