@@ -1,6 +1,7 @@
 ---
 title: Check if an email domain can receive mail (MX lookup in Python)
 description: Before you send, check that each address's domain exists and has mail servers. A short dnspython script with the edge cases most snippets miss: no MX, null MX and timeouts.
+seo_description: Check if an email domain can receive mail with a short dnspython MX lookup, including the no MX, null MX and timeout cases most snippets miss.
 date: 2026-12-15
 updated: 2026-12-15
 slug: check-if-an-email-domain-can-receive-mail

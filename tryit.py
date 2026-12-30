@@ -719,7 +719,7 @@ def try_hub_page(tools: list[dict]) -> str:
     ]})
     html_text = B.page_shell(
         "Try our tools in your browser, free, no install · Tidy Byte Tools",
-        "Run free tools in your browser: n8n workflow linter, JSON repair, Markdown chunker, table to JSON, Base64, hashes, link problems and broken characters. Nothing is uploaded.",
+        "Try our tools in your browser, free, no install: n8n workflow linter, JSON repair, Markdown chunker, table to JSON, Base64, hashes and link checks. No upload.",
         "/try/", body, "try", tools, extra_head=ld,
     )
     B.write_page("try/index.html", html_text)

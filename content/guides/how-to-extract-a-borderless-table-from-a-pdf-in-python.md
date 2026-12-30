@@ -1,6 +1,7 @@
 ---
 title: Extract a borderless table from a PDF in Python (no grid lines)
 description: Tables lined up by spacing, with no lines around the cells, trip up most PDF tools. A real test with pdf-table-pull-lite, the setting that matters, and where it still goes wrong.
+seo_description: Extract a borderless table from a PDF in Python. A real pdf-table-pull-lite test on tables lined up by spacing, the setting that matters, and limits.
 date: 2026-12-15
 updated: 2026-12-15
 slug: extract-a-borderless-table-from-a-pdf-in-python

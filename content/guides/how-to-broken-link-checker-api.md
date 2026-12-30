@@ -1,6 +1,7 @@
 ---
 title: A broken link checker API: check links with one HTTP call
 description: Send a list of links to a hosted broken link checker API and get back the status, redirect chain and final URL for each one. Real request and response, in curl and Python.
+seo_description: Broken link checker API: send a list of links and get the status, redirect chain and final URL for each one. Real request and response in curl and Python.
 date: 2026-12-15
 updated: 2026-12-15
 slug: broken-link-checker-api

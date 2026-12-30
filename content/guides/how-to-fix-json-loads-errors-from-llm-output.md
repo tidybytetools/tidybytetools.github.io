@@ -1,6 +1,7 @@
 ---
 title: Fix json.loads errors on LLM output: code fences, single quotes, None and trailing commas
 description: Models often return almost-JSON: wrapped in a code fence, with Python True and None, single quotes, comments or a trailing comma. Real examples of each and a one-line fix.
+seo_description: Fix json.loads errors from LLM output: code fences, Python True and None, single quotes, comments and trailing commas, with real examples and a one-line fix.
 date: 2026-12-15
 updated: 2026-12-15
 slug: fix-json-loads-errors-from-llm-output

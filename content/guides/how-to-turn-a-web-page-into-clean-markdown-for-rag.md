@@ -1,6 +1,7 @@
 ---
 title: Turn a web page into clean Markdown for RAG (without the menus and footer)
 description: Saved web pages are full of menus, cookie banners and footers that waste tokens and confuse search. A real example of cleaning one into Markdown with doc2md-lite.
+seo_description: Turn a web page into clean Markdown for RAG. Saved pages carry menus, cookie banners and footers that waste tokens; see one cleaned with doc2md-lite.
 date: 2026-12-15
 updated: 2026-12-15
 slug: turn-a-web-page-into-clean-markdown-for-rag

@@ -1,6 +1,7 @@
 ---
 title: Screaming Frog alternative for broken links: an honest comparison
 description: When Screaming Frog is the right tool for broken links, and when a small command line checker or a hosted checker is enough. Free limits, what each one finds, and what each one misses.
+seo_description: Screaming Frog alternative for broken links: when the desktop app is the right tool, and when a command line or hosted checker is enough. Free limits.
 date: 2026-12-15
 updated: 2026-12-15
 slug: screaming-frog-alternative-broken-links

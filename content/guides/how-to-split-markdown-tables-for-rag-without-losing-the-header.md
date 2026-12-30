@@ -1,6 +1,7 @@
 ---
 title: Split Markdown tables for RAG without losing the header row
 description: When a big table is cut into chunks, every chunk after the first loses its column names. A real example of a chunker that repeats the header row and heading path on every part.
+seo_description: Split Markdown tables for RAG without losing the header row. A real example of a chunker that repeats the header row and heading path on every chunk.
 date: 2026-12-15
 updated: 2026-12-15
 slug: split-markdown-tables-for-rag-without-losing-the-header

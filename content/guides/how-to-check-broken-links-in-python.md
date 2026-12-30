@@ -1,6 +1,7 @@
 ---
 title: Check a website for broken links in Python
 description: Find 404s and redirects with a few lines of Python. Real output from link-check-lite, both from the command line and from your own script, plus how to check every page in a sitemap.
+seo_description: Check a website for broken links in Python with a few lines of code. Real link-check-lite output from the command line and a script, plus sitemap checks.
 date: 2026-12-15
 updated: 2026-12-15
 slug: check-broken-links-in-python

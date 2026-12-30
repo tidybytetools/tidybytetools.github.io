@@ -913,8 +913,8 @@ Smith, Jane             Jane Smith
         "name": "Dev Cheat Sheets",
         "seo_title": "Dev Cheat Sheets PDF: Git, curl and jq, SQL, cron, Docker",
         "seo_description": (
-            "8 printable one-page PDF cheat sheets for git, curl and jq, SQL, cron, Docker, "
-            "grep, sed, awk, ssh and Python CSV. Searchable Markdown copies too. $3 on Gumroad."
+            "Dev cheat sheets PDF: 8 printable one-page sheets for git, curl and jq, SQL, cron, Docker, "
+            "grep, sed, awk, ssh and Python CSV. $3 on Gumroad."
         ),
         "category": "data",
         "icon": "doc",
@@ -2021,8 +2021,8 @@ VERDICT: NO-GO    (33 pass, 7 fail, 5 not applicable)
         "slug": "base64-lite",
         "seo_title": "Base64 Encode and Decode Online, Free in Your Browser",
         "seo_description": (
-            "Encode or decode Base64 online in your browser, or use the free Python tool. "
-            "Works with text and local files, URL-safe Base64 and data URIs. Nothing is uploaded."
+            "Base64 encode and decode online, free in your browser, or use the free Python tool. "
+            "Works with text, local files, URL-safe Base64 and data URIs. No uploads."
         ),
         "name": "Base64 Encode & Decode",
         "category": "data",
@@ -2781,8 +2781,8 @@ class Customers(BaseModel):
         "seo_title": "Redirect Map Tool: Check 301 Redirects After a Site Move",
         "seo_h1": "Redirect Map Tool: Redirect Map Checker",
         "seo_description": (
-            "A redirect map tool for site moves. Give it old and new URL pairs; it follows every redirect "
-            "and says pass, warn or fail for each one. Free Python version on GitHub, or API on Apify."
+            "Redirect map tool to check 301 redirects after a site move. Give it old and new URL pairs; "
+            "it follows each redirect and says pass, warn or fail."
         ),
         "category": "web",
         "icon": "link",

@@ -1,6 +1,7 @@
 ---
 title: Fix truncated JSON from an LLM (when the output got cut off)
 description: Your model hit its token limit and the JSON stops in the middle of a string. Here is why json.loads fails, how to close it safely in Python, and what you can and cannot get back.
+seo_description: Fix truncated JSON from an LLM in Python: why json.loads fails when output is cut off, how to close it safely, and what you can and cannot get back.
 date: 2026-12-15
 updated: 2026-12-15
 slug: fix-truncated-json-from-an-llm

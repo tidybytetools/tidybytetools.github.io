@@ -1,6 +1,7 @@
 ---
 title: Detect disposable email domains in Python (throwaway inbox check)
 description: How to flag sign-ups from throwaway inboxes like Mailinator with a free open list, what a list check misses, and a real bulk check that also catches typos and role addresses.
+seo_description: Detect disposable email domains in Python with a free open list, what a list check misses, and a bulk check that also catches typos and role addresses.
 date: 2026-12-15
 updated: 2026-12-15
 slug: detect-disposable-email-domains-in-python

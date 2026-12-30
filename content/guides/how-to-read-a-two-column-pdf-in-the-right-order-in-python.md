@@ -1,6 +1,7 @@
 ---
 title: Read a two-column PDF in the right order in Python
 description: Simple PDF text extraction reads straight across both columns and mixes the sentences. A real example of the problem, and a short pdfplumber script that reads the left column first.
+seo_description: Read a two-column PDF in the right order in Python. Why plain text extraction mixes columns, and a short pdfplumber script that reads the left column first.
 date: 2026-12-15
 updated: 2026-12-15
 slug: read-a-two-column-pdf-in-the-right-order-in-python
