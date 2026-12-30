@@ -24,8 +24,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <meta name="theme-color" content="#FAFBFA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B100E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6FAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070C0A" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tidy Byte Tools">
   <meta property="og:title" content="Tidy Byte Tools — Outils dev, kits IA &amp; scrapers cloud">
@@ -44,10 +44,7 @@
 <header class="hdr-27">
   <div class="hdr-27-inner">
     <a class="hdr-27-brand" href="/">
-      <picture>
-        <source srcset="/assets/img/mark-512.avif" type="image/avif">
-        <img src="/assets/img/mark-512.png" alt="" width="24" height="24" decoding="async">
-      </picture>
+      <img src="/assets/img/mark.svg" alt="" width="26" height="26" decoding="async">
       <span>Tidy Byte Tools</span>
     </a>
     <nav class="hdr-27-nav" aria-label="Primary">
@@ -56,6 +53,7 @@
       <a href="#demos">Démos</a>
       <a href="/guides/">Guides</a>
       <a href="/api/">API</a>
+      <a class="nav-audit" href="https://audit.tidybytetools.com/">Audit IA</a>
     </nav>
     <div class="hdr-27-right">
       <details class="lang-drop">
@@ -79,6 +77,7 @@
           <a href="#demos">Démos</a>
           <a href="/guides/">Guides</a>
           <a href="/api/">API</a>
+          <a href="https://audit.tidybytetools.com/">Audit IA</a>
           <a href="/try/">Browser tools</a>
           <a href="https://github.com/tidybytetools">GitHub</a>
         </nav>
@@ -90,25 +89,54 @@
 <main id="main">
   <section class="hero-27">
     <div class="hero-27-wrap">
-      <p class="hero-27-kicker"><span class="hero-27-dot" aria-hidden="true"></span>54 acteurs Apify · 19 API gratuites · 42 dépôts MIT · 0 cookie</p>
-      <h1>Outils dev, kits IA et scrapers cloud qui font une seule tâche bien.</h1>
-      <p class="hero-27-lede">Kits prêts à l&#x27;emploi sur Payhip, scrapers à l&#x27;usage sur Apify et outils CLI/MCP open source.</p>
-      <div class="hero-27-actions">
-        <a class="btn-27 btn-27-primary" href="#flagships">Voir les kits phares</a>
-        <a class="btn-27 btn-27-accent" href="#demos">Tester les API en direct</a>
-        <a class="btn-27 btn-27-ghost" href="/tools/">Catalogue complet (74)</a>
-      </div>
-      <div class="proof-strip" aria-label="Verified catalog stats">
-        <div class="proof-item"><span class="proof-num">54</span><span class="proof-lbl">Public Apify cloud actors</span></div>
-        <div class="proof-item"><span class="proof-num">1,669+</span><span class="proof-lbl">Completed Apify runs</span></div>
-        <div class="proof-item"><span class="proof-num">42</span><span class="proof-lbl">Original MIT GitHub repos</span></div>
-        <div class="proof-item"><span class="proof-num">19</span><span class="proof-lbl">Free REST &amp; MCP API tools</span></div>
-        <div class="proof-item"><span class="proof-num">70</span><span class="proof-lbl">Guides &amp; open benchmarks</span></div>
+      <div class="hero-27-split">
+        <div class="hero-27-copy">
+          <p class="hero-27-kicker"><span class="hero-27-dot" aria-hidden="true"></span>54 acteurs Apify · 19 API gratuites · 42 dépôts MIT · 0 cookie</p>
+          <h1>Outils dev, kits IA et scrapers cloud qui font une seule tâche bien.</h1>
+          <p class="hero-27-lede">Kits prêts à l&#x27;emploi sur Payhip, scrapers à l&#x27;usage sur Apify et outils CLI/MCP open source.</p>
+          <div class="hero-27-actions">
+            <a class="btn-27 btn-27-primary" href="#flagships">Voir les kits phares</a>
+            <a class="btn-27 btn-27-accent" href="#demos">Tester les API en direct</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/">Catalogue complet (74)</a>
+          </div>
+          <div class="proof-strip" aria-label="Verified catalog stats">
+            <div class="proof-item"><span class="proof-num">54</span><span class="proof-lbl">Public Apify cloud actors</span></div>
+            <div class="proof-item"><span class="proof-num">1,669+</span><span class="proof-lbl">Completed Apify runs</span></div>
+            <div class="proof-item"><span class="proof-num">42</span><span class="proof-lbl">Original MIT GitHub repos</span></div>
+            <div class="proof-item"><span class="proof-num">19</span><span class="proof-lbl">Free REST &amp; MCP API tools</span></div>
+            <div class="proof-item"><span class="proof-num">70</span><span class="proof-lbl">Guides &amp; open benchmarks</span></div>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Live product output previews">
+          <div class="term-frame">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>agent-kit-sync.mjs · Node 18+</span>
+            </div>
+            <pre class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">node cli/agent-kit-sync.mjs --verify</span>
+<span class="t-ok">Verified kit: 5 stacks, 16 rules, 12 skills, 0 errors.</span>
+
+<span class="t-prompt">$</span> <span class="t-cmd">node cli/agent-kit-sync.mjs --stack nextjs-supabase-ts</span>
+<span class="t-cyan">Compiled "nextjs-supabase-ts": 12 rules, 9 skills -&gt; 25 files.</span>
+<span class="t-dim">  + CLAUDE.md, AGENTS.md, .windsurfrules, .aider.conf.yml
+  + .cursor/rules/*.mdc (12) · .claude/skills/* (9)</span></pre>
+          </div>
+
+          <a class="hero-audit-mini" href="https://audit.tidybytetools.com/">
+            <div class="audit-ring" aria-hidden="true"><span>98</span></div>
+            <div class="hero-audit-mini-text">
+              <span class="hero-audit-mini-title">Vérificateur de Visibilité IA · Free</span>
+              <span class="hero-audit-mini-sub">Free score and top 3 fixes across 9 AI crawlers</span>
+            </div>
+            <span class="hero-audit-mini-go">Tester une URL gratuitement →</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="flagships" class="sec-27" aria-labelledby="h-flagships">
+  <section id="flagships" class="sec-27 reveal-27" aria-labelledby="h-flagships">
     <div class="wrap">
       <div class="sec-27-head">
         <div>
@@ -120,7 +148,7 @@
       </div>
 
       <div class="flagship-grid">
-        <article class="flagship-card is-featured">
+        <article class="flagship-card is-featured bento-7">
           <div>
             <div class="fc-top">
               <span class="fc-pill is-accent">Best value · Save $19</span>
@@ -140,7 +168,26 @@
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card is-audit bento-5">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill is-free">New · Live Web Tool</span>
+              <span class="fc-price">Free</span>
+            </div>
+            <h3>Vérificateur de Visibilité IA</h3>
+            <p>Vérifiez si ChatGPT, Claude et Perplexity peuvent lire votre site. Score gratuit et top 3 correctifs instantanément.</p>
+            <ul class="fc-bullets">
+              <li>Checks 9 AI crawlers (GPTBot, ClaudeBot, PerplexityBot &amp; more)</li>
+              <li>Validates llms.txt, JSON-LD schema &amp; technical SEO</li>
+              <li>Free score and top 3 fixes—instant, zero signup</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-accent" href="https://audit.tidybytetools.com/">Tester une URL gratuitement</a>
+          </div>
+        </article>
+
+        <article class="flagship-card bento-6">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Payhip · Instant ZIP</span>
@@ -160,7 +207,7 @@
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-6">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Payhip · JSON n8n</span>
@@ -180,7 +227,7 @@
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-4">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Apify Cloud · 69 runs</span>
@@ -200,7 +247,7 @@
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-4">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Apify Cloud · 66 runs</span>
@@ -220,7 +267,7 @@
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-4">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Apify Cloud · 61 runs</span>
@@ -252,7 +299,112 @@
     </div>
   </section>
 
-  <section id="demos" class="sec-27 sec-27-alt" aria-labelledby="h-demos">
+  <section id="outputs" class="sec-27 sec-27-alt reveal-27" aria-labelledby="h-outputs">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">Résultats réels</p>
+          <h2 id="h-outputs">Voyez ce que les outils produisent réellement</h2>
+          <p class="sec-27-sub">Sortie CLI réelle, vrais nœuds n8n et vérifications en direct sur 9 robots IA.</p>
+        </div>
+      </div>
+
+      <div class="output-grid">
+        <article class="output-card">
+          <div class="output-visual">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>node test-kit.mjs</span>
+            </div>
+            <pre class="term-body"><span class="t-ok">PASS [1/4]:</span> 5 stacks, 16 rules, 12 skills
+<span class="t-ok">PASS [2/4]:</span> 4 MCP client JSON configs
+<span class="t-ok">PASS [3/4]:</span> Compiled all 5 native formats
+<span class="t-dim">  CLAUDE.md · AGENTS.md · .windsurfrules
+  .cursor/rules/*.mdc · .aider.conf.yml</span>
+<span class="t-cyan">PASS [4/4]:</span> 0 errors · offline Node 18+</pre>
+          </div>
+          <div class="output-meta">
+            <h3>Multi-Agent AI Coding Kit</h3>
+            <p>One source of truth compiles cleanly to all 5 AI coding editors with a built-in verification script.</p>
+            <a href="https://store.tidybytetools.com/b/fhjGp">Inspect kit ($39) →</a>
+          </div>
+        </article>
+
+        <article class="output-card">
+          <div class="output-visual">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>01-b2b-lead-enrichment.json · 19 nodes</span>
+            </div>
+            <svg class="wf-svg" viewBox="0 0 360 150" role="img" aria-label="n8n workflow node graph: Lead Batch to Normalize to Apify Tech Stack to Dedupe to Sheets and Slack">
+              <defs>
+                <linearGradient id="wfG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3ddc97"/>
+                  <stop offset="100%" stop-color="#67e8f9"/>
+                </linearGradient>
+              </defs>
+              <path class="wf-flow" d="M88 44 H126 M218 44 H254 M218 44 C236 44 236 106 254 106 M88 106 H126" fill="none" stroke="url(#wfG)" stroke-width="2"/>
+              <rect x="10" y="24" width="78" height="40" rx="9" fill="#13211b" stroke="#3ddc97" stroke-width="1.2"/>
+              <text x="49" y="41" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Lead Batch</text>
+              <text x="49" y="54" text-anchor="middle" fill="#8ea59a" font-family="monospace" font-size="8">Webhook</text>
+
+              <rect x="10" y="86" width="78" height="40" rx="9" fill="#13211b" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <text x="49" y="103" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Daily Cron</text>
+              <text x="49" y="116" text-anchor="middle" fill="#8ea59a" font-family="monospace" font-size="8">Schedule</text>
+
+              <rect x="126" y="24" width="92" height="40" rx="9" fill="#13211b" stroke="#67e8f9" stroke-width="1.2"/>
+              <text x="172" y="41" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Apify Enrich</text>
+              <text x="172" y="54" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="8">Tech + Dedupe</text>
+
+              <rect x="126" y="86" width="92" height="40" rx="9" fill="#13211b" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <text x="172" y="103" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Normalize</text>
+              <text x="172" y="116" text-anchor="middle" fill="#8ea59a" font-family="monospace" font-size="8">Validate JSON</text>
+
+              <rect x="254" y="24" width="96" height="40" rx="9" fill="#13211b" stroke="#3ddc97" stroke-width="1.2"/>
+              <text x="302" y="41" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Google Sheets</text>
+              <text x="302" y="54" text-anchor="middle" fill="#3ddc97" font-family="monospace" font-size="8">Append Clean</text>
+
+              <rect x="254" y="86" width="96" height="40" rx="9" fill="#13211b" stroke="#fbbf24" stroke-width="1.2"/>
+              <text x="302" y="103" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Slack Alert</text>
+              <text x="302" y="116" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="8">High-Fit Lead</text>
+            </svg>
+          </div>
+          <div class="output-meta">
+            <h3>6 Production n8n Workflows</h3>
+            <p>15–25 functional nodes per workflow with sticky-note setup guides, sample payloads, and Sheet CSVs.</p>
+            <a href="https://store.tidybytetools.com/b/MbRrP">Inspect workflows ($39) →</a>
+          </div>
+        </article>
+
+        <article class="output-card">
+          <div class="output-visual">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>audit.tidybytetools.com</span>
+            </div>
+            <div class="grader-box">
+              <div class="grader-top">
+                <span class="t-cmd">tidybytetools.com</span>
+                <span class="grader-score">98 / 100 · A</span>
+              </div>
+              <div class="grader-row"><span>AI Crawlers</span><div class="grader-track"><div class="grader-fill" style="width:100%"></div></div><span class="t-ok">25/25</span></div>
+              <div class="grader-row"><span>llms.txt</span><div class="grader-track"><div class="grader-fill" style="width:100%"></div></div><span class="t-ok">15/15</span></div>
+              <div class="grader-row"><span>Schema LD</span><div class="grader-track"><div class="grader-fill" style="width:100%"></div></div><span class="t-ok">20/20</span></div>
+              <div class="grader-row"><span>Citability</span><div class="grader-track"><div class="grader-fill" style="width:95%"></div></div><span class="t-cyan">19/20</span></div>
+              <div class="grader-row"><span>Tech SEO</span><div class="grader-track"><div class="grader-fill" style="width:95%"></div></div><span class="t-cyan">19/20</span></div>
+            </div>
+          </div>
+          <div class="output-meta">
+            <h3>Vérificateur de Visibilité IA</h3>
+            <p>Paste any URL for an instant free score and top 3 fixes across 9 AI bots and 19 live checks.</p>
+            <a href="https://audit.tidybytetools.com/">Tester une URL gratuitement →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" class="sec-27 reveal-27" aria-labelledby="h-demos">
     <div class="wrap">
       <div class="sec-27-head">
         <div>
@@ -373,7 +525,7 @@ Keep the previous artifact ready for 60-second rollback.</textarea>
     </div>
   </section>
 
-  <section id="trust" class="sec-27" aria-labelledby="h-trust">
+  <section id="trust" class="sec-27 sec-27-alt reveal-27" aria-labelledby="h-trust">
     <div class="wrap">
       <div class="sec-27-head">
         <div>

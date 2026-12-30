@@ -37,7 +37,7 @@ COPY = {
         "cta_kits": "Browse flagship kits",
         "cta_demos": "Try live API demos",
         "cta_catalog": "Full catalog (74 tools)",
-        "nav": {"tools": "Tools", "pricing": "Pricing", "demos": "Demos", "guides": "Guides", "api": "API"},
+        "nav": {"tools": "Tools", "pricing": "Pricing", "demos": "Demos", "guides": "Guides", "api": "API", "audit": "AI Audit"},
         "sec_flag_eye": "Flagship products",
         "sec_flag_h2": "Proven kits & top cloud scrapers",
         "sec_flag_sub": "Our highest-value production bundles and most-used Apify actors, backed by real runs and reproducible tests.",
@@ -47,6 +47,12 @@ COPY = {
         "sec_trust_eye": "Open & verifiable",
         "sec_trust_h2": "Real numbers, public benchmarks & SHA-256 checksums",
         "sec_faq_h2": "Frequently asked questions",
+        "audit_title": "AI Visibility Checker",
+        "audit_desc": "Check whether ChatGPT, Claude, and Perplexity can read and cite your website. Instant free score and top 3 fixes—no signup.",
+        "audit_cta": "Check a URL free",
+        "sec_out_eye": "Real product output",
+        "sec_out_h2": "Inspect what the tools actually produce",
+        "sec_out_sub": "Actual CLI output, real n8n workflow nodes, and live AI crawler checks—not mockups.",
         "bundle_desc": "Both flagship kits in one instant ZIP download ($78 value). One-time payment.",
         "bundle_b1": "16 AI coding rules + 12 workflows (Claude Code, Cursor, Windsurf, Codex, Aider)",
         "bundle_b2": "6 n8n JSON workflows (15–25 functional nodes each, n8n v1.60+)",
@@ -68,7 +74,7 @@ COPY = {
         "cta_kits": "Ver kits destacados",
         "cta_demos": "Probar APIs en vivo",
         "cta_catalog": "Catálogo completo (74)",
-        "nav": {"tools": "Herramientas", "pricing": "Precios", "demos": "Demos", "guides": "Guías", "api": "API"},
+        "nav": {"tools": "Herramientas", "pricing": "Precios", "demos": "Demos", "guides": "Guías", "api": "API", "audit": "Auditoría IA"},
         "sec_flag_eye": "Productos principales",
         "sec_flag_h2": "Kits probados y mejores scrapers",
         "sec_flag_sub": "Nuestros paquetes de mayor valor y actores de Apify más usados.",
@@ -78,6 +84,12 @@ COPY = {
         "sec_trust_eye": "Abierto y verificable",
         "sec_trust_h2": "Datos reales, benchmarks públicos y checksums SHA-256",
         "sec_faq_h2": "Preguntas frecuentes",
+        "audit_title": "Verificador de Visibilidad IA",
+        "audit_desc": "Comprueba si ChatGPT, Claude y Perplexity pueden leer y citar tu web. Puntuación gratis y las 3 mejoras principales al instante.",
+        "audit_cta": "Probar URL gratis",
+        "sec_out_eye": "Resultados reales",
+        "sec_out_h2": "Mira lo que producen realmente las herramientas",
+        "sec_out_sub": "Salida CLI real, nodos reales de n8n y comprobaciones en vivo de rastreadores IA.",
         "bundle_desc": "Ambos kits principales en una descarga ZIP instantánea (valor de $78). Pago único.",
         "bundle_b1": "16 reglas de programación con IA + 12 flujos de trabajo (Claude Code, Cursor, Windsurf, Codex, Aider)",
         "bundle_b2": "6 flujos de trabajo n8n en JSON (15–25 nodos funcionales cada uno, n8n v1.60+)",
@@ -99,7 +111,7 @@ COPY = {
         "cta_kits": "Ver kits principais",
         "cta_demos": "Testar APIs ao vivo",
         "cta_catalog": "Catálogo completo (74)",
-        "nav": {"tools": "Ferramentas", "pricing": "Preços", "demos": "Demos", "guides": "Guias", "api": "API"},
+        "nav": {"tools": "Ferramentas", "pricing": "Preços", "demos": "Demos", "guides": "Guias", "api": "API", "audit": "Auditoria IA"},
         "sec_flag_eye": "Produtos principais",
         "sec_flag_h2": "Kits comprovados e principais scrapers",
         "sec_flag_sub": "Nossos pacotes de produção e actors mais executados no Apify.",
@@ -109,6 +121,12 @@ COPY = {
         "sec_trust_eye": "Aberto e verificável",
         "sec_trust_h2": "Números reais, benchmarks públicos e checksums SHA-256",
         "sec_faq_h2": "Perguntas frequentes",
+        "audit_title": "Verificador de Visibilidade IA",
+        "audit_desc": "Veja se ChatGPT, Claude e Perplexity conseguem ler e citar seu site. Nota grátis e as 3 principais correções na hora.",
+        "audit_cta": "Testar URL grátis",
+        "sec_out_eye": "Saída real",
+        "sec_out_h2": "Veja o que as ferramentas realmente geram",
+        "sec_out_sub": "Saída real de CLI, nós reais de n8n e checagens ao vivo de bots de IA.",
         "bundle_desc": "Os dois kits principais em um download ZIP instantâneo (valor de $78). Pagamento único.",
         "bundle_b1": "16 regras de programação com IA + 12 fluxos de trabalho (Claude Code, Cursor, Windsurf, Codex, Aider)",
         "bundle_b2": "6 fluxos de trabalho n8n em JSON (15–25 nós funcionais cada, n8n v1.60+)",
@@ -130,7 +148,7 @@ COPY = {
         "cta_kits": "Top-Kits ansehen",
         "cta_demos": "Live-APIs testen",
         "cta_catalog": "Alle Tools (74)",
-        "nav": {"tools": "Tools", "pricing": "Preise", "demos": "Demos", "guides": "Guides", "api": "API"},
+        "nav": {"tools": "Tools", "pricing": "Preise", "demos": "Demos", "guides": "Guides", "api": "API", "audit": "KI-Audit"},
         "sec_flag_eye": "Flaggschiff-Produkte",
         "sec_flag_h2": "Bewährte Kits & Top-Cloud-Scraper",
         "sec_flag_sub": "Unsere stärksten Produktionspakete und meistgenutzten Apify-Actors.",
@@ -140,6 +158,12 @@ COPY = {
         "sec_trust_eye": "Offen & prüfbar",
         "sec_trust_h2": "Echte Zahlen, öffentliche Benchmarks & SHA-256-Prüfsummen",
         "sec_faq_h2": "Häufige Fragen",
+        "audit_title": "KI-Sichtbarkeits-Check",
+        "audit_desc": "Prüfe, ob ChatGPT, Claude und Perplexity deine Website lesen können. Kostenloser Score und die Top-3-Fixes sofort.",
+        "audit_cta": "URL kostenlos prüfen",
+        "sec_out_eye": "Echte Ausgaben",
+        "sec_out_h2": "Sieh dir echte Ergebnisse der Tools an",
+        "sec_out_sub": "Echte CLI-Ausgaben, reale n8n-Workflow-Knoten und Live-Checks für 9 KI-Crawler.",
         "bundle_desc": "Beide Top-Kits in einem sofortigen ZIP-Download (Wert: $78). Einmalige Zahlung.",
         "bundle_b1": "16 KI-Coding-Regeln + 12 Workflows (Claude Code, Cursor, Windsurf, Codex, Aider)",
         "bundle_b2": "6 n8n-Workflows als JSON (je 15–25 funktionale Nodes, n8n v1.60+)",
@@ -161,7 +185,7 @@ COPY = {
         "cta_kits": "Voir les kits phares",
         "cta_demos": "Tester les API en direct",
         "cta_catalog": "Catalogue complet (74)",
-        "nav": {"tools": "Outils", "pricing": "Tarifs", "demos": "Démos", "guides": "Guides", "api": "API"},
+        "nav": {"tools": "Outils", "pricing": "Tarifs", "demos": "Démos", "guides": "Guides", "api": "API", "audit": "Audit IA"},
         "sec_flag_eye": "Produits phares",
         "sec_flag_h2": "Kits éprouvés et meilleurs scrapers",
         "sec_flag_sub": "Nos packs de production et acteurs Apify les plus utilisés.",
@@ -171,6 +195,12 @@ COPY = {
         "sec_trust_eye": "Ouvert et vérifiable",
         "sec_trust_h2": "Chiffres réels, benchmarks publics et sommes SHA-256",
         "sec_faq_h2": "Questions fréquentes",
+        "audit_title": "Vérificateur de Visibilité IA",
+        "audit_desc": "Vérifiez si ChatGPT, Claude et Perplexity peuvent lire votre site. Score gratuit et top 3 correctifs instantanément.",
+        "audit_cta": "Tester une URL gratuitement",
+        "sec_out_eye": "Résultats réels",
+        "sec_out_h2": "Voyez ce que les outils produisent réellement",
+        "sec_out_sub": "Sortie CLI réelle, vrais nœuds n8n et vérifications en direct sur 9 robots IA.",
         "bundle_desc": "Les deux kits phares dans un téléchargement ZIP instantané (valeur : 78 $). Paiement unique.",
         "bundle_b1": "16 règles de code IA + 12 workflows (Claude Code, Cursor, Windsurf, Codex, Aider)",
         "bundle_b2": "6 workflows n8n en JSON (15 à 25 nœuds fonctionnels chacun, n8n v1.60+)",
@@ -192,7 +222,7 @@ COPY = {
         "cta_kits": "主力キットを見る",
         "cta_demos": "ライブAPIを試す",
         "cta_catalog": "全ツール一覧 (74)",
-        "nav": {"tools": "ツール", "pricing": "料金", "demos": "デモ", "guides": "ガイド", "api": "API"},
+        "nav": {"tools": "ツール", "pricing": "料金", "demos": "デモ", "guides": "ガイド", "api": "API", "audit": "AI診断"},
         "sec_flag_eye": "主力製品",
         "sec_flag_h2": "実績あるキット＆人気クラウドスクレイパー",
         "sec_flag_sub": "本番向けバンドルとApifyで最も実行されているアクター。",
@@ -202,6 +232,12 @@ COPY = {
         "sec_trust_eye": "公開＆検証可能",
         "sec_trust_h2": "実データ・再現可能なベンチマーク・SHA-256チェックサム",
         "sec_faq_h2": "よくある質問",
+        "audit_title": "AI可視性チェッカー",
+        "audit_desc": "ChatGPT・Claude・Perplexityがサイトを読み取れるか即時診断。無料スコアと上位3つの改善点を表示します。",
+        "audit_cta": "URLを無料チェック",
+        "sec_out_eye": "実際の出力例",
+        "sec_out_h2": "ツールの実際の出力を確認する",
+        "sec_out_sub": "実際のCLI出力、n8nワークフロー構成、9種のAIクローラー検証結果。",
         "bundle_desc": "主力キット2つを1つのZIPで即時ダウンロード（$78相当）。買い切りの一回払いです。",
         "bundle_b1": "AIコーディングルール16個 + ワークフロー12個（Claude Code、Cursor、Windsurf、Codex、Aider）",
         "bundle_b2": "n8n JSONワークフロー6本（各15〜25個の機能ノード、n8n v1.60以降）",
@@ -223,7 +259,7 @@ COPY = {
         "cta_kits": "查看旗舰套件",
         "cta_demos": "在线试用 API",
         "cta_catalog": "完整目录 (74)",
-        "nav": {"tools": "工具", "pricing": "价格", "demos": "演示", "guides": "指南", "api": "API"},
+        "nav": {"tools": "工具", "pricing": "价格", "demos": "演示", "guides": "指南", "api": "API", "audit": "AI诊断"},
         "sec_flag_eye": "旗舰产品",
         "sec_flag_h2": "热门生产套件与高使用率爬虫",
         "sec_flag_sub": "最具性价比的组合套件与运行次数最高的 Apify 工具。",
@@ -233,6 +269,12 @@ COPY = {
         "sec_trust_eye": "开放且可验证",
         "sec_trust_h2": "真实数据、公开基准测试与 SHA-256 校验和",
         "sec_faq_h2": "常见问题",
+        "audit_title": "AI 可见性检测器",
+        "audit_desc": "检查 ChatGPT、Claude 和 Perplexity 是否能抓取并引用你的网站。免费评分和前 3 项修复建议，无需注册。",
+        "audit_cta": "免费检测网址",
+        "sec_out_eye": "真实输出",
+        "sec_out_h2": "查看工具实际生成的结果",
+        "sec_out_sub": "真实 CLI 输出、n8n 工作流节点图以及 9 个 AI 爬虫实时检测。",
         "bundle_desc": "两个旗舰套件合并为一个 ZIP 即时下载（价值 $78）。一次性付款。",
         "bundle_b1": "16 条 AI 编程规则 + 12 个工作流（Claude Code、Cursor、Windsurf、Codex、Aider）",
         "bundle_b2": "6 个 n8n JSON 工作流（每个含 15–25 个功能节点，适用于 n8n v1.60+）",
@@ -263,10 +305,7 @@ def header_html(lang: str = "en", current: str = "home") -> str:
     return f'''<header class="hdr-27">
   <div class="hdr-27-inner">
     <a class="hdr-27-brand" href="/">
-      <picture>
-        <source srcset="/assets/img/mark-512.avif" type="image/avif">
-        <img src="/assets/img/mark-512.png" alt="" width="24" height="24" decoding="async">
-      </picture>
+      <img src="/assets/img/mark.svg" alt="" width="26" height="26" decoding="async">
       <span>Tidy Byte Tools</span>
     </a>
     <nav class="hdr-27-nav" aria-label="Primary">
@@ -275,6 +314,7 @@ def header_html(lang: str = "en", current: str = "home") -> str:
       <a href="{demos_href}">{e(c["demos"])}</a>
       <a href="/guides/"{ac("guides")}>{e(c["guides"])}</a>
       <a href="/api/"{ac("api")}>{e(c["api"])}</a>
+      <a class="nav-audit" href="https://audit.tidybytetools.com/">{e(c["audit"])}</a>
     </nav>
     <div class="hdr-27-right">
       <details class="lang-drop">
@@ -292,6 +332,7 @@ def header_html(lang: str = "en", current: str = "home") -> str:
           <a href="{demos_href}">{e(c["demos"])}</a>
           <a href="/guides/">{e(c["guides"])}</a>
           <a href="/api/">{e(c["api"])}</a>
+          <a href="https://audit.tidybytetools.com/">{e(c["audit"])}</a>
           <a href="/try/">Browser tools</a>
           <a href="https://github.com/tidybytetools">GitHub</a>
         </nav>
@@ -538,8 +579,8 @@ def build_home(lang: str) -> str:
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <meta name="theme-color" content="#FAFBFA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B100E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6FAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070C0A" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tidy Byte Tools">
   <meta property="og:title" content="{e(c["title"])}">
@@ -558,25 +599,54 @@ def build_home(lang: str) -> str:
 <main id="main">
   <section class="hero-27">
     <div class="hero-27-wrap">
-      <p class="hero-27-kicker"><span class="hero-27-dot" aria-hidden="true"></span>{e(c["kicker"])}</p>
-      <h1>{e(c["h1"])}</h1>
-      <p class="hero-27-lede">{e(c["lede"])}</p>
-      <div class="hero-27-actions">
-        <a class="btn-27 btn-27-primary" href="#flagships">{e(c["cta_kits"])}</a>
-        <a class="btn-27 btn-27-accent" href="#demos">{e(c["cta_demos"])}</a>
-        <a class="btn-27 btn-27-ghost" href="/tools/">{e(c["cta_catalog"])}</a>
-      </div>
-      <div class="proof-strip" aria-label="Verified catalog stats">
-        <div class="proof-item"><span class="proof-num">54</span><span class="proof-lbl">Public Apify cloud actors</span></div>
-        <div class="proof-item"><span class="proof-num">1,669+</span><span class="proof-lbl">Completed Apify runs</span></div>
-        <div class="proof-item"><span class="proof-num">42</span><span class="proof-lbl">Original MIT GitHub repos</span></div>
-        <div class="proof-item"><span class="proof-num">19</span><span class="proof-lbl">Free REST &amp; MCP API tools</span></div>
-        <div class="proof-item"><span class="proof-num">70</span><span class="proof-lbl">Guides &amp; open benchmarks</span></div>
+      <div class="hero-27-split">
+        <div class="hero-27-copy">
+          <p class="hero-27-kicker"><span class="hero-27-dot" aria-hidden="true"></span>{e(c["kicker"])}</p>
+          <h1>{e(c["h1"]).replace("that do one job well.", '<span class="hero-27-em">that do one job well.</span>')}</h1>
+          <p class="hero-27-lede">{e(c["lede"])}</p>
+          <div class="hero-27-actions">
+            <a class="btn-27 btn-27-primary" href="#flagships">{e(c["cta_kits"])}</a>
+            <a class="btn-27 btn-27-accent" href="#demos">{e(c["cta_demos"])}</a>
+            <a class="btn-27 btn-27-ghost" href="/tools/">{e(c["cta_catalog"])}</a>
+          </div>
+          <div class="proof-strip" aria-label="Verified catalog stats">
+            <div class="proof-item"><span class="proof-num">54</span><span class="proof-lbl">Public Apify cloud actors</span></div>
+            <div class="proof-item"><span class="proof-num">1,669+</span><span class="proof-lbl">Completed Apify runs</span></div>
+            <div class="proof-item"><span class="proof-num">42</span><span class="proof-lbl">Original MIT GitHub repos</span></div>
+            <div class="proof-item"><span class="proof-num">19</span><span class="proof-lbl">Free REST &amp; MCP API tools</span></div>
+            <div class="proof-item"><span class="proof-num">70</span><span class="proof-lbl">Guides &amp; open benchmarks</span></div>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Live product output previews">
+          <div class="term-frame">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>agent-kit-sync.mjs · Node 18+</span>
+            </div>
+            <pre class="term-body"><span class="t-prompt">$</span> <span class="t-cmd">node cli/agent-kit-sync.mjs --verify</span>
+<span class="t-ok">Verified kit: 5 stacks, 16 rules, 12 skills, 0 errors.</span>
+
+<span class="t-prompt">$</span> <span class="t-cmd">node cli/agent-kit-sync.mjs --stack nextjs-supabase-ts</span>
+<span class="t-cyan">Compiled "nextjs-supabase-ts": 12 rules, 9 skills -&gt; 25 files.</span>
+<span class="t-dim">  + CLAUDE.md, AGENTS.md, .windsurfrules, .aider.conf.yml
+  + .cursor/rules/*.mdc (12) · .claude/skills/* (9)</span></pre>
+          </div>
+
+          <a class="hero-audit-mini" href="https://audit.tidybytetools.com/">
+            <div class="audit-ring" aria-hidden="true"><span>98</span></div>
+            <div class="hero-audit-mini-text">
+              <span class="hero-audit-mini-title">{e(c["audit_title"])} · Free</span>
+              <span class="hero-audit-mini-sub">Free score and top 3 fixes across 9 AI crawlers</span>
+            </div>
+            <span class="hero-audit-mini-go">{e(c["audit_cta"])} →</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="flagships" class="sec-27" aria-labelledby="h-flagships">
+  <section id="flagships" class="sec-27 reveal-27" aria-labelledby="h-flagships">
     <div class="wrap">
       <div class="sec-27-head">
         <div>
@@ -588,7 +658,7 @@ def build_home(lang: str) -> str:
       </div>
 
       <div class="flagship-grid">
-        <article class="flagship-card is-featured">
+        <article class="flagship-card is-featured bento-7">
           <div>
             <div class="fc-top">
               <span class="fc-pill is-accent">Best value · Save $19</span>
@@ -608,7 +678,26 @@ def build_home(lang: str) -> str:
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card is-audit bento-5">
+          <div>
+            <div class="fc-top">
+              <span class="fc-pill is-free">New · Live Web Tool</span>
+              <span class="fc-price">Free</span>
+            </div>
+            <h3>{e(c["audit_title"])}</h3>
+            <p>{e(c["audit_desc"])}</p>
+            <ul class="fc-bullets">
+              <li>Checks 9 AI crawlers (GPTBot, ClaudeBot, PerplexityBot &amp; more)</li>
+              <li>Validates llms.txt, JSON-LD schema &amp; technical SEO</li>
+              <li>Free score and top 3 fixes—instant, zero signup</li>
+            </ul>
+          </div>
+          <div class="fc-actions">
+            <a class="btn-27 btn-27-accent" href="https://audit.tidybytetools.com/">{e(c["audit_cta"])}</a>
+          </div>
+        </article>
+
+        <article class="flagship-card bento-6">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Payhip · Instant ZIP</span>
@@ -628,7 +717,7 @@ def build_home(lang: str) -> str:
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-6">
           <div>
             <div class="fc-top">
               <span class="fc-pill">{e(c["n8n_pill"])}</span>
@@ -648,7 +737,7 @@ def build_home(lang: str) -> str:
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-4">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Apify Cloud · 69 runs</span>
@@ -668,7 +757,7 @@ def build_home(lang: str) -> str:
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-4">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Apify Cloud · 66 runs</span>
@@ -688,7 +777,7 @@ def build_home(lang: str) -> str:
           </div>
         </article>
 
-        <article class="flagship-card">
+        <article class="flagship-card bento-4">
           <div>
             <div class="fc-top">
               <span class="fc-pill">Apify Cloud · 61 runs</span>
@@ -720,7 +809,112 @@ def build_home(lang: str) -> str:
     </div>
   </section>
 
-  <section id="demos" class="sec-27 sec-27-alt" aria-labelledby="h-demos">
+  <section id="outputs" class="sec-27 sec-27-alt reveal-27" aria-labelledby="h-outputs">
+    <div class="wrap">
+      <div class="sec-27-head">
+        <div>
+          <p class="sec-27-eyebrow">{e(c["sec_out_eye"])}</p>
+          <h2 id="h-outputs">{e(c["sec_out_h2"])}</h2>
+          <p class="sec-27-sub">{e(c["sec_out_sub"])}</p>
+        </div>
+      </div>
+
+      <div class="output-grid">
+        <article class="output-card">
+          <div class="output-visual">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>node test-kit.mjs</span>
+            </div>
+            <pre class="term-body"><span class="t-ok">PASS [1/4]:</span> 5 stacks, 16 rules, 12 skills
+<span class="t-ok">PASS [2/4]:</span> 4 MCP client JSON configs
+<span class="t-ok">PASS [3/4]:</span> Compiled all 5 native formats
+<span class="t-dim">  CLAUDE.md · AGENTS.md · .windsurfrules
+  .cursor/rules/*.mdc · .aider.conf.yml</span>
+<span class="t-cyan">PASS [4/4]:</span> 0 errors · offline Node 18+</pre>
+          </div>
+          <div class="output-meta">
+            <h3>Multi-Agent AI Coding Kit</h3>
+            <p>One source of truth compiles cleanly to all 5 AI coding editors with a built-in verification script.</p>
+            <a href="https://store.tidybytetools.com/b/fhjGp">Inspect kit ($39) →</a>
+          </div>
+        </article>
+
+        <article class="output-card">
+          <div class="output-visual">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>01-b2b-lead-enrichment.json · 19 nodes</span>
+            </div>
+            <svg class="wf-svg" viewBox="0 0 360 150" role="img" aria-label="n8n workflow node graph: Lead Batch to Normalize to Apify Tech Stack to Dedupe to Sheets and Slack">
+              <defs>
+                <linearGradient id="wfG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3ddc97"/>
+                  <stop offset="100%" stop-color="#67e8f9"/>
+                </linearGradient>
+              </defs>
+              <path class="wf-flow" d="M88 44 H126 M218 44 H254 M218 44 C236 44 236 106 254 106 M88 106 H126" fill="none" stroke="url(#wfG)" stroke-width="2"/>
+              <rect x="10" y="24" width="78" height="40" rx="9" fill="#13211b" stroke="#3ddc97" stroke-width="1.2"/>
+              <text x="49" y="41" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Lead Batch</text>
+              <text x="49" y="54" text-anchor="middle" fill="#8ea59a" font-family="monospace" font-size="8">Webhook</text>
+
+              <rect x="10" y="86" width="78" height="40" rx="9" fill="#13211b" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <text x="49" y="103" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Daily Cron</text>
+              <text x="49" y="116" text-anchor="middle" fill="#8ea59a" font-family="monospace" font-size="8">Schedule</text>
+
+              <rect x="126" y="24" width="92" height="40" rx="9" fill="#13211b" stroke="#67e8f9" stroke-width="1.2"/>
+              <text x="172" y="41" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Apify Enrich</text>
+              <text x="172" y="54" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="8">Tech + Dedupe</text>
+
+              <rect x="126" y="86" width="92" height="40" rx="9" fill="#13211b" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <text x="172" y="103" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Normalize</text>
+              <text x="172" y="116" text-anchor="middle" fill="#8ea59a" font-family="monospace" font-size="8">Validate JSON</text>
+
+              <rect x="254" y="24" width="96" height="40" rx="9" fill="#13211b" stroke="#3ddc97" stroke-width="1.2"/>
+              <text x="302" y="41" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Google Sheets</text>
+              <text x="302" y="54" text-anchor="middle" fill="#3ddc97" font-family="monospace" font-size="8">Append Clean</text>
+
+              <rect x="254" y="86" width="96" height="40" rx="9" fill="#13211b" stroke="#fbbf24" stroke-width="1.2"/>
+              <text x="302" y="103" text-anchor="middle" fill="#e8f1ec" font-family="monospace" font-size="9" font-weight="700">Slack Alert</text>
+              <text x="302" y="116" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="8">High-Fit Lead</text>
+            </svg>
+          </div>
+          <div class="output-meta">
+            <h3>6 Production n8n Workflows</h3>
+            <p>15–25 functional nodes per workflow with sticky-note setup guides, sample payloads, and Sheet CSVs.</p>
+            <a href="https://store.tidybytetools.com/b/MbRrP">Inspect workflows ($39) →</a>
+          </div>
+        </article>
+
+        <article class="output-card">
+          <div class="output-visual">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>audit.tidybytetools.com</span>
+            </div>
+            <div class="grader-box">
+              <div class="grader-top">
+                <span class="t-cmd">tidybytetools.com</span>
+                <span class="grader-score">98 / 100 · A</span>
+              </div>
+              <div class="grader-row"><span>AI Crawlers</span><div class="grader-track"><div class="grader-fill" style="width:100%"></div></div><span class="t-ok">25/25</span></div>
+              <div class="grader-row"><span>llms.txt</span><div class="grader-track"><div class="grader-fill" style="width:100%"></div></div><span class="t-ok">15/15</span></div>
+              <div class="grader-row"><span>Schema LD</span><div class="grader-track"><div class="grader-fill" style="width:100%"></div></div><span class="t-ok">20/20</span></div>
+              <div class="grader-row"><span>Citability</span><div class="grader-track"><div class="grader-fill" style="width:95%"></div></div><span class="t-cyan">19/20</span></div>
+              <div class="grader-row"><span>Tech SEO</span><div class="grader-track"><div class="grader-fill" style="width:95%"></div></div><span class="t-cyan">19/20</span></div>
+            </div>
+          </div>
+          <div class="output-meta">
+            <h3>{e(c["audit_title"])}</h3>
+            <p>Paste any URL for an instant free score and top 3 fixes across 9 AI bots and 19 live checks.</p>
+            <a href="https://audit.tidybytetools.com/">{e(c["audit_cta"])} →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" class="sec-27 reveal-27" aria-labelledby="h-demos">
     <div class="wrap">
       <div class="sec-27-head">
         <div>
@@ -841,7 +1035,7 @@ Keep the previous artifact ready for 60-second rollback.</textarea>
     </div>
   </section>
 
-  <section id="trust" class="sec-27" aria-labelledby="h-trust">
+  <section id="trust" class="sec-27 sec-27-alt reveal-27" aria-labelledby="h-trust">
     <div class="wrap">
       <div class="sec-27-head">
         <div>
@@ -927,7 +1121,9 @@ for code, _, _, href in LANGS:
 # 2. Upgrade /tools/index.html
 tools_path = REPO / "tools/index.html"
 t_html = tools_path.read_text(encoding="utf-8")
-t_html = re.sub(r'<header class="site-header">.*?</header>', header_html("en", "tools"), t_html, count=1, flags=re.S)
+t_html = re.sub(r'<header class="(?:site-header|hdr-27)">.*?</header>', header_html("en", "tools"), t_html, count=1, flags=re.S)
+t_html = t_html.replace('<meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">', '<meta name="theme-color" content="#F6FAF8" media="(prefers-color-scheme: light)">')
+t_html = t_html.replace('<meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">', '<meta name="theme-color" content="#070C0A" media="(prefers-color-scheme: dark)">')
 t_html = re.sub(r'<script defer src="https://static\.cloudflareinsights\.com/beacon\.min\.js"[^>]*></script>\s*', "", t_html)
 if "speculationrules" not in t_html:
     t_html = t_html.replace("</head>", f"  {SPECULATION_RULES}\n</head>", 1)
@@ -963,6 +1159,15 @@ if "store.tidybytetools.com/b/8Ut4e" not in t_html:
       <div class="card-actions"><a class="btn btn-primary" href="https://store.tidybytetools.com/b/MbRrP">Get workflows ($39)</a></div>
     </article>'''
     t_html = t_html.replace('<div class="grid">', '<div class="grid">\n    ' + payhip_cards + '\n', 1)
+
+if 'data-search="ai visibility checker' not in t_html:
+    audit_card = '''<article class="card" data-tool-card data-category="ai" data-search="ai visibility checker audit chatgpt claude perplexity bots llms.txt seo free score top 3 fixes">
+      <div class="card-top"><span class="badge">Web Tool · Free</span><span class="price">Free</span></div>
+      <h3><a href="https://audit.tidybytetools.com/">AI Visibility Checker</a></h3>
+      <p>Check whether ChatGPT, Claude, and Perplexity can read your site. Instant free score and top 3 fixes—no signup.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="https://audit.tidybytetools.com/">Check a URL free</a></div>
+    </article>'''
+    t_html = t_html.replace('<div class="grid">', '<div class="grid">\n    ' + audit_card + '\n', 1)
 
 t_html = t_html.replace('<img src="https://fazier.com/', '<img loading="lazy" decoding="async" src="https://fazier.com/')
 t_html = t_html.replace('<img src="https://appnavi.dev/', '<img loading="lazy" decoding="async" src="https://appnavi.dev/')

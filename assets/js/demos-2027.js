@@ -1,5 +1,26 @@
-/* Tidy Byte Tools 2027 Live API Playground — progressive enhancement, zero cookies */
+/* Tidy Byte Tools 2027 Live API Playground + Desktop Spotlight — progressive, zero cookies */
 (function () {
+  /* 1. Desktop-only subtle bento card cursor spotlight (zero work on touch/mobile) */
+  if (
+    window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+  ) {
+    var cards = document.querySelectorAll(".flagship-card");
+    cards.forEach(function (card) {
+      var raf = 0;
+      card.addEventListener("pointermove", function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+        });
+      }, { passive: true });
+    });
+  }
+
+  /* 2. Live API Playground */
   var root = document.getElementById("demo-studio");
   if (!root) return;
   var API = "https://api.tidybytetools.com";
