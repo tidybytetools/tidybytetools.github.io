@@ -65,6 +65,7 @@ Install and details: https://tidybytetools.com/tools/ and https://tidybytetools.
 - [n8n web to Markdown and PDF table pipeline with Tidy Byte Tools](https://tidybytetools.com/guides/n8n-web-to-markdown-and-pdf-table-pipeline/)
 - [newspaper3k alternative for 2026: newspaper4k, trafilatura, and no-code options](https://tidybytetools.com/guides/newspaper3k-alternative-2026/)
 - [npm broken-link-checker alternative: linkinator, lychee and no-install options](https://tidybytetools.com/guides/npm-broken-link-checker-alternative/)
+- [PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools](https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/)
 - [pdfplumber vs Camelot vs Tabula vs pdf-table-pull: which to use for PDF tables](https://tidybytetools.com/guides/pdfplumber-vs-camelot-vs-tabula-vs-pdf-table-pull/)
 - [Pull tables out of a text PDF into CSV with one command (and where it goes wrong)](https://tidybytetools.com/guides/pull-tables-out-of-a-text-pdf/)
 - [Read a two-column PDF in the right order in Python](https://tidybytetools.com/guides/read-a-two-column-pdf-in-the-right-order-in-python/)

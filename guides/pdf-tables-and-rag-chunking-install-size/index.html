@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools</title>
+  <meta name="description" content="Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools · Tidy Byte Tools">
+  <meta property="og:description" content="Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools · Tidy Byte Tools">
+  <meta name="twitter:description" content="Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools", "description": "Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.", "mainEntityOfPage": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/", "url": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools", "item": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/"}]}]}<\/script> html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools</title>
+  <meta name="description" content="Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+  
+  
+  <link rel="canonical" href="https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/">
+  <link rel="alternate" type="text/plain" title="LLM-readable tool catalog" href="/llms.txt">
+  
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#F4F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1512" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tidy Byte Tools">
+  <meta property="og:title" content="PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools · Tidy Byte Tools">
+  <meta property="og:description" content="Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.">
+  <meta property="og:url" content="https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/">
+  <meta property="og:image" content="https://tidybytetools.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools · Tidy Byte Tools">
+  <meta name="twitter:description" content="Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.">
+  <meta name="twitter:image" content="https://tidybytetools.com/assets/img/og.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="alternate" type="application/rss+xml" title="Tidy Byte Tools" href="/feed.xml">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta property="article:author" content="Tidy Byte Tools">
+  <meta property="article:section" content="Guides">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools", "description": "Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.", "mainEntityOfPage": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/", "url": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/", "image": "https://tidybytetools.com/assets/img/og.png", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "@id": "https://tidybytetools.com/#organization", "name": "Tidy Byte Tools", "url": "https://tidybytetools.com/about/"}, "publisher": {"@id": "https://tidybytetools.com/#organization"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tidybytetools.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tidybytetools.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools", "item": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is MarkItDown or Docling better for PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Docling does more with hard PDFs, like layout and scans. MarkItDown covers more file types in a lighter tool. Test both on your own files."}}, {"@type": "Question", "name": "Can doc2md-lite read Word files?", "acceptedAnswer": {"@type": "Answer", "text": "The free tool does not. The pay-per-use Apify version reads Word files. See the doc2md page."}}, {"@type": "Question", "name": "Do any of these send my files online?", "acceptedAnswer": {"@type": "Answer", "text": "MarkItDown says image captions and audio transcription use web services. Docling lists local runs for private data. doc2md-lite runs on your computer and does not send files anywhere."}}], "url": "https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/"}]}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+<div class="header-tools">
+<nav aria-label="Primary"><ul><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/try/">Try it</a></li><li><a href="/free/">Free</a></li><li><a href="/connect/">For AI agents</a></li><li><a href="/api/">API</a></li><li><a href="https://github.com/tidybytetools">GitHub</a></li><li><a href="/about/">About</a></li><li><a class="nav-find" href="/find/" data-find-link title="Find a tool (press /)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a tool</span></a></li></ul></nav>
+<nav class="lang-switch" aria-label="Language"><ul class="lang-switch"><li><a href="/guides/markitdown-vs-docling-vs-doc2md-lite/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></li><li><a href="/es/" lang="es" hreflang="es" title="Español">ES</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a></li><li><a href="/de/" lang="de" hreflang="de" title="Deutsch">DE</a></li><li><a href="/fr/" lang="fr" hreflang="fr" title="Français">FR</a></li><li><a href="/ja/" lang="ja" hreflang="ja" title="日本語">JA</a></li><li><a href="/zh/" lang="zh-CN" hreflang="zh-CN" title="中文">中文</a></li></ul></nav>
+</div></div></header>
+<div class="deal-strip" data-deals hidden><div class="wrap"><p data-deal-text></p></div><script type="application/json" data-deals-json>[{"code": "NEWYEAR27", "start": "2027-01-01T00:00:00-06:00", "end": "2027-01-14T23:59:59-06:00", "text": "New Year sale: 20% off our money templates with code NEWYEAR27, Jan 1 to Jan 14, 2027.", "links": [["Paycheck Budget Planner", "https://tidybyte.gumroad.com/l/paycheck-budget-planner"], ["Freelancer Money Kit", "https://tidybyte.gumroad.com/l/freelancer-money-kit"], ["Job Search Kit", "https://tidybyte.gumroad.com/l/job-search-kit"]]}]</script></div>
+<main id="main">
+    <section class="wrap page-hero">
+      <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools</p>
+      <h1>PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools</h1>
+      <p class="lede">Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.</p>
+      
+    </section>
+    <section class="wrap" style="padding-bottom:48px">
+      <p class="byline">By <a href="/about/">Tidy Byte Tools</a>. Last updated 2026-12-29. <a href="/editorial/">How we write and test</a>.</p>
+      <article class="prose guide-body"><p>Two open requests keep coming up on the big document tools. On Microsoft MarkItDown, <a href="https://github.com/microsoft/markitdown/issues/293">issue #293, "Tables in pdf files are not converted properly"</a>, is still open with 35 reactions. On Docling, <a href="https://github.com/docling-project/docling/issues/287">issue #287, "Identify table of contents for better chunking"</a>, is still open with 29 reactions and 45 comments. Both are about structure: tables that should stay tables, and headings that should follow each chunk.</p>
+<p>The usual answer is a bigger tool. So I measured what "bigger" costs on disk, and checked what small tools give back on those two jobs.</p>
+<p><strong>Disclosure:</strong> I work on Tidy Byte Tools, and we make two of the six tools below (doc2md-lite and md-chunk-lite). Both are free and MIT licensed. I re-ran every measurement for this post, and the commands are at the end so you can check them.</p>
+<h2>The numbers</h2>
+<p>Measured on December 29, 2026: Debian GNU/Linux 13, Python 3.13.5, x86-64.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool (version installed)</th>
+<th>What it is for</th>
+<th>Install size on disk</th>
+<th>Packages installed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>md-chunk-lite 1.2.1 (ours)</td>
+<td>Split Markdown into RAG chunks by heading</td>
+<td>14 MB</td>
+<td>1 (no dependencies)</td>
+</tr>
+<tr>
+<td>doc2md-lite 1.3.1 (ours)</td>
+<td>Text PDF or saved HTML to Markdown</td>
+<td>76 MB</td>
+<td>12</td>
+</tr>
+<tr>
+<td>camelot-py 2.3.0</td>
+<td>PDF tables to CSV, Excel, JSON</td>
+<td>394 MB</td>
+<td>14</td>
+</tr>
+<tr>
+<td>markitdown[all] 0.1.10</td>
+<td>Many file types to Markdown</td>
+<td>398 MB</td>
+<td>52</td>
+</tr>
+<tr>
+<td>marker-pdf 2.2.1</td>
+<td>PDF to Markdown with ML models</td>
+<td>722 MB</td>
+<td>67</td>
+</tr>
+<tr>
+<td>docling 2.159.2</td>
+<td>Documents to Markdown, layout models, OCR</td>
+<td>6.5 GB</td>
+<td>127</td>
+</tr>
+</tbody>
+</table></div>
+<p>By bytes, Docling's install is about 92 times the size of doc2md-lite's and about 570 times the size of md-chunk-lite's. That gap is mostly libraries and GPU builds, not a quality score. Read the next two sections before you read anything into it.</p>
+<h2>How I measured</h2>
+<ul>
+<li>Each tool went into its own fresh virtual environment with <code>pip install --no-cache-dir</code>.</li>
+<li><strong>Install size</strong> is <code>du -sh</code> of that environment's <code>site-packages</code> folder.</li>
+<li><strong>Packages installed</strong> is the count from <code>pip list</code>, not counting pip itself.</li>
+<li>The size includes pip's own files in that folder, about 14 MB. That is why md-chunk-lite shows 14 MB even though it has no dependencies.</li>
+<li>Models that some tools download the first time they run are <strong>not</strong> included. Marker downloaded its models on first run, and Docling fetched its layout model too.</li>
+<li>On Linux, Docling's default install pulls in the GPU (CUDA) builds of PyTorch (<code>nvidia-*</code> packages). That is most of its 6.5 GB. A CPU-only PyTorch install would be smaller. I measured the default, because that is what <code>pip install docling</code> gives you on Linux.</li>
+</ul>
+<h2>What the big tools do better</h2>
+<p>This is the part a size table hides.</p>
+<ul>
+<li><strong>Scanned PDFs.</strong> Docling and Marker run OCR and layout models. doc2md-lite reads scanned pages only if you add an OCR engine (<code>pip install "doc2md-lite[ocr]"</code>, or Tesseract on your PATH). Without one, it skips those pages and lists them. In our own earlier <a href="/benchmarks/">benchmark</a>, a plain doc2md-lite install found 0.0 of the words on a scanned test page.</li>
+<li><strong>Hard layouts.</strong> Multi-column pages, formulas, merged cells and pages with figures are where layout models earn their size. Docling builds a structured document with reading order, and Marker is built around ML models for complex PDFs.</li>
+<li><strong>More file types.</strong> MarkItDown reads Word, PowerPoint, Excel, images, audio and more. doc2md-lite reads text PDFs and saved HTML pages only.</li>
+<li><strong>Tables as data.</strong> Camelot is a table extraction library. It gives you tables as data frames you can export to CSV or Excel, which is a different job from writing Markdown.</li>
+</ul>
+<p>If your documents are scans or messy layouts, the extra gigabytes can be worth it.</p>
+<h2>One PDF table with empty cells</h2>
+<p>The sample is <code>tests/fixtures/bench/07-ruled-empty-cells.pdf</code> from the <a href="https://github.com/tidybytetools/doc2md-lite">doc2md-lite repo</a>. It is a small ruled table where some cells are empty. Empty cells are the hard part: if a tool drops them, the values slide into the wrong columns.</p>
+<p>Plain text extraction (<code>pdftotext -layout</code>) keeps the spacing but loses the columns as data:</p>
+<pre><code class="language-text">Plan
+
+       Task         Owner   Due      Notes
+
+       Draft spec   Ana              Waiting on legal
+
+       Review               Dec 14
+
+       Ship         Lee     Dec 20   Needs QA
+
+       Retro
+</code></pre>
+<p>MarkItDown 0.1.10 wrote a Markdown table, but on this file the empty cells collapsed and some columns merged:</p>
+<pre><code class="language-markdown">Plan
+| Task       | Owner Due  | Notes            |
+| ---------- | ---------- | ---------------- |
+| Draft spec | Ana        | Waiting on legal |
+| Review     | Dec 14     |                  |
+| Ship       | Lee Dec 20 | Needs QA         |
+Retro
+</code></pre>
+<p>doc2md-lite 1.3.1 kept four columns and left the empty cells empty:</p>
+<pre><code class="language-markdown">Plan
+
+| Task | Owner | Due | Notes |
+| --- | --- | --- | --- |
+| Draft spec | Ana |  | Waiting on legal |
+| Review |  | Dec 14 |  |
+| Ship | Lee | Dec 20 | Needs QA |
+| Retro |  |  |  |
+</code></pre>
+<p>To be fair to the bigger tools, I ran them on the same file too:</p>
+<ul>
+<li><strong>Camelot 2.3.0</strong> (<code>lattice</code> flavor) found the table and kept every empty cell in place.</li>
+<li><strong>Marker 2.2.1</strong> wrote the same four-column table, with the empty cells kept.</li>
+<li><strong>Docling 2.159.2</strong>, run with its default settings (table structure extraction on, table mode <code>accurate</code>, OCR on), did not detect a table in this one file. Its Markdown output placed an embedded image where the table is, and its JSON output listed 0 tables and 1 picture. Docling's table detection depends on its layout and table models, and other settings or options may do better on a file like this; I did not try any. In Docling JSON output saved alongside this test, Docling did find the tables in other ruled files from the same fixture folder, such as <code>01-ruled-invoice.pdf</code> and <code>03-ruled-wrapped-cells.pdf</code>.</li>
+</ul>
+<p>So small does not mean best, and big does not mean best either. MarkItDown's result above is also from this one file, with its default settings. This is <strong>one small file</strong>. It shows what empty cells can do to a table; it is not an accuracy ranking of any tool. Our earlier benchmark on a set of table PDFs is at <a href="/benchmarks/">tidybytetools.com/benchmarks</a>, with its losses listed too.</p>
+<h2>Heading paths for RAG chunks</h2>
+<p>A chunk that says "Plant tomatoes after the last frost" is easier to use, and easier to cite, when it also says it came from <em>Garden Guide &gt; Planting &gt; Tomatoes</em>. That is the structure request behind Docling #287.</p>
+<p>md-chunk-lite splits Markdown at headings and stores the heading path, the heading anchor, and the start and end line numbers on every chunk. Here is a real run on <code>tests/fixtures/guide.md</code> from the <a href="https://github.com/tidybytetools/md-chunk-lite">md-chunk-lite repo</a>. The run made 7 chunks; I left out one short chunk (<code>Beans</code>) to keep it short. I also left out the <code>id</code>, <code>source</code>, <code>index</code>, <code>part</code>, <code>parts</code> and <code>chars</code> fields to keep it short, and shortened one long text with "...":</p>
+<pre><code class="language-json">{&quot;heading_path&quot;: [], &quot;heading_level&quot;: 0, &quot;anchor&quot;: &quot;&quot;, &quot;start_line&quot;: 6, &quot;end_line&quot;: 6, &quot;text&quot;: &quot;Welcome! This guide helps you start a small garden.&quot;}
+{&quot;heading_path&quot;: [&quot;Garden Guide&quot;, &quot;Tools&quot;], &quot;heading_level&quot;: 2, &quot;anchor&quot;: &quot;tools&quot;, &quot;start_line&quot;: 10, &quot;end_line&quot;: 12, &quot;text&quot;: &quot;## Tools\n\nYou need a shovel, a rake and gloves.&quot;}
+{&quot;heading_path&quot;: [&quot;Garden Guide&quot;, &quot;Planting&quot;, &quot;Tomatoes&quot;], &quot;heading_level&quot;: 3, &quot;anchor&quot;: &quot;tomatoes&quot;, &quot;start_line&quot;: 16, &quot;end_line&quot;: 24, &quot;text&quot;: &quot;### Tomatoes\n\nPlant tomatoes after the last frost. ...&quot;}
+{&quot;heading_path&quot;: [&quot;Garden Guide&quot;, &quot;Watering&quot;], &quot;heading_level&quot;: 2, &quot;anchor&quot;: &quot;watering&quot;, &quot;start_line&quot;: 29, &quot;end_line&quot;: 32, &quot;text&quot;: &quot;Watering\n--------\n\nWater in the morning.&quot;}
+{&quot;heading_path&quot;: [&quot;Garden Guide&quot;, &quot;Planting&quot;], &quot;heading_level&quot;: 2, &quot;anchor&quot;: &quot;planting-1&quot;, &quot;start_line&quot;: 34, &quot;end_line&quot;: 36, &quot;text&quot;: &quot;## Planting\n\nA second section with the same name.&quot;}
+{&quot;heading_path&quot;: [&quot;Garden Guide&quot;, &quot;Empty heading only&quot;, &quot;Child of empty&quot;], &quot;heading_level&quot;: 3, &quot;anchor&quot;: &quot;child-of-empty&quot;, &quot;start_line&quot;: 40, &quot;end_line&quot;: 42, &quot;text&quot;: &quot;### Child of empty\n\nText under the child.&quot;}
+</code></pre>
+<p>Things worth noticing in that output:</p>
+<ul>
+<li>Text before the first heading gets an empty path.</li>
+<li>The underlined <code>Watering</code> heading is found, and the path goes back up after the deeper sections.</li>
+<li>Two sections with the same name get different anchors (<code>planting-1</code>).</li>
+<li>A heading with no text of its own still appears in the path of the chunks under it.</li>
+<li>A <code>#</code> line inside a code block is not treated as a heading.</li>
+</ul>
+<p><code>--prefix-path</code> also writes the path at the start of each chunk's text, like <code>Garden Guide &gt; Planting &gt; Tomatoes</code>, which can help retrieval. LangChain's <code>MarkdownHeaderTextSplitter</code> also keeps header metadata, and it fits well if you already use LangChain in your code. md-chunk-lite is a command-line tool with no dependencies.</p>
+<h2>When to pick each tool</h2>
+<ul>
+<li><strong>md-chunk-lite:</strong> your input is already Markdown, and you want chunks split by heading, each with its heading path and line numbers, from a dependency-free install.</li>
+<li><strong>doc2md-lite:</strong> your files are text PDFs or saved web pages, you want tables kept as Markdown tables, and you want a small install that runs locally.</li>
+<li><strong>Camelot:</strong> you need PDF tables as data (CSV, Excel, data frames), including tricky ruled tables.</li>
+<li><strong>MarkItDown:</strong> you get many kinds of files (Office, audio, images, HTML) and want one converter for all of them.</li>
+<li><strong>Marker:</strong> you want ML-based PDF conversion and can afford the models and install size.</li>
+<li><strong>Docling:</strong> you need layout understanding, OCR, and a structured document model for a larger pipeline.</li>
+</ul>
+<p>A common setup is to mix them: use a big tool for scans and hard layouts, and a small one for clean text PDFs and Markdown chunking.</p>
+<h2>Reproduce it yourself</h2>
+<p>Install sizes:</p>
+<pre><code class="language-bash">for spec in &quot;md-chunk-lite==1.2.1&quot; &quot;doc2md-lite==1.3.1&quot; &quot;camelot-py==2.3.0&quot; \
+            &quot;markitdown[all]==0.1.10&quot; &quot;marker-pdf==2.2.1&quot; &quot;docling==2.159.2&quot;; do
+  d=$(mktemp -d)
+  python3 -m venv &quot;$d&quot;
+  &quot;$d/bin/pip&quot; install -q --no-cache-dir &quot;$spec&quot;
+  echo &quot;== $spec&quot;
+  du -sh &quot;$d&quot;/lib/python3*/site-packages
+  &quot;$d/bin/pip&quot; list --format=freeze | grep -v -i '^pip==' | wc -l
+done
+</code></pre>
+<p>The table sample:</p>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/tidybytetools/doc2md-lite
+pdf=doc2md-lite/tests/fixtures/bench/07-ruled-empty-cells.pdf
+pdftotext -layout &quot;$pdf&quot; -
+pip install doc2md-lite==1.3.1 &quot;markitdown[all]==0.1.10&quot;
+doc2md-lite &quot;$pdf&quot; -o - --quiet
+markitdown &quot;$pdf&quot;
+</code></pre>
+<p>The heading-path sample:</p>
+<pre><code class="language-bash">git clone --depth 1 https://github.com/tidybytetools/md-chunk-lite
+pip install md-chunk-lite==1.2.1
+md-chunk-lite md-chunk-lite/tests/fixtures/guide.md -o -
+</code></pre>
+<h2>What this does not tell you</h2>
+<ul>
+<li>It does not measure speed, memory, or accuracy across many documents.</li>
+<li>Sizes change with versions, operating system and CPU vs GPU builds.</li>
+<li>First-run model downloads are extra for the ML tools.</li>
+</ul>
+<p>If you try the samples on your own PDFs, I would like to hear where the small tools break. Those cases are the most useful bug reports.</p>
+<p>Related: <a href="https://github.com/tidybytetools/doc2md-lite">doc2md-lite on GitHub</a>, <a href="https://github.com/tidybytetools/md-chunk-lite">md-chunk-lite on GitHub</a>, and a <a href="/tools/doc2md/">free browser tool for PDF and web page to Markdown</a>.</p></article>
+    </section>
+  </main>
+
+<footer class="site-footer">
+  
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      
+    <a class="logo" href="/">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/lockup-horizontal-dark.svg">
+        <img src="/assets/img/lockup-horizontal-light.svg" alt="Tidy Byte Tools" height="32" width="118">
+      </picture>
+    </a>
+    
+      <p>Small tools that clean up messy data. Each one does one job and does it well.</p>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <ul><li><a href="/tools/pdf-table-pull/">PDF Table Pull</a></li>
+<li><a href="/tools/doc2md/">Doc to Markdown</a></li>
+<li><a href="/tools/sheet-scrub/">CSV &amp; spreadsheet cleanup</a></li>
+<li><a href="/tools/json-shaper/">JSON Shaper</a></li>
+<li><a href="/tools/lead-sheet-fixer/">Lead Sheet Fixer</a></li>
+<li><a href="/tools/phone-validator/">Phone Number Validator</a></li>
+<li><a href="/tools/data-cleanup-bundle/">Data Cleanup Bundle</a></li>
+<li><a href="/tools/link-check/">Broken Link Checker</a></li>
+<li><a href="/tools/server-pulse/">Server Pulse</a></li>
+<li><a href="/tools/markdown-chunker/">Markdown Chunker for RAG</a></li>
+<li><a href="/tools/gif-forge/">GIF Forge</a></li>
+<li><a href="/tools/n8n-data-cleanup-pack/">n8n Data Cleanup Pack</a></li>
+<li><a href="/tools/n8n-cleanup-sampler/">n8n Cleanup Sampler</a></li>
+<li><a href="/tools/n8n-prompt-reliability-pack/">n8n Prompt + Reliability Pack</a></li>
+<li><a href="/tools/csv-char-fix/">csv-char-fix</a></li>
+<li><a href="/tools/csv-split/">csv-split</a></li>
+<li><a href="/tools/regex-pack/">Regex Pack for Messy Data</a></li>
+<li><a href="/tools/dev-cheat-sheets/">Dev Cheat Sheets</a></li>
+<li><a href="/tools/claude-data-skills/">CSV Skills for Claude Code</a></li>
+<li><a href="/tools/agent-data-skills/">Agent Data Skills Pack</a></li>
+<li><a href="/tools/agents-md-starter-pack/">AGENTS.md Starter Pack</a></li>
+<li><a href="/tools/ship-ready-skills-pack/">Ship-Ready Skills Pack</a></li>
+<li><a href="/tools/verify-before-done-free/">Verify Before Done</a></li>
+<li><a href="/tools/agent-cost-saver/">Agent Cost Saver</a></li>
+<li><a href="/tools/dev-os-claude-code/">Dev OS in Claude Code</a></li>
+<li><a href="/tools/anti-slop-kit/">Anti-Slop Kit</a></li>
+<li><a href="/tools/anti-slop-rules-free/">Anti-Slop Rules</a></li>
+<li><a href="/tools/all-agent-packs/">All Tidy Byte Agent Packs</a></li>
+<li><a href="/tools/n8n-lint-free/">n8n Lint</a></li>
+<li><a href="/tools/n8n-builder-kit-claude-code/">n8n Builder Kit for Claude Code</a></li>
+<li><a href="/tools/production-readiness-lite-free/">Production Readiness Lite</a></li>
+<li><a href="/tools/production-readiness-kit/">Production Readiness Kit</a></li>
+<li><a href="/tools/n8n-ai-workflows-free/">n8n AI Workflows (free)</a></li>
+<li><a href="/tools/n8n-ai-workflow-pack/">n8n AI Workflow Pack</a></li>
+<li><a href="/tools/claude-code-commands-free/">Claude Code Commands (free)</a></li>
+<li><a href="/tools/claude-code-commands-cookbook/">Claude Code Commands Cookbook</a></li>
+<li><a href="/tools/agent-safety-lite-free/">Agent Safety Lite (free)</a></li>
+<li><a href="/tools/agent-safety-kit/">Agent Safety Kit</a></li>
+<li><a href="/tools/root-cause-lite-free/">Root Cause Lite (free)</a></li>
+<li><a href="/tools/root-cause-kit/">Root Cause Kit</a></li>
+<li><a href="/tools/n8n-harden-free/">n8n Harden (free)</a></li>
+<li><a href="/tools/n8n-harden-pack/">n8n Production Hardening Pack</a></li>
+<li><a href="/tools/base64-lite/">Base64 Encode &amp; Decode</a></li>
+<li><a href="/tools/json-repair-lite/">JSON Repair</a></li>
+<li><a href="/tools/hash-lite/">Hash &amp; Checksum</a></li>
+<li><a href="/tools/email-verifier/">Email Verifier</a></li>
+<li><a href="/tools/website-contact-finder/">Website Contact Finder</a></li>
+<li><a href="/tools/dataset-merge-dedupe/">Dataset Merge &amp; Dedupe</a></li>
+<li><a href="/tools/simple-budget-free/">Simple Monthly Budget</a></li>
+<li><a href="/tools/paycheck-budget-planner/">Paycheck Budget Planner 2027</a></li>
+<li><a href="/tools/simple-invoice-free/">Simple Invoice Template</a></li>
+<li><a href="/tools/freelancer-money-kit/">Freelancer Money Kit 2027</a></li>
+<li><a href="/tools/ats-resume-free/">ATS Resume Template</a></li>
+<li><a href="/tools/job-search-kit/">Job Search Kit</a></li>
+<li><a href="/tools/seller-income-log-free/">Seller Income Log</a></li>
+<li><a href="/tools/safe-to-spend-today-free/">Safe-to-Spend Today</a></li>
+<li><a href="/tools/safe-to-spend-budget/">Safe-to-Spend Budget</a></li>
+<li><a href="/tools/k-math-sample-free/">K–2 Math Sample</a></li>
+<li><a href="/tools/k2-math-practice/">K–2 Math Practice Pack</a></li>
+<li><a href="/tools/json-schema-generator/">JSON Schema Generator</a></li>
+<li><a href="/tools/redirect-map-checker/">Redirect Map Checker</a></li>
+<li><a href="/tools/html-table-extractor/">HTML Table Extractor</a></li>
+<li><a href="/tools/llm-token-counter/">LLM Token Counter</a></li>
+<li><a href="/tools/json-to-csv/">JSON to CSV Converter</a></li>
+<li><a href="/tools/csv-encoding-fixer/">CSV Encoding Fixer</a></li>
+<li><a href="/tools/json-schema-validator/">JSON Schema Validator</a></li>
+<li><a href="/tools/link-preview/">Link Preview</a></li>
+<li><a href="/tools/language-detector/">Language Detector</a></li>
+<li><a href="/tools/date-timezone/">Date &amp; Timezone Normalizer</a></li></ul>
+    </div>
+    <div>
+      <h2>Shops</h2>
+      <ul>
+        <li><a href="https://apify.com/tidybytetools?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-markitdown-vs-docling-vs-doc2md-lite">Apify</a></li>
+        <li><a href="https://tidybyte.gumroad.com?utm_source=tidybytetools-site&amp;utm_medium=website&amp;utm_campaign=guides-markitdown-vs-docling-vs-doc2md-lite">Gumroad</a></li>
+        <li><a href="https://payhip.com/TidyByteTools">Payhip</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="/store/">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trust</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/editorial/">How we make and test tools</a></li>
+        <li><a href="/agents/">For AI agents: trust facts</a></li>
+        <li><a href="/security/">Security</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>This site</h2>
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="https://huggingface.co/tidybytetools">Hugging Face (7 free tools &amp; dataset)</a></li>
+        <li><a href="https://github.com/tidybytetools">GitHub</a></li>
+        <li><a href="https://pypi.org/user/tidybytetools/">PyPI</a></li>
+        <li><a href="https://dev.to/tidybytetools">Guides on dev.to</a></li>
+        <li><a href="https://x.com/tidybytetool">X (@tidybytetool)</a></li>
+        <li><a href="/tools/json-repair-lite/#try">Fix Broken JSON</a></li>
+        <li><a href="https://github.com/tidybytetools/json-repair-skill">JSON repair skill</a></li>
+        <li><a href="/connect/">For AI agents</a></li>
+        <li><a href="/api/">API</a></li>
+        <li><a href="/llms.txt">llms.txt (for AI agents)</a></li>
+        <li><a href="/tools.json">tools.json</a></li>
+        <li><a href="/.well-known/mcp.json">mcp.json</a></li>
+        <li><a href="/openapi.json">openapi.json</a></li>
+        <li><a href="/feeds/">RSS feeds</a></li>
+        <li><a href="/feed.xml">All updates (RSS)</a></li>
+        <li><a href="/checksums.txt">Checksums</a></li>
+        <li><a href="https://status.tidybytetools.com/">Status</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <section class="newsletter" aria-label="Newsletter">
+    <div class="wrap">
+      <h2>Get new free templates and tools by email</h2>
+      <p>About one short email a week with a new free file or a useful tip. No spam. Unsubscribe any time. <a href="/free/">See every free download</a>.</p>
+      <form action="https://app.kit.com/forms/10272016/subscriptions" method="post">
+        <label for="kit-email" class="sr-only">Email</label>
+        <input id="kit-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join free</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap legal">
+    <p>© 2026 Tidy Byte Tools. This site does not use tracking cookies.</p>
+    <p class="footer-dir-badges"><a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&theme=light" alt="Fazier badge" width="182" height="43" /></a> <a href="https://appnavi.dev/en/apps/tidy-byte-tools/"><img src="https://appnavi.dev/badge/en-light.svg" alt="APP NAVI" width="190" height="44" /></a></p>
+  </div>
+</footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "351fa89b4e5743baaabb23a02aa6e990"}'></script>
+</body></html>

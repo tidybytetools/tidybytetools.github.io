@@ -8,6 +8,15 @@
     <lastBuildDate>Wed, 02 Dec 2026 12:00:00 -0600</lastBuildDate>
     <atom:link href="https://tidybytetools.com/feeds/guides.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>PDF Tables and RAG Chunking Without a 6.5 GB Install: I Measured 6 Python Tools</title>
+      <link>https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/</link>
+      <guid isPermaLink="true">https://tidybytetools.com/guides/pdf-tables-and-rag-chunking-install-size/</guid>
+      <pubDate>Tue, 29 Dec 2026 19:00:00 -0600</pubDate>
+      <description>Install sizes of 6 Python PDF and Markdown tools, from 14 MB to 6.5 GB, measured in fresh virtual environments, with a PDF table sample, heading-path chunks, and commands to reproduce it.</description>
+      <enclosure url="https://tidybytetools.com/assets/img/og.png" type="image/png" />
+      <media:content url="https://tidybytetools.com/assets/img/og.png" medium="image" />
+    </item>
+    <item>
       <title>Fix MCP -32022 Unsupported Protocol Version, -32020 Header Mismatch and server/discover Errors (2027)</title>
       <link>https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/</link>
       <guid isPermaLink="true">https://tidybytetools.com/guides/fix-mcp-2026-07-28-protocol-version-header-mismatch-errors/</guid>
